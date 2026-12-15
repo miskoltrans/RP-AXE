@@ -153,7 +153,9 @@ namespace RPAxe.RnD
                     {
                         string from = par?.parent?.node?.tech?.techID;
                         if (!string.IsNullOrEmpty(from) && byId.ContainsKey(from) && seenEdge.Add(from + ">" + to))
-                            edges.Add(new AxeTreeLayout.LEdge { From = from, To = to });
+                            edges.Add(new AxeTreeLayout.LEdge { From = from, To = to,
+                                // same_tier stack: build_tree writes lineTo = TOP/BOTTOM only for these
+                                Stack = par.anchor == RDNode.Anchor.TOP || par.anchor == RDNode.Anchor.BOTTOM });
                     }
                 }
 
@@ -275,8 +277,11 @@ namespace RPAxe.RnD
                 if (!AxeTreeMeta.Render.RouteOverride) return;
 
                 List<AxeTreeLayout.LNode> lnodes = PendingNodes;
-                List<AxeTreeLayout.LEdge> edges = PendingEdges;
                 Dictionary<string, AxeTreeLayout.LNode> byId = PendingById;
+                // same_tier stacks route on their own (vertical hop between facing tile edges): keep them out of the
+                // side fan slots, the junction buses, the lanes and the node-avoid detour, which all assume left->right.
+                var edges = new List<AxeTreeLayout.LEdge>(); var stacks = new List<AxeTreeLayout.LEdge>();
+                foreach (AxeTreeLayout.LEdge e in PendingEdges) (e.Stack ? stacks : edges).Add(e);
                 AxeTreeLayout.ComputeSlots(edges, byId, AxeTreeMeta.Render.Fan);
                 // The fan endpoint offset is in Y, so the box height must follow the vertical-axis sign to stay on the node's side.
                 float signedH = BoxH * Mathf.Sign(PendingAy);
@@ -292,10 +297,11 @@ namespace RPAxe.RnD
                 if (AxeTreeMeta.Render.Avoid)   // detour edge runs around the node boxes they'd cross
                     foreach (AxeTreeLayout.LEdge e in edges)
                         if (e.Geom != null) e.Geom = AxeTreeLayout.AvoidNodes(e.Geom, lnodes, BoxW, signedH);
-                foreach (AxeTreeLayout.LEdge e in edges)
+                AxeTreeLayout.RouteStack(stacks, byId, BoxW, signedH);
+                foreach (AxeTreeLayout.LEdge e in PendingEdges)
                     if (e.Geom != null) Routes[e.From + ">" + e.To] = e.Geom;
                 BuildJunctionDots(ctrl);   // instantiate/refresh bus branch dots (no-op unless routing=junction)
-                Debug.Log($"[AXE] render-port: {Routes.Count} edges routed, node box {BoxW:F1}x{BoxH:F1} pos-units");
+                Debug.Log($"[AXE] render-port: {Routes.Count} edges routed ({stacks.Count} same-tier stack(s)), node box {BoxW:F1}x{BoxH:F1} pos-units");
             }
             catch (Exception e) { Debug.LogError("[AXE] render-port EnsureRoutes failed: " + e); }
         }

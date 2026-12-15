@@ -317,7 +317,7 @@ function anchor(n, side, t){                       // point on a node side; t in
 function computeSlots(){
   const outB={}, inB={};
   for(const e of edges){
-    if(!(e.from in byId)||!(e.to in byId)) continue;
+    if(!(e.from in byId)||!(e.to in byId)||e.stack) continue;   // same_tier stack: top/bottom, no side slot
     (outB[e.from]=outB[e.from]||[]).push(e);
     (inB[e.to]  =inB[e.to]  ||[]).push(e);
   }
@@ -415,7 +415,7 @@ let busX={}, junctions=[];               // busX[sourceId] = bus x; junctions = 
 function buildBusRoutes(){
   busX={}; junctions=[];
   const outB={};
-  for(const e of edges){ if(!(e.from in byId)||!(e.to in byId)) continue; (outB[e.from]=outB[e.from]||[]).push(e); }
+  for(const e of edges){ if(!(e.from in byId)||!(e.to in byId)||e.stack) continue; (outB[e.from]=outB[e.from]||[]).push(e); }
   for(const id in outB) if(outB[id].length>=2) busX[id]=byId[id].pos[0]+NW()+BUS_STUB;   // only multi-child sources get a bus
 }
 function routeJunctionBus(e){
@@ -508,6 +508,15 @@ function routeOctilinear(e){
   const k1=[p[0]+run, p[1]], k2=[p[0]+run+ady, c[1]];
   return roundPolyline([p,k1,k2,c], CORNER_R, CORNER_SEGS);
 }
+// same_tier stack (tree-data edge.stack, emitted by build_tree for `same_tier: true` nodes): the child sits
+// directly under its parent in the SAME column, so a side-to-side route would have to double back through a
+// tile. Join the facing sides instead -- parent bottom-centre -> child top-centre (or mirrored if the child
+// is above). Every routing variant defers to this; the arrowhead snaps vertical off the last segment.
+// KSP port: AxeTreeLayout.RouteStack (the cfg's lineFrom/lineTo = BOTTOM/TOP marks the edge there).
+function routeStack(e){
+  const a=byId[e.from], b=byId[e.to], below=b.pos[1]>a.pos[1];
+  return [anchor(a, below?'BOTTOM':'TOP', 0.5), anchor(b, below?'TOP':'BOTTOM', 0.5)];
+}
 function edgeGeom(e){
   switch(opt.routing){
     case 'ortho-late':  return routeOrthoLate(e);
@@ -526,8 +535,8 @@ function buildGeometry(){
   if(opt.routing==='junction'||opt.routing==='junction-gutter') buildBusRoutes(); // per-source bus x + fresh dots
   for(const e of edges){
     if(!(e.from in byId)||!(e.to in byId)){ e.geom=null; continue; }
-    e.geom = edgeGeom(e);   // routing variant (opt.routing)
-    if(opt.avoid) e.geom = avoidNodes(e.geom);   // post-process: detour horizontals around node boxes
+    e.geom = e.stack ? routeStack(e) : edgeGeom(e);   // routing variant (opt.routing); stacks are fixed
+    if(opt.avoid && !e.stack) e.geom = avoidNodes(e.geom);   // post-process: detour horizontals around node boxes
     const a=e.geom[e.geom.length-1], b=e.geom[e.geom.length-2];
     e.arrow={ tip:a, dir:snap4(norm(sub(a,b))) };
   }

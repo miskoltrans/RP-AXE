@@ -27,6 +27,8 @@ MARGIN_X, MARGIN_Y = -3200, 711 # MARGIN_X is RE-COMPUTED in sugiyama_layout to 
 RIGHT_PAD = 400                 # px between the rightmost tier and x=0 (right scroll-past padding)
 YSPACING = 0.8                  # vertical rank-spacing multiplier (1.0 = 94px per rank; 0.8 = tighter rows)
 SPACING_Y = round(94 * YSPACING)  # vertical px per rank unit; matches renderer.js sugiyama SPACING_Y base (94*spacing=1.0)
+STACK_GAP = 1.5                 # rows between a `same_tier` child and the parent it stacks under (1.0 = the
+                                # normal row pitch, which leaves only ~11px between in-game tiles for the arrow)
 COORDS_BK = True                # sugiyama_layout coordinate stage: True = Brandes-Kopf block alignment
                                 # (straight edges, the in-game default); False = isotonic (PAV) neighbour-mean
 KSP_CFG_FLIP_Y = True           # emit_cfg only: mirror y (compiler y-down -> KSP canvas y-up) so the tree
@@ -64,6 +66,22 @@ def validate(disc, nodes, by):
             indeg[c] -= 1
             if indeg[c] == 0: q.append(c)
     if seen != len(ids): die("cycle detected in node graph")
+    # SAME-TIER PARENT, opt-in (`same_tier: true` on the CHILD). Tier is era + price + column; "needs X
+    # first" is a separate fact, and forcing every dependency a whole tier later inflates the price of
+    # same-era tech (a comsat bus is the hermetic bus's contemporary, not its successor). A marked node
+    # sits on its parent's tier, stacked directly BELOW it, joined by a short vertical arrow (bottom ->
+    # top) instead of the left-to-right line. Exactly one same-tier parent, so the stack is unambiguous;
+    # at most one marked child per parent, or the second arrow would have to run through the first
+    # child's tile. Unmarked same-tier edges stay a validate_design warning (they are accidents).
+    stacked = collections.Counter()
+    for n in nodes:
+        if not n.get("same_tier"): continue
+        sp = [p for p in n.get("parents") or [] if by[p]["tier"] == n["tier"]]
+        if len(sp) != 1:
+            die(f"{n['id']}: same_tier needs exactly one parent on its own tier (T{n['tier']}), found {sp or 'none'}")
+        stacked[sp[0]] += 1
+    over = [p for p, c in stacked.items() if c > 1]
+    if over: die(f"same_tier: a node can carry only one stacked child; over the limit: {over}")
 
 def resolve(disc, meta, nodes, by):
     scalar = meta.get("scalar", 1.0); tc = meta.get("tier_cost", {})
@@ -156,6 +174,23 @@ def sugiyama_layout(disc, nodes, by, sweeps=8):
     for t in order:                                     # restore best ordering
         layers[t] = best[1][t]
         for i, v in enumerate(layers[t]): rank[v] = i
+    # SAME-TIER STACKS (`same_tier: true`, see validate()): pull each marked child out of wherever the
+    # sweeps left it and seat it directly after its parent in the column, so nothing sits between them
+    # and the connecting arrow is a short vertical hop. Chains (A > B > C) nest naturally.
+    stack_parent = {n["id"]: next(p for p in n["parents"] if tier[p] == tier[n["id"]])
+                    for n in nodes if n.get("same_tier")}
+    if stack_parent:
+        under = collections.defaultdict(list)
+        for c, p in stack_parent.items(): under[p].append(c)
+        for t in order:
+            out = []
+            def seat(v):
+                out.append(v)
+                for c in under.get(v, ()): seat(c)
+            for v in layers[t]:
+                if v not in stack_parent: seat(v)
+            layers[t] = out
+            for i, v in enumerate(out): rank[v] = i
     isd = lambda v: v.startswith("__d")                 # dummies are thin waypoints, not tiles:
     def gap(a, b):                                       # only real<->real needs a full row of space
         if isd(a) and isd(b): return 0.12
@@ -278,11 +313,18 @@ def sugiyama_layout(disc, nodes, by, sweeps=8):
                     acc += gap(row[i - 1], row[i]); c[i] = acc
                 z = pav([des[row[i]] - c[i] for i in range(len(row))])   # y = z + offset, z non-decreasing
                 for i, v in enumerate(row): y[v] = z[i] + c[i]
+    if stack_parent:                                    # a stacked child rides exactly STACK_GAP rows under its
+        for t in order:                                 # parent (a plain row leaves ~11px between tiles in-game:
+            row = layers[t]                             # no room for the arrow); the rest of the column only
+            for i in range(1, len(row)):                # moves if that pushes into it
+                u, v = row[i - 1], row[i]
+                y[v] = y[u] + STACK_GAP if v in stack_parent else max(y[v], y[u] + gap(u, v))
     miny = min(y.values())
     Y = lambda v: int(MARGIN_Y + (y[v] - miny) * SPACING_Y)
     for n in nodes:
         n["_x"] = MARGIN_X + tier[n["id"]] * TIERW
         n["_y"] = Y(n["id"])
+        if n["id"] in stack_parent: n["_stacked_under"] = stack_parent[n["id"]]   # emit_cfg: BOTTOM->TOP anchors
     return [(pid, cid, [(vtier[v], Y(v)) for v in chain]) for pid, cid, chain in chains]
 
 def validate_design(disc, nodes, by):
@@ -302,6 +344,7 @@ def validate_design(disc, nodes, by):
         if n["id"] not in seen: warns.append(f"unreachable from any root: {n['id']}")
         for p in n.get("parents", []) or []:       # edges must go forward in tier
             if p in by and by[p]["tier"] >= n["tier"]:
+                if by[p]["tier"] == n["tier"] and n.get("same_tier"): continue   # opt-in stack (validate())
                 warns.append(f"non-forward edge: {p} (T{by[p]['tier']}) -> {n['id']} (T{n['tier']})")
         if n.get("anyToUnlock") and len(n.get("parents") or []) < 2:
             warns.append(f"anyToUnlock with <2 parents (no-op): {n['id']}")
@@ -351,7 +394,7 @@ def validate_design(disc, nodes, by):
     for w in warns: print(f"   ! {w}")
     return warns
 
-def node_block(disc, n, indent="\t", flip_y=None):
+def node_block(disc, n, indent="\t", flip_y=None, ys=None):
     L = []; a = L.append
     yv = (flip_y - n['_y']) if flip_y is not None else n['_y']   # KSP y-up flip (emit_cfg); None = raw (prototype)
     a(f"{indent}RDNode")
@@ -373,11 +416,16 @@ def node_block(disc, n, indent="\t", flip_y=None):
     a(f"{indent}\tpos = {n['_x']},{yv},-1")
     a(f"{indent}\tscale = 1.0")
     for p in n.get("parents", []) or []:
+        lf, lt = "RIGHT", "LEFT"
+        if ys is not None and n.get("_stacked_under") == p:   # same_tier stack: a vertical hop between the
+            below = ys[n["id"]] > ys[p]                        # facing sides. Raw y is down-positive; the
+            if flip_y is None: below = not below               # KSP flip keeps "below" below, no flip inverts it.
+            lf, lt = ("BOTTOM", "TOP") if below else ("TOP", "BOTTOM")   # lineTo also picks stock's arrow sprite
         a(f"{indent}\tParent")
         a(f"{indent}\t{{")
         a(f"{indent}\t\tparentID = {p}")
-        a(f"{indent}\t\tlineFrom = RIGHT")
-        a(f"{indent}\t\tlineTo = LEFT")
+        a(f"{indent}\t\tlineFrom = {lf}")
+        a(f"{indent}\t\tlineTo = {lt}")
         a(f"{indent}\t}}")
     parts = n.get("parts") or []; ups = n.get("upgrades") or []
     grants = n.get("grants") or []   # provisional capability/facility unlocks (avionics tier, DSN level) — docs/PLACEHOLDERS.md
@@ -398,7 +446,8 @@ def emit_cfg(disc, nodes):
     # (minY+maxY - _y) so the tree reads top-to-bottom AND stays in the same vertical envelope.
     ys = [n["_y"] for n in nodes]
     flip_y = (min(ys) + max(ys)) if (KSP_CFG_FLIP_Y and ys) else None
-    blocks = "\n".join(node_block(disc, n, flip_y=flip_y) for n in nodes)
+    ys = {n["id"]: n["_y"] for n in nodes}
+    blocks = "\n".join(node_block(disc, n, flip_y=flip_y, ys=ys) for n in nodes)
     hdr = "// GENERATED by tools/build_tree.py from tree/nodes.yaml — DO NOT EDIT BY HAND\n"
     with open(os.path.join(OUTD, "AxeTechTree.cfg"), "w", encoding="utf-8") as f:
         f.write(hdr + "@TechTree:FOR[ZZZZZ-AXE-Tree]\n{\n\t!RDNode,* {}\n" + blocks + "\n}\n")
@@ -988,6 +1037,7 @@ def _inline_svg(disc, nodes, by, routes):
     for ei, (pid, cid, chain) in enumerate(routes):
         ts = [t for t, _ in chain]; ys = [yc(yv) for _, yv in chain]
         chains_c.append((ei, cid, ts, ys))
+        if by[cid].get("_stacked_under") == pid: continue   # same_tier stack: drawn in-column, takes no gutter lane
         for i in range(len(ts) - 1):                      # a vertical leg lives in the gutter right of col ts[i]
             seg[ts[i]].append([min(ys[i], ys[i + 1]), max(ys[i], ys[i + 1]), (ei, i)])
     lane, lanes_n = {}, {}                                # colour each gutter's verticals: overlapping -> distinct lane
@@ -1004,6 +1054,12 @@ def _inline_svg(disc, nodes, by, routes):
     for ei, cid, ts, ys in chains_c:
         dashed = by[cid].get("anyToUnlock")
         stroke = f'stroke="{MULTI_ENTRY_COLOR}" stroke-dasharray="5 4"' if dashed else 'stroke="#8a8f98"'
+        if by[cid].get("_stacked_under") == routes[ei][0]:   # same_tier stack: parent bottom -> child top
+            cx = PAD + ts[0] * COLW + NW / 2
+            pts = [(cx, ys[0] + NH / 2), (cx, ys[-1] - NH / 2)]
+            edges.append(f'<polyline points="{" ".join(f"{x:.0f},{y:.0f}" for x, y in pts)}" '
+                         f'fill="none" {stroke} stroke-width="1.4"/>')
+            continue
         pts = [(PAD + ts[0] * COLW + NW, ys[0])]          # parent right anchor
         for i in range(len(ts) - 1):
             lx = lane_x(ts[i], lane[(ei, i)])
@@ -1209,7 +1265,8 @@ def emit_prototype_data(disc, nodes, by, routes):
             "pos": [n["_x"], n["_y"]],
         })
     jedges = [{"from": pid, "to": cid, "anyToUnlock": bool(by[cid].get("anyToUnlock")),
-               "waypoints": [[MARGIN_X + t * TIERW, y] for t, y in chain]}
+               "waypoints": [[MARGIN_X + t * TIERW, y] for t, y in chain],
+               **({"stack": True} if by[cid].get("_stacked_under") == pid else {})}   # same_tier: vertical hop
               for pid, cid, chain in routes]
     try:
         commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"],

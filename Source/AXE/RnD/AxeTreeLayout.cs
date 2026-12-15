@@ -19,7 +19,7 @@ namespace RPAxe.RnD
     internal static class AxeTreeLayout
     {
         internal class LNode { public string Id; public string Discipline; public int Tier; public int Cost; public float X, Y; }
-        internal class LEdge { public string From, To; public List<Vector2> Waypoints; public float TF = 0.5f, TT = 0.5f; public float XF, XFo; public List<Vector2> Geom; }   // Geom = routed polyline; XF/XFo = Fan-X index among in-/out-edges
+        internal class LEdge { public string From, To; public List<Vector2> Waypoints; public float TF = 0.5f, TT = 0.5f; public float XF, XFo; public List<Vector2> Geom; public bool Stack; }   // Geom = routed polyline; XF/XFo = Fan-X index among in-/out-edges; Stack = same_tier vertical hop
         internal struct JunctionDot { public Vector2 Pos; public string From, To; }   // junction-bus branch dot (coloured by From's discipline; From/To = the owning edge, for lineage dimming)
 
         private const float HGAP = 6f, FAN_LO = 0.18f, FAN_HI = 0.82f, CORNER_R = 15f;   // lane pitch is now a param (config)
@@ -317,6 +317,25 @@ namespace RPAxe.RnD
             pts.AddRange(Chamfer(k1, k2, c, CORNER_R, CORNER_SEGS));
             pts.Add(c);
             return pts;
+        }
+
+        // ---- same_tier stack (`same_tier: true` in tree/nodes.yaml): the emitter seats the child directly under its
+        // parent in the SAME column and writes lineFrom/lineTo = BOTTOM/TOP, so a side-to-side route would double
+        // back through a tile. Join the facing sides instead: parent's edge nearest the child -> child's edge nearest
+        // the parent, both at the tile's horizontal centre. nodeH is signed (Y-flip), so take the edges by value, not
+        // by sign. Stock picks the arrow sprite from lineTo and puts it on our last point. 1:1 with renderer.js routeStack.
+        internal static void RouteStack(List<LEdge> edges, Dictionary<string, LNode> byId, float nodeW, float nodeH)
+        {
+            foreach (var e in edges)
+            {
+                if (!byId.TryGetValue(e.From, out var fn) || !byId.TryGetValue(e.To, out var tn)) { e.Geom = null; continue; }
+                float fLo = Mathf.Min(fn.Y, fn.Y + nodeH), fHi = Mathf.Max(fn.Y, fn.Y + nodeH);
+                float tLo = Mathf.Min(tn.Y, tn.Y + nodeH), tHi = Mathf.Max(tn.Y, tn.Y + nodeH);
+                bool up = tLo + tHi > fLo + fHi;   // child's centre numerically above the parent's
+                e.Geom = new List<Vector2> {
+                    new Vector2(fn.X + 0.5f * nodeW, up ? fHi : fLo),
+                    new Vector2(tn.X + 0.5f * nodeW, up ? tLo : tHi) };
+            }
         }
 
         internal static void RouteOrthoLate(List<LEdge> edges, Dictionary<string, LNode> byId, float nodeW, float nodeH, bool xfan, float xfanPitch)

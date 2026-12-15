@@ -308,3 +308,26 @@ but it is also what mis-diagnosed this one, and only the part data corrected it 
 - **`rob_grappleEndEffector`** ← linear + hinge actuation: a grapple genuinely needs both.
 - **7× `shd_*` radiation-shielded avionics**: heuristic false positives. These are ladder rungs, not schools —
   shielded rung *N* = previous shielded rung **+** the unshielded rung it shields. Correct convergence.
+
+## 11. SAME-TIER PARENTS (`same_tier: true`, 2026-12-15)
+
+A tier is three things at once: the **era**, the **science price**, and the R&D **column**. "Needs X first" is a
+fourth fact, and the old rule (every edge goes forward a whole tier) welded it to the first three. Any tech that
+depends on a same-era tech got pushed a tier later and roughly doubled in price. The case that surfaced it in
+playtest: the comm/nav contract buses sat at T4 (29 science, 44 from `start`) only because their prerequisite,
+the hermetic thermal-control bus, is T3. They are contemporaries (1957–60), not successors.
+
+**The opt-in.** Put `same_tier: true` on the **child**, keep it on its parent's tier. `build_tree.py` then:
+- **validates** (fatal): exactly **one** parent on the child's own tier, and at most **one** marked child per
+  parent (a second stacked child would need its arrow to run through the first one's tile). Chains A→B→C are fine.
+- **lays it out** directly **below** its parent in the same column, `STACK_GAP` = 1.5 rows apart (a plain row leaves
+  ~11 px between in-game tiles, too little for an arrow), nothing seated between them.
+- **draws** a short **vertical arrow**, parent bottom-centre → child top-centre: `lineFrom = BOTTOM` /
+  `lineTo = TOP` in `AxeTechTree.cfg` (stock picks the arrow sprite from `lineTo`), `edge.stack` in `tree-data.js`
+  (renderer.js `routeStack`), and in-game `AxeTreeLayout.RouteStack` (keyed off the TOP/BOTTOM anchor). Stacked edges
+  stay out of the side fan slots, the junction buses, the lanes and the node-avoid detour.
+
+**Unmarked same-tier edges still warn** (`non-forward edge` in `validate_design`) and draw as before (a long hook
+through the column). As of 2026-12-15 the five old ones are accidents nobody chose: `fd_longLifeStorableUpper`,
+`rob_sequencedControl`, `rob_trackDrive` + `rob_screwDrive` (two under one parent, so they can't both stack), and
+`nuc_ammoniaWorkingFluid`. Mark one only after deciding it is a same-era dependency; otherwise move it a tier.
