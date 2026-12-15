@@ -4,9 +4,20 @@ Artifacts: `RP-AXE.netkan` (CKAN metadata), `GameData/RP-AXE/RP-AXE.version` (KS
 place the version number lives**), `GameData/RP-AXE/RP-AXE-Changelog.cfg` + `CHANGELOG.md`,
 `LICENSE.md` (CC-BY-NC-SA-4.0). Target: **KSP 1.12.0–1.12.5**. Only `GameData/RP-AXE/` ships.
 
-## Resume here (state as of 2026-10-24)
+## Resume here (state as of 2026-12-15)
 
-**0.9.3 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.3 (pre-release, tag `v0.9.3` =
+**0.9.4 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.4 (pre-release, tag `v0.9.4` =
+`e272486`, eight assets; zip sha256 `5dd7435c…1352`, 55.3 MB, a copy in `dist/` for SpaceDock). Playtest
+balance, tree-only: the RZ.20 node moves T2 → T3 behind Turbopump Feed (4 → 17 science), Endless-Loop Tape
+Recording carries the 25 kB storage step (6.3 kB moves to Pulse-Interval Telemetry), solar TL0 moves to
+Diffused-Junction Photovoltaics. No `Source/` change since 0.9.3. Proven before tagging, on the dev instance
+at the release commit: `-axe-autotest` SUCCESS, "RP-AXE v0.9.4 online", Harmony 21/0, `check_tech_refs`
+and `check_liveness` OK, and the three changes read back from the ConfigCache; zip checked (AVC 0.9.4,
+changelog, no bridge markers, no other binaries, no dev files, `.ckan` URL/size/sha256), the downloaded
+asset's sha256 matches. Built from a clean worktree at the tag. SpaceDock 0.9.4 + forum update: the launch
+kit's "Update to 0.9.4" section. The NetKAN PR is still open (checked once, 2026-12-15).
+
+**0.9.3 was live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.3 (pre-release, tag `v0.9.3` =
 `95608e9`, eight assets; zip sha256 `bd39feb0…80fb`, 55.3 MB, a copy in `dist/` for SpaceDock). Tree
 cleanup (Parking and Experimental gone, Travers SAR dropped), "Contracts" folder, no dev bridge in
 `AXE.dll` (the release script's new guard passed), Sol preset at Sol's recommended texture sizes, Sol
