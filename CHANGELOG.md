@@ -3,6 +3,18 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
+## 0.9.6 — playtest balance: comm and navigation satellites
+
+- **Comm and navigation satellites are cheaper to start.** The Comm/Navsat contracts need the two
+  contract satellite buses, which sat at Radio-Relay Payloads (tier 4, 29 science, 44 from the start)
+  and walled off half the contracts the first orbital ones unlock. Radio-Relay Payloads is now
+  **tier 3, 11 science** (26 from the start). It still needs the Hermetic Thermal-Control Bus, the
+  sealed, temperature-controlled bus those satellites were built on, and sits directly under it in
+  the R&D screen, joined by a short downward arrow. The **1964 tape upgrade** (700 kB probe storage)
+  moved to Stable-Platform Guidance (tier 4, same price), where it now follows the 125 kB step. A
+  career that has Radio-Relay Payloads but not Stable-Platform Guidance drops to 125 kB of probe
+  storage until it researches that node. A playtester spotted it.
+
 ## 0.9.5 — playtest balance: tanks and fairings
 
 - **Every tank node is a real upgrade again.** The isogrid tank from Machined Isogrid Stiffening
