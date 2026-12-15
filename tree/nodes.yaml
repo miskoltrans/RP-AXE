@@ -622,6 +622,11 @@ nodes:
     parents: [elec_semiconductorDiode]
     flavor: "Diffuse a shallow junction into a silicon wafer so sunlight knocks a current across it — grams of cells that trickle-charge a battery indefinitely, outliving every chemical primary. Vanguard 1 is still up there, still lit."
     parts: [ROS-StaticSolarPanel, RO_EarlyTinySolarPanel, RO_EarlyMediumSolarPanel]
+    upgrades: [solarTL0]
+    # solarTL0 moved HERE from elec_arCoatings 2026-12-15 (playtest: "two solar rungs on AR coatings --
+    # misplaced?"). TL0 grants nothing: ModuleROSolar.maxTechLevel defaults to 0 and the part UPGRADES
+    # list starts at solarTL1, so every panel already runs at TL0. The icon is display only, and it
+    # belongs on the node that hands out the first panels -- TL0 IS what those panels are.
     # +RO_EarlyMediumSolarPanel 2026-07-29 (tier-balance audit, docs/TIER-BALANCE.md F2). It is TL1
     # static, the same rung and deployment class as RO_EarlyTinySolarPanel already here -- they are the
     # two early-era panels, differing only in size. At its old home (elec_deployableArrays, T5) it read
@@ -1043,9 +1048,12 @@ nodes:
     tier: 4
     parents: [elec_siliconPV]
     flavor: "Etch and coat the cell face so less sunlight reflects away and more drives current — a few points of efficiency per generation, compounding across the tech tree. The first rung of the solar-cell efficiency ladder."
-    upgrades: [solarTL0, solarTL1]
-    # solarTL0 is INERT: ModuleROSolar consumes solarTL1-solarTL10 only, so TL0 is a baseline marker
-    # ROSolar defines but never references. The real ladder is 10 rungs -- see the note below.
+    upgrades: [solarTL1]
+    # TL1 vs TL0 (ROSolar/TechLimits.cfg kwPerM2/kgPerM2, the values the module reads): 60 -> 63 W/m2
+    # (+5%) and 12 -> 11.2 kg/m2. A few points of efficiency is exactly what an AR coating buys. (The
+    # PARTUPGRADE description text claims 63 W/m2 for both; the stat block says otherwise.)
+    # solarTL0 moved OUT 2026-12-15 to elec_siliconPV -- it is the do-nothing baseline marker and read
+    # as a second rung here. The real ladder is 10 rungs, one per node -- see the note below.
   - id: elec_griddedContacts
     title: "Gridded Contact Metallisation"
     discipline: ElectricalPower
@@ -1067,10 +1075,7 @@ nodes:
     upgrades: [solarTL5]
     # NEW 2026-07-29 -- see elec_griddedContacts. Historically the 1972 COMSAT violet cell is the step
     # immediately before the back-surface-field cell this node now feeds.
-    # solarTL1 moved here 2026-07-28 (cell-lane pass, see "Lane 5c" below): TL1 is a pure MASS step
-    # (11.2 from 12 kg/m², identical 63 W/m² and identical 11-day degradation) — a thinner wafer, which is
-    # a fact about the cell, not about the paddle it was mounted on. It had been sitting on
-    # elec_deployableArrays, whose breakthrough is the fold-out mechanism.
+    # (A stale note here said solarTL1 moved to this node; it went to elec_arCoatings, 2026-07-28.)
 
   - id: prop_recipEngine
     title: "Reciprocating Piston Propulsion"
@@ -5402,10 +5407,10 @@ nodes:
   # WHAT MOVED: these rungs previously sat on Lane 5's SIZE nodes -- three of which say "nothing new about
   # how it works" in their own flavor. An efficiency uprate homed on a paddle-size node is rule 3 backwards;
   # its bottleneck is the cell. Lane 5 keeps every part and loses only its upgrades.
-  # NOTE the pairing leaves the lower rung of each pair dominated (maxTechLevel is max-wins, so a node
-  # granting TL0+TL1 effectively grants TL1). That is accepted: the alternative is one node per rung, which
-  # needs eight nodes and forces invented breakthrough names onto three refinements that are not
-  # breakthroughs. Zero their entryCost if the dead shelf-item ever reads badly in R&D.
+  # NOTE (superseded): this lane first paired rungs on one node, leaving the lower rung dominated. The
+  # 2026-07-29 tier-balance pass split TL2/TL5 onto their own nodes, and on 2026-12-15 solarTL0 left
+  # elec_arCoatings for elec_siliconPV after a playtester read the TL0+TL1 pair as a misplaced rung.
+  # Every node on the cell ladder now grants exactly one rung.
   # TIERS are a parallel lane branching off elec_arCoatings (T4), NOT an insertion into the Lane 5 spine --
   # so nothing downstream cascades a tier.
   - id: elec_nOnPCell
