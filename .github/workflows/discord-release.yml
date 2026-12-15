@@ -1,0 +1,32 @@
+name: Announce release on Discord
+
+# Posts each published release (pre-releases included) to #announcements on the RP-AXE Discord,
+# pinging @Release-ping. Re-announce an old one with Actions -> this workflow -> Run workflow.
+# The webhook address is the repo secret DISCORD_RELEASE_WEBHOOK.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to announce, e.g. v0.9.4
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/announce_release.py
+          sparse-checkout-cone-mode: false
+      - name: Post to Discord
+        env:
+          DISCORD_RELEASE_WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: python3 tools/announce_release.py "$TAG"

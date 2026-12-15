@@ -351,6 +351,12 @@ one from a private profile. Later versions: *Update* on the mod page (version, K
 changelog, zip, notify followers).
 
 **Where to post.**
+- The RP-AXE Discord's `#announcements` posts itself: publishing the GitHub release runs
+  `.github/workflows/discord-release.yml` (`tools/announce_release.py`), which posts the notes up to
+  their Install section, pings @Release-ping and links the release. Click **Publish** on the post in
+  Discord to send it to servers that follow the channel. Preview with
+  `python tools/announce_release.py v<ver> --print`; re-post with *Actions → Announce release on
+  Discord → Run workflow*. Webhook address = repo secret `DISCORD_RELEASE_WEBHOOK`.
 - KSP Forum, *Kerbal Space Program 1 → Add-on Releases*: the canonical announcement. Title in the
   house style, e.g. `[1.12.x] RP-AXE 0.9 beta — a science-first career on the RO stack`. Forum rules
   require the license and a source link in the post; include 3–4 screenshots (the R&D tree, a program
