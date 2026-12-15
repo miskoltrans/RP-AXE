@@ -6,7 +6,19 @@ place the version number lives**), `GameData/RP-AXE/RP-AXE-Changelog.cfg` + `CHA
 
 ## Resume here (state as of 2026-12-15)
 
-**0.9.5 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.5 (pre-release, tag `v0.9.5` =
+**0.9.6 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.6 (pre-release, tag `v0.9.6` =
+`5042cd0`, eight assets; zip sha256 `3ec92bd8…2044`, 55.3 MB, a copy in `dist/` for SpaceDock). Playtest
+balance: `tel_appSatellites` (the comm/nav contract buses) T4 -> T3 under `th_hermeticBus` with the new
+`same_tier: true` opt-in (docs/TREE.md section 11), `HDD-Upgrade-1964` to `gnc_earlyAvionics`. **`Source/` changed**
+(render port `RouteStack`; autotest `-axe-rndfocus=<techId>`). Proven before tagging, on the dev instance at the
+release commit: `-axe-autotest -axe-rndfocus=tel_appSatellites` SUCCESS, "RP-AXE v0.9.6 online", Harmony 21/0,
+"608 edges routed (1 same-tier stack(s))" and the R&D screenshot shows the vertical arrow; `check_tech_refs` and
+`check_liveness` OK; the changes read back from the ConfigCache; zip = the 0.9.5 file list, AVC/changelog 0.9.6,
+`.ckan` URL/size/sha256; the downloaded asset's sha256 matches. Discord + tree-viewer workflows green. (That boot
+ran with `LogonUI` up and still completed: the lock is not always a stall.) SpaceDock 0.9.6 + forum update: the
+launch kit's "Update to 0.9.6" section.
+
+**0.9.5 was live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.5 (pre-release, tag `v0.9.5` =
 `965c90e`, eight assets; zip sha256 `1b84d70c…8fd9`, 55.3 MB, a copy in `dist/` for SpaceDock). Playtest
 balance, tree-only: `met_aluminiumCopperTankage` (T7) also grants `RFTech-Tank-Iso-AlCu` (down from T9) and
 hangs off `met_isogrid`, so `met_stringerTankage` is an optional leaf; every `mode = Payload` fairing base
