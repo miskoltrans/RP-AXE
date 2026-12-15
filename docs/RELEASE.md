@@ -6,7 +6,18 @@ place the version number lives**), `GameData/RP-AXE/RP-AXE-Changelog.cfg` + `CHA
 
 ## Resume here (state as of 2026-12-15)
 
-**0.9.4 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.4 (pre-release, tag `v0.9.4` =
+**0.9.5 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.5 (pre-release, tag `v0.9.5` =
+`965c90e`, eight assets; zip sha256 `1b84d70c…8fd9`, 55.3 MB, a copy in `dist/` for SpaceDock). Playtest
+balance, tree-only: `met_aluminiumCopperTankage` (T7) also grants `RFTech-Tank-Iso-AlCu` (down from T9) and
+hangs off `met_isogrid`, so `met_stringerTankage` is an optional leaf; every `mode = Payload` fairing base
+sits at `aero_fairings`, every `mode = Adapter` one at `str_diameterAdapters`. No `Source/` change. Proven
+before tagging, on the dev instance at the release commit: `-axe-autotest` SUCCESS, "RP-AXE v0.9.5 online",
+Harmony 21/0, `check_tech_refs` and `check_liveness` OK, and both changes read back from the ConfigCache;
+zip checked (AVC 0.9.5, changelog, no bridge markers, no other binaries, no dev files, `.ckan`
+URL/size/sha256), the downloaded asset's sha256 matches. Built from a clean worktree at the tag. The Discord
+announcement workflow ran green. SpaceDock 0.9.5 + forum update: the launch kit's "Update to 0.9.5" section.
+
+**0.9.4 was live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.4 (pre-release, tag `v0.9.4` =
 `e272486`, eight assets; zip sha256 `5dd7435c…1352`, 55.3 MB, a copy in `dist/` for SpaceDock). Playtest
 balance, tree-only: the RZ.20 node moves T2 → T3 behind Turbopump Feed (4 → 17 science), Endless-Loop Tape
 Recording carries the 25 kB storage step (6.3 kB moves to Pulse-Interval Telemetry), solar TL0 moves to
