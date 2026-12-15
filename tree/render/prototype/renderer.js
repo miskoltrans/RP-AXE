@@ -54,7 +54,7 @@ function buildModel(){
   D=window.TREE;
   byId={}; parents={}; children={};
   for(const n of D.nodes){ byId[n.id]=n; parents[n.id]=[]; children[n.id]=[]; }
-  edges=D.edges.map(e=>({from:e.from,to:e.to,anyToUnlock:!!e.anyToUnlock,waypoints:e.waypoints}));
+  edges=D.edges.map(e=>({from:e.from,to:e.to,anyToUnlock:!!e.anyToUnlock,waypoints:e.waypoints,stack:!!e.stack}));
   for(const e of edges){
     if(!(e.from in byId)||!(e.to in byId)) continue;
     children[e.from].push(e.to); parents[e.to].push(e.from);
