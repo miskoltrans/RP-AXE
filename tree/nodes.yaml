@@ -988,7 +988,10 @@ nodes:
     parents: [gnc_avionicsPrototypes, elec_transistor]
     flavor: "A gimballed, gyro-held platform that stays fixed in space while the vehicle rotates around it, read by transistorized electronics light enough to fly — the guidance package that steers a satellite launcher through its whole ascent."
     grants: [Science-Core-earlyAvionics]
-    upgrades: [RP-1-PayloadTech-EarlyAvionics]
+    upgrades: [RP-1-PayloadTech-EarlyAvionics, HDD-Upgrade-1964]
+    # HDD-Upgrade-1964 (700 kB tape) from tel_appSatellites 2026-12-15: same T4 price, and it now FOLLOWS the
+    # 1961 rung (elec_transistor is a parent), so the storage ladder is one chain. The flavor's "read by
+    # transistorized electronics" is the upgrade's own text. Storage's FIRST rungs stay off guidance nodes (below).
 
   # ============ BAND 1 * STANDARDIZED RCS (optional DEAD-END; procedural ModularRCS stays the default) ============
   - id: gnc_standardRCS
@@ -1163,11 +1166,16 @@ nodes:
   - id: tel_appSatellites
     title: "Radio-Relay Payloads"
     discipline: Telecommunications
-    tier: 4
+    tier: 3
+    same_tier: true
     parents: [th_hermeticBus]
+    # T4 -> T3 SAME-TIER (2026-12-15, playtest): the contract buses are the hermetic bus's contemporaries
+    # (SCORE 1958, Courier/Transit 1960), not its successors. At T4 they cost 29 (44 from start) and walled
+    # off the Comm/Navsat half of the contracts the first orbital ones unlock. Now 11 (26 from start), still
+    # behind the bus they need, stacked under it in the column. The 1964 tape rung (HDD-Upgrade-1964) left
+    # for gnc_earlyAvionics: T3 already holds the 1961 rung (elec_transistor), and there it follows that rung.
     flavor: "A satellite built not to explore but to work: a stabilised bus carrying a communications relay or a navigation beacon, earning its launch by the service it sells back to the ground. The first spacecraft with a customer."
     parts: [RP-1-CommunicationSat, RP-1-NavigationSat]
-    upgrades: [HDD-Upgrade-1964]
 
   - id: gs_launchClamps
     title: "Launch Hold-Down Clamps"
@@ -1412,6 +1420,7 @@ nodes:
     # HDD-Upgrade-Basic/-1961/-1964 moved OUT 2026-07-29 to the data-handling spine (elec_semiconductorDiode,
     # since 2026-12-15 tel_onboardRecording / elec_transistor / tel_appSatellites): three storage rungs collapsed onto this one T5 node, which put the
     # first byte of data storage 44 science out of reach. Storage homes at recording electronics, not guidance.
+    # (The 1964 rung went on to gnc_earlyAvionics, T4, on 2026-12-15 -- a late rung, so the reach argument is moot.)
   - id: shd_basicAvionics
     title: "Deep-Space Bus — Basic"
     discipline: GuidanceControl

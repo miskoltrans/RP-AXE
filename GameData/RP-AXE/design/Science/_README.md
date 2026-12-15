@@ -88,7 +88,7 @@ overridden, so it must match — that is the reason these values are kept in syn
 | `earlyAvionics` (Early tape) | `tel_telemetry` (T1) | | `advancedAvionics` (1975) | `comp_multiplyRedundantFlightComputer` |
 | `basicAvionics` (Basic) | `tel_onboardRecording` (T2) | | `longTermAvionics` (1990) | `comp_softwareDefinedFlightControl` |
 | `interplanetaryProbes` (1961) | `elec_transistor` (T3) | | `internationalAvionics` (1998) | `comp_interoperableAvionicsStandard` |
-| `matureAvionics` (1964) | `tel_appSatellites` (T4) | | `modernAvionics` (2010) | `comp_commercialOffTheShelfAvionics` |
+| `matureAvionics` (1964) | `gnc_earlyAvionics` (T4; was `tel_appSatellites` until 2026-12-15) | | `modernAvionics` (2010) | `comp_commercialOffTheShelfAvionics` |
 | `largeScaleAvionics` (1969) | `comp_networkedAvionics` | | `advModernAvionics` (2020) | `comp_commercialOffTheShelfAvionics` |
 
 **The first four rungs were re-homed 2026-07-29.** The original mapping name-matched RP-1's `earlyAvionics` →
