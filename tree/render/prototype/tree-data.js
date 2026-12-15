@@ -2,7 +2,7 @@
 window.TREE = {
  "meta": {
   "generated": "2026-12-15 12:36",
-  "commit": "18243ea",
+  "commit": "bb90aec",
   "nodes": 532,
   "parts": 1800,
   "grants": 33,
@@ -5752,7 +5752,9 @@ window.TREE = {
      "title": "AX-5 Aerial Micro-Antenna"
     }
    ],
-   "upgrades": [],
+   "upgrades": [
+    "HDD-Upgrade-Early"
+   ],
    "grants": [],
    "experiments": [],
    "pos": [
@@ -5770,7 +5772,7 @@ window.TREE = {
    "flavor": "A loop of magnetic tape that writes while the craft is alone and plays it all back on command when a station rises over the horizon — the difference between a satellite that reports what happens overhead and one that reports its whole orbit.",
    "parts": [],
    "upgrades": [
-    "HDD-Upgrade-Early"
+    "HDD-Upgrade-Basic"
    ],
    "grants": [],
    "experiments": [],
@@ -5899,9 +5901,7 @@ window.TREE = {
      "title": "Lightstrip Mk1"
     }
    ],
-   "upgrades": [
-    "HDD-Upgrade-Basic"
-   ],
+   "upgrades": [],
    "grants": [],
    "experiments": [],
    "pos": [

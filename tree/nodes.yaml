@@ -553,6 +553,13 @@ nodes:
     parents: [start]
     flavor: "Encode a reading as the gap between radio pulses and beam it down on a fixed carrier — the beep-beep that proved a satellite was alive and returned its first data. The whole point of orbit, if you can't hear it."
     parts: [SXTAntenna, SurfAntenna, longAntenna, nfex-antenna-rover-2]
+    upgrades: [HDD-Upgrade-Early]
+    # HDD-Upgrade-Early (6.3 kB, Explorer 3's recorder) moved HERE from tel_onboardRecording 2026-12-15
+    # (playtest: "Endless-Loop Tape Recording is useless vs Semiconductor Diodes"). The two T2 siblings
+    # cost the same and shared a parent, but diodes granted the 4x rung (25 kB) and is the gateway every
+    # player buys, so the tape node's only payload was dominated on arrival. Now each storage rung has
+    # its own node and grows with tier: T1 6.3 kB -> T2 25 kB (tape) -> T3 125 kB (transistor). Sitting
+    # on the first radio node keeps "storage from the first science point" true.
   # Onboard recording is its own field: the live downlink (tel_telemetry) and the physical return
   # (opt_filmReturn) both already have a home, store-and-forward had none — so every HDD rung was
   # riding a borrowed node. This is the third leg of that taxonomy. (Rungs from 1969 on ride the
@@ -563,7 +570,10 @@ nodes:
     tier: 2
     parents: [tel_telemetry]
     flavor: "A loop of magnetic tape that writes while the craft is alone and plays it all back on command when a station rises over the horizon — the difference between a satellite that reports what happens overhead and one that reports its whole orbit."
-    upgrades: [HDD-Upgrade-Early]
+    upgrades: [HDD-Upgrade-Basic]
+    # HDD-Upgrade-Basic (25 kB, the SCORE/Vanguard recorder) moved HERE from elec_semiconductorDiode
+    # 2026-12-15 -- see tel_telemetry. Its own config note reads "slightly better than Explorer 3, but mostly
+    # benefitting from larger scale": a bigger tape, not a diode breakthrough, so this is its honest home.
   - id: th_hermeticBus
     title: "Hermetic Thermal-Control Bus"
     discipline: Thermodynamics
@@ -591,7 +601,8 @@ nodes:
     parents: [tel_telemetry]
     flavor: "A sliver of doped crystal that passes current one way only — grown up from the cat's-whisker radio detector into a rugged solid-state device. It lights an indicator on almost no power, and it is the seed of everything solid-state: rectifiers, transistors, the integrated circuit still to come. Microelectronics grows from here."
     parts: [SmallPointLight, SmallSpotLight, SmallStripLight, domeLight1, groundLight1, groundLight2, navLight1, spotLight1, spotLight1_v2, spotLight2, spotLight2_v2, spotLight3, stripLight1, ROC-ApolloDockingLightBDB, ROC-ApolloEVALightBDB]
-    upgrades: [HDD-Upgrade-Basic]
+    # HDD-Upgrade-Basic moved OUT 2026-12-15 to tel_onboardRecording (see tel_telemetry): carrying it here
+    # made the sibling tape node worthless.
   - id: elec_transistor
     title: "Transistor Amplification"
     discipline: Microelectronics
@@ -1371,8 +1382,8 @@ nodes:
     # +5 upgrades (2026-07): confirmed KEEP-capability, not REFERENCE — the comsat/navsat capability ladder,
     # just the next rungs. Were wrongly bucketed with the genuinely-blocked REFERENCE-avionics items just
     # because they share the same RP-1 techRequired bucket.
-    # HDD-Upgrade-Basic/-1961/-1964 moved OUT 2026-07-29 to the data-handling spine (elec_semiconductorDiode /
-    # elec_transistor / tel_appSatellites): three storage rungs collapsed onto this one T5 node, which put the
+    # HDD-Upgrade-Basic/-1961/-1964 moved OUT 2026-07-29 to the data-handling spine (elec_semiconductorDiode,
+    # since 2026-12-15 tel_onboardRecording / elec_transistor / tel_appSatellites): three storage rungs collapsed onto this one T5 node, which put the
     # first byte of data storage 44 science out of reach. Storage homes at recording electronics, not guidance.
   - id: shd_basicAvionics
     title: "Deep-Space Bus — Basic"

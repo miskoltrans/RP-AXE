@@ -198,8 +198,8 @@ All of these lived in RP0.dll / KCT and are **REMOVED** with it (`docs/RESTART.m
   composition from orbit, biome-resolved **only** from low orbit, so a mapping campaign pays per
   region and a lazy high orbit banks one reading. Neither RP-1 nor RO has this category.
 - **PORTED, re-homed — Kerbalism HDD data storage.** RP-1's 10-rung ladder, moved from the avionics
-  nodes onto the data-handling spine (tape recorder → diodes → transistors → flight computers), so a
-  fresh career has storage from 4 science instead of 44.
+  nodes onto the data-handling spine (telemetry → tape recorder → transistors → flight computers), so a
+  fresh career has storage from 1 science instead of 44.
 - **NEW — Kerbalism group upgrades defined** (lab slot, in-flight lab reconfigure, US2 wedge slots,
   permanent habitation / sickbay) so they stop rendering as "Unknown Upgrade" and are reachable.
 - **CHANGED — contract science.** RP-1 zeroes `rewardScience` everywhere; AXE keeps that except

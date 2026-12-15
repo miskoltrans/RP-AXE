@@ -85,8 +85,8 @@ overridden, so it must match — that is the reason these values are kept in syn
 
 | RP-1 (HDD tier / era) | AXE node | | RP-1 | AXE node |
 |---|---|---|---|---|
-| `earlyAvionics` (Early tape) | `tel_onboardRecording` (T2) | | `advancedAvionics` (1975) | `comp_multiplyRedundantFlightComputer` |
-| `basicAvionics` (Basic) | `elec_semiconductorDiode` (T2) | | `longTermAvionics` (1990) | `comp_softwareDefinedFlightControl` |
+| `earlyAvionics` (Early tape) | `tel_telemetry` (T1) | | `advancedAvionics` (1975) | `comp_multiplyRedundantFlightComputer` |
+| `basicAvionics` (Basic) | `tel_onboardRecording` (T2) | | `longTermAvionics` (1990) | `comp_softwareDefinedFlightControl` |
 | `interplanetaryProbes` (1961) | `elec_transistor` (T3) | | `internationalAvionics` (1998) | `comp_interoperableAvionicsStandard` |
 | `matureAvionics` (1964) | `tel_appSatellites` (T4) | | `modernAvionics` (2010) | `comp_commercialOffTheShelfAvionics` |
 | `largeScaleAvionics` (1969) | `comp_networkedAvionics` | | `advModernAvionics` (2020) | `comp_commercialOffTheShelfAvionics` |
@@ -106,6 +106,13 @@ The first rung got its own node, `tel_onboardRecording` (**Endless-Loop Tape Rec
 Rungs `-1969` onward stay on the Computing flight-computer lane; by then storage genuinely *is* the
 computer's memory, so that home is honest. The middle rungs ride the electronics that drove their density
 (diode → transistor → operational-satellite payloads). Cumulative science from `start`: **4 / 4 / 15 / 44**.
+
+**Re-homed again 2026-12-15 (playtest).** A player reported Endless-Loop Tape Recording as useless, and it
+was: it and `elec_semiconductorDiode` are T2 siblings at the same price, but the diode node carried the 25 kB
+rung while the tape node's only payload was the 6.3 kB one, and every player buys diodes as the gateway to
+transistors, solar and batteries. Now Early (6.3 kB) sits on `tel_telemetry` (T1), Basic (25 kB) on
+`tel_onboardRecording` (T2), and the diode node carries no storage. One rung per node, growing with tier.
+Cumulative science from `start` to the first four rungs: **1 / 4 / 15 / 44**.
 
 If the tree's HDD-Upgrade placement changes (re-run `build_tree.py`), re-sync these `techRequired`/
 `techRequired__` values to the new `AxePartPlacement.cfg` mapping.
