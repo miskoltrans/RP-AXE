@@ -56,6 +56,11 @@ namespace RPAxe.AutoTest
         // Opt-in: before the screen walk, sample every body's biome map through ScienceUtil and check it
         // resolves to the biomes it defines (Sol ships its maps in the texture packs). See AxeBiomeSelfTest.
         public static bool BiomeTest = false;
+        // Opt-in: scroll the R&D view onto this tech id before its screenshot, so a change far from the
+        // start node can be eyeballed (the default view only shows the start area). Command line only:
+        // -axe-rndfocus=<techId>. Empty = leave the stock scroll alone.
+        public static string RndFocus = "";
+        public const string RndFocusFlag = "-axe-rndfocus=";
 
         // Per-session state (statics persist until the assembly reloads, i.e. KSP restart).
         public static bool CareerStarted;
@@ -93,6 +98,12 @@ namespace RPAxe.AutoTest
                 }
             }
             catch { /* args/env unavailable */ }
+            try
+            {
+                string a = Environment.GetCommandLineArgs().FirstOrDefault(x => x.StartsWith(RndFocusFlag, StringComparison.OrdinalIgnoreCase));
+                if (a != null) RndFocus = a.Substring(RndFocusFlag.Length).Trim();
+            }
+            catch { /* args unavailable */ }
 
             Debug.Log("[AXE][AutoTest] config: enabled=" + Enabled + " mode=" + GameMode + " save='" + SaveName +
                       "' screens=[" + string.Join(",", Screens) + "] dwell=" + DwellSeconds + "s quitWhenDone=" + QuitWhenDone);
@@ -572,6 +583,11 @@ AXE_AUTOTEST
             // THEN grab a clean frame (e.g. the R&D render port) for a visual pass.
             yield return AutoTestUtil.Dwell(Mathf.Max(1f, AutoTestConfig.DwellSeconds - 1f));
             AutoTestUtil.DismissPopups();
+            if (s.NeedsRnD && AutoTestConfig.RndFocus.Length > 0)
+            {
+                FocusRnd(AutoTestConfig.RndFocus);
+                yield return AutoTestUtil.Dwell(1f);   // let the scroll + any re-clamp settle before the frame
+            }
             CaptureShot(s.Key);
             yield return AutoTestUtil.Dwell(1f);   // let the async screenshot land
 
@@ -587,6 +603,24 @@ AXE_AUTOTEST
         private static bool IsOpen(ScreenDef s)
         {
             return UnityEngine.Object.FindObjectOfType(s.Despawner) != null;
+        }
+
+        // Scroll the R&D view so the given node sits at the viewport centre. RDNodeRoot IS the scroll content,
+        // so moving the content in world space by (viewport centre - node) brings the node to the middle.
+        private static void FocusRnd(string techId)
+        {
+            try
+            {
+                RDController ctrl = RDController.Instance;
+                RDNode rd = ctrl != null && ctrl.nodes != null ? ctrl.nodes.FirstOrDefault(n => n != null && n.tech != null && n.tech.techID == techId) : null;
+                UnityEngine.UI.ScrollRect sr = ctrl != null && ctrl.gridArea != null ? ctrl.gridArea.scrollRect : null;
+                if (rd == null || sr == null || sr.content == null) { Debug.LogWarning("[AXE][AutoTest] R&D focus: no node '" + techId + "' (or no scroll view)"); return; }
+                RectTransform vp = sr.viewport != null ? sr.viewport : (RectTransform)sr.transform;
+                sr.StopMovement();
+                sr.content.position += vp.TransformPoint(vp.rect.center) - rd.transform.position;
+                Debug.Log("[AXE][AutoTest] R&D focused on " + techId);
+            }
+            catch (Exception e) { Debug.LogWarning("[AXE][AutoTest] R&D focus failed: " + e.Message); }
         }
 
         // Request a full-frame screenshot into the Instance root (async, lands next frame during the dwell).
