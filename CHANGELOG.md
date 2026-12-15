@@ -3,6 +3,23 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
+## 0.9.5 — playtest balance: tanks and fairings
+
+- **Every tank node is a real upgrade again.** The isogrid tank from Machined Isogrid Stiffening
+  (tier 2, 16 kg per m³) was lighter than the stringer tanks from Stringer-Stiffened Tankage (tier 3,
+  27) and Aluminium-Copper Alloy Tankage (tier 7, 20), so both of those nodes were dead weight, and
+  you had to buy both to reach the next real tank at tier 9. Aluminium-Copper Alloy Tankage now also
+  gives the **Al-Cu isogrid tank** (12.1, moved down from tier 9), and it now follows Machined Isogrid
+  Stiffening, so **Stringer-Stiffened Tankage is optional**: buy it only if you want cheaper tanks.
+  The lightest tank you can build now improves at every tank node. A playtester spotted it.
+- **Payload fairings come from one node.** Four "FB" payload adapters at Modular Diameter Adapters
+  (tier 2, 3 science) were the same part as the fairing base at Jettisonable Payload Fairings (tier 3,
+  11 science), so fairings were sold twice. All six payload fairing bases now sit at Jettisonable
+  Payload Fairings; all interstage fairing adapters sit at Modular Diameter Adapters. At tier 2 you can
+  still shroud an engine between stages. A career that has Modular Diameter Adapters but not
+  Jettisonable Payload Fairings loses the four FB payload adapters until it researches that node;
+  ships already flying are not affected.
+
 ## 0.9.4 — playtest balance: hydrolox, data storage, solar
 
 - **Hydrolox takes more research to reach.** Hydrogen-Oxygen Combustion (the RZ.20) moves from tier 2
