@@ -594,7 +594,7 @@ digraph AXE {
   "met_stainlessSteel" -> "met_nimonic" [style=solid];
   "start" -> "met_weldedTank" [style=solid];
   "met_weldedTank" -> "met_stringerTankage" [style=solid];
-  "met_stringerTankage" -> "met_aluminiumCopperTankage" [style=solid];
+  "met_isogrid" -> "met_aluminiumCopperTankage" [style=solid];
   "met_weldedTank" -> "met_isogrid" [style=solid];
   "met_stainlessSteel" -> "str_balloonTank" [style=solid];
   "str_structuralHardware" -> "str_staging" [style=solid];

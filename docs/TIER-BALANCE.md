@@ -538,6 +538,26 @@ against 14.5 -- which looks like an inversion. It is not: Starship is **35% chea
 97% utilisation, a real cost/mass trade and the actual design philosophy of the vehicle it is named
 for. Same sidegrade class as the engine configs dismissed in E.
 
+**Revisited 2026-12-15 (playtest).** The audit above measured the separated-tank ladder *against
+itself*, but a tank's construction type is the player's free choice, and `met_isogrid` hands out
+`Tank-Iso-Al` (16.0, util 95) at **T2 for 3 science**. That beats `Al2` (27.0, util 92) and even `AlCu`
+(20.0) -- so `met_stringerTankage` (T3) and `met_aluminiumCopperTankage` (T7) were both dead rungs, and
+since the second hung off the first, reaching the next real tank (T9) meant buying 227 science of
+nothing. A player reported it: "should be actively avoided until necessary only as a prerequisite".
+Fixed:
+
+- `RFTech-Tank-Iso-AlCu` (12.1) moved **down from T9 to `met_aluminiumCopperTankage` (T7)** -- the same
+  alloy, and RO's own text for it cites the Saturn upper stages' Al-Cu isogrid. T7 is now a real step.
+- `met_aluminiumCopperTankage` now hangs off **`met_isogrid`**, so `met_stringerTankage` is an optional
+  leaf: a funds trade (Sep tanks are ~27% cheaper than isogrid), not a toll on the tank lane.
+
+The check that matters is the **best tank of any type** per tier, and it now improves at every rung:
+
+```
+T2  Iso-Al 16.0   T3  Balloon-SteelAl 14.0   T7  Iso-AlCu 12.1   T9  Balloon-SteelAlCu 11.5
+T11 Balloon-SteelAlLi 10.0   T13 Iso-Comp 9.5   T15 Iso-Magic 6.5
+```
+
 ### H. Heatshields -- audited, ladder sound (2026-07-29)
 The second of the five punted families. The first draft's proxy was PART `maxTemp`, which is the
 STRUCTURE's limit rather than the ablator's capability -- it classified `ROC-D2Parachute` as a

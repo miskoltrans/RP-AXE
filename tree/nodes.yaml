@@ -491,8 +491,15 @@ nodes:
     discipline: Metallurgy
     tier: 3
     parents: [met_weldedTank]
-    flavor: "Run longitudinal stringers down the inside of the skin and let them carry the loads the skin alone was buckling under. The wall gets thinner than the tank it replaces and still holds the same column upright."
+    flavor: "Run longitudinal stringers down the inside of the skin and let them carry the loads the skin alone was buckling under. Heavier than a machined isogrid, but riveted from ordinary sheet instead of milled from thick plate — the cheap way to a light tank."
     upgrades: [RFTech-Tank-Sep-Al2]
+    # LEAF since 2026-12-15 (playtest: "should be actively avoided until necessary only as a
+    # prerequisite"). Tank-Sep-Al2 (27.0, util 92) is beaten by Tank-Iso-Al (16.0, util 95), which
+    # met_isogrid hands out at T2 for 3 science -- the 2026-07-29 split spread the SEPARATE-wall ladder
+    # but never compared it across construction types, and a tank's construction is a free choice. It
+    # was also the only way to met_aluminiumCopperTankage, so the path to the next real tank (T9) ran
+    # through two dead rungs. met_aluminiumCopperTankage now hangs off met_isogrid; this node stays as an
+    # optional FUNDS trade (Sep-Al2 baseCost 0.00565/L vs Iso-Al 0.00778/L, ~27% cheaper).
     # NEW 2026-07-29 (tier-balance audit) -- see the note on met_weldedTank. T1 -> T3 is a two-tier jump
     # off its parent, taken deliberately to spread the early tank-mass gain instead of handing 70 -> 27
     # in one node. Naming follows the lane's own pattern (Machined Isogrid Stiffening, Aluminium
@@ -501,13 +508,20 @@ nodes:
     title: "Aluminium-Copper Alloy Tankage"
     discipline: Metallurgy
     tier: 7
-    parents: [met_stringerTankage]
+    parents: [met_isogrid]
     flavor: "Alloy the aluminium with copper and it age-hardens: the same tank wall carries more load for less metal, and the duralumin family that made aircraft possible finally makes a lighter rocket too."
-    upgrades: [RFTech-Tank-Sep-AlCu]
+    upgrades: [RFTech-Tank-Sep-AlCu, RFTech-Tank-Iso-AlCu]
+    # 2026-12-15 (playtest): RFTech-Tank-Iso-AlCu moved DOWN here from met_aluminiumCopperBalloonTank (T9)
+    # and the parent moved met_stringerTankage -> met_isogrid. Alone, Sep-AlCu (20.0, util 92) was a dead
+    # rung: still heavier than the T2 Iso-Al (16.0, util 95). Iso-AlCu (12.1) makes this node a real
+    # step for the tanks people actually fly, and it is the same alloy -- RO's own text for it cites the
+    # Saturn upper stages' Al-Cu isogrid. Best tank mass per tier, all types: T2 16 (Iso-Al) -> T3 14
+    # (Balloon-SteelAl) -> T7 12.1 (Iso-AlCu) -> T9 11.5 (Balloon-SteelAlCu) -> T11 10 (Balloon-SteelAlLi).
     # NEW 2026-07-29 -- takes RFTech-Tank-Sep-AlCu off int_geminiCapsule (T7), where it was the one rung
     # of the material ladder living outside Metallurgy. Kept at T7 so the ladder's PACING is unchanged;
     # only its lane moves. The whole chain now reads in one discipline:
     #   met_weldedTank T1 (Al 39.6) -> met_stringerTankage T3 (Al2 27) -> HERE T7 (AlCu 20)
+    #   (2026-12-15: HERE now hangs off met_isogrid; met_stringerTankage is an optional leaf -- see above)
     #   -> met_aluminiumCopperBalloonTank T9 -> met_aluminiumLithiumTankage T11
     #   -> met_stirWeldedTankage T13 -> met_stainlessSteelTankage T15  # early separate-wall aluminium tank tech-levels ride the base tank node (2026-07 Group-B)
   - id: met_isogrid
@@ -4248,7 +4262,7 @@ nodes:
     tier: 9
     parents: [str_balloonTank, met_aluminiumCopperTankage]
     flavor: "Swap the pressure-stabilised tank's stainless skin for an aluminium-copper alloy and the same trick — a wall so thin it needs its own pressure to stand — sheds a third of its weight again. The material the Shuttle's own External Tank flies on."
-    upgrades: [RFTech-Tank-Balloon-SteelAlCu, RFTech-Tank-Iso-AlCu, RFTech-SM-IV]  # +Iso-AlCu (isogrid, same AlCu alloy) +SM-IV (service-module tankage, lunar era) 2026-07 Group-B
+    upgrades: [RFTech-Tank-Balloon-SteelAlCu, RFTech-SM-IV]  # +SM-IV (service-module tankage, lunar era) 2026-07 Group-B; Iso-AlCu moved down to met_aluminiumCopperTankage (T7) 2026-12-15
     # Real crossover: the upgrade token name itself (SteelAlCu) names the actual Space Shuttle External
     # Tank alloy transition (steel -> 2219 aluminium-copper alloy). Continues str_balloonTank's
     # pressure-stabilised-tank lineage (T3) with a Metallurgy-side alloy upgrade, not a new tank shape.
