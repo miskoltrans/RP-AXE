@@ -687,6 +687,19 @@ and none of the three costs the design intends it to carry survive in AXE: progr
 exist (KCT is cut), reliability is off instance-wide, and LH2 tankage is not gated anywhere (all 38
 `TANK_DEFINITION`s carry `LqdHydrogen` at `techRequired = NONE`). It is a real shortcut, deliberately kept.
 
+**Revisited 2026-12-15 (second playtest).** A player confirmed the shortcut in the field: "quite trivial
+to get absurd amounts of performance early", asking for more research before the RZ.20. The 07-29 call
+is reversed in part — the shortcut stays, it just costs more to reach. `cryo_hydroloxPrototype` moved
+T2 → T3 and gained `fd_turbopumpFeed` as a second parent (the RZ.20 is pump-fed). The RZ.20 path goes
+from 4 to **17 science**, level with the first kerolox engine (`fd_singleChamber`, 16); the RL-10 path
+from 33 to 46. `cryo_hydrogen` stays the empty 1-science commitment, so fuel cells, the NTR and the
+hydrogen jet are unaffected. The route still fits pad L1 (as does Vanguard at T3), so in **funds**
+nothing changed; what changed is its science price. Two rejected alternatives, kept for the next round:
+a science price on `cryo_hydrogen` (30 was proposed; it also delays the three other hydrogen branches),
+and a sea-level Isp nerf on the RZ.20 (RO's 171 s is already pessimistic next to its RL-10/HM-7, and it
+leaves the staged-upper route untouched). Correction to the paragraph above: TestFlight reliability is
+**live** in AXE (`AxeAlwaysMaxData` maxes flight data; failures, rated burn time and ignitions run as in RO).
+
 ### What was done — two dials, both already identified in §6
 
 1. **`build_economy.py` `FUNDING_EXPONENT = 0.65`.** Programme budget is now `baseFunding^0.65`

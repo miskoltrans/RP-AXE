@@ -308,8 +308,8 @@ nodes:
     parts: [ROE-LR101_2, ROE-LR101Inline_2, ROE-JupiterVernier]
 
   # ===================== BAND 1 * HYDROLOX — the ahistorical gamble =====================
-  # commit early (T1) / worse first (T2 prototype) / overtakes mid-band (T4 RL-10). Isp never nerfed;
-  # the cost is thrust + handling + program time up front.
+  # commit early (T1) / worse first (T3 prototype, after turbopumps) / overtakes mid-band (T4 RL-10).
+  # Isp never nerfed; the cost is thrust + handling + the research in front of it.
   - id: cryo_hydrogen
     title: "Cryogenic Hydrogen Handling"
     discipline: Cryogenics
@@ -319,8 +319,13 @@ nodes:
   - id: cryo_hydroloxPrototype
     title: "Hydrogen-Oxygen Combustion"
     discipline: Cryogenics
-    tier: 2
-    parents: [cryo_hydrogen]
+    tier: 3
+    parents: [cryo_hydrogen, fd_turbopumpFeed]
+    # T2 -> T3 + fd_turbopumpFeed parent, 2026-12-15 (playtest: a 410 s engine for 4 science was the
+    # cheapest route to orbit). The RZ.20 is pump-fed (gas generator), so pump experience is a physical
+    # prerequisite, not a crossover for its own sake. RZ.20 path 4 -> 17 science (first kerolox: 16);
+    # cryo_hydrogen stays the empty 1-science commitment, so fuel cells / NTR / H2 jet are untouched.
+    # Held in reserve if hydrolox still dominates: a science price on cryo_hydrogen (docs/ECONOMY.md 10).
     flavor: "The first hydrolox engine that runs at all — low thrust, finicky, expensive, its great specific impulse not yet worth the trouble. Kerolox still wins the early climb; this is the down payment on a better long game."
     parts: [ROE-RZ20]
   - id: cryo_expanderCycle

@@ -459,7 +459,7 @@ def main():
               ("Juno I (solid upper)",    "pc_scoutSolids",        4,  29),
               ("Vanguard",                "fd_singleChamber",      3,  10),
               ("min-max kerolox 2-stage", "fd_singleChamber",      3,  41),
-              ("min-max HYDROLOX upper",  "cryo_hydroloxPrototype",2,  17)]
+              ("min-max HYDROLOX upper",  "cryo_hydroloxPrototype",3,  17)]
     for name, node, t, mass in routes:
         pl = pad_level(mass); c = cum(PAD_PRICE, pl)
         verdict = "affordable" if c <= have else "OUT OF REACH"

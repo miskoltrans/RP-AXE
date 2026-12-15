@@ -225,7 +225,8 @@ Step-1 "are we happy with current engine placements" done. **Applied:**
     it has since grown siblings at T7 (`mic_ionMassSpec`) and T9 (`mic_gasChromatographMassSpec`) in the same lane,
     so the discipline choice is settled by consistency.
 - **What v3 actually shipped** (the divergence, as built): hydrolox is the explicit gamble — `cryo_hydrogen` T1
-  (parent `start`, **zero parts**, pure commitment) → `cryo_hydroloxPrototype` T2 (RZ-20, deliberately worse) →
+  (parent `start`, **zero parts**, pure commitment) → `cryo_hydroloxPrototype` T3 (RZ-20, deliberately worse; T2 until 2026-12-15, now also behind
+  `fd_turbopumpFeed` — see ECONOMY.md §10) →
   `cryo_expanderCycle` T4 (RL-10, overtakes kerolox). Western and Soviet fork one tier later off `fd_turbopumpFeed`
   (T2): `fd_singleChamber` T3 → `fd_largeChamber` T4 ‖ `fd_verniers` T3 → `fd_orbitalSoviet` T4 → `fd_matureOrbital`
   T5. Divergent successor dynasties exist and two are deliberate traps — `fd_gasGeneratorCeiling` T8 (F-1) →
