@@ -556,11 +556,18 @@ nodes:
     tier: 3
     parents: [aero_boattail]
     flavor: "Shroud the payload through the dense lower atmosphere, then split and jettison it cleanly once the air thins — aerodynamic protection that must vanish on command."
-    parts: [KzResizableFairingBase, KzResizableFairingBaseRing, KzInterstageAdapter2]
+    parts: [KzResizableFairingBase, KzResizableFairingBaseRing, RSBRibbedBase, RSBTrussBase, SSTUBase, SSTUHollowRing]
+    # SORTED BY MODE 2026-12-15 (playtest: "jettisonable fairings for 3 science in Modular Diameter
+    # Adapters, but 11 science ... in Jettisonable Payload Fairings"). The four FB payload adapters were
+    # at str_diameterAdapters (T2), and their ProceduralFairingBase is IDENTICAL to KzResizableFairingBase
+    # here (mode = Payload, same stats, same ModuleDecouple) -- a reskin, so with the boattail node's side
+    # panels a T2 player already had payload fairings. Every mode = Payload base now lives here (6); every
+    # mode = Adapter base lives at str_diameterAdapters, so KzInterstageAdapter2 moved down there. At T2 you
+    # can shroud an engine between stages; closing a shroud over a payload is this node.
     # KzProcFairingSide1(_TU) moved DOWN to aero_boattail (2026-07-28): the side panels are the shroud
     # WALL that every ProceduralFairings base needs, including the boattail bases one tier earlier —
-    # this node keeps the bases that make that wall JETTISON (payload base, base ring, decoupling
-    # interstage adapter), which is the actual breakthrough its title names.
+    # this node keeps the bases that make that wall JETTISON off a payload (the payload bases and base
+    # ring), which is the actual breakthrough its title names.
 
   # ===================== BAND 1 * SPACECRAFT SYSTEMS & SCIENCE =====================
   # First-satellite systems + science payloads (science is NOT utility — finest curation). Most are early
@@ -1015,15 +1022,16 @@ nodes:
     # KzProcFairingSide1(_TU) homed here (2026-07-28), moved down from aero_fairings: a ProceduralFairings
     # base of ANY mode (Payload/Adapter) is only a ring — the side panels are the shroud skin itself, so
     # without them the five boattail bases below are inert. The panels are this node's king part; the
-    # jettisoning payload-fairing bases stay at the child aero_fairings.
+    # jettisoning payload-fairing bases stay at the child aero_fairings (ALL of them since 2026-12-15 --
+    # the four FB payload adapters that sat at str_diameterAdapters moved there too).
 
   - id: str_diameterAdapters
     title: "Modular Diameter Adapters"
     discipline: StructuresMechanisms
     tier: 2
     parents: [str_structuralHardware]
-    flavor: "Procedural ribbed, truss and hollow adapters that mate one diameter to another and carry the load across an interstage or under a payload — the structural handshake between a fat booster and a slim upper, or a stage and the satellite it lifts."
-    parts: [RSBRibbedBase, RSBTrussBase, SSTUBase, SSTUHollowRing, KzFlatAdapter, RSBRibbedBase_Interstage, RSBTrussBase_Interstage, SSTUBase_Interstage, SSTUHollowRing_Interstage, ROT-OpenInterstage, ROC-D2Interstage, ROC-D2Interstage2, ROC-D2Interstage3, ROC-D2Skirt1, ROC-D2Skirt2, ROC-D2Adaptor]
+    flavor: "Procedural ribbed, truss and hollow adapters that mate one diameter to another and carry the load across an interstage — the structural handshake between a fat booster and a slim upper stage."
+    parts: [KzInterstageAdapter2, KzFlatAdapter, RSBRibbedBase_Interstage, RSBTrussBase_Interstage, SSTUBase_Interstage, SSTUHollowRing_Interstage, ROT-OpenInterstage, ROC-D2Interstage, ROC-D2Interstage2, ROC-D2Interstage3, ROC-D2Skirt1, ROC-D2Skirt2, ROC-D2Adaptor]
   - id: str_prefabAdapters
     title: "Prefabricated Adapters"
     discipline: StructuresMechanisms
