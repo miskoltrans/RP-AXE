@@ -3,6 +3,22 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
+## 0.9.4 — playtest balance: hydrolox, data storage, solar
+
+- **Hydrolox takes more research to reach.** Hydrogen-Oxygen Combustion (the RZ.20) moves from tier 2
+  to tier 3 and now also needs Turbopump Feed, since the RZ.20 is a pump-fed engine. It costs 17
+  science to reach instead of 4, about the same as the first kerosene engine (16). A playtester found
+  a 410 s engine for 4 science was the cheapest way to orbit. Cryogenic Hydrogen Handling stays at 1
+  science, so fuel cells, nuclear rockets and the hydrogen jet are unchanged.
+- **Endless-Loop Tape Recording now raises probe data storage.** It was worthless next to its sibling
+  Semiconductor Diodes, which held the 25 kB step. Now each storage step has its own node: Pulse-Interval
+  Telemetry 6.3 kB (tier 1), Endless-Loop Tape Recording 25 kB (tier 2), Transistor Amplification
+  125 kB (tier 3). Semiconductor Diodes no longer adds storage; a career that has it but not tape
+  recording drops to 6.3 kB until it researches tape recording (3 science).
+- **Anti-Reflective Cell Coatings lists one solar upgrade, not two.** The level-0 entry is the panel
+  baseline and does nothing; it now sits on Diffused-Junction Photovoltaics, where panels unlock.
+  Panel performance is unchanged.
+
 ## 0.9.3 — tree cleanup, Sol textures, dev bridge removed
 
 - **No more localhost bridge in AXE.dll.** Up to 0.9.2 the plugin carried a dev-only query bridge (a
