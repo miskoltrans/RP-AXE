@@ -59,7 +59,7 @@ strength (`CorruptionPasses = 2`), over-capacity PAW rows red, presets renamed `
 Built from a clean worktree at the tag. Proven: the avionics flight test on the dev instance (same source,
 PASS 7/7, matches a faithful 0.9.0 rebuild); the release zip checked (AVC 0.9.2, DLL carries
 `CorruptionPasses`, in-game changelog, no dev files, `.ckan` URL/size/sha256 = the uploaded asset). Not booted
-from the zip itself. SpaceDock 0.9.2 = the user's manual upload. NetKAN needs nothing: once #11689 merges the
+from the zip itself. SpaceDock 0.9.2 = the user's manual upload. NetKAN needs nothing: once #12042 merges the
 bot reads the latest release.
 
 **0.9.1 was released** the same day at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.1 (pre-release, eight
@@ -83,8 +83,8 @@ each `asset_match` selects exactly one v0.9.1 asset and its zip holds the `find`
 checks after the push (fork workflows likely await maintainer approval).
 
 **0.9.0 public beta** went out 2026-10-11 (seven assets). **The CKAN listing is waiting on a human:**
-https://github.com/KSP-CKAN/NetKAN/pull/11689, opened 2026-10-12 from the fork `miskoltrans/NetKAN`,
-branch `rp-axe` (three metanetkan stubs; the real metadata is `RP-AXE.netkan` and
+https://github.com/KSP-CKAN/NetKAN/pull/12042, opened 2026-12-15 from the fork `miskoltrans/NetKAN`,
+branch `add-rp-axe` (it replaces #11689, open since 2026-10-12 and never reviewed; three metanetkan stubs; the real metadata is `RP-AXE.netkan` and
 `RP-AXE-Express-RSS-{High,Low}.netkan` on `main`). Expect weeks; nobody is polling it.
 
 When something happens on the PR:
@@ -112,7 +112,7 @@ Independent of the PR: delete `..\ksp_instance_cleanroom_gui` once the GUI run i
 v4.5.0.0 against seed v4.4.0.0 (a sync pass, not a blocker).
 
 To pick this up in a fresh session: *"Resume the RP-AXE release: read docs/RELEASE.md 'Resume here',
-then check https://github.com/KSP-CKAN/NetKAN/pull/11689 with `gh pr view 11689 --repo KSP-CKAN/NetKAN`."*
+then check https://github.com/KSP-CKAN/NetKAN/pull/12042 with `gh pr view 12042 --repo KSP-CKAN/NetKAN`."*
 
 ## Release checklist
 
@@ -153,8 +153,8 @@ Still needs you (each is outward-facing or needs credentials):
       two `.ckan` installs).
 - [x] **Indexer dry run** (2026-10-12): all three netkans inflate with `netkan.exe v1.36.5`; the Express
       presets became marker zips on the release because a metapackage cannot be indexed (see "Publishing").
-- [ ] **CKAN listing**: https://github.com/KSP-CKAN/NetKAN/pull/11689 (opened 2026-10-12 from the
-      `miskoltrans/NetKAN` fork, branch `rp-axe`, the three metanetkan stubs); the bot validates on the PR. Until it is merged, players install the `.ckan` files from the release page.
+- [ ] **CKAN listing**: https://github.com/KSP-CKAN/NetKAN/pull/12042 (opened 2026-12-15 from the
+      `miskoltrans/NetKAN` fork, branch `add-rp-axe`; it replaces #11689, which sat unreviewed for two months; the three metanetkan stubs); the bot validates on the PR. Until it is merged, players install the `.ckan` files from the release page.
       After the merge: README "Install" becomes "tick RP-AXE Express RSS-High or RSS-Low in CKAN".
 - [x] R&D screen eyeballed via the AutoTest screenshot (`Instance/axe-shot-RD.png`, 2026-10-11): every node shows its stock discipline glyph.
 
