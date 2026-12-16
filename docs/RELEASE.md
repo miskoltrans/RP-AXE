@@ -6,7 +6,17 @@ place the version number lives**), `GameData/RP-AXE/RP-AXE-Changelog.cfg` + `CHA
 
 ## Resume here (state as of 2026-12-15)
 
-**0.9.6 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.6 (pre-release, tag `v0.9.6` =
+**0.9.7 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.7 (pre-release, tag `v0.9.7` =
+`b05b7e9`, eight assets; zip sha256 `7dba5334…416d`, 55.3 MB, a copy in `dist/` for SpaceDock). Playtest
+balance, tree-only: `ROE-Alcyone1` T2 -> `pc_scoutSolids` T4, `ROE-S155` T2 -> `fd_throttleableRocketplane` T3,
+`RO-KA-PrincetonLNTR` T11 -> `nuc_advancedCoreNTR` T13 (its WCH mark to `nuc_bimodalNTR` T14), found by the new
+`tier_defects.py --section engine-ahead` check. No `Source/` change. **Published untested at the user's call:**
+the autotest boot was killed ~6 min into loading by Claude Code's low-memory reaper (it had logged "RP-AXE
+v0.9.7 online" and Harmony 21/0) and was not re-run; `check_tech_refs`/`check_liveness` and the ConfigCache
+read-back were skipped. Tree build + node-sizing gates were clean. Built from a clean worktree at the tag; the
+downloaded asset's sha256 matches. Discord + tree-viewer workflows green.
+
+**0.9.6 was live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.6 (pre-release, tag `v0.9.6` =
 `5042cd0`, eight assets; zip sha256 `3ec92bd8…2044`, 55.3 MB, a copy in `dist/` for SpaceDock). Playtest
 balance: `tel_appSatellites` (the comm/nav contract buses) T4 -> T3 under `th_hermeticBus` with the new
 `same_tier: true` opt-in (docs/TREE.md section 11), `HDD-Upgrade-1964` to `gnc_earlyAvionics`. **`Source/` changed**
