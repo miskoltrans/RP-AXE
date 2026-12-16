@@ -3,6 +3,33 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
+## 0.9.8 — playtest balance: solids by role
+
+- **Solid motors are organised by what you build with them, not by propellant chemistry.** A
+  playtester who wanted one style of solid (Delta-style strap-ons around a liquid core) had to
+  cross three branches: Castor on one, Algol on another and the GEMs past the Titan and Shuttle
+  boosters. Chemistry is now the shared trunk (tiers 1 to 3); from tier 4 each line is a role.
+  - **Medium boosters:** Castor 1 and Algol I in Strap-On Thrust Augmentation (tier 4), Castor 2/4
+    and Algol II in Composite-Binder Booster Solid (tier 7), then Algol III and Castor 4AXL, or
+    the Graphite-Epoxy Strap-On Catalog, which opens from this line or from Filament-Wound. The
+    GEMs drop from 2,823 to 1,304 science from the start.
+  - **Vacuum motors:** the Scout upper stages (Vacuum Solid Stages, tier 4) lead into the kick
+    motors, and the IUS (Solid Transfer Stage) needs only the kick line: 1,088 science instead of
+    1,628. The Castor 30s joined Extended-Range Solid Kick Motors III.
+  - **Large boosters:** Titan, then the Shuttle booster, which now opens both Filament-Wound and
+    the five-segment booster directly (2,103 science instead of 2,823).
+- **Seven solid tech-level icons removed.** They only ever affected the procedural solid motor,
+  which RP-AXE hides.
+- **Config variants come with their motors.** The GEM-46 fixed nozzle and the Castor 120 saddle
+  thrust curve now unlock with the motor itself.
+- **New flavor text for every solid node**, and four new titles: Vacuum Solid Stages,
+  Composite-Binder Booster Solid, Extended-Range Solid Kick Motors and Solid Transfer Stage.
+- **Old saves:** researched nodes stay researched. A career that owns a motor's old node but not
+  its new one loses that motor in the VAB until it researches the new node: Algol I (Strap-On
+  Thrust Augmentation), Algol II (Composite-Binder Booster Solid), Castor 4AXL (Third-Generation
+  Booster Solid), Castor 30 and 30XL (Extended-Range Solid Kick Motors III). Craft already flying
+  are not affected. The R&D screen layout shifts.
+
 ## 0.9.7 — playtest balance: engines ahead of their tier
 
 - **Three engines that arrived far ahead of their tier now unlock later.** A playtester found the
