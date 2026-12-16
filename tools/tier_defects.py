@@ -15,6 +15,7 @@ Ladder sources, all ground-truthed:
   C. science instruments -- Kerbalism `Configure` SETUPs (`tech = <AXE node>`), payoff read
                             from the experiment's scienceCap.
   D. parts in a family   -- intensive metrics, compared only within a scale class.
+  E. engines across parts-- every engine of one propellant class + role, by Isp (AHEAD).
 
 Detectors:
   SUPERSEDED  a strictly better rung unlocks EARLIER or on the SAME node -- the worse rung is
@@ -25,6 +26,8 @@ Detectors:
   GAP         a ladder rung sits >=4 tiers above the previous one
   DOMINATED   part B beats part A on every intensive axis, same scale class, same node
   DEADONARR   as DOMINATED but B unlocks at a strictly earlier tier
+  AHEAD       an engine beats every other engine of its kind at its tier by >=5% and nothing
+              else of that kind catches up for >=2 tiers -- it makes the next tiers' engines dead
 
 Usage: python tools/tier_defects.py [--section NAME] [--json]
 """
@@ -478,6 +481,110 @@ def instrument_defects(cache, nodes, part_node):
     return out
 
 
+# --------------------------------------------------------------- engines ahead of their tier
+# Added 2026-12-16 after a playtester found the Alcyone 1 (270 s vac solid) unlocking at T2 for
+# 4 science, better than every solid until T4. It was homed by propellant CHEMISTRY alone; nothing
+# compared it with the engines around it. The ladder checks above only compare configs of ONE engine,
+# and part_defects() leaves engines out entirely, so a single engine far ahead of its tier was
+# invisible to every detector.
+AHEAD_MIN_LEAD = 2        # tiers before any other engine of the same kind catches up
+AHEAD_MIN_MARGIN = 0.05   # better than the best other engine of the same kind at its own tier
+AHEAD_ROLE_SPLIT = 0.85   # ispSL/ispVac below this = vacuum engine, judged on vac Isp; else on SL Isp
+# Reviewed and kept. Each needs a reason a player could accept, not just "it's historical".
+AHEAD_ACCEPTED = {
+    "ROE-LR129": "two-position nozzle: higher SL Isp than the RS-25 but 15 s lower vac Isp -- a "
+                 "side-grade, and the real 1970 demonstrator that preceded the SSME (reviewed 2026-12-16)",
+    "ionXenon-0625-3": "DS4G: the top of the gridded-ion line at T13, a 2005 lab concept; thrust is "
+                       "tiny, so it is the end of the ladder, not a skipped rung (reviewed 2026-12-16)",
+    "ROE-18KS7800": "a 2-second JATO bottle; the T1-T3 solids are flat at 225-239 s and the GCRC (T3, "
+                    "237 s) is within 1% -- no rung is skipped (reviewed 2026-12-16)",
+}
+
+
+def engine_ahead(cache, nodes, part_node):
+    """AHEAD: an engine whose Isp is >= AHEAD_MIN_MARGIN better than every OTHER engine of the same
+    propellant class and role available by its tier, and that nothing else of that kind matches for
+    >= AHEAD_MIN_LEAD tiers. Uses the live cache's CONFIG techRequired (the real RealFuels gate, after
+    AxeEngineConfigGates.cfg), so an upgrade config counts at the tier where it can actually be used:
+    max(its gate, its part's node)."""
+    import csv
+    import tier_report as tr
+    cfg_tech, has_cfgs = {}, set()
+    for P in cache["PART"]:
+        pn = P.get("name")
+        for M in P.kids:
+            if M.kind == "MODULE" and (M.get("name") or "").endswith("EngineConfigs"):
+                has_cfgs.add(pn)
+                for C in M.kids:
+                    if C.kind == "CONFIG":
+                        cfg_tech[(pn, C.get("name"))] = C.get("techRequired")
+    ents = []
+    with open(os.path.join(MAN, "engine-stats.tsv"), encoding="utf-8") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            cls = tr.prop_class(r["propellants"])
+            pn = part_node.get(r["part"])
+            if not cls or pn not in nodes or pn in tb.SCAFFOLD:
+                continue
+            tier = nodes[pn]["tier"]
+            if r["part"] in has_cfgs:
+                key = (r["part"], r["config"])
+                if key not in cfg_tech:
+                    continue                  # stats row for a config the live part no longer has
+                tech = cfg_tech[key]
+                if tech in nodes:
+                    tier = max(tier, nodes[tech]["tier"])
+            elif r["is_base"] != "base":
+                continue
+            try:
+                iv, isl = float(r["ispVac"]), float(r["ispSL"] or 0)
+            except ValueError:
+                continue
+            role = "vac" if isl < AHEAD_ROLE_SPLIT * iv else "sl"
+            ents.append(dict(part=r["part"], config=r["config"], title=r["title"], cls=cls, role=role,
+                             tier=tier, node=pn if tier == nodes[pn]["tier"] else cfg_tech.get((r["part"], r["config"])),
+                             iv=iv, isl=isl, v=iv if role == "vac" else isl))
+    maxt = max(n["tier"] for n in nodes.values())
+    hits = {}
+    for e in ents:
+        others = [o for o in ents if o["cls"] == e["cls"] and o["role"] == e["role"] and o["part"] != e["part"]]
+
+        def best(t):
+            vs = [o["v"] for o in others if o["tier"] <= t]
+            return max(vs) if vs else None
+        base = best(e["tier"])
+        # first of its kind (nothing comparable yet) is a frontier, not an outlier
+        if base is None or base < 0.5 * e["v"]:
+            continue
+        margin = e["v"] / base - 1
+        if margin < AHEAD_MIN_MARGIN:
+            continue
+        # role guard: a vacuum engine must also beat every same-class engine's VACUUM Isp at its tier
+        # (and a sea-level one every SL Isp), so a near-threshold nozzle can't fake a lead
+        ax = "iv" if e["role"] == "vac" else "isl"
+        cross = [o[ax] for o in ents if o["cls"] == e["cls"] and o["part"] != e["part"] and o["tier"] <= e["tier"]]
+        if cross and e[ax] <= max(cross):
+            continue
+        caught = next((t for t in range(e["tier"], maxt + 1) if (best(t) or 0) >= e["v"] * 0.995), None)
+        lead = (caught - e["tier"]) if caught is not None else (maxt + 1 - e["tier"])
+        if lead < AHEAD_MIN_LEAD:
+            continue
+        prev = hits.get(e["part"])
+        if prev is None or e["tier"] < prev[0]["tier"]:
+            hits[e["part"]] = (e, base, margin, lead, caught)
+    out = []
+    for part, (e, base, margin, lead, caught) in sorted(hits.items(), key=lambda x: x[1][0]["tier"]):
+        axis = "vac Isp" if e["role"] == "vac" else "SL Isp"
+        until = f"until T{caught}" if caught is not None else "ever"
+        if part in AHEAD_ACCEPTED:
+            continue
+        out.append(F("AHEAD", part,
+                     f"`{part}` config `{e['config']}` ({e['title'][:30]}) T{e['tier']} `{e['node']}`: "
+                     f"{axis} {e['v']:.0f} s vs {base:.0f} s, the best other {e['cls']} {e['role']} engine by "
+                     f"T{e['tier']} (+{margin:.0%}); nothing else of that kind matches it {until}",
+                     "engine-ahead", 1))
+    return out
+
+
 # --------------------------------------------------------------- ladder source D
 SCALE_TOL = 2.0     # only compare parts within this factor on the extensive axis
 
@@ -610,6 +717,7 @@ def main():
                           "authored-config", 1))
     findings += level_defects(level_ladders(cache, nodes, upg_node))
     findings += engine_defects(eng, part_node, nodes)
+    findings += engine_ahead(cache, nodes, part_node)
     findings += part_defects(rows)
     findings.sort(key=lambda f: (f.severity, f.kind, f.group))
 

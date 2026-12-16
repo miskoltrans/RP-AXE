@@ -48,6 +48,8 @@ PROP_CLASS = [
 
 
 def prop_class(p):
+    # RealFuels' subcooled variants ("CooledRG-1+CooledLqdOxygen") are the same chemistry
+    p = p.replace("Cooled", "")
     for name, pats in PROP_CLASS:
         if p in pats:
             return name
@@ -57,11 +59,14 @@ def prop_class(p):
         return "electric"
     if "LqdHydrogen" in p and "LqdOxygen" in p:
         return "hydrolox"
-    if "LqdOxygen" in p and ("RP-1" in p or "Kerosene" in p):
+    if "LqdOxygen" in p and ("RP-1" in p or "Kerosene" in p or "RG-1" in p):
         return "kerolox"
-    if "NTO" in p or "MON" in p or "IRFNA" in p or "AK20" in p or "AK27" in p:
+    if "NTO" in p or "MON" in p or "IRFNA" in p or "IWFNA" in p or "AK20" in p or "AK27" in p:
         return "hypergolic"
-    if "HTPB" in p or "PBAN" in p or "APCP" in p or "NGNC" in p:
+    # every solid grain RealFuels ships: composites (HTPB/PBAN/PBAA/CTPB/PSPC polysulfide/APCP),
+    # polyurethane (PUPE) and double-base (NGNC). Until 2026-12-16 the last four of the
+    # composites and PUPE were missing, so Castor, Algol and Antares never reached the frontier.
+    if p in ("HTPB", "PBAN", "PBAA", "CTPB", "PSPC", "APCP", "PUPE", "NGNC"):
         return "solid"
     return None
 
