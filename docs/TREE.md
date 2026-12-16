@@ -353,13 +353,16 @@ optional side nodes. Science from `start`: GEMs 2,823 → 1,304, IUS 1,628 → 1
 73 → 44; Algol II 159 → 260, Algol III 483 → 584, Castor 4AXL 260 → 584, Castor 30 1,779 → 1,808. Nothing moved
 to an earlier tier, so `tier_defects.py --section engine-ahead` stays empty.
 
-**Config homes.** Ladder rules R1/R5 (docs/UPGRADE-LADDERS.md) forbid a config token on its own motor's node, so
-"move the config beside its motor" fails the build. A token may sit **earlier** on the path instead:
-- `RFUpgrade_Castor-1-SL` → `pc_compositeSolid` T3, the parent of the only way in to Castor 1 (and the composite
-  chemistry it burns), so the motor arrives with its strap-on config.
-- `RFUpgrade_GEM-46/Fixed-Ground` (a no-gimbal sidegrade) → `pc_strapOnMarkII`, the GEM's own role. A player who
-  reaches the GEMs through filament-wound gets TVC-Ground and Fixed-Air but not this one unless they own that node.
-- `RFUpgrade_Castor-120/Saddle` stays on `pc_largeSegmentedBooster` T8, on the only path to Castor 120.
+**Config homes.** Upgrade or variant decides it. A config RP-1 dates to its motor's own year is a **variant** and
+rides with the motor (the ladder gate's same-year exemption, docs/UPGRADE-LADDERS.md §8a); a later config is a
+**rung**, and R5 keeps its token off the motor's node.
+- `RFUpgrade_GEM-46/Fixed-Ground` (1998, like the GEM 46; drops the gimbal for ~12% less weight) → the GEM
+  catalog with its motor, whichever parent the player came through. Was on `pc_largeSegmentedBooster`.
+- `RFUpgrade_Castor-120/Saddle` (1986, a thrust-curve shape) → `pc_filamentWoundSolid` with Castor 120.
+- `RFUpgrade_Castor-1-SL` is a real rung (1959 vs the XM-20's 1956; +15% Isp, +7% thrust) but inside one tier,
+  so it should not cost a node: → `pc_compositeSolid` T3, the parent of the only way in to Castor 1, so it arrives
+  with the motor. The XM-20 base is then never worth picking; the vacuum nozzle of the same year stays on
+  `pc_retroKick`, the vacuum line.
 
 **Removed:** the seven `RFTech-solids-tltech` icons. They leveled only the procedural SRB, the one TechLevel-driven
 solid, which AXE hides (docs/UPGRADES.md §A). `check_tech_refs.py` no longer counts a part parked on `parking`
@@ -368,4 +371,4 @@ as making its engine class live, so the S rungs' fallback to RP-1 ids is inert, 
 **Old saves:** researched nodes stay researched. A career that owns a part's old node but not its new one loses
 that part in the VAB until it researches the new node: Algol I (needs Strap-On Thrust Augmentation), Algol II
 (Composite-Binder Strap-On Solid), Castor 4AXL (Third-Generation Booster Solid), Castor 30/30XL (Extended-Range
-Kick Motors III). The GEM-46 fixed-nozzle config moves the same way. Ships already flying are not affected.
+Kick Motors III). Ships already flying are not affected.

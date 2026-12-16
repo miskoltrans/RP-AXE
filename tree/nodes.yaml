@@ -2443,13 +2443,10 @@ nodes:
     parents: [pc_strapOnSolids]
     flavor: "The composite-binder chemistry, grown into a bigger booster — Castor 2 and Castor 4 strapped around a Delta's core, and the Algol II that lifts a whole Scout. Boost thrust that grows with the chemistry, not just the casing."
     parts: [ROE-Castor2, ROE-Castor2_Inline, ROE-Castor4, ROE-Castor4A, ROE-Algol2, ROE-Algol2_Inline]
-    upgrades: [RFUpgrade_GEM-46/Fixed-Ground]
     # Solids role rework (2026-12-16): Algol II moved in from pc_scoutMarkII (medium-booster line);
     # Castor 4AXL (1998, a stretched 4A) moved on to pc_scoutMarkIII to hold this node at the 6-part cap;
     # the RFTech-solids-tltech2 icon was removed (procedural-SRB only). No longer a dead end: the T8
-    # booster node and the GEM catalog both hang off it. RFUpgrade_GEM-46/Fixed-Ground (the fixed-nozzle,
-    # ground-lit GEM 46: a no-gimbal sidegrade) moved here from pc_largeSegmentedBooster: it cannot sit on
-    # the GEM catalog with its own part (R5), and the strap-on line is the GEM's own role.
+    # booster node and the GEM catalog both hang off it.
     # ROE-Castor4 added (2026-07, shuttle/station batch): direct next mark of Castor1->Castor2, same
     # strap-on lineage - fits straight in, no new node needed.
     # ROE-M55 moved OUT (2026-07 research) — real-world identification: M55/SR19/SR73 thrust
@@ -3663,10 +3660,10 @@ nodes:
     parents: [pc_segmentedCasting]
     flavor: "Stack more segments and the solid grows without a ceiling — the largest strap-on boosters ever fired, out to a Titan's full seven segments, and the monster that was drawn but never poured. The same segmented mechanism, taken to its limit."
     parts: [ROE-UA1206, ROE-UA1207, ROE-1206sepMotor, ROE-1207sepMotor, ROE-AJ260FLA, ROE-AJ260FLF]
-    upgrades: [RFUpgrade_AJ260-SL3, RFUpgrade_Castor-120/Saddle]
+    upgrades: [RFUpgrade_AJ260-SL3]
     # King UA1206/UA1207 (larger Titan SRBs). AJ260-SL3 uprate lands here (base AJ260-SL in pc_segmentedCasting,
     # doctrine-4). Solids role rework (2026-12-16): RFTech-solids-tltech3 removed (procedural-SRB only); the
-    # GEM-46/Fixed-Ground config moved to pc_strapOnMarkII, the strap-on line.
+    # Castor-120/Saddle and GEM-46/Fixed-Ground configs moved to their own motors' nodes (same-year variants).
 
   # ================================================================================================
   # ===================== BAND 3 * RCS PROPELLANT CHEMISTRY (T7) — Cluster F, resolved =============
@@ -4982,9 +4979,11 @@ nodes:
     parents: [pc_shuttleSRB]
     flavor: "Wind the motor case out of graphite and epoxy instead of forging it from steel, and the dead weight falls away. The filament-wound composite case — on the giant SRMU, the standalone Castor 120, the Titan solids — is the material leap past the heavy segmented steel of the Shuttle booster, more impulse for less structure."
     parts: [ROE-SRMU, ROE-Castor120, ROE-UA1208, ROE-1208sepMotor]
-    upgrades: [RFUpgrade_FWC-SRM, RFUpgrade_RSRM-1986]
+    upgrades: [RFUpgrade_FWC-SRM, RFUpgrade_RSRM-1986, RFUpgrade_Castor-120/Saddle]
     # Solids role rework (2026-12-16): RFTech-solids-tltech6 removed (it leveled only the hidden procedural
     # SRB); Castor 30/30XL moved to pc_apogeeKickCatalogIII (vacuum upper-stage motors, not boosters).
+    # RFUpgrade_Castor-120/Saddle moved in beside Castor 120: a same-year (1986) thrust-curve variant, like
+    # its token-less sibling Castor-120/Regressive.
   - id: pc_gemStrapOnCatalog
     title: "Graphite-Epoxy Strap-On Catalog"
     discipline: PropellantChemistry
@@ -4993,6 +4992,10 @@ nodes:
     anyToUnlock: true
     flavor: "The commercial strap-on aisle. Bolt on as many graphite-epoxy motors as the payload needs — the GEM family in four sizes, the Atlas AJ-60 — a fixed catalogue of composite-case boosters sized to order, reached from the Castor strap-ons or from the big filament-wound boosters alike."
     parts: [ROE-GEM60, ROE-GEM40, ROE-GEM46, ROE-AJ60, ROE-GEM63]
+    upgrades: [RFUpgrade_GEM-46/Fixed-Ground]
+    # RFUpgrade_GEM-46/Fixed-Ground (2026-12-16) rides with its motor: RP-1 dates it 1998 like the GEM 46
+    # itself, and it trades the gimbal for ~12% less weight at the same Isp -- a variant, not a rung (the
+    # ladder gate's same-year exemption). Was on pc_largeSegmentedBooster, three tiers before the motor.
     # Solids role rework (2026-12-16, playtest): either parent unlocks it, so the medium-booster line
     # (Castor 2/4) reaches the GEMs without buying the large-booster line (Titan -> Shuttle SRB ->
     # filament-wound), 1,764 science of nodes a strap-on player never uses.
