@@ -755,3 +755,36 @@ The T12-T16 tail (1.8 -> 0.2 parts/node) is the known, deliberately deferred col
 - `RL10A-5` and other sea-level nozzle variants — real side-grades, filtered by the ispSL guard.
 - Engine "families" that are really different engines sharing a name prefix (`RD-855`/`RD-856`,
   `PT6A-*`, `NK-33`/`NK-43`) — never treated as ladders.
+
+## 5. Engines ahead of their tier (added 2026-12-16)
+
+A playtester found the Alcyone 1 (270 s vacuum solid) unlocking at T2 for 4 science, better than
+every solid until T4. Nothing above could see it: the engine-config ladder compares configs of ONE
+engine, and the part-dominance check leaves engines out. So `tools/tier_defects.py` gained a
+cross-engine detector, `--section engine-ahead`:
+
+- **AHEAD** -- an engine beats every other engine of its propellant class and role at its tier by
+  >=5%, and nothing of that kind matches it for >=2 tiers. Role is vacuum vs sea level
+  (`ispSL/ispVac < 0.85` = vacuum, judged on vac Isp; otherwise on SL Isp), with a guard that it must
+  also beat every same-class engine on that axis at its tier, so a nozzle near the threshold can't fake
+  a lead. Tiers come from the live cache's CONFIG `techRequired`, so an upgrade config counts where it
+  is actually usable: max(its gate, its part's node).
+- Reviewed keeps go in `AHEAD_ACCEPTED` with a reason a player could accept.
+
+First run, and what was done:
+
+| engine | was | lead | outcome |
+|---|---|---|---|
+| Alcyone 1 BE-3 | T2 double-base boosters | 270 vs 239 s vac, until T4 | moved to `pc_scoutSolids` T4 (`985d84c`) |
+| S-155 | T2 aircraft rocket | 248 vs 219 s SL, until T4 | moved to `fd_throttleableRocketplane` T3 (`afe483a`) |
+| Princeton LNTR | T11 beside NERVA | 1350 vs 901 s, until T13 | moved to `nuc_advancedCoreNTR` T13; WCH mark to T14 (`afe483a`) |
+| X-405H | T3 | 319 vs 301 s vac, until T5 | kept: under T3's RZ.20 (410 s), beaten at T5 |
+| LR129 | T9-T11 | SL Isp only | kept: 15 s lower vac Isp than the RS-25, a side-grade |
+| DS4G | T13 | end of the ion line | kept: top rung, not a skipped one |
+| 1.8KS-7800 | T1 | 239 vs 225 s | kept: a 2 s JATO; T1-T3 solids are flat at 225-239 s |
+
+The same scan over batteries, wheels, radiators, solar and antennas produced only modelling artefacts
+(incidental EC on probe parts, CMG vs wheel, louvers vs radiators), as section 0 predicts.
+
+Also fixed: `tier_report.prop_class` missed PSPC, PBAA, CTPB and PUPE solids, RG-1 kerosene, IWFNA and
+the subcooled "Cooled" variants, so Castor, Algol and Antares never reached the engine frontier.
