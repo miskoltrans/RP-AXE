@@ -354,10 +354,10 @@ nodes:
     tier: 2
     parents: [pc_doubleBaseSolid]
     flavor: "Cast a double-base grain large enough to boost a stack off the pad — case-bonded to the motor wall so it burns from the core out without cracking. The Nike booster and the heavy JATO units, where double-base is pushed to its size limit before composite takes over."
-    parts: [ROE-NikeM5E1, ROE-25KS18000, ROE-Alcyone1]
-    # ROE-Alcyone1 researched (2026-07): propellant code NGNC = nitroglycerin/nitrocellulose, i.e. classic
-    # double-base chemistry, NOT the composite PBAA/PBAN family the Mark II solids batch uses. Direct-add
-    # here (no doctrine-4 conflict) rather than force it into pc_scoutMarkII where it doesn't belong.
+    parts: [ROE-NikeM5E1, ROE-25KS18000]
+    # ROE-Alcyone1 was homed here 2026-07 on its NGNC (double-base) propellant code alone, and moved
+    # out 2026-12-16 (playtest): it is ALUMINIZED double-base, a 1962 vacuum motor (Ranger capsule
+    # retro, 150 s SL) at 270 s vac -- better than every solid until T4. Now in pc_scoutSolids.
   - id: pc_compositeSolid
     title: "Ammonium-Perchlorate Composite Grains"
     discipline: PropellantChemistry
@@ -1596,8 +1596,12 @@ nodes:
     tier: 4
     parents: [pc_compositeSolid]
     flavor: "Cast a composite grain into a full upper stage and fire it in vacuum — a stack of solid motors, each lighting as the last burns out, that reaches orbit with no liquid engine at all. Scout's Algol, Antares and Altair: the all-solid launcher, cheap and ready, needing no pad crew to fuel it."
-    parts: [ROE-Algol1, ROE-Algol1_Inline, ROE-Altair, ROE-Antares1, ROE-Antares1_Inline]
+    parts: [ROE-Algol1, ROE-Algol1_Inline, ROE-Altair, ROE-Antares1, ROE-Antares1_Inline, ROE-Alcyone1]
     upgrades: [RFUpgrade_Castor-1-SL]
+    # ROE-Alcyone1 (Hercules BE-3, 1962) moved here from pc_doubleBaseBooster T2, 2026-12-16 (playtest:
+    # 270 s vac for 4 science beat every solid until T4). 270 s sits under this tier's best solid
+    # (Castor-1-Vac, 273 s); the small high-Isp motor beside Altair's bigger single stage. Sixth part:
+    # the node is at the hard max.
   - id: pc_strapOnSolids
     title: "Strap-On Thrust Augmentation"
     discipline: PropellantChemistry
