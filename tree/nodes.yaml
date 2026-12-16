@@ -6304,11 +6304,12 @@ nodes:
     title: "Five-Segment Solid Booster Scale-Up"
     discipline: PropellantChemistry
     tier: 11
-    parents: [pc_filamentWoundSolid]
+    parents: [pc_shuttleSRB]
     flavor: "The biggest single push in the solid catalogue. Add a fifth segment to the Shuttle's steel-cased booster and it becomes the largest solid rocket motor ever flown: the same segmented casting, scaled up once more for a heavier successor vehicle."
     parts: [MassiveBooster]
     # RFTech-solids-tltech7 removed 2026-12-16 (it leveled only the hidden procedural SRB).
-    # King RSRMV (SLS). Sibling of pc_gemStrapOnCatalog off the same filament-wound composite-case parent.
+    # King RSRMV (SLS). Parent = pc_shuttleSRB (2026-12-16, was pc_filamentWoundSolid): the RSRMV is a stretched
+    # steel-case RSRM, not a wound case, and the role line should not force Filament-Wound on a big-booster player.
 
   # ---- GuidanceControl: commercial-crew abort engines learn to also land ----
   - id: gnc_deepThrottlingAbortLandingEngine

@@ -1148,7 +1148,7 @@ digraph AXE {
   "fd_reusableGasGenKerolox" -> "fd_densifiedPropellantKerolox" [style=solid];
   "fd_densifiedPropellantKerolox" -> "fd_densifiedPropellantKeroloxII" [style=solid];
   "pc_multiChamberORSC" -> "pc_americanORSCKerolox" [style=solid];
-  "pc_filamentWoundSolid" -> "pc_fiveSegmentSolidScaleUp" [style=solid];
+  "pc_shuttleSRB" -> "pc_fiveSegmentSolidScaleUp" [style=solid];
   "gnc_deepSpaceApogeeEngine" -> "gnc_deepThrottlingAbortLandingEngine" [style=solid];
   "fd_gasGeneratorApex" -> "ep_electricPumpFeed" [style=solid];
   "ep_hallEffectThruster" -> "ep_electricPumpFeed" [style=solid];

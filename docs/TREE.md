@@ -346,7 +346,7 @@ role; chemistry lives in node names and flavor.**
 |---|---|
 | **medium boosters** (strap-ons, solid first stages) | `pc_strapOnSolids` T4 (Castor 1, Algol I) → `pc_strapOnMarkII` T7 (Castor 2/4/4A, Algol II) → optional `pc_scoutMarkIII` T8 *Third-Generation Booster Solid* (Algol III, Castor 4AXL). `pc_gemStrapOnCatalog` T11 takes **either** `pc_strapOnMarkII` or `pc_filamentWoundSolid` |
 | **vacuum motors** | `pc_scoutSolids` T4 (Altair, Antares I, Alcyone) → `pc_scoutMarkII` T6 (Antares II, Altair II/III). `pc_retroKick` T4. `pc_apogeeKickStage` T7 takes **either** `pc_retroKick` or `pc_scoutMarkII` → kick catalogs T8 → T9 → T10 (T10 gains Castor 30/30XL). `pc_solidUpperStage` (IUS) T9 off the T8 catalog only |
-| **large boosters** | segmented T7 → large-segment T8 → Shuttle SRB T9 → filament-wound T10 → five-segment T11 (unchanged, minus the Castor 30s) |
+| **large boosters** | segmented T7 → large-segment T8 → Shuttle SRB T9, which opens **both** filament-wound T10 and five-segment T11 (five-segment was under filament-wound until later the same day; it is a stretched steel-case RSRM, so a big-booster player no longer buys the wound case to reach it) |
 
 Abort motors stay on the capsule nodes, sep motors at T1, and Vernier Trim and All-Solid Stage Stacking stay
 optional side nodes. Science from `start`: GEMs 2,823 → 1,304, IUS 1,628 → 1,088, Castor 1 sea-level config
