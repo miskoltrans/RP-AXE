@@ -64,8 +64,14 @@ OVERLAY_FIXED = {
 # Rather than allow-list the ids -- which would go stale silently the day a nuclear engine lands,
 # exactly the worthless-check family in docs/BUG-CLASSES.md -- derive the live classes from the
 # cache and skip TLTECH refs for the rest. The check re-arms by itself when a part starts using one.
+#
+# A part parked on `parking` (AxePartPlacement.cfg's fall-through for everything not placed in the
+# tree) cannot be built, so it does not make its class live either. Since 2026-12-16 that is the whole
+# of class S: the procedural SRB is the only TechLevel-driven solid, AXE hides it, and the
+# RFTech-solids-tltech icons were removed from the tree -- so the S rungs fall back to RP-1 ids, inert.
 TL_ENABLED = re.compile(r"^\s*(?:orig)?[tT]echLevel\s*=\s*\d+")
 ENGINE_TYPE = re.compile(r"^\s*engineType\s*=\s*(\S+)")
+PARKED = re.compile(r"^\s*TechRequired\s*=\s*parking\s*$")
 
 
 def live_engine_types(cache_path):
@@ -73,20 +79,22 @@ def live_engine_types(cache_path):
 
     A class absent from this set has no part whose tech level could be gated, so its TLTECH
     values gate nothing and a dangling id there is inert rather than a break."""
-    live, cur = set(), [None, False]          # [engineType, saw a techLevel/origTechLevel]
+    live, cur = set(), [None, False, False]   # [engineType, saw a techLevel/origTechLevel, parked]
     with open(cache_path, encoding="utf-8", errors="replace") as fh:
         for line in fh:
             if re.match(r"\s*PART\s*$", line):
-                if cur[0] and cur[1]:
+                if cur[0] and cur[1] and not cur[2]:
                     live.add(cur[0])
-                cur = [None, False]
+                cur = [None, False, False]
                 continue
             m = ENGINE_TYPE.match(line)
             if m:
                 cur[0] = m.group(1)
             elif TL_ENABLED.match(line):
                 cur[1] = True
-    if cur[0] and cur[1]:
+            elif PARKED.match(line):
+                cur[2] = True
+    if cur[0] and cur[1] and not cur[2]:
         live.add(cur[0])
     return live
 
