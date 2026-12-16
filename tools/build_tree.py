@@ -2074,10 +2074,18 @@ def check_ladder_collapse(ladders, by, p2n, u2n):
       R5 WARN   an RFUpgrade_* token on the node that holds its own base part (doctrine #4)
       R2 WARN   rungs of a family not at strictly increasing tiers
       R4 WARN   a placed config that is a padding duplicate of an already-placed sibling
-    AXE_TREE_STRICT=1 makes R1 fail the build (CI / pre-commit gate)."""
+    AXE_TREE_STRICT=1 makes R1 fail the build (CI / pre-commit gate).
+
+    VARIANTS are exempt from R1 and R5. A config RP-1 dates to its own base config's node (same `rp1`,
+    i.e. the same year as the motor) is not a later rung: it is a variant of the motor -- the GEM-46's
+    fixed vs gimballed vs air-lit nozzles, Castor 120's thrust-curve shapes. Most variants have no
+    RFUpgrade token and ride with the part unnoticed; the few RP-1 gave a token were being pushed OFF
+    their motor's node by R5 and counted as a collapsed ladder by R1 once put back (user call,
+    2026-12-16, solids role rework). A variant may sit with its motor; nothing forces it to."""
     perf = _ladder_perf()
     r1, r2, r4, r5 = [], [], [], []
     r2same = [0]
+    nvariant = [0]
     for part, rungs in sorted(ladders.items()):
         # only configs the gate emitter can address individually are policeable; engine-stats.tsv
         # sentinels like "(single config)" / "(no RealFuels config path)" are not real CONFIG names
@@ -2085,6 +2093,10 @@ def check_ladder_collapse(ladders, by, p2n, u2n):
                   if not r["base"] and r["node"] in by and CFG_NAME_SAFE.match(r["config"])]
         if not placed: continue
         pnode = p2n.get(part)
+        # Variants: same RP-1 node (same year) as the part's base config -- see the docstring.
+        brp1 = next((r["rp1"] for r in rungs if r["base"]), None)
+        variants = {r["config"] for r in placed if brp1 and r["rp1"] == brp1}
+        nvariant[0] += len(variants)
         # Padding-equivalence classes: configs at the same performance point are ONE decision, however
         # many names RealFuels gives it. They may share a node (cosmetic variants of one tree event);
         # what they must not do is occupy separate events. So R1 counts CLASSES, not configs.
@@ -2109,7 +2121,8 @@ def check_ladder_collapse(ladders, by, p2n, u2n):
         # contains no six decisions. This matches the tree's existing idiom of opt-in dead-end catalog
         # nodes hanging off a procedural king. Use it only for a genuinely unordered family.
         pernode = collections.defaultdict(list)
-        for r in placed: pernode[r["node"]].append(r["config"])
+        for r in placed:
+            if r["config"] not in variants: pernode[r["node"]].append(r["config"])
         for node, cfgs in pernode.items():
             if by[node].get("catalog"): continue
             # EXEMPT: electric propulsion is a different CLASS -- Isp is an operating point there, not a
@@ -2137,6 +2150,7 @@ def check_ladder_collapse(ladders, by, p2n, u2n):
         # R5 -- token homed on the part's own node (the pin guard in engine_config_ladders is exempt:
         # it deliberately keeps one config there so a freshly-bought engine is always flyable)
         for r in placed:
+            if r["config"] in variants: continue
             if pnode and u2n.get("RFUpgrade_" + r["config"]) == pnode:
                 r5.append((part, r["config"], pnode))
         # walk the family in tree order, classifying against what is already reachable
@@ -2170,7 +2184,7 @@ def check_ladder_collapse(ladders, by, p2n, u2n):
         print("ladder gate: clean -- no collapsed engine-config ladders"); return []
     print(f"ladder gate: {len(r1)} collapsed node(s), {len(r5)} base-node token(s), "
           f"{len(r2)} DESCENDING rung(s) (+{r2same[0]} benign same-tier), {len(r4)} split padding class(es)"
-          f"  [docs/UPGRADE-LADDERS.md]")
+          f"; {nvariant[0]} same-year variant(s) exempt from R1/R5  [docs/UPGRADE-LADDERS.md]")
     for part, node, tier, cfgs in sorted(r1, key=lambda x: -len(x[3]))[:12]:
         print(f"   R1 ! {part} -> {node} T{tier} grants {len(cfgs)}: {', '.join(cfgs[:6])}"
               f"{' ...' if len(cfgs) > 6 else ''}")

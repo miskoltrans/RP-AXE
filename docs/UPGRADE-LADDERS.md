@@ -287,6 +287,22 @@ It needs `manifest/engine-stats.tsv` for the config→part and propellant mappin
 available. Ship the checker **first** — it converts this from a one-off cleanup into a standing invariant,
 and it will report the true remaining count as the migration proceeds.
 
+### 8a. Same-year variants — not rungs (2026-12-16)
+
+**R1 and R5 exempt a config that RP-1 dates to its own base config's node** (same `rp1` — the motor's own year).
+That is a **variant** of the motor, not the next rung: the GEM 46's gimballed / fixed / air-lit nozzles, Castor
+120's thrust-curve shapes, a Castor 1 sea-level vs vacuum nozzle of one generation. Most variants have **no**
+`RFUpgrade_` token and always rode with their part unnoticed (GEM-46/Fixed-Air, GEM-40/Air, GEM-60/Fixed,
+Castor-2-Vac, Castor-120/Regressive). The few RP-1 *did* give a token were being pushed off their motor's node
+by R5 — `GEM-46/Fixed-Ground` sat three tiers early on `pc_largeSegmentedBooster` — and putting one back next
+to a token-less sibling then read as a collapsed ladder under R1. Found during the solids role rework
+(docs/TREE.md §12); user call. The build reports the count (54 at introduction).
+
+The exemption **permits** a variant to sit with its motor; it moves nothing. A variant on its motor's node is
+free with the part (`emit_entry_cost_mods` prices only configs gated past their part). At introduction 36
+same-year configs carried tokens on *other* nodes (19 later than the motor) — candidates for review, not
+automatic moves: some are genuine forks (a different propellant) that belong at their enabler (R3).
+
 ### 8b. Electric propulsion — a different class (2026-07-28)
 
 **R1 exempts electric configs** (`_is_electric`). The classifier's premise is chemical: a big Isp jump is a
