@@ -4,9 +4,22 @@ Artifacts: `RP-AXE.netkan` (CKAN metadata), `GameData/RP-AXE/RP-AXE.version` (KS
 place the version number lives**), `GameData/RP-AXE/RP-AXE-Changelog.cfg` + `CHANGELOG.md`,
 `LICENSE.md` (CC-BY-NC-SA-4.0). Target: **KSP 1.12.0–1.12.5**. Only `GameData/RP-AXE/` ships.
 
-## Resume here (state as of 2026-12-15)
+## Resume here (state as of 2026-12-16)
 
-**0.9.7 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.7 (pre-release, tag `v0.9.7` =
+**0.9.8 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.8 (pre-release, tag `v0.9.8` =
+`6e5fa96`, eight assets; zip sha256 `4b3127df…45bd`, 55.3 MB, a copy in `dist/` for SpaceDock). Playtest
+balance, tree-only: solids by role (docs/TREE.md section 12), the `RFTech-solids-tltech` icons dropped, the
+same-year config-variant exemption in the ladder gate, new solid flavor and four titles, and
+`pc_fiveSegmentSolidScaleUp` under `pc_shuttleSRB`. No `Source/` change. Proven before tagging, on the dev
+instance at the release commit: `-axe-autotest -axe-rndfocus=pc_strapOnMarkII` SUCCESS, "RP-AXE v0.9.8
+online", Harmony 21/0; `check_tech_refs` and `check_liveness` OK; titles, parents, part and variant homes read
+back from the ConfigCache. Built from a clean worktree at the tag; the downloaded asset's sha256 matches.
+Discord workflow green. **Tree viewer:** the push-triggered Pages deploy failed and `gh run rerun --failed`
+then failed with "Multiple artifacts named github-pages" (the re-run uploads a second artifact into the same
+run); a fresh `gh workflow run pages.yml` deployed cleanly. Use that, not `rerun --failed`, next time.
+SpaceDock 0.9.8 + forum update: the launch kit's "Update to 0.9.8" section.
+
+**0.9.7 was live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.7 (pre-release, tag `v0.9.7` =
 `b05b7e9`, eight assets; zip sha256 `7dba5334…416d`, 55.3 MB, a copy in `dist/` for SpaceDock). Playtest
 balance, tree-only: `ROE-Alcyone1` T2 -> `pc_scoutSolids` T4, `ROE-S155` T2 -> `fd_throttleableRocketplane` T3,
 `RO-KA-PrincetonLNTR` T11 -> `nuc_advancedCoreNTR` T13 (its WCH mark to `nuc_bimodalNTR` T14), found by the new
