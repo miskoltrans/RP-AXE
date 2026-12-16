@@ -874,7 +874,7 @@ nodes:
     tier: 2
     parents: [fd_injectors]
     flavor: "Four small ethanol-oxygen chambers lit one at a time to step the thrust up and down — no throttle valve, but control enough to push a piloted aeroplane past the sound barrier and glide it home. The X-1's engine."
-    parts: [ROE-XLR11, ROE-XLR10, ROE-S155]
+    parts: [ROE-XLR11, ROE-XLR10]
   - id: av_axialJet
     title: "Axial-Flow Turbojet"
     discipline: AirBreathing
@@ -922,8 +922,11 @@ nodes:
     tier: 3
     parents: [fd_rocketplaneRocket]
     flavor: "A throttle valve on an aircraft rocket at last — the Curtiss-Wright XLR25 could be modulated continuously in flight instead of stepped chamber by chamber, the first US rocket a pilot flew on the stick. The X-2's engine: the bridge from the X-1's fixed chambers to the X-15's man-rated throttle."
-    parts: [ROE-XLR25]
+    parts: [ROE-XLR25, ROE-S155]
     upgrades: [RFUpgrade_RDA-1-300, RFUpgrade_XLR35-RM-1]
+    # ROE-S155 (Dushkin S-155, the Ye-50 interceptor's rocket, 1956) moved here from fd_rocketplaneRocket T2,
+    # 2026-12-16: 248 s SL Isp beat every T2 engine (219 s hypergolic, 216 s alcohol) and nothing matched it
+    # until T4 (tier_defects AHEAD). Here it leads T3 by one tier; the T4 Viking-5 (247.5 s) catches it.
   - id: fd_throttlingRocket
     title: "Throttleable Restartable Rocket"
     discipline: FluidDynamics
@@ -4140,11 +4143,11 @@ nodes:
     tier: 11
     parents: [nuc_fullScaleNTRTesting]
     flavor: "The design NASA actually meant to fly — bracketed by Pewee's efficiency record and Phoebus-2A's raw power, the ground tests that shaped it. Cancelled in 1972 before it ever left the test stand; build it here instead."
-    parts: [ROE-NERVA, PEWEE100, Phoebus2N100, RO-KA-PrincetonLNTR]
+    parts: [ROE-NERVA, PEWEE100, Phoebus2N100]
     upgrades: [RFTech-nuclear-tltech3]    # class-N tech level: flight-rated generation
     # King NERVA I - the flight-design goal of the whole US NTR programme. Pewee (highest-Isp test
-    # article) and Phoebus-2A (most powerful test) ride along; Princeton LNTR (a modern LEU what-if
-    # design) too. Ties cryo_ssme for the deepest tier in this pass - both real flight-design capstones.
+    # article) and Phoebus-2A (most powerful test) ride along. (Princeton LNTR, a liquid-core what-if at
+    # 1350 s against NERVA's 900, moved to nuc_advancedCoreNTR 2026-12-16 -- tier_defects AHEAD.) Ties cryo_ssme for the deepest tier in this pass - both real flight-design capstones.
   - id: str_pusherPlate
     title: "Pusher-Plate Shock Absorption"
     discipline: StructuresMechanisms
@@ -5153,10 +5156,13 @@ nodes:
     tier: 13
     parents: [nuc_particleBedNTR]
     flavor: "Let the fuel melt, or turn to gas, and the temperature ceiling — and the Isp — rises with it. The liquid-core NTR reaches fourteen hundred seconds; the low-pressure gas-core start pushes further. Engineering fiction for now, and the doorway to the gas-core lane a later era will open."
-    parts: [RO-KA-LRCNTR, ntr-gc-25-1]
-    upgrades: [RFUpgrade_PrincetonLNTR-WCH, RFUpgrade_SNTPPFE100-Hydrogen, RFTech-nuclear-tltech5]  # SNTPPFE100-Hydrogen moved down from nuc_particleBedNTR, doctrine-4 fix 2026-07; tltech5 = class-N advanced-core generation
+    parts: [RO-KA-LRCNTR, ntr-gc-25-1, RO-KA-PrincetonLNTR]
+    upgrades: [RFUpgrade_SNTPPFE100-Hydrogen, RFTech-nuclear-tltech5]  # SNTPPFE100-Hydrogen moved down from nuc_particleBedNTR, doctrine-4 fix 2026-07; tltech5 = class-N advanced-core generation
     # doctrine-4 fix (2026-07): LPNTR-3600HP (this node's OWN base part ntr-gc-25-1's later mark) moved
     # further down to nuc_bimodalNTR.
+    # RO-KA-PrincetonLNTR moved here from nuc_flightRatedNTR (T11) 2026-12-16: a liquid-core engine at
+    # 1350 s sat beside NERVA (900 s) two tiers early -- this is the node that promises the liquid core.
+    # Its PrincetonLNTR-WCH mark (1414 s) went on to nuc_bimodalNTR so it stays a rung, not a collapse.
 
   # ---- AirBreathing: VTOL vectored + fourth-generation fighter turbofans ----
   - id: av_vtolVectoredTurbofan
@@ -6368,7 +6374,7 @@ nodes:
     tier: 14
     parents: [nuc_advancedCoreNTR]
     flavor: "The same reactor that heats propellant for thrust keeps running between burns as a power source — real NASA bimodal-NTR design studies, squeezing a second job out of the mass a nuclear stage already has to carry."
-    upgrades: [RFUpgrade_LPNTR-3600HP, RFTech-nuclear-tltech6]  # moved down from nuc_advancedCoreNTR (own base part ntr-gc-25-1 there), doctrine-4 fix 2026-07; tltech6 = class-N bimodal generation
+    upgrades: [RFUpgrade_LPNTR-3600HP, RFUpgrade_PrincetonLNTR-WCH, RFTech-nuclear-tltech6]  # PrincetonLNTR-WCH moved down 2026-12-16 with its base part (now nuc_advancedCoreNTR); LPNTR-3600HP moved down from nuc_advancedCoreNTR (own base part ntr-gc-25-1 there), doctrine-4 fix 2026-07; tltech6 = class-N bimodal generation
     parts: [ROE-BNTR]
   - id: nuc_fissionFragmentRocket
     title: "Fission-Fragment Rocket"

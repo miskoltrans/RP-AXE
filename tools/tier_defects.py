@@ -498,6 +498,8 @@ AHEAD_ACCEPTED = {
                        "tiny, so it is the end of the ladder, not a skipped rung (reviewed 2026-12-16)",
     "ROE-18KS7800": "a 2-second JATO bottle; the T1-T3 solids are flat at 225-239 s and the GCRC (T3, "
                     "237 s) is within 1% -- no rung is skipped (reviewed 2026-12-16)",
+    "ROE-X405H": "vacuum X-405, 319 s at T3: +6% over the kerolox line, but T3's real upper-stage ceiling "
+                 "is the RZ.20 (410 s) and the T5 vacuum kerolox (RD-0107, 326 s) beats it (reviewed 2026-12-16)",
 }
 
 
