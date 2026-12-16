@@ -17,18 +17,18 @@ They are also AXE's **discipline-scatter mechanism** — one part, breakthrough-
 improvements unlocked across enabling-discipline nodes (RESTART.md T1 note). A node's payload is
 `unlocks:{parts:[…], upgrades:[…]}`.
 
-## Result — 553 KEEP · 45 REFERENCE · 28 DROP (+32 addendum below → 576 KEEP / 658 total)
+## Result — 546 KEEP · 45 REFERENCE · 35 DROP (+32 addendum below → 569 KEEP / 658 total)
 
 | Disposition | N | Bucket | Meaning |
 |---|---:|---|---|
 | `KEEP-engine` | 462 | KEEP | RFUpgrade_X whose engine `CONFIG X` lives on a **curated** engine |
 | `KEEP-engine-dormant` | 53 | KEEP | RFUpgrade_X whose CONFIG is absent now — vendored **inert**, wakes if a mod adds it |
-| `KEEP-engine-typelevel` | 15 | KEEP | RealFuels per-engine-**TYPE** tech levels (Solids/Nuclear/RCS/Cryo…) |
+| `KEEP-engine-typelevel` | 8 | KEEP | RealFuels per-engine-**TYPE** tech levels (RCS/Nuclear/Cryo…; Solids dropped 2026-12-16) |
 | `KEEP-capability` | 23 | KEEP | procedural-mass (6), cockpit-ceiling (1), sat-bus (6), **HDD data-storage (10)** |
 | `REFERENCE-avionics` | 35 | REFERENCE | superseded by AXE's TIER ladder; keep `AVIONICSCONFIGS` as impl reference |
 | `REFERENCE-comms-dsn` | 10 | REFERENCE | DSN tracking-station tech gating; ref for AXE comms/ground-station axis |
 | `DROP-axed-career` | 26 | DROP | KCT engineer/researcher efficiency (22) + airlaunch (4) |
-| `DROP-no-curated-host` | 2 | DROP | N1 cluster configs (`30x_NK-33`, `8x_NK-43`) — no curated cluster part |
+| `DROP-no-curated-host` | 9 | DROP | N1 cluster configs (`30x_NK-33`, `8x_NK-43`) — no curated cluster part; `RFTech-solids-tltech1..7` — only host is the hidden procedural SRB |
 | **Total** | **626** | | |
 
 The **active keepers** (everything KEEP except the 53 dormant) map to **115 distinct RP-1
@@ -61,9 +61,15 @@ upgrade still flagged. We reproduce this by parsing the live `ModuleManager.Conf
   the standalone engines (`ROE-NK33`/`ROE-NK43`) but not the cluster bases, so no curated part can
   use these configs → **sacked**. (Revisit if AXE ever curates/authors an N1 first stage.)
 
-`Tree/RFTechLevels.cfg` (**15 KEEP-engine-typelevel**) is the orthogonal RealFuels system: per
-engine **type** (Solids/Nuclear/RCS/Cryo/…) it raises the RF tech level at tech nodes. All types
+`Tree/RFTechLevels.cfg` (**15 KEEP-engine-typelevel**, 8 since 2026-12-16) is the orthogonal RealFuels
+system: per engine **type** (Solids/Nuclear/RCS/Cryo/…) it raises the RF tech level at tech nodes. All types
 are present → all keep. (Not the legacy `techLevel` knob RO dropped; it's the `RF_TECHLEVELS` map.)
+
+> **2026-12-16 — the 7 Solids levels are dropped.** Class S has exactly one TechLevel-driven part, the
+> procedural SRB, and AXE hides it (it inherited RP-1's 2021 cut). Its seven `RFTech-solids-tltech` icons
+> sat on the solid nodes leveling nothing a player could build, so they were removed from the tree with the
+> solids role rework (docs/TREE.md). The S rungs now fall back to RP-1 ids, which
+> `check_tech_refs.py` treats as inert: a part parked on `parking` no longer makes its class live.
 
 **Vendor strategy (P2):** vendor `Tree/TREE-Engines.cfg` **whole** + `Tree/UpgradeCleanup.cfg` +
 `Tree/RFTechLevels.cfg`, then **remap every `techRequired` → AXE node** (the 115-node map). The
@@ -166,9 +172,11 @@ Reference for AXE's comms/ground-station axis when P2 places the comms branch.
   `design/Tree/AxeAirlaunch.cfg`, gated on the rocketplane lane. So these are *superseded*, not sacked.
   See RESTART.md "Parked ideas" → Airlaunch for the full description.
 
-`DROP-no-curated-host` (2):
+`DROP-no-curated-host` (9):
 - **`RFUpgrade_30x_NK-33`, `RFUpgrade_8x_NK-43`** — N1 Block A/B cluster configs whose only host is
   the uncurated SXT N1 stage parts; no curated cluster part → sacked (see §A).
+- **`RFTech-solids-tltech1..7`** (added 2026-12-16) — RealFuels solid tech levels whose only host is the
+  procedural SRB, which AXE hides; sacked with the solids role rework (see the note under §A).
 
 ## E. Decision — keep the 53 engine orphans? **Yes.**
 

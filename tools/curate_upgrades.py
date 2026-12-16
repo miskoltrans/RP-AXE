@@ -120,6 +120,10 @@ def final_disposition(name, srcfile):
         cfg = name[len("RFUpgrade_"):] if name.startswith("RFUpgrade_") else name
         return engine_disposition(cfg)
     if srcfile == "Tree/RFTechLevels.cfg":
+        # Class S has one TechLevel-driven part, the procedural SRB, and AXE hides it (user call,
+        # 2026-12-16, with the solids role rework) -- so its tech-level icons have no host to level.
+        if name.startswith("RFTech-solids-tltech"):
+            return "DROP-no-curated-host", "only host is the procedural SRB, which AXE hides (parked); sacked 2026-12-16 with the solids role rework"
         return "KEEP-engine-typelevel", "RealFuels per-engine-TYPE tech-level (Solids/Nuclear/RCS/Cryo... all present)"
     if srcfile == "Tree/ProceduralAvionics.cfg":
         # AXE's ModuleAxeAvionics TIER ladder already supersedes the NE+SC progression and

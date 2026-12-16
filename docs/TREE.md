@@ -302,8 +302,9 @@ but it is also what mis-diagnosed this one, and only the part data corrected it 
 
 - **`pc_hydrazineMonoprop`** ← hypergolics + HTP: the node comment already defends both — *"the catalyst bed is the
   mechanism, so this gates on peroxide's silver catalyst as much as on the amine lane that supplies the fuel."*
-- **`pc_solidUpperStage`** ← apogee-kick + large-segment casting: a documented deliberate crossover (kick-motor
-  precision × segmented-casting scale).
+- ~~**`pc_solidUpperStage`** ← apogee-kick + large-segment casting: a documented deliberate crossover (kick-motor
+  precision × segmented-casting scale).~~ **Reversed 2026-12-16** (§12): playtest showed it forcing an upper-stage
+  player through the Titan booster line. Now kick line only.
 - **`av_mach2Turbojet`** ← afterburner + variable stator: real physics; the Olympus 593 and R-13 have both.
 - **`rob_grappleEndEffector`** ← linear + hinge actuation: a grapple genuinely needs both.
 - **7× `shd_*` radiation-shielded avionics**: heuristic false positives. These are ladder rungs, not schools —
@@ -331,3 +332,40 @@ the hermetic thermal-control bus, is T3. They are contemporaries (1957–60), no
 through the column). As of 2026-12-15 the five old ones are accidents nobody chose: `fd_longLifeStorableUpper`,
 `rob_sequencedControl`, `rob_trackDrive` + `rob_screwDrive` (two under one parent, so they can't both stack), and
 `nuc_ammoniaWorkingFluid`. Mark one only after deciding it is a same-era dependency; otherwise move it a tier.
+
+## 12. SOLIDS BY ROLE (2026-12-16)
+
+**Playtest:** following one *style* of solid meant crossing three branches. The Castor strap-ons, Scout's Algol
+(on the Scout upper-stage line) and the GEMs (past the Titan and Shuttle boosters on the large line) filled one role
+on three paths, with forced dead-end nodes between them. The lines had been split by propellant chemistry and casing.
+That works for liquids, where another engine is always nearby, but not for solids: the procedural SRB is hidden,
+so named motors are the only solids and a role's line is all a player gets. **Rule now: solid lines split by
+role; chemistry lives in node names and flavor.**
+
+| line | nodes |
+|---|---|
+| **medium boosters** (strap-ons, solid first stages) | `pc_strapOnSolids` T4 (Castor 1, Algol I) → `pc_strapOnMarkII` T7 (Castor 2/4/4A, Algol II) → optional `pc_scoutMarkIII` T8 *Third-Generation Booster Solid* (Algol III, Castor 4AXL). `pc_gemStrapOnCatalog` T11 takes **either** `pc_strapOnMarkII` or `pc_filamentWoundSolid` |
+| **vacuum motors** | `pc_scoutSolids` T4 (Altair, Antares I, Alcyone) → `pc_scoutMarkII` T6 (Antares II, Altair II/III). `pc_retroKick` T4. `pc_apogeeKickStage` T7 takes **either** `pc_retroKick` or `pc_scoutMarkII` → kick catalogs T8 → T9 → T10 (T10 gains Castor 30/30XL). `pc_solidUpperStage` (IUS) T9 off the T8 catalog only |
+| **large boosters** | segmented T7 → large-segment T8 → Shuttle SRB T9 → filament-wound T10 → five-segment T11 (unchanged, minus the Castor 30s) |
+
+Abort motors stay on the capsule nodes, sep motors at T1, and Vernier Trim and All-Solid Stage Stacking stay
+optional side nodes. Science from `start`: GEMs 2,823 → 1,304, IUS 1,628 → 1,088, Castor 1 sea-level config
+73 → 44; Algol II 159 → 260, Algol III 483 → 584, Castor 4AXL 260 → 584, Castor 30 1,779 → 1,808. Nothing moved
+to an earlier tier, so `tier_defects.py --section engine-ahead` stays empty.
+
+**Config homes.** Ladder rules R1/R5 (docs/UPGRADE-LADDERS.md) forbid a config token on its own motor's node, so
+"move the config beside its motor" fails the build. A token may sit **earlier** on the path instead:
+- `RFUpgrade_Castor-1-SL` → `pc_compositeSolid` T3, the parent of the only way in to Castor 1 (and the composite
+  chemistry it burns), so the motor arrives with its strap-on config.
+- `RFUpgrade_GEM-46/Fixed-Ground` (a no-gimbal sidegrade) → `pc_strapOnMarkII`, the GEM's own role. A player who
+  reaches the GEMs through filament-wound gets TVC-Ground and Fixed-Air but not this one unless they own that node.
+- `RFUpgrade_Castor-120/Saddle` stays on `pc_largeSegmentedBooster` T8, on the only path to Castor 120.
+
+**Removed:** the seven `RFTech-solids-tltech` icons. They leveled only the procedural SRB, the one TechLevel-driven
+solid, which AXE hides (docs/UPGRADES.md §A). `check_tech_refs.py` no longer counts a part parked on `parking`
+as making its engine class live, so the S rungs' fallback to RP-1 ids is inert, not a break.
+
+**Old saves:** researched nodes stay researched. A career that owns a part's old node but not its new one loses
+that part in the VAB until it researches the new node: Algol I (needs Strap-On Thrust Augmentation), Algol II
+(Composite-Binder Strap-On Solid), Castor 4AXL (Third-Generation Booster Solid), Castor 30/30XL (Extended-Range
+Kick Motors III). The GEM-46 fixed-nozzle config moves the same way. Ships already flying are not affected.

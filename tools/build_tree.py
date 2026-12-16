@@ -1353,7 +1353,9 @@ def emit_placement_patch(p2n, u2n, grant2n=None, parking="parking"):
 # than authored separately, so the R&D display and the actual gate cannot drift apart, and the tech-level
 # ladder gate's ordering check applies to both at once.
 RF_ENGINETYPE_LADDERS = {          # token infix -> ENGINETYPE name selector (S covers S/S+, L covers L/L+)
-    "solids":  "S*",
+    "solids":  "S*",               # nothing placed since 2026-12-16: the only TechLevel-driven solid is the
+                                   # procedural SRB, which AXE hides, so its icons were removed from the tree
+                                   # and this block is skipped (S rungs fall back to RP-1 ids, inert)
     "rcs":     "L*",
     "nuclear": "N",
 }

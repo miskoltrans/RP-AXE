@@ -370,6 +370,11 @@ nodes:
     # as the already-accepted elec_transistor/aero_subsonicWing hubs. Each dependent is a genuinely
     # distinct lineage drawing on the same AP-composite breakthrough, not padding. Accepted as-is.
     parts: [ROE-BabySergeant, ROE-BabySergeantX3, ROE-BabySergeantX11, ROE-GCRC]
+    upgrades: [RFUpgrade_Castor-1-SL]
+    # RFUpgrade_Castor-1-SL (2026-12-16, solids role rework): Castor 1's sea-level config (220 s SL, against
+    # the XM-20 base's 191 s) -- the strap-on Castor. It cannot sit on pc_strapOnSolids with its own part
+    # (ladder rule R5), and its old home pc_scoutSolids is now the vacuum line. Here it is the parent of the
+    # only way in to Castor 1, on the composite-grain chemistry Castor 1 burns, so the motor arrives with it.
   - id: pc_hypergolics
     title: "Amine-Nitrate Hypergolics"
     discipline: PropellantChemistry
@@ -1598,20 +1603,24 @@ nodes:
     discipline: PropellantChemistry
     tier: 4
     parents: [pc_compositeSolid]
-    flavor: "Cast a composite grain into a full upper stage and fire it in vacuum — a stack of solid motors, each lighting as the last burns out, that reaches orbit with no liquid engine at all. Scout's Algol, Antares and Altair: the all-solid launcher, cheap and ready, needing no pad crew to fuel it."
-    parts: [ROE-Algol1, ROE-Algol1_Inline, ROE-Altair, ROE-Antares1, ROE-Antares1_Inline, ROE-Alcyone1]
-    upgrades: [RFUpgrade_Castor-1-SL]
+    flavor: "Cast a composite grain into a full upper stage and fire it in vacuum — small solid motors, each lighting as the last burns out, that finish the climb to orbit with no liquid engine at all. Scout's Antares and Altair upper stages, and the small, efficient Alcyone beside them."
+    parts: [ROE-Altair, ROE-Antares1, ROE-Antares1_Inline, ROE-Alcyone1]
+    # Solids role rework (2026-12-16, playtest): this is now the VACUUM line's first step. Algol I and the
+    # Castor-1-SL config moved off (to pc_strapOnSolids, the medium-booster line, and its parent), so a player who wants only
+    # boosters, or only upper stages, no longer buys the other line's nodes.
     # ROE-Alcyone1 (Hercules BE-3, 1962) moved here from pc_doubleBaseBooster T2, 2026-12-16 (playtest:
     # 270 s vac for 4 science beat every solid until T4). 270 s sits under this tier's best solid
-    # (Castor-1-Vac, 273 s); the small high-Isp motor beside Altair's bigger single stage. Sixth part:
-    # the node is at the hard max.
+    # (Castor-1-Vac, 273 s); the small high-Isp motor beside Altair's bigger single stage.
   - id: pc_strapOnSolids
     title: "Strap-On Thrust Augmentation"
     discipline: PropellantChemistry
     tier: 4
     parents: [pc_compositeSolid]
-    flavor: "Strap solid motors around a liquid core and light them on the ground for a burst of extra liftoff thrust, then drop the burnt-out cases and fly on — augmentation you bolt on when the payload grows, with no change to the engine beneath. The Castor that turns a Thor into a Delta."
-    parts: [ROE-Castor1, ROE-Castor1_Inline]
+    flavor: "Strap solid motors around a liquid core and light them on the ground for a burst of extra liftoff thrust, then drop the burnt-out cases and fly on — augmentation you bolt on when the payload grows, with no change to the engine beneath. The Castor that turns a Thor into a Delta, and the Algol that serves as an all-solid Scout's whole first stage."
+    parts: [ROE-Castor1, ROE-Castor1_Inline, ROE-Algol1, ROE-Algol1_Inline]
+    # Solids role rework (2026-12-16, playtest): the MEDIUM-booster line (Castor -> Algol -> GEM) starts
+    # here. Algol I (Scout's first stage) moved in from pc_scoutSolids (Castor-1-SL went to the parent):
+    # strap-ons and solid first stages fill one role, and following it used to cross three branches.
   - id: pc_retroKick
     title: "Vacuum-Start Solid Impulse"
     discipline: PropellantChemistry
@@ -2416,11 +2425,12 @@ nodes:
     # (here) and RFTech-solids-tltech2 (pc_strapOnMarkII) both landed on T7, so rung 1 and rung 2 of the
     # same RealFuels ladder arrived together (tools/tier_defects.py: FLAT). Parent pc_scoutSolids is T4,
     # so rung 1 drops a tier and the ladder ascends T6 -> T7.
-    flavor: "Cast the same grain to a truer shape and the same chemistry burns cleaner — Algol and Antares hold their exact propellant and simply gain thrust and Isp from the refined pour; Altair's own upper stage goes one step further, crossing to a tougher composite polybutadiene binder outright. Scout's own stages, uprated stage by stage."
-    parts: [ROE-Algol2, ROE-Algol2_Inline, ROE-Antares2, ROE-Antares2_Inline, ROE-AltairII, ROE-AltairIII]
-    upgrades: [RFTech-solids-tltech1]
-    # RFTech-solids-tltech1 added (2026-07): RealFuels per-engine-TYPE tech-level for solids, confirmed
-    # KEEP-engine-typelevel — matches this era's solids generation (bucket=solids1962).
+    # (2026-12-16: the tltech icons are gone; T6 stays as the vacuum line's second step.)
+    flavor: "Cast the same grain to a truer shape and the same chemistry burns cleaner — Antares holds its exact propellant and simply gains thrust and Isp from the refined pour; Altair's own upper stage goes one step further, crossing to a tougher composite polybutadiene binder outright. Scout's upper stages, uprated stage by stage."
+    parts: [ROE-Antares2, ROE-Antares2_Inline, ROE-AltairII, ROE-AltairIII]
+    # Solids role rework (2026-12-16): Algol II moved to pc_strapOnMarkII (medium boosters), and the
+    # RFTech-solids-tltech1 icon was removed -- it only ever leveled the procedural SRB, which AXE hides.
+    # Second step of the VACUUM line; pc_apogeeKickStage can now be reached from here.
     # REVIEW FIX (2026-07, band-3 review #medium): title/flavor claimed a universal
     # binder-chemistry breakthrough, but engine-stats.tsv shows Algol I->II stays PUPE and Antares I->II
     # stays PBAA (same chemistry both times, only thrust/Isp improve) — only Altair II->III actually
@@ -2431,12 +2441,17 @@ nodes:
     discipline: PropellantChemistry
     tier: 7
     parents: [pc_strapOnSolids]
-    flavor: "The same composite-binder propellant chemistry, scaled up for a strap-on booster instead of a stage — augmentation thrust that grows with the chemistry, not just the casing."
-    parts: [ROE-Castor2, ROE-Castor2_Inline, ROE-Castor4, ROE-Castor4A, ROE-Castor4AXL]
-    upgrades: [RFTech-solids-tltech2]
+    flavor: "The composite-binder chemistry, grown into a bigger booster — Castor 2 and Castor 4 strapped around a Delta's core, and the Algol II that lifts a whole Scout. Boost thrust that grows with the chemistry, not just the casing."
+    parts: [ROE-Castor2, ROE-Castor2_Inline, ROE-Castor4, ROE-Castor4A, ROE-Algol2, ROE-Algol2_Inline]
+    upgrades: [RFUpgrade_GEM-46/Fixed-Ground]
+    # Solids role rework (2026-12-16): Algol II moved in from pc_scoutMarkII (medium-booster line);
+    # Castor 4AXL (1998, a stretched 4A) moved on to pc_scoutMarkIII to hold this node at the 6-part cap;
+    # the RFTech-solids-tltech2 icon was removed (procedural-SRB only). No longer a dead end: the T8
+    # booster node and the GEM catalog both hang off it. RFUpgrade_GEM-46/Fixed-Ground (the fixed-nozzle,
+    # ground-lit GEM 46: a no-gimbal sidegrade) moved here from pc_largeSegmentedBooster: it cannot sit on
+    # the GEM catalog with its own part (R5), and the strap-on line is the GEM's own role.
     # ROE-Castor4 added (2026-07, shuttle/station batch): direct next mark of Castor1->Castor2, same
     # strap-on lineage - fits straight in, no new node needed.
-    # RFTech-solids-tltech2 added (2026-07): same mechanism as tltech1, next generation (bucket=solids1964).
     # ROE-M55 moved OUT (2026-07 research) — real-world identification: M55/SR19/SR73 thrust
     # (876/267.7/152 kN, monotonically decreasing) matches Minuteman III's three actual stages
     # (Thiokol M55A1 / Aerojet SR19-AJ-1 / Chemical Systems SR73-AJ-1) far better than a strap-on
@@ -2463,15 +2478,18 @@ nodes:
     title: "Solid Apogee-Kick Stage"
     discipline: PropellantChemistry
     tier: 7
-    parents: [pc_retroKick]
-    flavor: "A precise, vacuum-reliable solid burn timed to the moment of highest altitude — not to come home, but to finish the job: circularise an orbit or send a probe on its way."
+    parents: [pc_retroKick, pc_scoutMarkII]
+    anyToUnlock: true
+    flavor: "A precise, vacuum-reliable solid burn timed to the moment of highest altitude — not to come home, but to finish the job: circularise an orbit or send a probe on its way. The retro motor's cold-coast reliability and the Scout upper stage's vacuum grain both lead here."
     parts: [ROE-Star13D, ROE-Star13, ROE-Star13A, ROE-Star37, ROE-Star37E]
+    # Solids role rework (2026-12-16): either parent unlocks it -- the retro path (pc_retroKick) or the
+    # Scout upper-stage path (pc_scoutMarkII) -- so the vacuum line is one line whichever way you enter it.
   - id: pc_apogeeKickCatalog
     title: "Extended Apogee-Kick Motor Catalog"
     discipline: PropellantChemistry
     tier: 8
     parents: [pc_apogeeKickStage]
-    flavor: "A later run of the same family, sized wherever a mission needs a bigger or smaller kick than the first generation offers — Star-17, Star-17A and Black Arrow's own spin-stabilized Waxwing among them. The procedural motor stays the default; research this only for the specific named performance."
+    flavor: "A later run of the same family, sized wherever a mission needs a bigger or smaller kick than the first generation offers — Star-17, Star-17A and Black Arrow's own spin-stabilized Waxwing among them."
     parts: [ROE-Star17, ROE-Star17A, SXTWaxWing]
     # NEW (2026-07, band-3 review #medium): split out of pc_apogeeKickStage, which had
     # grown to 8 parts (over the hard 6-part cap) once these three were added — they're also a genuinely
@@ -3645,9 +3663,10 @@ nodes:
     parents: [pc_segmentedCasting]
     flavor: "Stack more segments and the solid grows without a ceiling — the largest strap-on boosters ever fired, out to a Titan's full seven segments, and the monster that was drawn but never poured. The same segmented mechanism, taken to its limit."
     parts: [ROE-UA1206, ROE-UA1207, ROE-1206sepMotor, ROE-1207sepMotor, ROE-AJ260FLA, ROE-AJ260FLF]
-    upgrades: [RFUpgrade_AJ260-SL3, RFTech-solids-tltech3, RFUpgrade_Castor-120/Saddle, RFUpgrade_GEM-46/Fixed-Ground]
+    upgrades: [RFUpgrade_AJ260-SL3, RFUpgrade_Castor-120/Saddle]
     # King UA1206/UA1207 (larger Titan SRBs). AJ260-SL3 uprate lands here (base AJ260-SL in pc_segmentedCasting,
-    # doctrine-4). RFTech-solids-tltech3 = the next solid propellant tech-level after tltech1/2.
+    # doctrine-4). Solids role rework (2026-12-16): RFTech-solids-tltech3 removed (procedural-SRB only); the
+    # GEM-46/Fixed-Ground config moved to pc_strapOnMarkII, the strap-on line.
 
   # ================================================================================================
   # ===================== BAND 3 * RCS PROPELLANT CHEMISTRY (T7) — Cluster F, resolved =============
@@ -4057,16 +4076,16 @@ nodes:
 
   # ---- Lane 5: solids -- four separate real lineages, not merged ----
   - id: pc_scoutMarkIII
-    title: "Third-Generation Scout Solid"
+    title: "Third-Generation Booster Solid"
     discipline: PropellantChemistry
     tier: 8
-    parents: [pc_scoutMarkII]
-    flavor: "The Scout stack's own first stage, cast and refined once more — the same all-solid launcher, still cheap, still ready, still needing no pad crew to fuel it."
-    parts: [ROE-Algol3, ROE-Algol3_Inline]
-    upgrades: [RFTech-solids-tltech4]
-    # RealFuels solid tech level 4 (RF dates it 1972 — Algol III's own generation).
-    # Direct next mark of Algol I (pc_scoutSolids) -> Algol II (pc_scoutMarkII). Own node only because
-    # pc_scoutMarkII is already at its 6-part cap, not because this is a different mechanism.
+    parents: [pc_strapOnMarkII]
+    flavor: "The mid-size booster solids cast and refined once more — Algol III, the Scout's last and largest first stage, and the stretched Castor 4AXL, more grain in the same casing. Still cheap, still ready, still needing no pad crew to fuel them."
+    parts: [ROE-Algol3, ROE-Algol3_Inline, ROE-Castor4AXL]
+    # Solids role rework (2026-12-16): was "Third-Generation Scout Solid" under pc_scoutMarkII. Algol I/II
+    # now sit in the medium-booster line (pc_strapOnSolids -> pc_strapOnMarkII), so their third mark follows
+    # them; Castor 4AXL (1998) joined from pc_strapOnMarkII. An optional branch: the GEM catalog does not
+    # need it. RFTech-solids-tltech4 removed (procedural-SRB only).
   - id: pc_shuttleSRB
     title: "Human-Rated Segmented Solid Booster"
     discipline: PropellantChemistry
@@ -4074,8 +4093,7 @@ nodes:
     parents: [pc_largeSegmentedBooster]
     flavor: "Scale segmented casting to a booster big enough to loft a crewed orbiter, and rate it to fly people — the largest solid rocket motor ever flown, proven over a hundred missions where the drawing-board monsters before it never left the test stand."
     parts: [RO-RSRM, restock-srb-anvil-1]
-    upgrades: [RFTech-solids-tltech5]
-    # RealFuels solid tech level 5 — RF dates it 1981, which is the RSRM's own first flight year.
+    # RFTech-solids-tltech5 removed 2026-12-16 (it leveled only the hidden procedural SRB).
     # King RSRM - the Shuttle SRB. Deliberate contrast to pc_largeSegmentedBooster's AJ-260 ("drawn but
     # never poured"): this one is flight-proven and crew-rated. Held at T9 (one step above its parent, not
     # stretched to match SSME/NERVA-I's T11) - mechanically a one-step scale-up-and-human-rate of already-
@@ -4096,23 +4114,27 @@ nodes:
     discipline: PropellantChemistry
     tier: 10
     parents: [pc_apogeeKickCatalogII]
-    flavor: "The Star-37FM casing pushed once more — a longer burn and a wider velocity envelope from the same solid-motor family, one generation further down the same catalog."
+    flavor: "The Star-37FM casing pushed once more for a longer burn and a wider velocity envelope, and the Castor 30 — a whole second stage in one vacuum solid motor. One generation further down the same catalog."
+    parts: [ROE-Castor30, ROE-Castor30XL]
     upgrades: [RFUpgrade_STAR-37FMV]
+    # Solids role rework (2026-12-16): Castor 30/30XL (2009, Antares stage 2) moved here from
+    # pc_filamentWoundSolid -- vacuum upper-stage motors, not boosters. Same tier (T10).
     # doctrine-4 catch: STAR-37FMV's own base part (ROE-Star37FM) lives in pc_apogeeKickCatalogII.
   - id: pc_solidUpperStage
     title: "Solid-Fuel Upper Stage"
     discipline: PropellantChemistry
     tier: 9
-    parents: [pc_apogeeKickCatalog, pc_largeSegmentedBooster]
-    flavor: "Stage two solid motors together and call it a whole upper stage, not just a kick — the segmented-casting size and the kick-motor precision, combined into hardware that can send a payload all the way to geostationary transfer or escape velocity from a bay that never carries its own liquid stage."
+    parents: [pc_apogeeKickCatalog]
+    flavor: "Stage two solid motors together and call it a whole upper stage, not just a kick — two kick-motor generations stacked into one piece of hardware that can send a payload all the way to geostationary transfer or escape velocity from a bay that never carries its own liquid stage."
     parts: [ius_bottom, ius_top, ius_dec_fs, ius_dec_ss]
     # ius_dec_fs/ius_dec_ss added (2026-07, materials pass): the IUS's own dedicated first/second-stage
     # decouplers, not a generic catalog part - rides with its vehicle's king, same pattern as
     # ROC-BigGeminiDecoupler riding with the Big Gemini capsule.
     # Paired 2-stage king: the real Inertial Upper Stage (Orbus-21 + Orbus-6E) - Magellan/Galileo/Ulysses
-    # all rode one out of the Shuttle's bay. Crossover: kick-motor precision (pc_apogeeKickCatalog) x
-    # large-segment casting scale (pc_largeSegmentedBooster). A genuinely bigger breakthrough than a kick
-    # motor, confirmed as its own node rather than folded into the kick-motor chain.
+    # all rode one out of the Shuttle's bay. A genuinely bigger breakthrough than a kick motor, confirmed as
+    # its own node rather than folded into the kick-motor chain. Solids role rework (2026-12-16): the second
+    # parent (pc_largeSegmentedBooster) was dropped -- an upper-stage player had to buy the Titan booster
+    # line to reach it, and the Orbus motors are kick-motor hardware, not segmented boosters.
 
   # ---- Lane 6: FluidDynamics doctrine-4 catch (restartable storable upper maturation) ----
   - id: fd_restartableUpperMaturation
@@ -4959,21 +4981,21 @@ nodes:
     tier: 10
     parents: [pc_shuttleSRB]
     flavor: "Wind the motor case out of graphite and epoxy instead of forging it from steel, and the dead weight falls away. The filament-wound composite case — on the giant SRMU, the standalone Castor 120, the Titan solids — is the material leap past the heavy segmented steel of the Shuttle booster, more impulse for less structure."
-    parts: [ROE-SRMU, ROE-Castor120, ROE-UA1208, ROE-1208sepMotor, ROE-Castor30, ROE-Castor30XL]
-    upgrades: [RFUpgrade_FWC-SRM, RFUpgrade_RSRM-1986, RFTech-solids-tltech6]
-    # RealFuels solid tech level 6 — RF dates it 1986, and RFUpgrade_RSRM-1986 sits right here, so the
-    # filament-wound case IS that generation. 2026-07-29: tltech4 (1972) and tltech7 (1998) moved off this
-    # node — it was granting three levels 26 years apart in one purchase while tltech5 (1981) sat alone a
-    # tier ABOVE it, so buying this jumped solid TLTWR 8.33 -> 12.5 and made tltech5 unreachable in order.
-    # ROE-Castor30/30XL (2026-07, band-5 sweep): direct siblings of Castor 120 already here - same real
-    # Castor-30-series commercial family (Antares stage 2), not a separate lineage. Reaches the 6-part cap.
+    parts: [ROE-SRMU, ROE-Castor120, ROE-UA1208, ROE-1208sepMotor]
+    upgrades: [RFUpgrade_FWC-SRM, RFUpgrade_RSRM-1986]
+    # Solids role rework (2026-12-16): RFTech-solids-tltech6 removed (it leveled only the hidden procedural
+    # SRB); Castor 30/30XL moved to pc_apogeeKickCatalogIII (vacuum upper-stage motors, not boosters).
   - id: pc_gemStrapOnCatalog
     title: "Graphite-Epoxy Strap-On Catalog"
     discipline: PropellantChemistry
     tier: 11
-    parents: [pc_filamentWoundSolid]
-    flavor: "The commercial strap-on aisle. Bolt on as many graphite-epoxy motors as the payload needs — the Delta GEM family in three lengths, the Atlas AJ-60 — a fixed catalogue of composite boosters sized to order off the composite-case breakthrough."
+    parents: [pc_strapOnMarkII, pc_filamentWoundSolid]
+    anyToUnlock: true
+    flavor: "The commercial strap-on aisle. Bolt on as many graphite-epoxy motors as the payload needs — the GEM family in four sizes, the Atlas AJ-60 — a fixed catalogue of composite-case boosters sized to order, reached from the Castor strap-ons or from the big filament-wound boosters alike."
     parts: [ROE-GEM60, ROE-GEM40, ROE-GEM46, ROE-AJ60, ROE-GEM63]
+    # Solids role rework (2026-12-16, playtest): either parent unlocks it, so the medium-booster line
+    # (Castor 2/4) reaches the GEMs without buying the large-booster line (Titan -> Shuttle SRB ->
+    # filament-wound), 1,764 science of nodes a strap-on player never uses.
     # ROE-GEM63 (2026-07, band-5 sweep): the fourth Delta/Vulcan graphite-epoxy strap-on length.
 
   # ---- ElectricalPower: electric propulsion comes of age ----
@@ -6282,10 +6304,7 @@ nodes:
     parents: [pc_filamentWoundSolid]
     flavor: "Add one more segment to the Shuttle's own composite-case booster and it becomes the largest solid rocket motor ever flown — the same casting and winding technique, scaled up one more time for a heavier successor vehicle."
     parts: [MassiveBooster]
-    upgrades: [RFTech-solids-tltech7]
-    # RealFuels solid tech level 7, the top of the ladder (RF dates it 1998). Was tltech5 (1981), which
-    # belongs at pc_shuttleSRB — the RSRM's own year — and left this node holding a level EARLIER than the
-    # T10 node below it. Five-segment scale-up is the last solid generation in the tree, so it takes TL7.
+    # RFTech-solids-tltech7 removed 2026-12-16 (it leveled only the hidden procedural SRB).
     # King RSRMV (SLS). Sibling of pc_gemStrapOnCatalog off the same filament-wound composite-case parent.
 
   # ---- GuidanceControl: commercial-crew abort engines learn to also land ----

@@ -330,7 +330,7 @@ digraph AXE {
   "pc_rd270Variants" [label="Re-Fuelled Ceiling Variants\nPropellantChemistry T11 · 1044",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_zenitKerolox" [label="Operational Oxidiser-Rich Kerolox\nPropellantChemistry T10 · 720",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_refinedStorableORSCII" [label="Further-Refined Storable Staged Combustion\nPropellantChemistry T10 · 720",fillcolor="#e5533b",fontcolor="#111111"];
-  "pc_scoutMarkIII" [label="Third-Generation Scout Solid\nPropellantChemistry T8 · 324",fillcolor="#e5533b",fontcolor="#111111"];
+  "pc_scoutMarkIII" [label="Third-Generation Booster Solid\nPropellantChemistry T8 · 324",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_shuttleSRB" [label="Human-Rated Segmented Solid Booster\nPropellantChemistry T9 · 504",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_apogeeKickCatalogII" [label="Extended-Range Solid Kick Motors II\nPropellantChemistry T9 · 504",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_apogeeKickCatalogIII" [label="Extended-Range Solid Kick Motors III\nPropellantChemistry T10 · 720",fillcolor="#e5533b",fontcolor="#111111"];
@@ -779,7 +779,8 @@ digraph AXE {
   "pc_strapOnSolids" -> "pc_strapOnMarkII" [style=solid];
   "pc_compositeSolid" -> "pc_allSolidStaging" [style=solid];
   "pc_compositeSolid" -> "pc_segmentedCasting" [style=solid];
-  "pc_retroKick" -> "pc_apogeeKickStage" [style=solid];
+  "pc_retroKick" -> "pc_apogeeKickStage" [style=dashed,color="#f4d35e"];
+  "pc_scoutMarkII" -> "pc_apogeeKickStage" [style=dashed,color="#f4d35e"];
   "pc_apogeeKickStage" -> "pc_apogeeKickCatalog" [style=solid];
   "pc_ntoHypergolics" -> "pc_storableVernierFamily" [style=solid];
   "fd_continuousThrottleDescent" -> "int_surveyorLanderBus" [style=solid];
@@ -929,12 +930,11 @@ digraph AXE {
   "pc_stagedCombustionCeiling" -> "pc_rd270Variants" [style=solid];
   "pc_n1ClosedCycle" -> "pc_zenitKerolox" [style=solid];
   "pc_refinedStorableORSC" -> "pc_refinedStorableORSCII" [style=solid];
-  "pc_scoutMarkII" -> "pc_scoutMarkIII" [style=solid];
+  "pc_strapOnMarkII" -> "pc_scoutMarkIII" [style=solid];
   "pc_largeSegmentedBooster" -> "pc_shuttleSRB" [style=solid];
   "pc_apogeeKickCatalog" -> "pc_apogeeKickCatalogII" [style=solid];
   "pc_apogeeKickCatalogII" -> "pc_apogeeKickCatalogIII" [style=solid];
   "pc_apogeeKickCatalog" -> "pc_solidUpperStage" [style=solid];
-  "pc_largeSegmentedBooster" -> "pc_solidUpperStage" [style=solid];
   "fd_advancedSpacecraftPropulsion" -> "fd_restartableUpperMaturation" [style=solid];
   "nuc_nuclearThermalRocket" -> "nuc_fullScaleNTRTesting" [style=solid];
   "nuc_fullScaleNTRTesting" -> "nuc_flightRatedNTR" [style=solid];
@@ -1021,7 +1021,8 @@ digraph AXE {
   "fd_gasGeneratorApex" -> "fd_terminalGasGenKerolox" [style=solid];
   "fd_gasGeneratorApex" -> "fd_advancedGasGenKerolox" [style=solid];
   "pc_shuttleSRB" -> "pc_filamentWoundSolid" [style=solid];
-  "pc_filamentWoundSolid" -> "pc_gemStrapOnCatalog" [style=solid];
+  "pc_strapOnMarkII" -> "pc_gemStrapOnCatalog" [style=dashed,color="#f4d35e"];
+  "pc_filamentWoundSolid" -> "pc_gemStrapOnCatalog" [style=dashed,color="#f4d35e"];
   "ep_higherPowerHallThruster" -> "ep_operationalHall" [style=solid];
   "ep_operationalHall" -> "ep_highPowerHall" [style=solid];
   "ep_hallEffectThruster" -> "ep_griddedIon" [style=solid];
