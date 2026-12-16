@@ -3,6 +3,19 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
+## 0.9.7 — playtest balance: engines ahead of their tier
+
+- **Three engines that arrived far ahead of their tier now unlock later.** A playtester found the
+  **Alcyone 1 (BE-3)** giving 270 s vacuum Isp at tier 2 for 4 science, better than every solid
+  motor until tier 4. It now sits in **Staged Solid Boost** (tier 4) beside the Altair and Antares,
+  44 science from the start. A new check over every engine then found two more: the **S-155**
+  (248 s at sea level at tier 2, against 219 s for anything else there) is now in **Throttle-Valve
+  Aircraft Rocket** (tier 3), and the **Princeton liquid-core nuclear engine** (1350 s beside
+  NERVA's 900 s at tier 11) is now in **Advanced-Core NTR Concepts** (tier 13), with its 1414 s
+  upgrade one tier later in Bimodal Nuclear Thermal + Power. A career that already researched an
+  engine's old node but not its new one loses that engine in the VAB until it researches the new
+  node; craft already flying are not affected.
+
 ## 0.9.6 — playtest balance: comm and navigation satellites
 
 - **Comm and navigation satellites are cheaper to start.** The Comm/Navsat contracts need the two
