@@ -368,7 +368,13 @@ rides with the motor (the ladder gate's same-year exemption, docs/UPGRADE-LADDER
 solid, which AXE hides (docs/UPGRADES.md §A). `check_tech_refs.py` no longer counts a part parked on `parking`
 as making its engine class live, so the S rungs' fallback to RP-1 ids is inert, not a break.
 
+**Flavor and titles (same day).** Chemistry is the shared trunk (T1–T3: double-base, then composite); from T4
+each line is a role. Every solid node's flavor opens with what it does for the player, then the mechanism as the
+reason it is better, then a real motor as colour. Four titles follow the roles: `pc_scoutSolids` *Vacuum Solid
+Stages*, `pc_strapOnMarkII` *Composite-Binder Booster Solid*, `pc_apogeeKickCatalog` *Extended-Range Solid Kick
+Motors*, `pc_solidUpperStage` *Solid Transfer Stage*. IDs unchanged (saves key research by ID).
+
 **Old saves:** researched nodes stay researched. A career that owns a part's old node but not its new one loses
 that part in the VAB until it researches the new node: Algol I (needs Strap-On Thrust Augmentation), Algol II
-(Composite-Binder Strap-On Solid), Castor 4AXL (Third-Generation Booster Solid), Castor 30/30XL (Extended-Range
+(Composite-Binder Booster Solid), Castor 4AXL (Third-Generation Booster Solid), Castor 30/30XL (Extended-Range
 Kick Motors III). Ships already flying are not affected.

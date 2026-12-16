@@ -145,7 +145,7 @@ digraph AXE {
   "pc_htpSustainer" [label="Multi-Chamber Peroxide Combustion\nPropellantChemistry T4 · 29",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_larchPeroxide" [label="Refined Peroxide Combustion\nPropellantChemistry T6 · 115",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_fluorine" [label="Liquid-Fluorine Oxidiser\nPropellantChemistry T6 · 115",fillcolor="#e5533b",fontcolor="#111111"];
-  "pc_scoutSolids" [label="Staged Solid Boost\nPropellantChemistry T4 · 29",fillcolor="#e5533b",fontcolor="#111111"];
+  "pc_scoutSolids" [label="Vacuum Solid Stages\nPropellantChemistry T4 · 29",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_strapOnSolids" [label="Strap-On Thrust Augmentation\nPropellantChemistry T4 · 29",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_retroKick" [label="Vacuum-Start Solid Impulse\nPropellantChemistry T4 · 29",fillcolor="#e5533b",fontcolor="#111111"];
   "fd_regenCooling" [label="Regenerative Chamber Cooling\nFluidDynamics T4 · 29",fillcolor="#23b9a0",fontcolor="#111111"];
@@ -206,11 +206,11 @@ digraph AXE {
   "fd_propellantUllage" [label="Propellant Ullage Settling\nFluidDynamics T7 · 216",fillcolor="#23b9a0",fontcolor="#111111"];
   "fd_pressureFedRestart" [label="Pressure-Fed Multi-Restart Combustion\nFluidDynamics T8 · 324",fillcolor="#23b9a0",fontcolor="#111111"];
   "pc_scoutMarkII" [label="Refined Propellant-Grain Casting\nPropellantChemistry T6 · 115",fillcolor="#e5533b",fontcolor="#111111"];
-  "pc_strapOnMarkII" [label="Composite-Binder Strap-On Solid\nPropellantChemistry T7 · 216",fillcolor="#e5533b",fontcolor="#111111"];
+  "pc_strapOnMarkII" [label="Composite-Binder Booster Solid\nPropellantChemistry T7 · 216",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_allSolidStaging" [label="All-Solid Stage Stacking\nPropellantChemistry T7 · 216",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_segmentedCasting" [label="Segmented Solid-Grain Casting\nPropellantChemistry T7 · 216",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_apogeeKickStage" [label="Solid Apogee-Kick Stage\nPropellantChemistry T7 · 216",fillcolor="#e5533b",fontcolor="#111111"];
-  "pc_apogeeKickCatalog" [label="Extended Apogee-Kick Motor Catalog\nPropellantChemistry T8 · 324",fillcolor="#e5533b",fontcolor="#111111"];
+  "pc_apogeeKickCatalog" [label="Extended-Range Solid Kick Motors\nPropellantChemistry T8 · 324",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_storableVernierFamily" [label="Storable Vernier Chamber Family\nPropellantChemistry T7 · 216",fillcolor="#e5533b",fontcolor="#111111"];
   "int_surveyorLanderBus" [label="Soft-Lander Probe Bus\nSystemsIntegration T8 · 324",fillcolor="#ededed",fontcolor="#111111"];
   "mic_soilAnalysis" [label="In-Situ Soil Analysis\nMicroelectronics T8 · 324",fillcolor="#c2a0e0",fontcolor="#111111"];
@@ -334,7 +334,7 @@ digraph AXE {
   "pc_shuttleSRB" [label="Human-Rated Segmented Solid Booster\nPropellantChemistry T9 · 504",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_apogeeKickCatalogII" [label="Extended-Range Solid Kick Motors II\nPropellantChemistry T9 · 504",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_apogeeKickCatalogIII" [label="Extended-Range Solid Kick Motors III\nPropellantChemistry T10 · 720",fillcolor="#e5533b",fontcolor="#111111"];
-  "pc_solidUpperStage" [label="Solid-Fuel Upper Stage\nPropellantChemistry T9 · 504",fillcolor="#e5533b",fontcolor="#111111"];
+  "pc_solidUpperStage" [label="Solid Transfer Stage\nPropellantChemistry T9 · 504",fillcolor="#e5533b",fontcolor="#111111"];
   "fd_restartableUpperMaturation" [label="Restartable Storable Upper Maturation\nFluidDynamics T9 · 504",fillcolor="#23b9a0",fontcolor="#111111"];
   "nuc_fullScaleNTRTesting" [label="Full-Scale Nuclear Thermal Testing\nNuclearEngineering T10 · 720",fillcolor="#83c341",fontcolor="#111111"];
   "nuc_flightRatedNTR" [label="Flight-Rated Nuclear Thermal Engine\nNuclearEngineering T11 · 1044",fillcolor="#83c341",fontcolor="#111111"];
