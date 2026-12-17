@@ -523,6 +523,7 @@ digraph AXE {
   "fd_reusableGasGenKerolox" [label="Reusable Gas-Generator Kerolox\nFluidDynamics T12 · 1440",fillcolor="#23b9a0",fontcolor="#111111"];
   "fd_densifiedPropellantKerolox" [label="Densified-Propellant Kerolox Uprating\nFluidDynamics T13 · 1908",fillcolor="#23b9a0",fontcolor="#111111"];
   "fd_densifiedPropellantKeroloxII" [label="Further-Densified Kerolox Uprating\nFluidDynamics T14 · 2088",fillcolor="#23b9a0",fontcolor="#111111"];
+  "fd_rapidReuseKerolox" [label="Rapid-Reuse Kerolox Booster Engine\nFluidDynamics T15 · 2304",fillcolor="#23b9a0",fontcolor="#111111"];
   "pc_americanORSCKerolox" [label="American ORSC Kerolox Studies\nPropellantChemistry T12 · 1440",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_fiveSegmentSolidScaleUp" [label="Five-Segment Solid Booster Scale-Up\nPropellantChemistry T11 · 1044",fillcolor="#e5533b",fontcolor="#111111"];
   "gnc_deepThrottlingAbortLandingEngine" [label="Deep-Throttling Pressure-Fed Abort/Landing Engine\nGuidanceControl T12 · 1440",fillcolor="#8a5cd6",fontcolor="#111111"];
@@ -550,7 +551,7 @@ digraph AXE {
   { rank=same; "jpl_modernRobotic" "fd_longLifeStorableUpper" "pc_restartableClosedCycle" "pc_extendedNozzleUpper" "pc_syntin" "shd_multiplyRedundantFlightComputer" "comp_distributedAvionicsBus" "cmp_advancedCompositeFairings" "cryo_deepThrottleExpander" "cryo_extendedBellExpander" "cryo_operationalHydroloxUpperII" "cryo_expanderBleedUpper" "cryo_operationalFRSC" "cryo_seaLevelHydroloxNozzle" "cryo_tripropellant" "cryo_methaloxStagedCombustion" "pc_modularORSC" "fd_multiRestartStorableUpperII" "ep_highPowerHall" "ep_griddedIon" "ep_pulsedInductive" "ep_multiKilowattPPU" "nuc_methaneWorkingFluid" "nuc_flightDesignNTR" "nuc_particleBedNTR" "av_fifthGenFighterTurbofan" "gnc_dualModePropulsion" "elec_tripleJunctionCell" "tel_antennaArraying" "life_largeScaleHabitat" "life_artificialGravityCentrifuge" "life_largeGreenhouseDome" "life_centrifugeHabitat" "life_aquacultureModule" "nuc_fissilePropellantMagazine" "cryo_combustionTapOff" "cryo_highThrustExpander" "cryo_smallScaleMethalox" "fd_reusableGasGenKerolox" "pc_americanORSCKerolox" "gnc_deepThrottlingAbortLandingEngine" "ep_electricPumpFeed" }
   { rank=same; "shd_distributedAvionicsBus" "comp_digitalEngineControl" "comp_softwareDefinedFlightControl" "pc_ascent" "met_stirWeldedTankage" "th_bondedBlanketAttachment" "cryo_highExpansionNozzle" "cryo_boosterHydroloxCeiling" "cryo_reusableEngineUprating" "pc_modularORSCII" "ep_kryptonFeed" "ep_fiftyKilowattPPU" "nuc_blendedWorkingFluid" "nuc_advancedCoreNTR" "av_combinedCycleSSTO" "elec_deployableBlanketArray" "elec_concentratingPhotovoltaic" "elec_advancedRigidArray" "elec_curvedExpandingArray" "elec_metamorphicMultijunction" "tel_kaBandDownlink" "life_permanentHabitation" "cryo_expanderBoosterScale" "cryo_fullFlowMethalox" "fd_densifiedPropellantKerolox" "ep_nextGenGriddedIon" "ep_nasaHighPowerHall" "ep_magnetoplasmadynamic" }
   { rank=same; "shd_softwareDefinedFlightControl" "comp_interoperableAvionicsStandard" "cmp_compositeNozzleExtension" "cryo_extendibleNozzleDeployment" "cryo_reusableTurbopumpUprating" "ep_hundredKilowattPPU" "tel_opticalDownlink" "cryo_fullFlowMethaloxII" "fd_densifiedPropellantKeroloxII" "ep_variableSpecificImpulsePlasma" "nuc_bimodalNTR" }
-  { rank=same; "shd_interoperableAvionicsStandard" "comp_commercialOffTheShelfAvionics" "met_stainlessSteelTankage" "cryo_longLifeRestartExpander" "cryo_reusableChamberPressureCeiling" "ep_megawattPPU" "ep_kryptonHighPower" "nuc_fissionFragmentRocket" }
+  { rank=same; "shd_interoperableAvionicsStandard" "comp_commercialOffTheShelfAvionics" "met_stainlessSteelTankage" "cryo_longLifeRestartExpander" "cryo_reusableChamberPressureCeiling" "ep_megawattPPU" "ep_kryptonHighPower" "fd_rapidReuseKerolox" "nuc_fissionFragmentRocket" }
   { rank=same; "shd_commercialOffTheShelfAvionics" "cryo_extremeRestartExpander" "nuc_magneticFusionPulsePropulsion" "nuc_nuclearSaltWaterRocket" }
   "hire_JPL" -> "jpl_firstSats" [style=solid];
   "jpl_firstSats" -> "jpl_appSats" [style=solid];
@@ -1149,6 +1150,7 @@ digraph AXE {
   "fd_terminalGasGenKerolox" -> "fd_reusableGasGenKerolox" [style=solid];
   "fd_reusableGasGenKerolox" -> "fd_densifiedPropellantKerolox" [style=solid];
   "fd_densifiedPropellantKerolox" -> "fd_densifiedPropellantKeroloxII" [style=solid];
+  "fd_densifiedPropellantKeroloxII" -> "fd_rapidReuseKerolox" [style=solid];
   "pc_multiChamberORSC" -> "pc_americanORSCKerolox" [style=solid];
   "pc_shuttleSRB" -> "pc_fiveSegmentSolidScaleUp" [style=solid];
   "gnc_deepSpaceApogeeEngine" -> "gnc_deepThrottlingAbortLandingEngine" [style=solid];

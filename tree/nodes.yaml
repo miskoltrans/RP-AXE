@@ -4977,8 +4977,10 @@ nodes:
     tier: 11
     parents: [fd_keroloxClusterCeiling]
     flavor: "The last version anyone built of an engine that had been uprated for twenty years. Nothing here is elegant — it is a mature design run as hard as its metallurgy allows, kept in production because the vehicle around it was already qualified."
-    upgrades: [RFUpgrade_H-2-300K, RFUpgrade_E-1-Upgrade2, RFUpgrade_Merlin1D+]
-    # SWAPPED with fd_densifiedPropellantKeroloxII 2026-07-29 (tier-balance audit, docs/TIER-BALANCE.md E).
+    upgrades: [RFUpgrade_H-2-300K, RFUpgrade_E-1-Upgrade2]
+    # 2026-12-17: Merlin1D+ moved out to fd_densifiedPropellantKeroloxII T14 (it sat here two tiers BEFORE its
+    # part, which the card-before-part gate now catches); Merlin1D++ moved on to fd_rapidReuseKerolox T15.
+    # History of the earlier swap: SWAPPED with fd_densifiedPropellantKeroloxII 2026-07-29 (tier-balance audit, docs/TIER-BALANCE.md E).
     # Merlin1D++ (914 kN) sat here at T11 - two tiers BELOW its own part (ROE-Merlin1D, T13) - while the
     # weaker Merlin1D+ (825 kN) was gated at T14. Effect in play: at T13 you got base AND ++ at once and
     # + was dead on arrival. Same cost (56) and same RP-1 era node (2014-2018) for both; history has +
@@ -6313,11 +6315,22 @@ nodes:
     discipline: FluidDynamics
     tier: 14
     parents: [fd_densifiedPropellantKerolox]
-    flavor: "Push the densified Merlin further still — the Full Thrust and Block 5 marks that let the same basic engine carry a reusable booster home and fly it again."
-    upgrades: [RFUpgrade_Merlin1D++, RFUpgrade_Merlin1DVac+]
+    flavor: "Load the propellants colder still and run the Merlin harder to match. The Full Thrust marks, on the booster engine and its vacuum sibling, add a tenth or more of thrust to the same engine, and that margin is what first lets a booster fly itself home."
+    upgrades: [RFUpgrade_Merlin1D+, RFUpgrade_Merlin1DVac+]
+    # 2026-12-17: Merlin1D+ (Full Thrust, 825 kN) in from fd_keroloxClusterApex T11; Merlin1D++ (Block 5,
+    # 914 kN) out to fd_rapidReuseKerolox T15. They can't share a node: ++ beats + on every axis (R1).
     # RFUpgrade_Merlin1D++ SWAPPED IN from fd_keroloxClusterApex (T11) 2026-07-29 - see the note there.
     # The vacuum line (Merlin1DVac T13 -> Merlin1DVac+ T14) was already ascending and is untouched.
     # doctrine-4 catch: these configs' own base parts (ROE-Merlin1D/ROE-Merlin1DV) live in fd_densifiedPropellantKerolox.
+  - id: fd_rapidReuseKerolox
+    title: "Rapid-Reuse Kerolox Booster Engine"
+    discipline: FluidDynamics
+    tier: 15
+    parents: [fd_densifiedPropellantKeroloxII]
+    flavor: "Build the densified engine to land, be inspected and fly again within days instead of being rebuilt between flights. A tougher turbopump and a hotter-rated engine bay buy back another tenth of thrust along the way: the Merlin's Block 5 mark, the engine that made booster reuse routine."
+    upgrades: [RFUpgrade_Merlin1D++]
+    # New node (2026-12-17): Merlin1D++ (Block 5) one tier after Merlin1D+ (Full Thrust, T14), so the Merlin
+    # ladder ascends 1D T13 -> 1D+ T14 -> 1D++ T15 with every card after its part.
 
   # ---- PropellantChemistry: American ORSC studies + solid boosters ----
   - id: pc_americanORSCKerolox
