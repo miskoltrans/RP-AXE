@@ -2038,6 +2038,21 @@ def _base_only_configs(carriers):
     CONFIG itself never leaves its part's node (engine_config_ladders), so the card has no home to need."""
     return {cfg for cfg, cs in carriers.items() if cs and all(b for _, b in cs)}
 
+def _part_home_family():
+    """part -> its home propellant family: the base config's, else its earliest config's (RD-215 carries no
+    base flag in engine-stats.tsv; RD-215-8D513 is its default)."""
+    best = {}
+    path = os.path.join(REPO, "manifest", "engine-stats.tsv")
+    if not os.path.exists(path): return {}
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            try: era = float(r.get("era_x") or 0)
+            except ValueError: era = 0.0
+            key = (r.get("is_base") not in ("base", "single"), era)
+            if r["part"] not in best or key < best[r["part"]][0]:
+                best[r["part"]] = (key, _propfam(r.get("propellants"))[0])
+    return {p: v[1] for p, v in best.items()}
+
 def check_card_before_part(p2n, u2n, by):
     """Build gate: an RFUpgrade_<config> card must not unlock at an EARLIER tier than every engine part
     that can use the config.
@@ -2050,33 +2065,55 @@ def check_card_before_part(p2n, u2n, by):
 
       ERROR   the config is the default on every part carrying it: the card is pure noise; drop the token
               (the config arrives with the part).
+      ERROR   a propellant FORK (a chemistry other than the engine's default one) whose engine's node
+              already REQUIRES the node the card sits on: the player has the propellant before the engine,
+              so the fork rides with the engine, on its node (user call, 2026-12-17). "Requires" means on
+              every path in: an `anyToUnlock` node requires only what all of its parents require.
       REVIEW  a later mark gated ahead of its engine. A one-tier lead is usually a crossover enabler
-              (a material or chemistry node ahead of the engine that uses it, R3); listed, not failed."""
+              (a material or chemistry node ahead of the engine that uses it, R3); listed, not failed.
+              A fork whose engine does NOT require its propellant node stays there (R3)."""
     carriers = _engine_carriers()
-    base, review = [], []
+    perf = _ladder_perf()
+    home = _part_home_family()
+    req = {}
+    def required(x):
+        if x not in req:
+            req[x] = set()          # cycle guard; validate() already rejects cycles
+            sets = [{q} | required(q) for q in (by[x].get("parents") or []) if q in by]
+            req[x] = (set.intersection(*sets) if by[x].get("anyToUnlock") else set.union(*sets)) if sets else set()
+        return req[x]
+    base, fork, review = [], [], []
     for tok, node in u2n.items():
         if not tok.startswith("RFUpgrade_") or node not in by: continue
-        cs = [(p, b) for p, b in carriers.get(tok[len("RFUpgrade_"):], ()) if p2n.get(p) in by]
+        cfg = tok[len("RFUpgrade_"):]
+        cs = [(p, b) for p, b in carriers.get(cfg, ()) if p2n.get(p) in by]
         if not cs: continue
         t = by[node]["tier"]
         fp = min(cs, key=lambda x: by[p2n[x[0]]]["tier"])[0]
         first = by[p2n[fp]]["tier"]
         if t >= first: continue
         row = (tok, node, t, fp, p2n[fp], first)
-        (base if all(b for _, b in cs) else review).append(row)
-    if not (base or review):
+        fam = _propfam(perf.get(cfg, {}).get("propellants"))[0] if cfg in perf else None
+        isfork = bool(fam and home.get(fp) and fam != home[fp])
+        if all(b for _, b in cs): base.append(row)
+        elif isfork and all(node in required(p2n[p]) for p, _ in cs): fork.append(row)
+        else: review.append(row)
+    if not (base or fork or review):
         print("card-before-part gate: clean -- no engine-config card unlocks ahead of its engine"); return []
-    print(f"card-before-part gate: {len(base)} base-config card(s) ahead of their part, "
-          f"{len(review)} mark(s) ahead of their engine (review)  [docs/UPGRADE-LADDERS.md §8d]")
+    print(f"card-before-part gate: {len(base)} base-config card(s) ahead of their part, {len(fork)} propellant "
+          f"fork(s) ahead of an engine that requires them, {len(review)} mark(s) ahead of their engine (review)"
+          f"  [docs/UPGRADE-LADDERS.md §8d]")
     for tok, node, t, fp, pn, first in sorted(base, key=lambda r: r[2] - r[5]):
         print(f"   BASE ! {tok} @ {node} T{t}: default config of {fp} @ {pn} T{first} -- drop the card")
+    for tok, node, t, fp, pn, first in sorted(fork, key=lambda r: r[2] - r[5]):
+        print(f"   FORK ! {tok} @ {node} T{t}: {fp} @ {pn} T{first} already requires {node} -- ride with the engine")
     for tok, node, t, fp, pn, first in sorted(review, key=lambda r: (r[2] - r[5], r[0]))[:12]:
         print(f"   MARK ~ {tok} @ {node} T{t}, {first - t} tier(s) before {fp} @ {pn} T{first}")
     if len(review) > 12: print(f"   MARK ... and {len(review) - 12} more")
-    if base and not os.environ.get("AXE_LADDER_SOFT"):
-        die(f"{len(base)} base-config card(s) unlock before their own part -- see above. This is an invariant, "
-            f"not a warning; set AXE_LADDER_SOFT=1 to downgrade while mid-edit.")
-    return base + review
+    if (base or fork) and not os.environ.get("AXE_LADDER_SOFT"):
+        die(f"{len(base)} base-config card(s) and {len(fork)} propellant fork(s) unlock before their engine -- "
+            f"see above. These are invariants, not warnings; set AXE_LADDER_SOFT=1 to downgrade while mid-edit.")
+    return base + fork + review
 
 def _is_electric(p):
     """True for an ELECTRIC-propulsion config (ion, Hall, MPD, pulsed-inductive, VASIMR).
@@ -2142,7 +2179,14 @@ def check_ladder_collapse(ladders, by, p2n, u2n):
     fixed vs gimballed vs air-lit nozzles, Castor 120's thrust-curve shapes. Most variants have no
     RFUpgrade token and ride with the part unnoticed; the few RP-1 gave a token were being pushed OFF
     their motor's node by R5 and counted as a collapsed ladder by R1 once put back (user call,
-    2026-12-16, solids role rework). A variant may sit with its motor; nothing forces it to."""
+    2026-12-16, solids role rework). A variant may sit with its motor; nothing forces it to.
+
+    PROPELLANT FORKS riding their part are exempt from R5 too, and from R1 against other chemistries. A
+    fork (first config on a chemistry other than the part's home one) homes at its propellant node (R3);
+    when the ENGINE's node already requires that node, the player has the propellant before the engine,
+    so the fork rides with the engine (user call, 2026-12-17; check_card_before_part enforces the move).
+    R1 still applies within one chemistry: two distinct classes of the same new propellant on the part's
+    node is a collapsed ladder."""
     perf = _ladder_perf()
     r1, r2, r4, r5 = [], [], [], []
     r2same = [0]
@@ -2158,6 +2202,13 @@ def check_ladder_collapse(ladders, by, p2n, u2n):
         brp1 = next((r["rp1"] for r in rungs if r["base"]), None)
         variants = {r["config"] for r in placed if brp1 and r["rp1"] == brp1}
         nvariant[0] += len(variants)
+        # Propellant forks riding their part (see the docstring): on the part's own node, on a chemistry
+        # other than the part's home one. Home = the base config's, else the earliest config's.
+        home = next((r for r in rungs if r["base"]), None) or min(rungs, key=lambda r: (r["era"], r["config"]))
+        hfam = _propfam(perf[home["config"]].get("propellants"))[0] if home["config"] in perf else None
+        pfork = {r["config"]: _propfam(perf[r["config"]].get("propellants"))[0] for r in placed
+                 if hfam and r["node"] == pnode and r["config"] in perf and r["config"] not in variants
+                 and _propfam(perf[r["config"]].get("propellants"))[0] != hfam}
         # Padding-equivalence classes: configs at the same performance point are ONE decision, however
         # many names RealFuels gives it. They may share a node (cosmetic variants of one tree event);
         # what they must not do is occupy separate events. So R1 counts CLASSES, not configs.
@@ -2183,7 +2234,11 @@ def check_ladder_collapse(ladders, by, p2n, u2n):
         # nodes hanging off a procedural king. Use it only for a genuinely unordered family.
         pernode = collections.defaultdict(list)
         for r in placed:
-            if r["config"] not in variants: pernode[r["node"]].append(r["config"])
+            if r["config"] not in variants and r["config"] not in pfork: pernode[r["node"]].append(r["config"])
+        for fam in set(pfork.values()):       # R1 within one new chemistry on the part's own node
+            cfgs = sorted(c for c, f in pfork.items() if f == fam)
+            if len({klass.get(c, c) for c in cfgs}) > 1:
+                r1.append((part, pnode, by[pnode]["tier"], cfgs))
         for node, cfgs in pernode.items():
             if by[node].get("catalog"): continue
             # EXEMPT: electric propulsion is a different CLASS -- Isp is an operating point there, not a
@@ -2211,7 +2266,7 @@ def check_ladder_collapse(ladders, by, p2n, u2n):
         # R5 -- token homed on the part's own node (the pin guard in engine_config_ladders is exempt:
         # it deliberately keeps one config there so a freshly-bought engine is always flyable)
         for r in placed:
-            if r["config"] in variants: continue
+            if r["config"] in variants or r["config"] in pfork: continue
             if pnode and u2n.get("RFUpgrade_" + r["config"]) == pnode:
                 r5.append((part, r["config"], pnode))
         # walk the family in tree order, classifying against what is already reachable

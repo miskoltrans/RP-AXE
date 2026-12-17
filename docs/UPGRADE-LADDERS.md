@@ -372,9 +372,23 @@ it would trip R1). **47 marks remain on review.**
 
 Same day, the three same-propellant variants among the 2+-tier leads moved onto their engines (§8a):
 `R-15BD-300` (was 3 tiers early on `met_cooledTurbine`), `AJ10-153` and `LEROS-1c` (2 each, on their engine
-node's parent). **44 on review.** Still open: the propellant forks whose enabler comes before the engine
-(`R-40A-NTO` 5 tiers, `BNTR-Ammonia` 3, `XLR81-BA-5` 2, `LEROS-2b`/`BNTR-Methane` 1) and `Merlin1D+`
-(2 tiers early on `fd_keroloxClusterApex`, outside the Merlin line).
+node's parent). **44 on review.**
+
+**Propellant forks ride with an engine that requires their propellant (user call, 2026-12-17).** R3 homes a
+fork at its propellant node. When the engine's node already *requires* that node (on every path in; an
+`anyToUnlock` node requires only what all its parents require), the player has the propellant before the
+engine, so the fork comes with the engine: its card sits on the engine's node. The gate now **fails** a fork
+card ahead of such an engine, and the ladder gate lets a fork sit on its own part's node (R5 exempt; R1 still
+counts classes *within* each new chemistry there). Moved: `R-40A-NTO` (was 5 tiers early), `XLR81-BA-5` (2),
+and the NTO forks of the Soviet storables on `fd_sovietStorable` (`RD-250-8D518`/`RD-250PM`, `RD-252-8D724`,
+`RD-855`, `RD-856`). A fork whose engine does *not* require its propellant node stays there under R3, card
+and all: `BNTR-Ammonia`/`BNTR-Methane`, `LEROS-2b`, `A-9`, `LR43/LR89-NA-3`, `RD-212-8D41`. Densified
+(`Cooled*`) configs are not propellant forks for this rule.
+
+**Merlin**, same day: `Merlin1D+` (Full Thrust) left `fd_keroloxClusterApex` T11, two tiers before its part
+and outside the Merlin line, for `fd_densifiedPropellantKeroloxII` T14. `Merlin1D++` (Block 5) beats it on
+every axis, so it moved on to the new `fd_rapidReuseKerolox` T15. **36 on review**, all one tier ahead or forks
+whose engine does not require their propellant.
 
 ## 9. Order of work — ✅ ALL DONE (2026-07-27)
 

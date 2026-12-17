@@ -2,7 +2,7 @@
 window.TREE = {
  "meta": {
   "generated": "2026-12-17 23:59",
-  "commit": "8bf5ceb",
+  "commit": "a446fa2",
   "nodes": 534,
   "parts": 1800,
   "grants": 33,
@@ -5063,8 +5063,7 @@ window.TREE = {
     "RFUpgrade_Model39cI",
     "RFUpgrade_NitrousOxide",
     "RFUpgrade_XASR-1",
-    "RFUpgrade_XASR-2",
-    "RFUpgrade_XLR81-BA-5"
+    "RFUpgrade_XASR-2"
    ],
    "grants": [],
    "experiments": [],
@@ -12251,14 +12250,8 @@ window.TREE = {
    "flavor": "Swap the fuming-nitric oxidiser for dinitrogen tetroxide — denser, hotter-burning, storable in the same tank — paired with unsymmetrical dimethylhydrazine that ignites the instant the two meet. The combination that scales the storable rocket from a spacecraft thruster up to a full orbital booster; every hypergolic launcher for decades runs on it.",
    "parts": [],
    "upgrades": [
-    "RFUpgrade_R-40A-NTO",
     "RFUpgrade_RD-214-8D59",
     "RFUpgrade_RD-214U-8D59U",
-    "RFUpgrade_RD-250-8D518",
-    "RFUpgrade_RD-250PM",
-    "RFUpgrade_RD-252-8D724",
-    "RFUpgrade_RD-855",
-    "RFUpgrade_RD-856",
     "RFUpgrade_S5.2",
     "RFUpgrade_YF-1B",
     "RFUpgrade_YF-3A"
@@ -13481,7 +13474,8 @@ window.TREE = {
    "upgrades": [
     "RFUpgrade_AJ10-101A",
     "RFUpgrade_AJ10-118",
-    "RFUpgrade_AJ10-42"
+    "RFUpgrade_AJ10-42",
+    "RFUpgrade_XLR81-BA-5"
    ],
    "grants": [],
    "experiments": [],
@@ -16209,7 +16203,13 @@ window.TREE = {
      }
     }
    ],
-   "upgrades": [],
+   "upgrades": [
+    "RFUpgrade_RD-250-8D518",
+    "RFUpgrade_RD-250PM",
+    "RFUpgrade_RD-252-8D724",
+    "RFUpgrade_RD-855",
+    "RFUpgrade_RD-856"
+   ],
    "grants": [],
    "experiments": [],
    "pos": [
@@ -31117,7 +31117,8 @@ window.TREE = {
     }
    ],
    "upgrades": [
-    "RFTech-rcs-tltech5"
+    "RFTech-rcs-tltech5",
+    "RFUpgrade_R-40A-NTO"
    ],
    "grants": [],
    "experiments": [],

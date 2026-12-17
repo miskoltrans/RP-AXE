@@ -382,7 +382,7 @@ nodes:
     parents: [pc_storables]
     flavor: "An amine fuel and a nitric-acid oxidiser that ignite on contact — no igniter, storable for years, restartable after a cold coast. The propellant of upper stages and spacecraft engines that must light every time."
     parts: [ROE-AJ10Early, ROE-RD200, ROE-S2253]
-    upgrades: [RFUpgrade_NitrousOxide, RFUpgrade_XASR-1, RFUpgrade_XASR-2, RFUpgrade_XLR81-BA-5, RFUpgrade_Model39cI]
+    upgrades: [RFUpgrade_NitrousOxide, RFUpgrade_XASR-1, RFUpgrade_XASR-2, RFUpgrade_Model39cI]
   - id: pc_ethanol90
     title: "High-Concentration Alcohol Fuel"
     discipline: PropellantChemistry
@@ -1573,7 +1573,10 @@ nodes:
     # last recorded count was 5, "recommend accepting as flavor... your call to override." Every
     # dependent is still a genuinely distinct vehicle/chemistry lineage drawing on the same foundational
     # breakthrough; re-confirmed and accepted at the current count rather than left stale.
-    upgrades: [RFUpgrade_YF-1B, RFUpgrade_YF-3A, RFUpgrade_RD-214-8D59, RFUpgrade_RD-214U-8D59U, RFUpgrade_S5.2, RFUpgrade_RD-250-8D518, RFUpgrade_RD-252-8D724, RFUpgrade_RD-855, RFUpgrade_RD-856, RFUpgrade_RD-250PM, RFUpgrade_R-40A-NTO]
+    upgrades: [RFUpgrade_YF-1B, RFUpgrade_YF-3A, RFUpgrade_RD-214-8D59, RFUpgrade_RD-214U-8D59U, RFUpgrade_S5.2]
+    # 2026-12-17: the NTO configs of later engines (RD-250/252/855/856 on fd_sovietStorable T5, R-40A-NTO on
+    # gnc_bipropAttitudeThrust T9) moved onto those engines' nodes. Both nodes require this one, so the
+    # player has NTO by the time the engine arrives and gets its NTO config with it (UPGRADE-LADDERS 8d).
   - id: pc_htpSustainer
     title: "Multi-Chamber Peroxide Combustion"
     discipline: PropellantChemistry
@@ -1677,7 +1680,9 @@ nodes:
     #    1020 s) went to fd_spacecraftPropulsion, whose description it matches exactly.
     # The RFUpgrade_AJ10-* tokens below stay: they belong to ROE-AJ10Early, homed elsewhere, so they are
     # correctly placed enabler-node upgrades rather than co-located with their base part.
-    upgrades: [RFUpgrade_AJ10-42, RFUpgrade_AJ10-101A, RFUpgrade_AJ10-118]
+    upgrades: [RFUpgrade_AJ10-42, RFUpgrade_AJ10-101A, RFUpgrade_AJ10-118, RFUpgrade_XLR81-BA-5]
+    # RFUpgrade_XLR81-BA-5 (2026-12-17): the Agena's first UDMH config, moved in from pc_hypergolics T2, this
+    # node's parent. The player has the propellant already, so it rides with the engine (UPGRADE-LADDERS 8d).
   - id: fd_blowdownRestart
     title: "Blowdown Vacuum Restart"
     discipline: FluidDynamics
@@ -1764,7 +1769,9 @@ nodes:
     parents: [fd_orbitalMultiChamber, pc_ntoHypergolics]
     flavor: "The storable answer as a tandem missile stack: a paired-chamber first stage and a vacuum second stage, all on dimethylhydrazine and nitric-acid oxidiser, sat fuelled in a silo for years. The R-14 and R-16 engines — propulsion built to wait, then go."
     parts: [ROE-RD215, ROE-RD215_Single, ROE-RD219, ROE-RD855, ROE-RD856]
-    # upgrades: [] — emptied by retarget_upgrades
+    upgrades: [RFUpgrade_RD-250-8D518, RFUpgrade_RD-250PM, RFUpgrade_RD-252-8D724, RFUpgrade_RD-855, RFUpgrade_RD-856]
+    # NTO forks of this node's own engines (2026-12-17), moved in from pc_ntoHypergolics T4: this node requires
+    # NTO, so they ride with the engines (UPGRADE-LADDERS 8d). RD-250PM is a padding twin of RD-250-8D518.
   - id: fd_saturnKerolox
     title: "High-Pressure Kerolox Combustion"
     discipline: FluidDynamics
@@ -4230,7 +4237,7 @@ nodes:
     parents: [pc_storableRcsPropellants]
     flavor: "Trade the reaction-control block's simple storable monopropellant for a genuine two-propellant combustion chamber — a real flame instead of a catalytic fizz, and a meaningful jump in specific impulse for every correction burn and apogee kick a spacecraft makes on its own."
     parts: [ROE-HiPAT, ca_trident, ROE-R40B, ca_lahar, ROC-OrionRCS, ROC-OrionESM]
-    upgrades: [RFTech-rcs-tltech5]  # R-4D-15/DM (own base part ROE-HiPAT here) moved down to gnc_deepSpaceApogeeEngine, doctrine-4 fix 2026-07
+    upgrades: [RFTech-rcs-tltech5, RFUpgrade_R-40A-NTO]  # R-40A-NTO (NTO fork, R-40) rides with its engine from pc_ntoHypergolics T4, 2026-12-17 (8d). R-4D-15/DM (own base part ROE-HiPAT here) moved down to gnc_deepSpaceApogeeEngine, doctrine-4 fix 2026-07
     # +RFTech-rcs-tltech5 2026-07-29: RealFuels RCS tech level 5.
     # ROC-OrionESM (2026-07, band-5 sweep): 8x R-4D-11 cluster - same real R-4D family as king ROE-HiPAT,
     # just a service-module application. Reaches the 6-part cap.
