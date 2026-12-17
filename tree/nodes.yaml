@@ -1800,7 +1800,7 @@ nodes:
     tier: 4
     parents: [met_nimonic]
     flavor: "Drill fine passages through each turbine blade and bleed compressor air through them, filming the metal in cool gas so the turbine can face a far hotter gas stream than it could survive bare. The step past a better alloy — run the fire hotter and every jet behind it gains thrust."
-    upgrades: [RFUpgrade_AL-7F-1, RFUpgrade_Atar101E-3, RFUpgrade_Avon200R, RFUpgrade_J57-P-20A, RFUpgrade_J75-P-19, RFUpgrade_J79-GE-5C, RFUpgrade_J85-GE-5, RFUpgrade_RD-9AF2-300, RFUpgrade_WP-7, RFUpgrade_WP-6A, RFUpgrade_PT6A-27, RFUpgrade_PT6A-28, RFUpgrade_R-15BD-300, RFUpgrade_Atar09K-50, RFUpgrade_RD-9BF-811, RFUpgrade_WP-6A-III]
+    upgrades: [RFUpgrade_AL-7F-1, RFUpgrade_Atar101E-3, RFUpgrade_Avon200R, RFUpgrade_J57-P-20A, RFUpgrade_J75-P-19, RFUpgrade_J79-GE-5C, RFUpgrade_J85-GE-5, RFUpgrade_RD-9AF2-300, RFUpgrade_WP-7, RFUpgrade_WP-6A, RFUpgrade_PT6A-27, RFUpgrade_PT6A-28, RFUpgrade_Atar09K-50, RFUpgrade_RD-9BF-811, RFUpgrade_WP-6A-III]
     # 3 more upgrades added (2026-07, part-count-pass find): in the original engine census, dropped
     # somewhere between that census and the summary table used to author this node — never actually placed.
   - id: av_turboprop
@@ -2994,7 +2994,9 @@ nodes:
     parents: [av_afterburner, av_variableStator]
     flavor: "Push the afterburning and variable-stator tricks together into one engine built for sustained Mach 2 cruise, not just a burst through the transonic wall — Concorde's Olympus, the MiG-21's R-13, the MiG-25's R-15."
     parts: [RO-Olympus593, nfa-turbofan-25-2, RO-R13, RO-R15BD, nfa-turbojet-25-1, RO-R25F]
-    upgrades: [RFUpgrade_AL-7F-2, RFUpgrade_WP-7A, RFUpgrade_Avon302, RFUpgrade_J79-GE-8, RFUpgrade_R-11F2S-300, RFUpgrade_WP-7B, RFUpgrade_WP-7BM]
+    upgrades: [RFUpgrade_AL-7F-2, RFUpgrade_WP-7A, RFUpgrade_Avon302, RFUpgrade_J79-GE-8, RFUpgrade_R-11F2S-300, RFUpgrade_WP-7B, RFUpgrade_WP-7BM, RFUpgrade_R-15BD-300]
+    # RFUpgrade_R-15BD-300 (2026-12-17) rides with RO-R15BD, moved in from met_cooledTurbine T4, three tiers
+    # ahead of the engine. RP-1 dates it to the R-15B-300's own year at the same thrust: a variant (§8a).
     # nfa-turbojet-25-1 (GE4 SST) + RO-R25F (R-25) added 2026-07 (band-3 lunar batch): more Mach-2+ turbojets.
     # nfa-turbofan-25-2 is the SAME Olympus 593 engine as RO-Olympus593, just the NearFutureAeronautics
     # mod's own wrapper — same part-count-pass pattern as ROE-AJ10Mid/Early (two curated sources, one
@@ -4145,7 +4147,7 @@ nodes:
     tier: 9
     parents: [fd_advancedSpacecraftPropulsion]
     flavor: "Refine the whole family of restartable storable engines mark by mark — more thrust, longer restart life, no change to the chemistry or the mission they were built for."
-    upgrades: [RFUpgrade_Model8096-39, RFUpgrade_AJ10-138A, RFUpgrade_AJ10-153, RFUpgrade_KTDU-425A]  # AJ10-133 Hylas/LH added 2026-07 (gap-fill; AJ10Adv config siblings here); KTDU-425A moved down from fd_advancedSpacecraftPropulsion (doctrine-4 fix, 2026-07)
+    upgrades: [RFUpgrade_Model8096-39, RFUpgrade_AJ10-138A, RFUpgrade_KTDU-425A]  # AJ10-133 Hylas/LH added 2026-07 (gap-fill; AJ10Adv config siblings here); KTDU-425A moved down from fd_advancedSpacecraftPropulsion (doctrine-4 fix, 2026-07)
     # RFUpgrade_AJ10-118K dropped (2026-12-17): it is the BASE config of ROE-AJ10AdvLong
     # (fd_multiRestartStorableUpper T11) and arrives with that part; the card here was two tiers early.
     # Pure doctrine-4 collector: bases (ROE-Agena/ROE-AJ10Adv) live in fd_restartableUpper (T4). Parented
@@ -4228,7 +4230,7 @@ nodes:
     parents: [pc_storableRcsPropellants]
     flavor: "Trade the reaction-control block's simple storable monopropellant for a genuine two-propellant combustion chamber — a real flame instead of a catalytic fizz, and a meaningful jump in specific impulse for every correction burn and apogee kick a spacecraft makes on its own."
     parts: [ROE-HiPAT, ca_trident, ROE-R40B, ca_lahar, ROC-OrionRCS, ROC-OrionESM]
-    upgrades: [RFUpgrade_LEROS-1c, RFTech-rcs-tltech5]  # R-4D-15/DM (own base part ROE-HiPAT here) moved down to gnc_deepSpaceApogeeEngine, doctrine-4 fix 2026-07
+    upgrades: [RFTech-rcs-tltech5]  # R-4D-15/DM (own base part ROE-HiPAT here) moved down to gnc_deepSpaceApogeeEngine, doctrine-4 fix 2026-07
     # +RFTech-rcs-tltech5 2026-07-29: RealFuels RCS tech level 5.
     # ROC-OrionESM (2026-07, band-5 sweep): 8x R-4D-11 cluster - same real R-4D family as king ROE-HiPAT,
     # just a service-module application. Reaches the 6-part cap.
@@ -4948,7 +4950,10 @@ nodes:
     parents: [fd_restartableUpperMaturation]
     flavor: "Coast, reignite, coast again — dozens of times, across days. The Fregat and Briz upper stages and their kin are storable propulsion modules built for the choreography of an interplanetary or multi-orbit mission, restarting on demand where the single-shot Agena and early AJ10 could not. The Transtar rates five hundred ignitions."
     parts: [ROE-S592, restock-engine-125-pug, ROE-AJ10-transtar, ROE-S598M, ROE-AJ10AdvLong]
-    upgrades: [RFUpgrade_AJ10-118F, RFUpgrade_TR-201]
+    upgrades: [RFUpgrade_AJ10-118F, RFUpgrade_TR-201, RFUpgrade_AJ10-153]
+    # RFUpgrade_AJ10-153 (2026-12-17) rides with ROE-AJ10-transtar, moved in from fd_restartableUpperMaturation
+    # T9, two tiers ahead of the engine. RP-1 dates it to the AJ10-151-OMS's own year; a lighter, fewer-restart
+    # sidegrade, i.e. a variant (§8a).
     # doctrine-4 fix (2026-07): Aestus-II/AestusMod are this node's own base part's (restock-engine-125-pug)
     # later marks - moved down to fd_multiRestartStorableUpperII (new node, no existing child here).
   - id: fd_multiRestartStorableUpperII
@@ -5259,7 +5264,10 @@ nodes:
     parents: [gnc_bipropAttitudeThrust]
     flavor: "The little bipropellant engine that inserts a probe into orbit around another planet. The LEROS-1b — flight-proven on NEAR, MESSENGER and Juno — and the R-42 are the mature descendants of the R-4D thruster, built to sit cold through years of cruise and then fire once, exactly right, at the far end."
     parts: [ROE-LEROS1B, ROE-R42, ca_mer_ft, ROE-LEROS4]
-    upgrades: [RFUpgrade_R-4D-15]  # moved down from gnc_bipropAttitudeThrust (own base part ROE-HiPAT there), doctrine-4 fix 2026-07
+    upgrades: [RFUpgrade_R-4D-15, RFUpgrade_LEROS-1c]  # R-4D-15 moved down from gnc_bipropAttitudeThrust (own base part ROE-HiPAT there), doctrine-4 fix 2026-07
+    # RFUpgrade_LEROS-1c (2026-12-17) rides with ROE-LEROS1B, moved in from gnc_bipropAttitudeThrust T9, two
+    # tiers ahead of the engine. RP-1 dates it to the LEROS-1b's own year; more Isp for less thrust, a
+    # variant (§8a).
     # ROE-LEROS4 (2026-07, band-5 sweep): bigger mark of the same real LEROS manufacturer lineage.
     # doctrine-4 fix (2026-07): R-42DM/R-42DM-NTO are this node's own base part's (ROE-R42) later marks -
     # re-homed 2026-08 to gnc_dualModePropulsion below (they are the dual-mode marks, not abort engines).

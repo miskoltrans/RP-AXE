@@ -370,6 +370,12 @@ marks re-homed: `RL10A-4-1N` T7 → `cryo_operationalHydroloxUpperII` T12 beside
 T7 → new node `cryo_expanderBleedUpper` T12 after the LE-5 (LE-5B already holds the T12 LE-5 node, so sharing
 it would trip R1). **47 marks remain on review.**
 
+Same day, the three same-propellant variants among the 2+-tier leads moved onto their engines (§8a):
+`R-15BD-300` (was 3 tiers early on `met_cooledTurbine`), `AJ10-153` and `LEROS-1c` (2 each, on their engine
+node's parent). **44 on review.** Still open: the propellant forks whose enabler comes before the engine
+(`R-40A-NTO` 5 tiers, `BNTR-Ammonia` 3, `XLR81-BA-5` 2, `LEROS-2b`/`BNTR-Methane` 1) and `Merlin1D+`
+(2 tiers early on `fd_keroloxClusterApex`, outside the Merlin line).
+
 ## 9. Order of work — ✅ ALL DONE (2026-07-27)
 
 > Every step below is complete. The gate reads **0 collapsed · 0 base-node · 0 descending · 14 split
