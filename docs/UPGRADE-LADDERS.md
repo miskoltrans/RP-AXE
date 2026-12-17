@@ -343,6 +343,33 @@ internal ordering. That is how `PITV-Hydrazine-1200` (737 kW) sat on a T5 propel
 its own host part — undetected. Ordering rungs *within* each propellant branch would catch that class
 directly.
 
+### 8d. A card never comes before its engine (2026-12-17)
+
+**Player report:** "the RL10B-2 config is unlocked before the actual extendable-nozzle RL10". True: the
+`RFUpgrade_RL10B-2` card sat on `cryo_refinedExpander` T7, and its only part, `ROE-RL10B2`, sits on
+`cryo_deployableNozzleExpander` T11. Nothing was exploitable, because the CONFIG's real gate followed the part.
+The player still researched a card for an engine four tiers away. No rule could see it: the ladder gate skips
+base configs, and R5 forbids a card *on* its part's node, never one *before* it. The cards were left behind
+when band 4 moved their engines up to T11.
+
+**`check_card_before_part`.** For every `RFUpgrade_<config>` token, compare its tier with the earliest tier of
+any placed part carrying that config (`engine-stats.tsv`):
+
+- **ERROR: a base config's card ahead of its part.** If the config is the default on every part that carries
+  it, the card is pure noise: the CONFIG never leaves its part's node (`engine_config_ladders`). **Drop the
+  token, don't move it.** RP-1 only gave these a card because it prices a whole engine *type* as one ladder (RL10B-2 is
+  a paid step for "RL10"); most base configs have no card at all (RL10A-1, LE-5, J-2). `check_unplaced_upgrades`
+  counts these as "riding their part" rather than as ladder holes. Fails the build; `AXE_LADDER_SOFT=1`
+  downgrades.
+- **REVIEW: a later mark ahead of its engine.** Listed, not failed. A one-tier lead is usually a crossover
+  enabler, such as a material or chemistry node ahead of the engine that uses it (R3).
+
+At introduction: **5 base cards → 0** (RL10B-2, RL10A-4N, RB162-4D, AJ10-118K, Vulcain-2 dropped), plus two
+marks re-homed: `RL10A-4-1N` T7 → `cryo_operationalHydroloxUpperII` T12 beside its fixed-nozzle twin
+`RL10A-4-1-2` (it beats the base RL10A-4N on every axis, so it cannot ride the part as a variant), and `LE-5A`
+T7 → new node `cryo_expanderBleedUpper` T12 after the LE-5 (LE-5B already holds the T12 LE-5 node, so sharing
+it would trip R1). **47 marks remain on review.**
+
 ## 9. Order of work — ✅ ALL DONE (2026-07-27)
 
 > Every step below is complete. The gate reads **0 collapsed · 0 base-node · 0 descending · 14 split

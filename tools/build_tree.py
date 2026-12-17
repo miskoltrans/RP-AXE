@@ -2017,6 +2017,67 @@ def _ladder_perf():
             out[c[idx["config"]].strip()] = {k: c[i].strip() for k, i in idx.items()}
     return out
 
+def _engine_carriers():
+    """config -> [(part, is_base)] from engine-stats.tsv: which engine parts carry each RealFuels CONFIG,
+    and whether it is that part's default. `single` (a part's only config) counts as its base."""
+    out = collections.defaultdict(list)
+    path = os.path.join(REPO, "manifest", "engine-stats.tsv")
+    if not os.path.exists(path): return out
+    with open(path, encoding="utf-8") as f:
+        hdr = f.readline().rstrip("\n").split("\t")
+        pi, ci, bi = (hdr.index(k) for k in ("part", "config", "is_base"))
+        for ln in f:
+            c = ln.rstrip("\n").split("\t")
+            if len(c) <= max(pi, ci, bi): continue
+            part, cfg = c[pi].strip(), c[ci].strip()
+            if part and cfg: out[cfg].append((part, c[bi].strip() in ("base", "single")))
+    return out
+
+def _base_only_configs(carriers):
+    """Configs that are the DEFAULT on every part carrying them. Their RFUpgrade_ token is only a card: the
+    CONFIG itself never leaves its part's node (engine_config_ladders), so the card has no home to need."""
+    return {cfg for cfg, cs in carriers.items() if cs and all(b for _, b in cs)}
+
+def check_card_before_part(p2n, u2n, by):
+    """Build gate: an RFUpgrade_<config> card must not unlock at an EARLIER tier than every engine part
+    that can use the config.
+
+    Found by a player (2026-12-17): "RL10B-2 unlocks before the extendable-nozzle RL10". The RL10B-2 card
+    sat on cryo_refinedExpander T7 while its only part, ROE-RL10B2, sits on cryo_deployableNozzleExpander
+    T11. Nothing was exploitable (the CONFIG's real gate followed the part), but the player researched a
+    card for an engine four tiers away. check_ladder_collapse could not see it: it skips base configs,
+    and its R5 only forbids a card ON its part's node, never one BEFORE it.
+
+      ERROR   the config is the default on every part carrying it: the card is pure noise; drop the token
+              (the config arrives with the part).
+      REVIEW  a later mark gated ahead of its engine. A one-tier lead is usually a crossover enabler
+              (a material or chemistry node ahead of the engine that uses it, R3); listed, not failed."""
+    carriers = _engine_carriers()
+    base, review = [], []
+    for tok, node in u2n.items():
+        if not tok.startswith("RFUpgrade_") or node not in by: continue
+        cs = [(p, b) for p, b in carriers.get(tok[len("RFUpgrade_"):], ()) if p2n.get(p) in by]
+        if not cs: continue
+        t = by[node]["tier"]
+        fp = min(cs, key=lambda x: by[p2n[x[0]]]["tier"])[0]
+        first = by[p2n[fp]]["tier"]
+        if t >= first: continue
+        row = (tok, node, t, fp, p2n[fp], first)
+        (base if all(b for _, b in cs) else review).append(row)
+    if not (base or review):
+        print("card-before-part gate: clean -- no engine-config card unlocks ahead of its engine"); return []
+    print(f"card-before-part gate: {len(base)} base-config card(s) ahead of their part, "
+          f"{len(review)} mark(s) ahead of their engine (review)  [docs/UPGRADE-LADDERS.md §8d]")
+    for tok, node, t, fp, pn, first in sorted(base, key=lambda r: r[2] - r[5]):
+        print(f"   BASE ! {tok} @ {node} T{t}: default config of {fp} @ {pn} T{first} -- drop the card")
+    for tok, node, t, fp, pn, first in sorted(review, key=lambda r: (r[2] - r[5], r[0]))[:12]:
+        print(f"   MARK ~ {tok} @ {node} T{t}, {first - t} tier(s) before {fp} @ {pn} T{first}")
+    if len(review) > 12: print(f"   MARK ... and {len(review) - 12} more")
+    if base and not os.environ.get("AXE_LADDER_SOFT"):
+        die(f"{len(base)} base-config card(s) unlock before their own part -- see above. This is an invariant, "
+            f"not a warning; set AXE_LADDER_SOFT=1 to downgrade while mid-edit.")
+    return base + review
+
 def _is_electric(p):
     """True for an ELECTRIC-propulsion config (ion, Hall, MPD, pulsed-inductive, VASIMR).
 
@@ -2342,7 +2403,9 @@ def check_unplaced_upgrades(u2n, grant2n):
       LIVE      mod-authored, present in-game right now (manifest/upgrades-live.tsv) -- the real gap
       KEEP      AXE-vendored RP-1 upgrade whose host part is curated -- a hole in an engine ladder
       dormant   KEEP-engine-dormant: the config's engine is absent from our RO, so the upgrade is inert
-                until a mod adds it (RESTART.md T3). Expected; counted, not listed."""
+                until a mod adds it (RESTART.md T3). Expected; counted, not listed.
+      riding    a KEEP card whose config is the DEFAULT on every part carrying it: the config arrives with
+                its part, so the card needs no node (check_card_before_part). Counted, not listed."""
     placed = set(u2n) | set(grant2n or {})
     def read(fn):
         path = os.path.join(REPO, "manifest", fn)
@@ -2354,13 +2417,17 @@ def check_unplaced_upgrades(u2n, grant2n):
     cur = [r for r in read("upgrades-curated.tsv")
            if r.get("name") and r["name"] not in placed and r.get("disposition", "").startswith("KEEP")]
     dormant = [r for r in cur if r["disposition"] == "KEEP-engine-dormant"]
-    keep = [r for r in cur if r["disposition"] != "KEEP-engine-dormant"]
+    baseonly = {"RFUpgrade_" + c for c in _base_only_configs(_engine_carriers())}
+    riding = [r for r in cur if r["disposition"] != "KEEP-engine-dormant" and r["name"] in baseonly]
+    keep = [r for r in cur if r["disposition"] != "KEEP-engine-dormant" and r["name"] not in baseonly]
+    extra = ", ".join(x for x in (f"{len(dormant)} dormant" if dormant else "",
+                                  f"{len(riding)} base-config card(s) riding their part" if riding else "") if x)
     if not (live or keep):
         print(f"unplaced upgrades: clean -- every live + curated-KEEP upgrade is homed"
-              f"{f' ({len(dormant)} dormant, engine absent from our RO)' if dormant else ''}")
+              f"{f' ({extra}, expected)' if extra else ''}")
         return []
     print(f"unplaced upgrades: {len(live)} LIVE + {len(keep)} curated-KEEP fell through to `parking`"
-          f"{f' (+{len(dormant)} dormant, expected)' if dormant else ''}  [docs/UPGRADES.md]")
+          f"{f' (+{extra}, expected)' if extra else ''}  [docs/UPGRADES.md]")
     for r in sorted(live, key=lambda r: (r.get("mod", ""), r["name"]))[:20]:
         print(f"   LIVE ~ {r['name']:<26} {r.get('mod', '?'):<18} {r.get('title', '')[:46]}")
     if len(live) > 20: print(f"   LIVE ... and {len(live) - 20} more")
@@ -2570,6 +2637,7 @@ def main():
     check_tech_gates(nodes)              # gate: authored tech-refs (design/*.cfg + Source) must resolve (fail closed+silent otherwise)
     check_engine_config_gates()          # gate: every engine CONFIG's RESOLVED gate must land on a real node
     check_ladder_collapse(ladders, by, p2n, u2n)   # gate: engine-config ladders must not collapse onto one node
+    check_card_before_part(p2n, u2n, by)  # gate: an engine-config card must not unlock ahead of its engine
     check_techlevel_ladders(by, u2n)     # gate: numbered tech levels (Battery-N, Fairing-N, solarTL-N) must ascend
     emit_engine_tech_levels(u2n, by)     # RF_TECHLEVELS TLTECH<n> -> AXE nodes (RP-1/stock names dangle)
     check_ep_power_spread(u2n, by, hard=True)   # gate: one node must not span electric power classes (0 since 2026-07-28)
