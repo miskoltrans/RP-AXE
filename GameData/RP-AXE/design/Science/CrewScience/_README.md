@@ -75,6 +75,8 @@ for a Russian capsule.
 | Ion Sensing Attitude Control | `electronicsHuman` | `int_geminiCapsule` | `elec_integratedCircuit` |
 | Night Image Intensification | `electronicsHuman` | `int_geminiCapsule` | `opt_refinedTV` — low-light vidicon optics |
 | Synoptic Terrain / Weather Photography | `start` | `opt_orbitalMapping` | **kept** — see below |
+| Light Flash Detector (RP-1 4.9) | `scienceLunar` | — | no gate |
+| Bistatic Radar (RP-1 4.9) | `scienceLunar` | — | `tel_deployableHighGainDish` — the beam is the experiment |
 
 `Synoptic Terrain / Weather Photography` is the one row where this table's old note ("over-gated")
 contradicted the rule three paragraphs up, which names *mapping optics* as a legitimate keep.

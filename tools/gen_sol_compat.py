@@ -2,17 +2,19 @@
 
 Sol (RSS-Reborn) replaces RealSolarSystem. It satisfies CKAN's `RealSolarSystem` dependency, but
 in ModuleManager it registers the pass `SolSystem`, never `RealSolarSystem`, and it defines its
-bodies at :FOR[SolSystem] -- a pass that sorts AFTER RP-0 and RP-AXE. So every AXE patch on a body
-(:FOR[RP-0], :AFTER[RP-0], :AFTER[RealSolarSystem]) runs before the body exists, or never, and does
-nothing without a word in the log. Sol also ships its own copies of a few RSS-side configs, which
+bodies at :FOR[SolSystem] -- a pass that sorts AFTER RP-0 and RP-AXE. So an AXE patch on a body in a
+:FOR/:AFTER pass (:AFTER[RealSolarSystem], say) runs before the body exists, or never, and does
+nothing without a word in the log. (:LAST passes run after every mod's own, so they reach Sol.) Sol also ships its own copies of a few RSS-side configs, which
 drift from what AXE is balanced on.
 
 This tool writes two kinds of file, all gated on SolSystem (inert on RSS):
   * TWINS of AXE's own body patches -- the repo file verbatim, pass and home-body name rewritten:
-      AxeSolBodyScience.cfg      seed/Science/BodyScienceParams.cfg + design/Science/EarthScienceRemoval.cfg
       AxeSolGasGiantEmissive.cfg design/AxeGasGiantEmissiveFix.cfg
   * SNAPSHOTS of the final values on RSS, read from the RSS dev instance's merged cache, so parity
     holds by construction:
+      AxeSolBodyScience.cfg  science values of the bodies RP-1's BodyScienceParams leaves alone (the Sun).
+                           The rest needs no twin since RP-1 4.8: BodyScienceParams runs :LAST[RP-0] with
+                           an Earth block, and EarthScienceRemoval :LAST[RP-AXE], so both reach Sol.
       AxeSolScanners.cfg   SCANsat altitudes + EC (Sol triples every scanner's altitudes)
       AxeSolStations.cfg   RealAntennas ground-station antennas (Sol's copy lacks the DSN Ka band)
       AxeSolResources.cfg  outer-planet resource maps (Sol ships them for Venus/Earth/Moon/Mars only)
@@ -147,22 +149,19 @@ def unpatched_science(cache):
 
 
 def body_science(cache):
+    # the two files this one leans on must stay in a :LAST pass, or Sol silently loses them
+    for rel, need in (("seed/Science/BodyScienceParams.cfg", "@Kopernicus:LAST[RP-0]"),
+                      ("design/Science/EarthScienceRemoval.cfg", "@Kopernicus:LAST[RP-AXE]")):
+        text = (AXE / rel).read_text(encoding="utf-8")
+        if need not in text or "@Body[Earth]" not in text:
+            sys.exit(f"gen_sol_compat: {rel} no longer has '{need}' with an @Body[Earth] block -- "
+                     "on Sol its values would be lost; bring back a :AFTER[SolSystem] twin")
     return "\n".join(banner(
-        "Sol twin of AXE's per-body science values. On Sol, seed/Science/BodyScienceParams.cfg",
-        "(:FOR[RP-0], @Body[Kerbin]) and design/Science/EarthScienceRemoval.cfg (:AFTER[RP-0]) run",
-        "before Sol creates its bodies at :FOR[SolSystem], and Sol names the home body Earth, not",
-        "Kerbin. Without this file Sol's own multipliers stand (3-5x lower on most bodies), the tree's",
-        "science budget no longer adds up, and Earth's sub-40 km science is farmable again.",
-        "Same content, pass rewritten to :AFTER[SolSystem]; the removal follows the params in file order.",
-        "Last, RSS's own values for bodies the seed leaves alone (the Sun), from the RSS dev instance.",
+        "RSS's own science values for the bodies RP-1's BodyScienceParams leaves alone (the Sun).",
+        "Every other body gets RP-1's values and AXE's Earth removal from the shared files, which run",
+        "in :LAST passes and so after Sol has created its bodies.",
         "Bodies only Sol has (Pallas, Eros, Arrokoth, ...) keep Sol's values.",
-    ) + [""] + twin("seed/Science/BodyScienceParams.cfg", [
-        ("@Kopernicus:FOR[RP-0]", "@Kopernicus:AFTER[SolSystem]"),
-        ("@Body[Kerbin]", "@Body[Earth]"),
-    ]) + [""] + twin("design/Science/EarthScienceRemoval.cfg", [
-        ("@Kopernicus:AFTER[RP-0]", "@Kopernicus:AFTER[SolSystem]"),
-        ("@Body[Kerbin]", "@Body[Earth]"),
-    ]) + [""] + unpatched_science(cache)) + "\n"
+    ) + [""] + unpatched_science(cache)) + "\n"
 
 
 def gas_giant_emissive():
