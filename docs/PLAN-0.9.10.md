@@ -83,22 +83,26 @@ farmable again (RP-1 moved its patch later than ours), Early Space Planes never 
 
 | Program started | Pads |
 |---|---|
-| Suborbital Rocket Development or Suborbital Rocket Research | Sounding-Rocket Stands |
+| Early Rocket Development or Suborbital Research | Sounding-Rocket Stands |
 | Early Satellites | Fixed Launch Bases, Umbilical Service Towers, Radial Hold-Down Clamps |
 | Early Satellites (Heavy) or Early Lunar Probes | Dedicated Launch Complexes |
 | Early Crewed Orbit | Crew-Access Gantries |
 | Crewed Lunar Exploration | Saturn Mobile Launcher, Swing-Arm Hold-Downs |
-| Early Spaceplanes (from step 1) | Shuttle Launch Platform |
+| Early Space Planes (from step 1) | Shuttle Launch Platform |
 | Third Generation Commercial Applications | Modern Launch Complexes |
 
 - Science prices stay (1 to 1,044) for players who want a pad early. Funds per launch stay too.
 - When a program brings a pad, its parts are included, so there is no second bill for unlocking each part.
 - Launch Hold-Down Clamps stay a normal 3-science node.
 
-- [ ] Plugin: unlock the node and its parts when the program starts. Contract Configurator's own `UnlockTech` is not
+- [x] Plugin: unlock the node and its parts when the program starts. Contract Configurator's own `UnlockTech` is not
       enough, because it leaves every part unbought.
-- [ ] The same check when a save loads, so existing careers get pads for programs already started or finished.
-- [ ] Text: the program's briefing names the pad, a message confirms it, the node says which program brings it.
+- [x] The same check when a save loads, so existing careers get pads for programs already started or finished.
+- [x] Text: the program's briefing names the pad, a message confirms it, the node says which program brings it.
+
+**Done.** List: `design/Programs/AxeProgramPads.cfg`. `tools/contracts.py check` fails if the list, the tree, the briefing
+or the node text disagree. Found on the way: both starting programs had a different name in their start contract than
+everywhere else. Fixed.
 
 ## Step 4: early Deep-Space Bus
 
@@ -112,10 +116,13 @@ farmable again (RP-1 moved its patch later than ours), Early Space Planes never 
 - Tier 4, 29 science, needs Analog Inertial Guidance and Transistor Amplification.
 - A side branch: the real bus never requires it and never gets cheaper. Pilots who skip it keep their 29 science.
 
-- [ ] Node, name and text. Avionics numbers (start at mass factor 80, tune later).
-- [ ] Plugin: prograde/retrograde hold only for this version, MechJeb node execution stays off.
-- [ ] Update `docs/AVIONICS_SPEC.md`: it says not to add this tier (2026-08-05). The extra mass answers that reason.
-- [ ] Upgrade text says "Deep-Space Bus", not "Shielded", and says which holds you get.
+- [x] Node, name and text: **Deep-Space Bus — Prototype**. Avionics numbers (start at mass factor 80, tune later).
+- [x] Plugin: prograde/retrograde hold only for this version, MechJeb node execution stays off.
+- [x] Update `docs/AVIONICS_SPEC.md`: it says not to add this tier (2026-08-05). The extra mass answers that reason.
+- [x] Upgrade text says "Deep-Space Bus", not "Shielded", and says which holds you get.
+
+**Done.** Which holds a bus gives is fixed when you build it: a Prototype already flying stays one after you research the
+Basic bus. The part's own text also claimed that overloading it costs power. It costs control. Fixed.
 
 ## Step 5: Spin-Stabilized Upper Stage
 
@@ -127,11 +134,14 @@ farmable again (RP-1 moved its patch later than ours), Early Space Planes never 
 | How the game checks it | no working guidance on the stage, spin rate, speed gained, altitude |
 | Reward | 3 science, one tier 2 node |
 
-- [ ] Plugin: a spin check. Pick the minimum spin rate; confirm it in flight.
-- [ ] Contract text that walks through the four steps. Spin motors are already in the starting parts.
-- [ ] Fix old text: "Near-Earth avionics" (we call it Guided), First Launch pointing to a wiki we don't have, and 11
+- [x] Plugin: a spin check, `SpinBurn`. Pass mark 30 rpm, the text asks for 60.
+- [x] Contract text that walks through the four steps. Spin motors are already in the starting parts.
+- [x] Fix old text: "Near-Earth avionics" (we call it Guided), First Launch pointing to a wiki we don't have, and 11
       requirement lines in 10 contracts that name RP-1 tech nodes ("Lunar Rated Heatshields", "Early Docking Procedures",
       "Second Generation Capsules", "Prototype Spaceplanes").
+
+**Done.** Card: `docs/contracts/AXE_SpinStabilizedUpperStage.md`. The 3,000 km contract now says to spin the unguided stage
+and points to this one.
 
 ## Step 6: KSP test session, when you're ready
 

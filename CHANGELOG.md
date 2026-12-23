@@ -3,6 +3,30 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
+## 0.9.10 (in progress, not released) — RP-1 4.9, free launch pads, an early bus, our first contract
+
+- **Everything in RP-1 4.9.0.0**, up from 4.4.0.0:
+  - **Early Rocket Development has two new required missions:** hold three attitudes in space, then make a
+    2,500 m/s burn in space. The 3,000 and 5,000 km missions are now optional and pay only reputation.
+    **If your career is partway through this program, you have to fly the two new missions to finish it.**
+  - **Three new programs, 28 missions:** Operational Earth Observation, Advanced Earth Observation and Early Space
+    Planes. Spaceplanes are a second route to the Moon and to space stations. The new programs share the money that was
+    already there: other programs pay about 2% less.
+  - Asteroid Exploration also asks for landings on Ceres and Vesta, and pays about a third less.
+  - Basic crew science works in every capsule, and Apollo-class capsules get two new experiments.
+- **Launch pads come free with a program.** Start Early Satellites and its bases, towers and clamps are yours, every part
+  included. A pad looks better but does no more than a clamp, so it should not cost early science. Careers
+  that already started a program get its pads the next time they load. You can still buy a pad early, at the old price.
+- **New: Deep-Space Bus — Prototype** (tier 4, 29 science), for players who want to steer an early lunar probe without
+  waiting for the 58-science bus. It holds prograde and retrograde and can shut down for the coast, but it is about 40%
+  heavier. Every other hold, and MechJeb's node execution, still needs the Basic bus. Skip it and you keep the science.
+- **New contract: Spin-Stabilized Upper Stage** (optional, after Karman Line, 3 science). It teaches the cheapest way to
+  aim an upper stage: point it, spin it, let go and light it, with no guidance aboard.
+- **Clearer text:** contracts name our tech nodes, not RP-1's. "Near-Earth avionics" is now "Guided". The avionics part
+  says which holds each bus gives, and that overloading it costs you control, not power. The two starting programs have
+  the same name everywhere.
+- **Fixed:** contracts from the FAI and Skopos showed a random Kerbal company as their agency.
+
 ## 0.9.9 — playtest balance: an engine's versions no longer come before the engine
 
 - **You are never forced to unlock an engine's version before the engine itself.** A player noticed
