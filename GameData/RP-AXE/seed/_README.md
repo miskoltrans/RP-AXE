@@ -24,5 +24,8 @@ feeds the RP0 plugin (KCT presets, maintenance/tooling/leaders/crew/avionics con
 
 ## Source / last sync
 - Upstream: KSP-RO/RP-1 -- local source at `C:\git\ksp\RP-1` (instance had RP-1 **v4.4.0.0**).
-- Synced from "C:\git\ksp\RP-1\GameData\RP-1" on 2026-06-28 01:28. RP-1.version: { "NAME": "Realistic Progression One", "URL": "https://raw.githubusercontent.com/KSP-RO/RP-1/master/GameData/RP-1/RP-1.version", "DOWNLOAD": "https://github.com/KSP-RO/RP-1/releases/download/v4.4.0.0/RP-1-v4.4.0.0.zip", "HOMEPAGE": "https://github.com/KSP-RO/RP-1/", "VERSION": { "MAJOR": 4, "MINOR": 4, "PATCH": 0, "BUILD": 0 }, "KSP_VERSION": { "MAJOR": "1", "MINOR": "12", "PATCH": "3" }, "KSP_VERSION_MIN": { "MAJOR": "1", "MINOR": "12", "PATCH": "0" }, "KSP_VERSION_MAX": { "MAJOR": "1", "MINOR": "12", "PATCH": "99" } }
+- Synced from "C:\git\ksp\RP-1\GameData\RP-1" on 2026-12-23 16:45. RP-1.version: { "NAME": "Realistic Progression One", "URL": "https://raw.githubusercontent.com/KSP-RO/RP-1/master/GameData/RP-1/RP-1.version", "DOWNLOAD": "https://github.com/KSP-RO/RP-1/releases/download/v4.9.0.0/RP-1-v4.9.0.0.zip", "HOMEPAGE": "https://github.com/KSP-RO/RP-1/", "VERSION": { "MAJOR": 4, "MINOR": 9, "PATCH": 0, "BUILD": 0 }, "KSP_VERSION": { "MAJOR": "1", "MINOR": "12", "PATCH": "3" }, "KSP_VERSION_MIN": { "MAJOR": "1", "MINOR": "12", "PATCH": "0" }, "KSP_VERSION_MAX": { "MAJOR": "1", "MINOR": "12", "PATCH": "99" } }
+
+
+
 
