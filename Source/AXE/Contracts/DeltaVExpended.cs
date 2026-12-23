@@ -9,8 +9,11 @@ namespace RPAxe.Contracts
     // `PARAMETER { type = DeltaVExpended; requiredDV = N }`: integrates thrust / mass while the active
     // vessel flies and completes at N m/s. With completeInSequence it only counts once the parameters
     // before it are met, which is how a contract says "burn this much ABOVE 140 km".
-    // Ported from RP-1 4.9 (CC_RP0). AXE change: the running total is saved, so a quickload in the
-    // middle of a burn does not send the count back to zero.
+    // Ported from RP-1 4.9 (CC_RP0). AXE changes:
+    //   * the running total is saved, so a quickload in the middle of a burn does not send it back to zero;
+    //   * the total belongs to one launch. RP-1 keeps `met` with the contract, and under a `Not` ("no more than
+    //     10 m/s above 100 km", Demonstrate Attitude Control In Space) that failed every later rocket too, until
+    //     the player cancelled the contract. Now a newer launch starts clean.
     public class DeltaVExpendedFactory : ParameterFactory
     {
         protected double requiredDV;
@@ -42,6 +45,7 @@ namespace RPAxe.Contracts
         private double accumulatedDV = 0.0;
         private bool started = false;
         private bool met = false;
+        private uint launch = 0;           // Part.launchID of the newest launch seen: the one the total belongs to
 
         // Engine cache to avoid walking part/module lists every update; rebuilt when vessel/part count changes
         private int lastPartCount = -1;
@@ -66,6 +70,7 @@ namespace RPAxe.Contracts
             node.AddValue("updateFrequency", updateFrequency);
             node.AddValue("met", met);
             node.AddValue("accumulatedDV", accumulatedDV);
+            node.AddValue("launch", launch);
         }
 
         protected override void OnParameterLoad(ConfigNode node)
@@ -75,6 +80,7 @@ namespace RPAxe.Contracts
             updateFrequency = ConfigNodeUtil.ParseValue<float>(node, "updateFrequency", DEFAULT_UPDATE_FREQUENCY);
             met = ConfigNodeUtil.ParseValue<bool>(node, "met", false);
             accumulatedDV = ConfigNodeUtil.ParseValue<double>(node, "accumulatedDV", 0.0);
+            launch = ConfigNodeUtil.ParseValue<uint>(node, "launch", 0u);
             started = accumulatedDV > 0.0;
         }
 
@@ -105,7 +111,15 @@ namespace RPAxe.Contracts
             if (dt <= 0.0) return; // OnUpdate() runs on frame, but we only want to update every physics tick, so skip if no time has passed since last update.
 
             Vessel v = FlightGlobals.ActiveVessel;
-            if (v == null) return;
+            if (v == null || v.rootPart == null) return;
+            // Launch IDs only go up, so switching to an older craft and back does not clear a burn.
+            if (v.rootPart.launchID > launch)
+            {
+                launch = v.rootPart.launchID;
+                accumulatedDV = 0.0;
+                started = false;
+                met = false;
+            }
             if (!CanCheckVesselMeetsCondition(v) || v.situation == Vessel.Situations.PRELAUNCH) return;
 
             base.OnUpdate();

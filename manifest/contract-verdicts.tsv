@@ -296,7 +296,7 @@ flybyCeres	SmallBodiesFlyby	required	Ceres Flyby	keep		4.9.0.0
 flybyMercury	SmallBodiesFlyby	required	Mercury Flyby	keep		4.9.0.0
 flybyVesta	SmallBodiesFlyby	required	Vesta Flyby	keep		4.9.0.0
 DistanceSoundingDifficult	SuborbRocketDev	optional	Downrange Distance LV Development (Difficult)	keep		4.9.0.0
-DownrangeInSpaceControl	SuborbRocketDev	required	Demonstrate Attitude Control In Space	keep		4.9.0.0
+DownrangeInSpaceControl	SuborbRocketDev	required	Demonstrate Attitude Control In Space	adjust	says to cut the engines before 100 km (AxeContractText.cfg)	4.9.0.0
 DownrangeInSpaceIgnition	SuborbRocketDev	capstone	Demonstrate Engine Ignition In Space	keep		4.9.0.0
 DownrangeSoundingIntermediate	SuborbRocketDev	optional	Downrange Distance LV Development (Intermediate)	keep		4.9.0.0
 SuborbitalReturn	SuborbRocketDev	required	Reach a Suborbital Trajectory & Return (uncrewed)	keep		4.9.0.0

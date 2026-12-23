@@ -18,7 +18,8 @@ namespace RPAxe.AutoTest
     ///                 must bring its pads with every part, once, at the right science price.
     ///   VAB:          pads for a program the save already had running. A craft with the Prototype Deep-Space Bus is
     ///                 built from starting parts and saved.
-    ///   Flight:       that craft in a 300 km orbit. Which holds the bus gives, RP-1's attitude + burn contract, then
+    ///   Flight 1:     a failed attempt at RP-1's attitude contract: it burns above 100 km.
+    ///   Flight 2:     a new launch completes that contract. Then, in a 300 km orbit: which holds the bus gives, RP-1's attitude + burn contract, then
     ///                 the spin contract with real spin motors and a real burn, up to the science it pays.
     /// The craft is put into orbit, it does not fly there: ascent and staging are NOT covered.
     ///
@@ -28,10 +29,11 @@ namespace RPAxe.AutoTest
     {
         internal const string Tag = "[AXE][AutoTest][PLAY] ";
         internal const string CmdFlag = "-axe-autotest-gameplay";
-        private const string Spin = "AXE_SpinStabilizedUpperStage", Burn = "DownrangeInSpaceIgnition";
+        private const string Spin = "AXE_SpinStabilizedUpperStage", Burn = "DownrangeInSpaceIgnition", Hold = "DownrangeInSpaceControl";
         private const BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
 
-        internal static bool Requested, EditorDone, FlightDone, Launched;
+        internal static bool Requested, EditorDone, FlightDone, Launched, Relaunching;
+        private static string _craft;
         private static int _pass, _fail;
 
         /// <summary>In R&D: a node you own looks owned, also when its neighbour is still locked.</summary>
@@ -182,9 +184,17 @@ namespace RPAxe.AutoTest
                 Debug.Log(Tag + "text: " + spin.Description);
                 foreach (ContractParameter p in Walk(spin)) Debug.Log(Tag + "   " + p.GetType().Name + ": " + p.Title);
             }
-            ConfiguredContract hold = Take("DownrangeInSpaceControl");
+            ConfiguredContract hold = Take(Hold);
             hold?.Complete();
             Check(Take(Burn) != null, "RP-1's attitude + burn contract is offered after the attitude one");
+            // A second copy of the attitude contract, to fly it for real.
+            ContractType holdType = ContractType.GetContractType(Hold);
+            int max = holdType.maxCompletions;
+            holdType.maxCompletions = 0;
+            ConfiguredContract fly = Take(Hold);
+            holdType.maxCompletions = max;
+            Check(fly != null && fly.ContractState == Contract.State.Active, "the attitude contract is active");
+            Debug.Log(Tag + "text: " + fly?.Description);
             foreach (string n in new[] { "first_FirstFlight", "DownrangeEarly" })
                 Debug.Log(Tag + n + " text: " + Offer(n)?.Description);
 
@@ -263,6 +273,7 @@ namespace RPAxe.AutoTest
 
             yield return AutoTestUtil.Dwell(1f);
             Launched = true;
+            _craft = built;
             FlightDriver.StartWithNewLaunch(built, "Squad/Flags/default", "LaunchPad", VesselCrewManifest.FromConfigNode(ConfigNode.Load(built)));
         }
 
@@ -340,6 +351,36 @@ namespace RPAxe.AutoTest
         private static float Rpm(Vessel v) =>
             Mathf.Abs(Vector3.Dot(v.rootPart.Rigidbody.angularVelocity, v.ReferenceTransform.up)) * 60f / (2f * Mathf.PI);
 
+        /// <summary>Holds a contract's attitudes (heading, pitch, roll) one after the other.</summary>
+        private static IEnumerator HoldAll(Vessel v, Contract c, Vector3[] want, string which)
+        {
+            List<HoldAttitude> att = Walk(c).OfType<HoldAttitude>().ToList();
+            Check(att.Count == want.Length, which + ": " + att.Count + " attitudes");
+            for (int i = 0; i < want.Length && i < att.Count; i++)
+            {
+                float end = Time.fixedTime + 26f;
+                ContractParameter stage = (ContractParameter)att[i].Parent;
+                while (Time.fixedTime < end && stage.State != ParameterState.Complete)
+                {
+                    Point(v, want[i].x, want[i].y, want[i].z);
+                    yield return new WaitForFixedUpdate();
+                }
+                Check(stage.State == ParameterState.Complete, which + ": attitude " + (i + 1) + " held for 20 s (" + stage.State + "): " + att[i].Title);
+            }
+        }
+
+        /// <summary>Puts the craft at another altitude above the same spot, without its engine.</summary>
+        private static IEnumerator Drop(Vessel v, CelestialBody home, double altitude)
+        {
+            Orbit o = v.orbit;
+            double angle = (o.LAN + o.argumentOfPeriapsis) * Math.PI / 180.0 + o.trueAnomaly;
+            FlightGlobals.fetch.SetShipOrbit(FlightGlobals.GetHomeBodyIndex(), 0.0, home.Radius + altitude, 0.0, 0.0, angle, 0.0, 0.0);
+            yield return Ticks(1f);
+            float deadline = Time.realtimeSinceStartup + 30f;
+            while (v.packed && Time.realtimeSinceStartup < deadline) yield return null;
+            yield return Ticks(4f);
+        }
+
         /// <summary>Turns the whole craft about its long axis at this rate, as one rigid body.</summary>
         private static void SetSpin(Vessel v, float rpm)
         {
@@ -384,6 +425,49 @@ namespace RPAxe.AutoTest
             Refill(v);
             yield return Ticks(2f);
 
+            // --- RP-1's attitude contract: no more than 10 m/s above 100 km
+            ConfiguredContract hold = Active(Hold);
+            ContractParameter noBurn = hold == null ? null : Walk(hold).OfType<ContractConfigurator.Parameters.Not>().FirstOrDefault();
+            DeltaVExpended limit = hold == null ? null : Param<DeltaVExpended>(hold);
+            Check(noBurn != null && limit != null, "the attitude contract is active in flight");
+            if (noBurn == null || limit == null) { Finish(); yield break; }
+            if (!Relaunching)
+            {
+                // First rocket: it burns up there. That flight must not pass.
+                Part motor = v.Parts.First(p => p.partInfo.name == "TinyTim");
+                motor.force_activate();
+                yield return Burning(v, 2.5f, motor);
+                motor.FindModuleImplementing<ModuleEngines>().Shutdown();
+                yield return Ticks(1.5f);
+                Check(limit.State == ParameterState.Complete, "first rocket: it burned above 100 km (" + limit.Title + ")");
+                yield return Drop(v, home, 90000.0);
+                Check(v.altitude < 100000.0 && noBurn.State != ParameterState.Complete, "first rocket: after that burn the no-burn line stays open at "
+                      + (v.altitude / 1000.0).ToString("0") + " km (" + noBurn.State + ")");
+                Relaunching = true;
+                FlightDone = false;
+                FlightDriver.StartWithNewLaunch(_craft, "Squad/Flags/default", "LaunchPad", VesselCrewManifest.FromConfigNode(ConfigNode.Load(_craft)));
+                yield break;
+            }
+            Relaunching = false;
+            Check(limit.State != ParameterState.Complete, "second rocket: the first one's burn is forgotten (" + limit.Title + ")");
+            yield return HoldAll(v, hold, new[] { new Vector3(90, 0, 0), new Vector3(0, 0, 0), new Vector3(180, 45, 0) }, "attitude contract");
+            Check(noBurn.State != ParameterState.Complete, "second rocket: the no-burn line is still open above 100 km (" + noBurn.State + ")");
+            ContractParameter far = Walk(hold).First(p => p.GetType().Name == "DownrangeDistance");
+            deadline = Time.realtimeSinceStartup + 200f;
+            while (far.State != ParameterState.Complete && Time.realtimeSinceStartup < deadline) yield return null;
+            Check(far.State == ParameterState.Complete, "second rocket: 800 km downrange (" + far.State + ")");
+            yield return Drop(v, home, 90000.0);
+            Check(noBurn.State == ParameterState.Complete, "second rocket: the no-burn line completes at " + (v.altitude / 1000.0).ToString("0") + " km (" + noBurn.State + ")");
+            Check(hold.ContractState == Contract.State.Completed, "the attitude contract completes on the second rocket (" + hold.ContractState + ")");
+            if (hold.ContractState != Contract.State.Completed)
+                foreach (ContractParameter p in Walk(hold)) Debug.Log(Tag + "   " + p.State + " " + p.Title);
+            FlightGlobals.fetch.SetShipOrbit(FlightGlobals.GetHomeBodyIndex(), 0.0, home.Radius + 300000.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+            yield return Ticks(1f);
+            deadline = Time.realtimeSinceStartup + 60f;
+            while ((v.packed || v.situation != Vessel.Situations.ORBITING) && Time.realtimeSinceStartup < deadline) yield return null;
+            Refill(v);
+            yield return Ticks(2f);
+
             // --- the Prototype bus, with the Basic node already researched since the craft was built
             ModuleAxeAvionics axe = v.rootPart.FindModuleImplementing<ModuleAxeAvionics>();
             AxeAvionicsController ctl = AxeAvionicsController.Instance;
@@ -413,19 +497,7 @@ namespace RPAxe.AutoTest
             Check(burn != null && spin != null, "both contracts are active in flight");
             if (burn == null || spin == null) { Finish(); yield break; }
             SpinBurn sb = Param<SpinBurn>(spin);
-            List<HoldAttitude> att = Walk(burn).OfType<HoldAttitude>().ToList();
-            var want = new[] { new Vector3(270, -20, 0), new Vector3(180, 35, 0), new Vector3(90, 0, 90) };
-            for (int i = 0; i < want.Length && i < att.Count; i++)
-            {
-                float end = Time.fixedTime + 26f;
-                ContractParameter stage = (ContractParameter)att[i].Parent;
-                while (Time.fixedTime < end && stage.State != ParameterState.Complete)
-                {
-                    Point(v, want[i].x, want[i].y, want[i].z);
-                    yield return new WaitForFixedUpdate();
-                }
-                Check(stage.State == ParameterState.Complete, "attitude " + (i + 1) + " held for 20 s (" + stage.State + "): " + att[i].Title);
-            }
+            yield return HoldAll(v, burn, new[] { new Vector3(270, -20, 0), new Vector3(180, 35, 0), new Vector3(90, 0, 90) }, "burn contract");
 
             Part tim = v.Parts.First(p => p.partInfo.name == "TinyTim");
             ModuleEngines engine = tim.FindModuleImplementing<ModuleEngines>();
@@ -486,7 +558,7 @@ namespace RPAxe.AutoTest
                 .Select(p => double.Parse(p.GetValue("gained"), System.Globalization.CultureInfo.InvariantCulture)).FirstOrDefault();
             Check(Math.Abs(saved - sb.Gained) < 1.0, "the total is saved mid-burn (" + saved.ToString("0") + " m/s)");
             double before = sb.Gained;
-            v.rootPart.launchID++;
+            typeof(SpinBurn).GetField("launch", Any).SetValue(sb, v.rootPart.launchID - 1);   // as if the total came from an earlier rocket
             yield return Burning(v, 0.3f, tim);
             Check(sb.Gained < before, "another launch starts from zero (" + before.ToString("0") + " -> " + sb.Gained.ToString("0") + " m/s)");
 
@@ -564,7 +636,7 @@ namespace RPAxe.AutoTest
         private IEnumerator Run()
         {
             yield return AxeGameplayTest.RunFlight();
-            if (!AutoTestConfig.QuitWhenDone) yield break;
+            if (AxeGameplayTest.Relaunching || !AutoTestConfig.QuitWhenDone) yield break;
             yield return AutoTestUtil.Dwell(AutoTestConfig.QuitDelaySeconds);
             AutoTestUtil.HardQuit();
         }
