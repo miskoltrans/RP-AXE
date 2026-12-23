@@ -1,7 +1,8 @@
 # Plan: 0.9.10
 
 **You are here: steps 1 to 5 are done and tested in KSP (2026-12-23), on branch `rp1-4.9-refresh`, not merged, not
-released. What is left: fly it once by hand (step 6), one open decision (the bus name), then the release.**
+released. Everything was tested again without KSP the same day (`python tools/offline_test.py`), after the last fix.
+What is left: your OK for the release. A hand-flown launch (step 6) is still open.**
 
 Source: one player's feedback on 0.9.8, plus our decision to refresh from RP-1. 0.9.9 is released
 (2026-12-23); everything below comes after it.
@@ -158,6 +159,17 @@ and points to this one.
 - [x] Changelog draft in `CHANGELOG.md`. The in-game copy and the version number wait for the release.
 
 Found by the test and fixed: a pad you got before its neighbour was researched looked locked in R&D.
+
+Found while preparing the release (2026-12-23): RP-1's *Demonstrate Attitude Control In Space* allows 10 m/s above 100 km.
+Breaking that failed every later rocket too, until the player cancelled the contract, because the burn total belonged to
+the contract. It now belongs to the launch, and the mission text says when to cut the engines.
+
+**Tested without KSP** (2026-12-23): `python tools/offline_test.py` runs the real AXE.dll, Contract Configurator,
+ModuleManager and KSP code in a small stand-in world, in about 20 seconds. All green: both new required missions, the
+spin contract at 15 rpm, the horizontal landing check, pads for all ten programs, the bus, the changed texts, and all 405
+contracts (each completes when every step is done, also across a save and load, and stays open when any one step is
+missing). Put back, the old code fails in exactly the cases above. It cannot see physics, orbits or how hard a mission
+is. The matching two-rocket flight in the KSP gameplay test is written but has not been run.
 
 How to run both tests again: `Source/AXE/AutoTest/README.md`.
 

@@ -3,12 +3,14 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
-## 0.9.10 (in progress, not released) — RP-1 4.9, free launch pads, an early bus, our first contract
+## 0.9.10 — RP-1 4.9, free launch pads, an early bus, our first contract
 
 - **Everything in RP-1 4.9.0.0**, up from 4.4.0.0:
   - **Early Rocket Development has two new required missions:** hold three attitudes in space, then make a
     2,500 m/s burn in space. The 3,000 and 5,000 km missions are now optional and pay only reputation.
     **If your career is partway through this program, you have to fly the two new missions to finish it.**
+    One rule in the first of them (no more than 10 m/s above 100 km) no longer fails your next rocket when this one
+    breaks it, as it does in RP-1.
   - **Three new programs, 28 missions:** Operational Earth Observation, Advanced Earth Observation and Early Space
     Planes. Spaceplanes are a second route to the Moon and to space stations. The new programs share the money that was
     already there: other programs pay about 2% less.
