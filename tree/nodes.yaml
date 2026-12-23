@@ -6319,22 +6319,25 @@ nodes:
     # the kerosene itself. RP-1+O2 and Syntin+O2 are one measured performance point (1.45 kN / Isp 1.00),
     # so they share this node as one decision under R4.
   - id: fd_densifiedPropellantKerolox
-    title: "Densified-Propellant Kerolox Uprating"
+    title: "High-Thrust Reusable Kerolox"
     discipline: FluidDynamics
     tier: 13
     parents: [fd_reusableGasGenKerolox]
-    flavor: "Chill both propellants below their normal boiling points before loading, and more mass packs into the same tanks and the same engine — the real refinement behind a two-thirds thrust jump on the same basic cycle, no new chemistry required."
+    flavor: "Half again the thrust from the same simple gas-generator cycle, still on ordinary kerosene and oxygen. Higher chamber pressure does the work, and the Merlin 1D lights four times where the 1C lit once: enough to turn a spent booster around and slow it down."
     parts: [ROE-Merlin1D, ROE-Merlin1DV]
     upgrades: [RFUpgrade_Merlin1D, RFUpgrade_Merlin1DVac, RFUpgrade_LR87-AJ-11A-Kero, RFUpgrade_LR91-AJ-11A-Kero]
     # King Merlin 1D/1D Vacuum.
+    # RETITLED 2026-12-23 (was "Densified-Propellant Kerolox Uprating"): every config here burns plain RP-1+LqdOxygen.
+    # Densified propellant (CooledRP-1+CooledLqdOxygen) starts with the T14 marks, so the title and the chilling
+    # story moved there. The node id keeps the old word on purpose: renaming it would break saves.
     # doctrine-4 fix (2026-07): Merlin1D+/Merlin1D++/Merlin1DVac+ are this node's own base parts' later
     # marks - moved down to fd_densifiedPropellantKeroloxII (new node, no existing child here).
   - id: fd_densifiedPropellantKeroloxII
-    title: "Further-Densified Kerolox Uprating"
+    title: "Densified-Propellant Kerolox"
     discipline: FluidDynamics
     tier: 14
     parents: [fd_densifiedPropellantKerolox]
-    flavor: "Load the propellants colder still and run the Merlin harder to match. The Full Thrust marks, on the booster engine and its vacuum sibling, add a tenth or more of thrust to the same engine, and that margin is what first lets a booster fly itself home."
+    flavor: "Chill both propellants well below their usual loading temperature and more of them fits in the same tanks and through the same pumps. The Full Thrust Merlins gain 11 to 16 percent thrust, the margin that first lets a booster fly itself home."
     upgrades: [RFUpgrade_Merlin1D+, RFUpgrade_Merlin1DVac+]
     # 2026-12-17: Merlin1D+ (Full Thrust, 825 kN) in from fd_keroloxClusterApex T11; Merlin1D++ (Block 5,
     # 914 kN) out to fd_rapidReuseKerolox T15. They can't share a node: ++ beats + on every axis (R1).

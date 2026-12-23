@@ -521,8 +521,8 @@ digraph AXE {
   "cryo_expanderBoosterScale" [label="Expander-Bleed Cycle at Booster Scale\nCryogenics T13 · 1908",fillcolor="#37c6e8",fontcolor="#111111"];
   "cryo_fullFlowMethalox" [label="Full-Flow Staged-Combustion Methalox\nCryogenics T13 · 1908",fillcolor="#37c6e8",fontcolor="#111111"];
   "fd_reusableGasGenKerolox" [label="Reusable Gas-Generator Kerolox\nFluidDynamics T12 · 1440",fillcolor="#23b9a0",fontcolor="#111111"];
-  "fd_densifiedPropellantKerolox" [label="Densified-Propellant Kerolox Uprating\nFluidDynamics T13 · 1908",fillcolor="#23b9a0",fontcolor="#111111"];
-  "fd_densifiedPropellantKeroloxII" [label="Further-Densified Kerolox Uprating\nFluidDynamics T14 · 2088",fillcolor="#23b9a0",fontcolor="#111111"];
+  "fd_densifiedPropellantKerolox" [label="High-Thrust Reusable Kerolox\nFluidDynamics T13 · 1908",fillcolor="#23b9a0",fontcolor="#111111"];
+  "fd_densifiedPropellantKeroloxII" [label="Densified-Propellant Kerolox\nFluidDynamics T14 · 2088",fillcolor="#23b9a0",fontcolor="#111111"];
   "fd_rapidReuseKerolox" [label="Rapid-Reuse Kerolox Booster Engine\nFluidDynamics T15 · 2304",fillcolor="#23b9a0",fontcolor="#111111"];
   "pc_americanORSCKerolox" [label="American ORSC Kerolox Studies\nPropellantChemistry T12 · 1440",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_fiveSegmentSolidScaleUp" [label="Five-Segment Solid Booster Scale-Up\nPropellantChemistry T11 · 1044",fillcolor="#e5533b",fontcolor="#111111"];

@@ -175,7 +175,7 @@ Most forks already have a home. These exist and should simply be used:
 `pc_htp` T2 · `pc_hypergolics` T2 (Visol+Salbei, amine blends) · `pc_ntoHypergolics` T4 (UDMH+NTO,
 Aerozine50+NTO) · `pc_fluorine` T6 · `fd_blendedStorableFuel` T7 (UH25) · `pc_juno_ClF3` T7 ·
 `pc_caveaB` T9 · `pc_n1ClosedCycle` T9 (subcooled) · `cryo_hydroloxPrototype` T2 (H2+O2) ·
-`cryo_smallScaleMethalox` T12 (CH4+O2) · `fd_densifiedPropellantKerolox` T13
+`cryo_smallScaleMethalox` T12 (CH4+O2) · `fd_densifiedPropellantKeroloxII` T14 (CooledRP-1+CooledLqdOxygen)
 
 **Eight new nodes are required** — all in the chemistry lane, all earning their place as fork targets for
 2+ families. Titles follow house style (one mechanism, named by the mechanism):
