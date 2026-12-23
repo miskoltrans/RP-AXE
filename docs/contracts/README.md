@@ -28,7 +28,8 @@ patch one without updating its line, and it fails.
 2. Decide the ones that clash with ours:
    `python tools/contracts.py accept NAME --verdict adjust --note "why"`.
 3. `python tools/contracts.py accept --rest` keeps the current verdict for everything else (new contracts: keep).
-4. `python tools/contracts.py check`.
+4. `python tools/contracts.py check`, then `python tools/offline_test.py` (no KSP needed; the mission part reads the
+   config of the last KSP start).
 
 ## Writing a contract of our own
 

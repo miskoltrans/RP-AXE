@@ -1,0 +1,320 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using ContractConfigurator;
+using ContractConfigurator.Parameters;
+using Contracts;
+using KSP.UI.Screens;
+using UnityEngine;
+using static World;
+
+static class Suites
+{
+    static int _pass, _fail;
+    static string _root, _repo;
+    static void Is(bool ok, string what) { if (ok) _pass++; else _fail++; Console.WriteLine((ok ? "PASS " : "FAIL ") + what); }
+
+    internal static int Run(string[] a, string root)
+    {
+        _root = root; _repo = Path.Combine(root, "GameData", "RP-AXE");
+        Boot();
+        switch (a[0])
+        {
+            case "attitude": Attitude3(); break;
+            case "ignition": Ignition(); break;
+            case "spin": Spin(); break;
+            case "landing": Landing(); break;
+            case "missions": Missions(a[1], int.Parse(a[2]), int.Parse(a[3]), a.Skip(4).ToArray()); break;
+            case "pads": Pads(a[1]); break;
+            case "text": Text(); break;
+            case "bus": Bus(a[1]); break;
+            default: throw new ArgumentException(a[0]);
+        }
+        foreach (string e in Errors.Distinct().Take(5)) Console.WriteLine("LOGGED " + e.Substring(0, Math.Min(400, e.Length)));
+        Console.WriteLine("RESULT " + a[0] + " " + _pass + " passed, " + _fail + " failed, " + Errors.Count + " errors logged");
+        return _fail;
+    }
+
+    static ConfigNode Contract_(string relative) => ConfigNode.Load(Path.Combine(_repo, relative)).GetNode("CONTRACT_TYPE");
+    static readonly string[] Logic = { "VesselParameterGroup", "All", "Any", "AtLeast", "AtMost", "None", "Not", "Sequence", "Duration" };
+    static List<ParameterFactory> Load(string relative, params string[] real)
+    {
+        UseReal(Logic.Concat(new[] { "NewVessel" }).Concat(real));
+        List<ParameterFactory> f = Read(Contract_(relative), out string problem);
+        Is(problem == null, Path.GetFileName(relative) + " is read without a complaint" + (problem == null ? "" : ": " + problem));
+        return f;
+    }
+    static void Tick(params string[] types) { foreach (Given g in Steps.OfType<Given>()) if (types.Any(t => g.Key.Contains("/" + t + "#") || g.Key.StartsWith(t + "#"))) Given.Done.Add(g.Key); }
+    static readonly string[] Setup = { "VesselBuiltAt", "HasCrew", "AvionicsCheck" };
+
+    static void HoldThree(params Vector3[] want) { foreach (Vector3 w in want) { Attitude = w; Fly(26, 200); } }
+
+    // ------------------------------------------------------------------ RP-1's attitude mission
+    static void Attitude3()
+    {
+        List<ParameterFactory> f = Load("seed/Contracts/Sounding Rockets/DownrangeInSpaceControl.cfg", "ReachState", "HoldAttitude", "DeltaVExpended");
+        void Up(double burnSeconds, double accel)
+        {
+            Launch(); Given.Done.Clear(); Tick(Setup);
+            Fly(120, 95, 20); Fly(20, 150); if (burnSeconds > 0) Fly(burnSeconds, 170, accel); Fly(10, 200);
+        }
+        void Down() { Fly(50, 160); Tick("DownrangeDistance"); Fly(20, 110); Fly(20, 90); }
+        void Holds() => HoldThree(new Vector3(90, 0, 0), new Vector3(0, 0, 0), new Vector3(180, 45, 0));
+
+        Accept(f); Up(0, 0); Holds(); Down(); Is(Completed, "a clean flight completes it");
+        Accept(f); Up(0, 0); Holds(); Fly(50, 160); Tick("DownrangeDistance"); Fly(20, 110); Is(!Completed, "it stays open while still above 100 km");
+        Accept(f); Up(5, 10); Holds(); Down(); Is(!Completed, "50 m/s above 100 km does not complete it");
+        Up(0, 0); Holds(); Down(); Is(Completed, "the next, clean rocket does");
+        Accept(f); Up(1.4, 5); Up(1.4, 5); Holds(); Down(); Is(Completed, "two rockets that use 7 m/s each: the second completes it");
+        Accept(f); Up(5, 10); Reload(); Holds(); Down(); Is(!Completed, "a quickload does not wipe the burn");
+        Accept(f); Up(0, 0); Holds(); Reload(); Down(); Is(Completed, "a quickload does not lose the attitudes already held");
+        Accept(f); Up(0, 0); Attitude = new Vector3(90, 0, 0); Fly(26, 200); Attitude = new Vector3(0, 0, 0); Fly(26, 200); Down(); Is(!Completed, "two attitudes of three do not complete it");
+        Accept(f); Up(0, 0); Attitude = new Vector3(90, 7, 0); Fly(26, 200); HoldThree(new Vector3(0, 0, 0), new Vector3(180, 45, 0)); Down(); Is(!Completed, "7 degrees off is not holding it");
+    }
+
+    // ------------------------------------------------------------------ RP-1's attitude + burn mission
+    static void Ignition()
+    {
+        List<ParameterFactory> f = Load("seed/Contracts/Sounding Rockets/DownrangeInSpaceIgnition.cfg", "ReachState", "HoldAttitude", "DeltaVExpended");
+        void Up() { Launch(); Given.Done.Clear(); Tick(Setup); Fly(120, 95, 25); Fly(20, 150); Fly(10, 200); }
+        void Holds() => HoldThree(new Vector3(270, -20, 0), new Vector3(180, 35, 0), new Vector3(90, 0, 90));
+        void End() { Tick("DownrangeDistance"); Fly(20, 190); }
+        Accept(f); Up(); Holds(); Fly(85, 200, 30); End(); Is(Completed, "attitudes plus 2,550 m/s completes it");
+        Accept(f); Up(); Holds(); Fly(80, 200, 30); End(); Is(!Completed, "2,400 m/s does not");
+        Accept(f); Up(); Holds(); Fly(50, 200, 30); Up(); Holds(); Fly(50, 200, 30); End(); Is(!Completed, "1,500 m/s on each of two rockets does not add up");
+        Fly(35, 200, 30); Is(Completed, "burning on with the second rocket completes it");
+        Accept(f); Up(); Holds(); Fly(50, 200, 30); Reload(); Fly(35, 200, 30); End(); Is(Completed, "a quickload in the middle of the burn keeps the count");
+    }
+
+    // ------------------------------------------------------------------ our spin contract
+    static void Spin()
+    {
+        List<ParameterFactory> f = Load("design/Contracts/Axe/AXE_SpinStabilizedUpperStage.cfg", "SpinBurn");
+        RPAxe.Contracts.SpinBurn S() => Steps.OfType<RPAxe.Contracts.SpinBurn>().Single();
+        double Gained() => (double)Get(S(), "gained");
+        Is(Math.Abs((double)Get(S0(f), "minRPM") - 15) < 1e-9, "the pass mark is 15 rpm");
+        void Up() { Launch(); Given.Done.Clear(); Tick("HasCrew"); Fly(60, 120, 25); Guided = false; }
+        foreach (var t in new[] { (0f, false), (5f, false), (14.5f, false), (15.5f, true), (60f, true), (147f, true), (-20f, true) })
+        {
+            Accept(f); Up(); Rpm = t.Item1; Fly(2, 130, 20);
+            Is(Gained() > 1 == t.Item2, t.Item1 + " rpm " + (t.Item2 ? "counts" : "does not count") + " (" + Get(S(), "status") + ")");
+        }
+        Accept(f); Up(); Rpm = 60; Guided = true; Fly(60, 150, 20); Is(Gained() == 0 && !Completed, "a guided burn does not count (" + Get(S(), "status") + ")");
+        Accept(f); Launch(); Tick("HasCrew"); Guided = false; Rpm = 60; Fly(60, 95, 20); Is(Gained() == 0, "a burn below 100 km does not count (" + Get(S(), "status") + ")");
+        Accept(f); Up(); Rpm = 20; Fly(49, 150, 20); Is(!Completed, "980 m/s does not complete it"); Fly(2, 150, 20); Is(Completed, "1,020 m/s does");
+        Accept(f); Up(); Rpm = 20; Fly(30, 150, 20); Reload(); Fly(0.1, 150); Fly(21, 150, 20); Is(Completed, "a quickload in the middle of the burn keeps the count");
+        Accept(f); Up(); Rpm = 20; Fly(30, 150, 20); Up(); Rpm = 20; Fly(30, 150, 20); Is(!Completed && Gained() < 700, "600 m/s on each of two rockets does not add up (" + Gained().ToString("0") + " m/s)");
+    }
+    static object S0(List<ParameterFactory> f) { Accept(f); return Steps.OfType<RPAxe.Contracts.SpinBurn>().Single(); }
+
+    // ------------------------------------------------------------------ the rewritten horizontal landing check
+    static void Landing()
+    {
+        ConfigNode node = ConfigNode.Parse("CONTRACT_TYPE\n{\nname = landing\nPARAMETER\n{\nname = G\ntype = VesselParameterGroup\nPARAMETER\n{\nname = L\ntype = HorizontalLanding\ndescentAngle = 10\n}\nPARAMETER\n{\nname = Home\ntype = Parked\n}\n}\n}").GetNode("CONTRACT_TYPE");
+        UseReal(Logic.Concat(new[] { "HorizontalLanding" }));
+        List<ParameterFactory> f = Read(node, out string problem);
+        Is(problem == null, "the landing check is read without a complaint " + problem);
+        Vessel v = null;
+        void Glide(double seconds, double fromM, double toM, double speed) { v.situation = Vessel.Situations.FLYING; v.Landed = false; v.altitude = fromM; v.horizontalSrfSpeed = speed; v.srfSpeed = speed; Fly(seconds, toM / 1000); }
+        void Down(double speed = 70) { v.situation = Vessel.Situations.LANDED; v.Landed = true; v.srfSpeed = speed; Fly(3, 0); }
+        void Start() { Accept(f); v = Launch(); }
+        bool Ok() { Tick("Parked"); Fly(2, v.altitude / 1000); return Completed; }
+        Start(); Glide(60, 3000, 0, 100); Down(); Is(!Ok(), "a 27 degree dive does not count");
+        Start(); Glide(60, 600, 0, 100); Down(); Is(Ok(), "a 6 degree approach counts");
+        Start(); Glide(60, 6000, 0, 0.5); Down(); Is(!Ok(), "coming down under a parachute does not count");
+        Start(); Glide(60, 600, 0, 100); Down(); Glide(2, 0, 3, 70); Glide(2, 3, 0, 70); Down(); Is(Ok(), "a small bounce keeps the landing");
+        Start(); Glide(60, 600, 0, 100); Down(); Glide(60, 0, 2000, 100); Glide(20, 2000, 0, 20); Down(); Is(!Ok(), "a go-around that ends in a dive does not");
+        Start(); Glide(60, 600, 0, 100); Down(); Reload(); Is(Ok(), "leaving the scene after landing keeps it");
+        Start(); Glide(30, 900, 300, 100); Reload(); Glide(30, 300, 0, 100); Down(); Is(Ok(), "a quickload on approach still counts");
+    }
+
+    // ------------------------------------------------------------------ every mission, step by step
+    static bool Wanted(ContractParameter p)
+    {
+        for (IContractParameterHost h = p.Parent; h is ContractParameter q; h = q.Parent) if (new[] { "Not", "None", "AtMost" }.Contains(q.GetType().Name)) return false;
+        return true;
+    }
+    static bool Needed(ContractParameter p)
+    {
+        if (p.Optional) return false;
+        for (IContractParameterHost h = p.Parent; h is ContractParameter q; h = q.Parent) if (q.Optional || new[] { "Any", "AtLeast" }.Contains(q.GetType().Name)) return false;
+        return Wanted(p);
+    }
+
+    static bool Fly_(List<ParameterFactory> f, string without, bool reload)
+    {
+        ((Dictionary<string, object>)Get(PersistentDataStore.Instance, "data")).Clear();
+        Accept(f);
+        Launch();
+        foreach (VesselParameterGroup g in Steps.OfType<VesselParameterGroup>()) foreach (string key in g.VesselList) ContractVesselTracker.Instance.AssociateVessel(key, Fg.activeVessel);
+        List<string> steps = Steps.OfType<Given>().Where(Wanted).Select(g => g.Key).Where(k => k != without).ToList();
+        for (int i = 0; i < steps.Count; i++)
+        {
+            Given.Done.Add(steps[i]);
+            Fly(1.5, 200, 0, 0.25);
+            if (reload && i == steps.Count / 2) Reload();
+        }
+        Fly(12, 200, 0, 0.25);
+        // timers: hours to years
+        for (int i = 0; i < 40 && !Completed; i++) Fly(2, 200, 0, 0.25, 4e5 * (i + 1));
+        return Completed;
+    }
+
+    static void Missions(string cache, int shard, int shards, string[] only)
+    {
+        List<ConfigNode> nodes = ConfigNode.Load(cache).GetNodes("UrlConfig").SelectMany(u => u.GetNodes("CONTRACT_TYPE")).ToList();
+        int n = 0, steps = 0;
+        foreach (ConfigNode c in nodes.Where((c, i) => i % shards == shard))
+        {
+            string name = c.GetValue("name");
+            if (only.Length > 0 && !only.Contains(name)) continue;
+            n++;
+            var wrong = new List<string>();
+            try
+            {
+                UseReal(Logic);
+                List<ParameterFactory> f = Read(c, out string problem);
+                if (problem != null) wrong.Add("not read: " + problem.Replace("\n", " "));
+                else
+                {
+                    if (!Fly_(f, null, false)) wrong.Add("does not complete with every step done; open: " + string.Join(", ", Steps.Where(p => p.State != ParameterState.Complete).Select(p => p.ID + (p.Enabled ? "" : "(off)")).Take(12).ToArray()));
+                    else if (!Fly_(f, null, true)) wrong.Add("does not complete after a save and load halfway");
+                    List<string> needed = Steps.OfType<Given>().Where(Needed).Select(g => g.Key).ToList();
+                    foreach (string k in needed) { steps++; if (Fly_(f, k, false)) wrong.Add("completes without " + k); }
+                    if (Errors.Count > 0) wrong.Add("logged: " + Errors[0].Replace("\n", " "));
+                }
+            }
+            catch (Exception e) { wrong.Add((e.InnerException ?? e).ToString().Split('\n').Take(3).Aggregate((x, y) => x + y)); }
+            if (wrong.Count == 0) _pass++;
+            else { _fail++; Console.WriteLine("FAIL " + name + ": " + string.Join("; ", wrong.ToArray())); }
+        }
+        Console.WriteLine("missions " + n + ", single steps left out " + steps);
+    }
+
+    // ------------------------------------------------------------------ launch pads that come with a program
+    static List<ConfigNode> _padConfig; static ConfigNode _tree;
+    static bool Nodes(string typeName, ref ConfigNode[] __result) { __result = typeName == "AXE_PROGRAM_PADS" ? _padConfig.ToArray() : new ConfigNode[0]; return false; }
+    static bool Tree(ref RDTechTree __result) { __result = _rdTree; return false; } static RDTechTree _rdTree;
+    static bool TreeNode(ref ConfigNode __result) { __result = _tree; return false; }
+    static bool Title(string techID, ref string __result) { __result = techID; return false; }
+    static readonly List<string> Told = new List<string>();
+    static bool Tell(List<string> titles) { Told.AddRange(titles); return false; }
+
+    static void Pads(string cache)
+    {
+        Type pads = typeof(RPAxe.Contracts.SpinBurn).Assembly.GetType("RPAxe.AxeProgramPads");
+        H.Patch(typeof(GameDatabase).GetMethod("GetConfigNodes", new[] { typeof(string) }), Mine("Nodes", typeof(Suites)));
+        H.Patch(typeof(AssetBase).GetProperty("RnDTechTree").GetGetMethod(), Mine("Tree", typeof(Suites)));
+        H.Patch(typeof(RDTechTree).GetMethod("GetTreeConfigNode"), Mine("TreeNode", typeof(Suites)));
+        H.Patch(typeof(ResearchAndDevelopment).GetMethod("GetTechnologyTitle"), Mine("Title", typeof(Suites)));
+        H.Patch(pads.GetMethod("Tell", Members), Mine("Tell", typeof(Suites)));
+        _rdTree = Raw<RDTechTree>(); Set(null, "_instance", Raw<GameDatabase>(), typeof(GameDatabase));
+        ConfigNode all = ConfigNode.Load(cache);
+        _padConfig = all.GetNodes("UrlConfig").SelectMany(u => u.GetNodes("AXE_PROGRAM_PADS")).ToList();
+        _tree = all.GetNodes("UrlConfig").SelectMany(u => u.GetNodes("TechTree")).First(t => t.GetNodes("RDNode").Length > 100);
+        var loader = Raw<PartLoader>(); Set(null, "Instance", loader, typeof(PartLoader));
+        loader.loadedParts = all.GetNodes("UrlConfig").SelectMany(u => u.GetNodes("PART")).Select(p => new AvailablePart { name = p.GetValue("name"), TechRequired = p.GetValue("TechRequired") }).ToList();
+        ResearchAndDevelopment.Instance = Raw<ResearchAndDevelopment>();
+        var tech = new Dictionary<string, ProtoTechNode>(); Set(ResearchAndDevelopment.Instance, "protoTechNodes", tech);
+        MethodInfo grant = pads.GetMethod("Grant", Members);
+        List<string> Grant(params string[] p) { Told.Clear(); return (List<string>)grant.Invoke(null, new object[] { p.ToList() }); }
+        void Career() { tech.Clear(); tech["start"] = new ProtoTechNode { techID = "start", state = RDTech.State.Available, partsPurchased = new List<AvailablePart>() }; }
+
+        tech.Clear(); Is(Grant("SuborbRocketDev").Count == 0 && tech.Count == 0, "nothing is written before R&D has loaded its save");
+        List<ConfigNode> list = _padConfig.SelectMany(c => c.GetNodes("PAD")).ToList();
+        var programs = new HashSet<string>(all.GetNodes("UrlConfig").SelectMany(u => u.GetNodes("RP0_PROGRAM")).Select(p => p.GetValue("name")));
+        foreach (string program in list.SelectMany(p => p.GetValues("program")).Distinct())
+        {
+            Career();
+            List<string> want = list.Where(p => p.GetValues("program").Contains(program)).Select(p => p.GetValue("tech")).ToList(), got = Grant(program);
+            bool ok = got.OrderBy(x => x).SequenceEqual(want.OrderBy(x => x)) && tech.Count == want.Count + 1; int parts = 0;
+            foreach (string t in want)
+            {
+                var owned = loader.loadedParts.Where(p => p.TechRequired == t).ToList(); parts += owned.Count;
+                ConfigNode node = _tree.GetNodes("RDNode").FirstOrDefault(n => n.GetValue("id") == t);
+                ok &= node != null && owned.Count > 0 && tech[t].state == RDTech.State.Available && tech[t].partsPurchased.Count == owned.Count && tech[t].scienceCost == int.Parse(node.GetValue("cost"));
+            }
+            Is(ok && Told.Count == want.Count, program + " brings " + string.Join(", ", want.ToArray()) + ", " + parts + " parts, at the tree's science price");
+            Is(Grant(program).Count == 0 && Told.Count == 0, "  again: nothing changes and nothing is said");
+            Is(programs.Count == 0 || programs.Contains(program), "  the program exists");
+            tech[want[0]].partsPurchased.Clear(); Is(Grant(program).Count == 1 && tech[want[0]].partsPurchased.Count > 0, "  owned pad with unbought parts: the parts are handed over");
+        }
+        Career(); Is(Grant("NoSuchProgram").Count == 0 && tech.Count == 1, "a program without pads brings nothing");
+        Career(); int count = Grant(list.SelectMany(p => p.GetValues("program")).Distinct().ToArray()).Count; Is(count == list.Count, "a career with all of them gets all " + list.Count + " pads at once");
+    }
+
+    // ------------------------------------------------------------------ the Deep-Space Bus and its Prototype
+    static void Bus(string cache)
+    {
+        ConfigNode all = ConfigNode.Load(cache);
+        ConfigNode module = all.GetNodes("UrlConfig").SelectMany(u => u.GetNodes("PART")).SelectMany(p => p.GetNodes("MODULE")).First(m => m.GetValue("name") == "ModuleAxeAvionics" && m.GetNodes("TIER").Length > 0);
+        List<ConfigNode> tree = all.GetNodes("UrlConfig").SelectMany(u => u.GetNodes("TechTree")).First(t => t.GetNodes("RDNode").Length > 100).GetNodes("RDNode").ToList();
+        HighLogic.CurrentGame.Mode = Game.Modes.CAREER;
+        ResearchAndDevelopment.Instance = Raw<ResearchAndDevelopment>();
+        var tech = new Dictionary<string, ProtoTechNode>(); Set(ResearchAndDevelopment.Instance, "protoTechNodes", tech);
+        Type t = typeof(RPAxe.ModuleAxeAvionics);
+        RPAxe.ModuleAxeAvionics Box(int stamped, bool editor)
+        {
+            var m = Raw<RPAxe.ModuleAxeAvionics>();
+            m.busSasLevel = stamped; m.guidanceEnabled = true; m.shieldedEnabled = true;
+            foreach (string k in new[] { "shieldedTech", "guidanceTech", "fullSasLevel" }) { FieldInfo f = t.GetField(k, Members); if (f != null && module.HasValue(k)) f.SetValue(m, Convert.ChangeType(module.GetValue(k), f.FieldType)); }
+            if ((int)Get(m, "fullSasLevel") == 0) Set(m, "fullSasLevel", 3);
+            HighLogic.LoadedSceneIsEditor = editor; HighLogic.LoadedSceneIsFlight = !editor;
+            t.GetMethod("ApplyShieldedTier", Members).Invoke(m, null);
+            return m;
+        }
+        void Know(params string[] ids) { tech.Clear(); foreach (string id in ids) tech[id] = new ProtoTechNode { techID = id, state = RDTech.State.Available }; }
+        int Holds(RPAxe.ModuleAxeAvionics m) => (int)Get(m, "HoldLevel");
+        t.GetMethod("OnLoad", new[] { typeof(ConfigNode) }).Invoke(Raw<RPAxe.ModuleAxeAvionics>(), new object[] { module });
+        var rungs = ((string[])Get(null, "_ladShTech", t)).ToList();
+        List<string> named = rungs.Where(r => r != "").ToList();
+        Is(named.Count == 11 && named[0] == "shd_prototypeBus" && named.All(r => tree.Any(n => n.GetValue("id") == r)), "11 bus nodes, the Prototype first, all in the tree");
+        ConfigNode proto = tree.First(n => n.GetValue("id") == "shd_prototypeBus");
+        Is(proto.GetValue("cost") == "29", "the Prototype costs 29 science (" + proto.GetValue("cost") + ")");
+        List<string> need = tree.Where(n => n.GetNodes("Parent").Any(p => p.GetValue("parentID") == "shd_prototypeBus")).Select(n => n.GetValue("id")).ToList();
+        Is(need.Count == 0, "no node needs the Prototype, it stays optional " + string.Join(", ", need.ToArray()));
+        Know(); Is(!Box(-1, true).ShieldedActive, "nothing researched: no bus");
+        Know("shd_prototypeBus"); var b = Box(-1, true);
+        Is(b.ShieldedActive && Holds(b) == 1 && b.ProvidesPartialReference && !b.ProvidesAttitudeReference, "Prototype: prograde and retrograde only, MechJeb stays off");
+        float heavy = (float)Get(b, "_shMassFactor");
+        foreach (string r in named.Skip(1)) { Know("shd_prototypeBus", r); b = Box(-1, true); if (Holds(b) != 3 || !b.ProvidesAttitudeReference || b.ProvidesPartialReference) Is(false, r + " gives every hold"); }
+        Is(true, "each of the 10 later buses was built in turn");
+        Know("shd_prototypeBus", "shd_basicAvionics"); b = Box(-1, true); float light = (float)Get(b, "_shMassFactor");
+        Is(heavy > light * 1.35f && heavy < light * 1.55f, "its steering hardware is " + ((heavy / light - 1) * 100).ToString("0") + "% heavier than Basic's");
+        Is(Holds(Box(1, false)) == 1, "a Prototype already flying stays one when Basic is researched");
+        Is(Holds(Box(-1, false)) == 3, "a bus from before the Prototype keeps every hold");
+        b = Box(1, false); b.dead = true; Is(Holds(b) == 0, "a burnt-out box holds nothing");
+        b = Box(1, false); b.guidanceEnabled = false; Is(Holds(b) == 0, "an unguided box holds nothing");
+        b = Box(1, false); b.shieldedEnabled = false; Is(Holds(b) == 0, "the standard bus gives none of these holds");
+    }
+
+    // ------------------------------------------------------------------ text and version files
+    static void Text()
+    {
+        ConfigNode log = ConfigNode.Load(Path.Combine(_repo, "RP-AXE-Changelog.cfg")).GetNode("KERBALCHANGELOG"), top = log.GetNodes("VERSION")[0];
+        string version = System.Text.RegularExpressions.Regex.Replace(File.ReadAllText(Path.Combine(_repo, "RP-AXE.version")), @"(?s).*?""VERSION"":\s*\{\s*""MAJOR"":\s*(\d+),\s*""MINOR"":\s*(\d+),\s*""PATCH"":\s*(\d+).*", "$1.$2.$3");
+        Is(top.GetValue("version") == version, "the in-game changelog opens with " + version);
+        Is(top.GetNodes("CHANGE").Length > 0 && top.GetNodes("CHANGE").All(c => c.HasValue("change") && c.GetValues("subchange").All(s => s.Length > 20 && !s.EndsWith("http:"))), "its " + top.GetNodes("CHANGE").Length + " entries are read whole");
+
+        // the real ModuleManager, on the patches that change a contract's text
+        Type mm = Assembly.LoadFrom(Directory.GetFiles(Path.Combine(_root, "GameData"), "ModuleManager.*.dll")[0]).GetType("ModuleManager.MMPatchLoader", true);
+        MethodInfo modify = mm.GetMethod("ModifyNode", Members);
+        ConstructorInfo stack = modify.GetParameters()[0].ParameterType.GetConstructors()[0];
+        object context = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(modify.GetParameters()[2].ParameterType.Name.Contains("&") ? modify.GetParameters()[2].ParameterType.GetElementType() : modify.GetParameters()[2].ParameterType);
+        var contracts = new Dictionary<string, ConfigNode>();
+        foreach (string file in Directory.GetFiles(Path.Combine(_repo, "seed", "Contracts"), "*.cfg", SearchOption.AllDirectories))
+            foreach (ConfigNode c in ConfigNode.Load(file).GetNodes("CONTRACT_TYPE")) contracts[c.GetValue("name")] = c;
+        foreach (ConfigNode patch in ConfigNode.Load(Path.Combine(_repo, "design", "Contracts", "AxeContractText.cfg")).GetNodes())
+        {
+            string name = System.Text.RegularExpressions.Regex.Match(patch.name, @"^@CONTRACT_TYPE\[(\w+)\]").Groups[1].Value;
+            if (name == "") continue;
+            Is(contracts.ContainsKey(name), name + ": RP-1 still has it"); if (!contracts.ContainsKey(name)) continue;
+            string before = contracts[name].GetValue("description");
+            var after = ((ConfigNode)modify.Invoke(null, new[] { stack.Invoke(new object[] { contracts[name] }), patch, context })).GetValue("description");
+            Is(after != before && !after.Contains("^="), name + ": the text changes");
+            Console.WriteLine("     ..." + after.Substring(Math.Max(0, after.Length - 420)));
+        }
+    }
+}
