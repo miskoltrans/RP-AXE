@@ -1145,7 +1145,7 @@ digraph AXE {
   "cryo_deployableNozzleExpander" -> "cryo_highThrustExpander" [style=solid];
   "pc_zenitKerolox" -> "cryo_smallScaleMethalox" [style=solid];
   "cryo_fullFlowMethalox" -> "cryo_fullFlowMethaloxII" [style=solid];
-  "cryo_deployableNozzleExpander" -> "cryo_expanderBoosterScale" [style=solid];
+  "cryo_expanderBleedUpper" -> "cryo_expanderBoosterScale" [style=solid];
   "cryo_methaloxStagedCombustion" -> "cryo_fullFlowMethalox" [style=solid];
   "fd_terminalGasGenKerolox" -> "fd_reusableGasGenKerolox" [style=solid];
   "fd_reusableGasGenKerolox" -> "fd_densifiedPropellantKerolox" [style=solid];

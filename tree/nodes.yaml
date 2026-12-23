@@ -4761,7 +4761,7 @@ nodes:
     # lanes off this node rather than one bucket sitting on it.
     flavor: "The expander cycle's payoff arrives: a radiatively-cooled nozzle that unfolds after staging trades stowed length for the highest vacuum Isp of any engine that flies. The RL-10B-2's carbon-carbon skirt reaches 465 seconds; the RD-0146 is the Russian closed-expander answer. The long RL-10 chain, idle since its last refinement, leaps a full fleet-generation here."
     parts: [ROE-RL10B2, ROE-RL10A4N, ROE-RD0146]
-    upgrades: [RFUpgrade_RL10C-1]  # RL10C-3 + RL10E family added 2026-07 (gap-fill; RL10C-1/2 siblings here). RD-0146D/CECE-High/RL10C-2/RL10C-2-1 (own base parts ROE-RD0146/ROE-RL10B2 here) moved down to cryo_highThrustExpander, doctrine-4 fix 2026-07
+    upgrades: [RFUpgrade_RL10C-1]  # RL10C-3 + RL10E family added 2026-07 (gap-fill; RL10C-1/2 siblings here). RD-0146D/CECE-High (own base parts ROE-RD0146/ROE-RL10B2 here) sit on cryo_highThrustExpander; RL10C-2/RL10C-2-1 come free with ROE-RL10B2
     # 2026-07 (band-5 sweep): the RL-10C/CECE marks route here (downstream continuation of the RL10Fixed
     # lineage, same "idle-then-leap" precedent already used for this node's own T7->T11 jump).
   - id: cryo_deepThrottleExpander
@@ -4769,10 +4769,8 @@ nodes:
     discipline: Cryogenics
     tier: 12
     parents: [cryo_deployableNozzleExpander]
-    flavor: "Throttle a hydrogen expander to a tenth of its rated thrust and a descent stage can hover and pick its landing site instead of committing to one burn. The hard part is keeping the turbine spinning on heat the chamber is barely making. The CECE also starts fifty times. Its high-thrust version for the RL10B-2 keeps the fifty starts but gives up the throttle."
-    upgrades: [RFUpgrade_CECE-Base, RFUpgrade_CECE-High]
-    # CECE-High (2026-12-23) in from cryo_highThrustExpander. It does NOT throttle in RO's data (110 kN fixed);
-    # what it shares with CECE-Base (4.5-67 kN) is the fifty starts, so the flavor says which mark does what.
+    flavor: "Throttle a hydrogen expander to a tenth of its rated thrust and keep the turbine spinning on heat the chamber is barely making any more. Fifty starts instead of twenty, and a descent stage that can hover and pick its landing site rather than committing to one burn."
+    upgrades: [RFUpgrade_CECE-Base]
   - id: cryo_extendedBellExpander
     title: "Extended-Bell Expander Nozzle"
     discipline: Cryogenics
@@ -4825,8 +4823,8 @@ nodes:
     parents: [cryo_operationalHydroloxUpper]
     flavor: "Get more out of the hydrogen upper stages you already fly. The LE-5B gives up three seconds of Isp for a third more thrust, the RL10A-4-1-2 doubles its rated burn, and the YF-75 and HM-7 get their late marks."
     upgrades: [RFUpgrade_LE-5B-2, RFUpgrade_RL10A-4-1-2, RFUpgrade_LE-5B, RFUpgrade_AJ10-154, RFUpgrade_YF-75E, RFUpgrade_HM-7B++]
-    # RL10A-4-1N and RL10C-2 left for cryo_highThrustExpander (2026-12-23): both belong to extendable-nozzle
-    # RL-10s (cryo_deployableNozzleExpander T11), which this gas-generator branch never requires.
+    # 2026-12-23: RL10A-4-1N left for cryo_highThrustExpander and RL10C-2 now comes free with the RL10B-2. Both belong
+    # to extendable-nozzle RL-10s, which this gas-generator branch never requires.
     # RL10A-4-1-2 stays: its engine (ROE-RL10Fixed, T4) is an ancestor of this node.
     # doctrine-4 catch: LE-5B-2/LE-5B-3's own base part (ROE-LE5) lives in cryo_operationalHydroloxUpper.
   - id: cryo_expanderBleedUpper
@@ -4896,7 +4894,7 @@ nodes:
     parents: [cryo_operationalFRSC]
     flavor: "Every reusable and staged-combustion hydrolox engine now in service settles into its production marks — the SSME Block-I and Block-II, the RD-0120M, the LE-7A, the maturing HG-3 and deep-throttle chains — the unglamorous decade of squeezing margin out of engines already flying."
     parts: [rmm_arsia]
-    upgrades: [RFUpgrade_RS-25A, RFUpgrade_RS-25D-50X, RFUpgrade_RD-0120M, RFUpgrade_LE-7A, RFUpgrade_HG-3B, RFUpgrade_LR129-P-3, RFUpgrade_RD-57M, RFUpgrade_LRBE-BlockII, RFUpgrade_SSBE-BlockII, RFUpgrade_RL10A-4-2N, RFUpgrade_LE-5B-3, RFUpgrade_RL10C-2-1]
+    upgrades: [RFUpgrade_RS-25A, RFUpgrade_RS-25D-50X, RFUpgrade_RD-0120M, RFUpgrade_LE-7A, RFUpgrade_HG-3B, RFUpgrade_LR129-P-3, RFUpgrade_RD-57M, RFUpgrade_LRBE-BlockII, RFUpgrade_SSBE-BlockII, RFUpgrade_RL10A-4-2N, RFUpgrade_LE-5B-3]
     # rmm_arsia/RS-25-650 (2026-07, band-5 gap sweep): a real uprated-SSME production-study mark - fits
     # this node's own "production marks maturing in service" theme exactly, breaks its former upgrades-only
     # shape but that was incidental, not a design rule.
@@ -6249,18 +6247,16 @@ nodes:
     discipline: Cryogenics
     tier: 12
     parents: [cryo_deployableNozzleExpander]
-    flavor: "Build the closed expander bigger than the RL-10 ever was. A larger turbopump on the same clean cycle gives the RL60 and MB-60 well over twice the thrust. The extendable-nozzle RL-10s get longer-burning marks here too: the RL10A-4-1N runs for 740 seconds instead of 402."
+    flavor: "Build the closed expander bigger than the RL-10 ever was. A larger turbopump on the same clean cycle gives the RL60 and MB-60 well over twice the thrust. The extendable-nozzle RL-10s get tougher marks here too: the RL10A-4-1N runs for 740 seconds instead of 402, and the CECE-High starts fifty times instead of fifteen."
     parts: [cryoengine-pavonis-1, cryoengine-tharsis-1, ROE-MB35, ROE-MB60]
-    upgrades: [RFUpgrade_RD-0146D, RFUpgrade_RL10A-4-1N, RFUpgrade_RL10C-2, RFUpgrade_RL10A-3-9]
-    # doctrine-4 fix (2026-07): Vinci-180 (this node's OWN base parts' - cryoengine-pavonis-1/tharsis-1 -
-    # same-era parallel-program sibling config, per this node's own flavor text) moved down to
-    # cryo_expanderBoosterScale, its nearest later-tier sibling.
-    # 2026-12-23: RL10A-4-1N and RL10C-2 in from cryo_operationalHydroloxUpperII. They are the next marks of the
-    # extendable-nozzle RL-10s on this node's parent, so the player always owns the engine first. RL10A-4-1N
-    # can't ride with its part: it beats the base RL10A-4N on every axis (+7% thrust, 402 -> 740 s burn).
-    # CECE-High out to cryo_deepThrottleExpander: it shares a part with RL10C-2 (R1), and its gain is starts.
-    # RD-0146D/CECE-High/RL10C-2/RL10C-2-1 moved down from cryo_deployableNozzleExpander
-    # (own base parts ROE-RD0146/ROE-RL10B2 there).
+    upgrades: [RFUpgrade_RD-0146D, RFUpgrade_RL10A-4-1N, RFUpgrade_RL10A-3-9, RFUpgrade_CECE-High, RFUpgrade_Vinci-180]
+    # Vinci-180 (2026-12-23) back from cryo_expanderBoosterScale: RP-1 dates it to the RL60's own year, so it is a
+    # same-year variant and rides with its engine (UPGRADE-LADDERS 8a). It trades thrust for twice the burn time.
+    # RL10A-4-1N (2026-12-23) in from cryo_operationalHydroloxUpperII, the gas-generator branch. It can't ride with its
+    # part: it beats the base RL10A-4N on every axis (+7% thrust, 402 -> 740 s burn).
+    # CECE-High (RL10B-2 part) stays here, not on cryo_deepThrottleExpander: 110 kN fixed, no throttle.
+    # RL10C-2 and RL10C-2-1 have no card: same thrust and Isp as the RL10B-2, so they come free (RIDES_WITH_ENGINE).
+    # RD-0146D moved down from cryo_deployableNozzleExpander, its own part's node.
     # ROE-MB35/MB60 (2026-07, band-5 gap sweep): the same closed-expander thrust class (XCOR/Aerojet
     # Rocketdyne MB-XX study family) - direct siblings of RL60/Vinci, not a separate lineage.
     # King RL60/Vinci (two thrust variants of the same real convergent-design story: Aerojet Rocketdyne's
@@ -6287,10 +6283,13 @@ nodes:
     title: "Expander-Bleed Cycle at Booster Scale"
     discipline: Cryogenics
     tier: 13
-    parents: [cryo_deployableNozzleExpander]
-    flavor: "Vent a little of the cooling-jacket gas overboard instead of routing every drop through the turbopump, and the expander cycle's thrust ceiling — always capped by a small upper-stage engine's own heat-exchange area — breaks wide open. The expander cycle finally reaches core-stage scale."
+    parents: [cryo_expanderBleedUpper]
+    flavor: "Grow the LE-5A's open expander into a core-stage engine. An expander's thrust was always capped by the heat a small chamber could collect; dumping the turbine gas overboard instead of feeding it back through the chamber breaks that cap. The LE-9 makes twelve times the LE-5A's thrust, and it lights at sea level."
     parts: [cryoengine-fuji-1]
-    upgrades: [RFUpgrade_Vinci-180, RFUpgrade_RL10A-5]  # moved down from cryo_highThrustExpander (own base parts cryoengine-pavonis-1/tharsis-1 there), doctrine-4 fix 2026-07
+    upgrades: [RFUpgrade_RL10A-5]
+    # 2026-12-23: parent was cryo_deployableNozzleExpander, the closed-expander RL-10 branch, so this node introduced
+    # the bleed cycle a second time and cryo_expanderBleedUpper (LE-5A) led nowhere. LE-5A -> LE-9 is one line.
+    # Vinci-180 left for cryo_highThrustExpander: a closed expander, so not this branch.
     # King LE-9 (real H3 core engine, 1471 kN - triple the thrust of any prior expander in this tree).
   - id: cryo_fullFlowMethalox
     title: "Full-Flow Staged-Combustion Methalox"

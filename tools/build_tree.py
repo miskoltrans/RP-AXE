@@ -2449,6 +2449,8 @@ def check_techlevel_ladders(by, u2n, hard=True):
 RIDES_WITH_ENGINE = {
     "RFUpgrade_Castor-1-SL",    # was forced on Castor 1's only parent
     "RFUpgrade_WP-7",           # was forced on the R-11's parent; same thrust as the base R-11F-300
+    "RFUpgrade_RL10C-2",        # thrust and Isp of the base RL10B-2, 4% more burn time
+    "RFUpgrade_RL10C-2-1",      # same numbers as the base RL10B-2
 }
 
 def check_unplaced_upgrades(u2n, grant2n):

@@ -415,6 +415,14 @@ whose engine does not require their propellant.
 `R-15BD-300` went back to `met_cooledTurbine` T4: it was parallel there, and cooled blades explain its higher Mach
 limit (2.96 → 3.35). **32 parallel marks on review.**
 
+**Story fixes on the hydrogen expanders (same day).** None of these was forced; the nodes told the wrong story:
+
+- `cryo_expanderBoosterScale` T13 (LE-9) now follows `cryo_expanderBleedUpper` T12 (LE-5A). It hung off the
+  closed-expander RL-10 branch and introduced the bleed cycle a second time, while the LE-5A node led nowhere.
+- `Vinci-180`, a closed expander, left that node and rides with the RL60 on `cryo_highThrustExpander` T12 (§8a).
+- `RL10A-4-1N` moved from the LE-5 branch (`cryo_operationalHydroloxUpperII`) to `cryo_highThrustExpander` T12.
+- `RL10C-2` and `RL10C-2-1` match the RL10B-2 on thrust and Isp, so their cards are dropped and they come free with it.
+
 ## 9. Order of work — ✅ ALL DONE (2026-07-27)
 
 > Every step below is complete. The gate reads **0 collapsed · 0 base-node · 0 descending · 14 split
