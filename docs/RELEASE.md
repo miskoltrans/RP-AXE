@@ -4,9 +4,19 @@ Artifacts: `RP-AXE.netkan` (CKAN metadata), `GameData/RP-AXE/RP-AXE.version` (KS
 place the version number lives**), `GameData/RP-AXE/RP-AXE-Changelog.cfg` + `CHANGELOG.md`,
 `LICENSE.md` (CC-BY-NC-SA-4.0). Target: **KSP 1.12.0–1.12.5**. Only `GameData/RP-AXE/` ships.
 
-## Resume here (state as of 2026-12-16)
+## Resume here (state as of 2026-12-23)
 
-**0.9.8 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.8 (pre-release, tag `v0.9.8` =
+**0.9.9 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.9 (pre-release, tag `v0.9.9` =
+`ceed08d`, eight assets; zip sha256 `83e98abf…286c`, 55.3 MB, a copy in `dist/` for SpaceDock). Playtest balance,
+tree-only: no engine config unlocks before its engine (18 did), configs sit with their technology, a build gate that
+keeps it so. No `Source/` change. Proven before publishing, on the dev instance at the tag: `-axe-autotest` SUCCESS,
+"RP-AXE v0.9.9 online", Harmony 21/0; `check_tech_refs --cache`, `check_liveness` and `check_engine_config_gates` OK.
+Built from a clean worktree at the tag; same file list as 0.9.8; all eight downloaded assets match the build. Discord
+and tree-viewer workflows green. Only the tag's commit was pushed: 0.9.10 work stays on the local branch
+`rp1-4.9-refresh`. SpaceDock 0.9.9 + forum update: the launch kit's "Update to 0.9.9" section. **Release notes order:**
+the Discord post cuts the notes at 2,000 characters, so the warning for existing careers goes right after the main change.
+
+**0.9.8 was live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.8 (pre-release, tag `v0.9.8` =
 `6e5fa96`, eight assets; zip sha256 `4b3127df…45bd`, 55.3 MB, a copy in `dist/` for SpaceDock). Playtest
 balance, tree-only: solids by role (docs/TREE.md section 12), the `RFTech-solids-tltech` icons dropped, the
 same-year config-variant exemption in the ladder gate, new solid flavor and four titles, and

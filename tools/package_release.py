@@ -206,7 +206,7 @@ def main():
         assert MOD_DIR + "/RP-AXE.version" in names
     data = open(out, "rb").read()
     sha = hashlib.sha256(data).hexdigest()
-    with open(out + ".sha256", "w") as f:
+    with open(out + ".sha256", "w", newline="\n") as f:   # a CRLF here makes `sha256sum -c` look for "….zip\r"
         f.write("%s  %s\n" % (sha, os.path.basename(out)))
     ckan_path = write_ckan(ver, out, data, sha)
     express = write_express_zips(ver)
