@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace RPAxe.Contracts
 {
-    // `PARAMETER { type = SpinBurn; requiredDV = 1000; minAltitude = 100000; minRPM = 30 }`: speed gained by
+    // `PARAMETER { type = SpinBurn; requiredDV = 1000; minAltitude = 100000; minRPM = 15 }`: speed gained by
     // the active vessel's engines while it spins about its line of thrust, above an altitude, with nothing aboard
     // that can steer it. AXE's own type, written for the Spin-Stabilized Upper Stage contract.
     //

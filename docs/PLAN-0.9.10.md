@@ -1,10 +1,10 @@
 # Plan: 0.9.10
 
 **You are here: steps 1 to 5 are done and tested in KSP (2026-12-23), on branch `rp1-4.9-refresh`, not merged, not
-released. What is left: fly it once by hand (step 6), your two open decisions, then the release.**
+released. What is left: fly it once by hand (step 6), one open decision (the bus name), then the release.**
 
-Source: one player's feedback on 0.9.8, plus our decision to refresh from RP-1. 0.9.9 is tagged locally and stays
-as it is; everything below comes after it.
+Source: one player's feedback on 0.9.8, plus our decision to refresh from RP-1. 0.9.9 is released
+(2026-12-23); everything below comes after it.
 
 ## How we keep this under control
 
@@ -24,6 +24,8 @@ as it is; everything below comes after it.
 | 4 | New optional contract: Spin-Stabilized Upper Stage, as drafted. |
 | 5 | No KSP session now. One test session at the end. |
 | 6 | The three new RP-1 programs **share** today's total money (2026-12-23). Table: `docs/ECONOMY.md` §16. |
+| 7 | The Prototype bus stays 42% heavier: 169 kg against 119 kg to steer 0.5 t (2026-12-23). |
+| 8 | The spin contract counts from 15 rpm: above the noise, but a gentle spin is enough (2026-12-23). |
 
 ## Step 1: RP-1 refresh (4.4.0.0 to 4.9.0.0)
 
@@ -134,7 +136,8 @@ Basic bus. The part's own text also claimed that overloading it costs power. It 
 | How the game checks it | no working guidance on the stage, spin rate, speed gained, altitude |
 | Reward | 3 science, one tier 2 node |
 
-- [x] Plugin: a spin check, `SpinBurn`. Pass mark 30 rpm, the text asks for 60.
+- [x] Plugin: a spin check, `SpinBurn`. Pass mark 15 rpm, clearly above an accidental roll (was 30,
+      lowered 2026-12-23). The text asks for 60.
 - [x] Contract text that walks through the four steps. Spin motors are already in the starting parts.
 - [x] Fix old text: "Near-Earth avionics" (we call it Guided), First Launch pointing to a wiki we don't have, and 11
       requirement lines in 10 contracts that name RP-1 tech nodes ("Lunar Rated Heatshields", "Early Docking Procedures",
@@ -163,7 +166,6 @@ How to run both tests again: `Source/AXE/AutoTest/README.md`.
 | # | Question | Recommendation |
 |---|---|---|
 | B | Name of the early bus | Built as "Deep-Space Bus — Prototype". Keep it |
-| C | Early bus weight after a test flight | Built 42% heavier (169 kg against 119 kg to steer 0.5 t). Decide after flying one to the Moon |
 
 ## Inbox
 

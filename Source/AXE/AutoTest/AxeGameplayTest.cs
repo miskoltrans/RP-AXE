@@ -340,6 +340,17 @@ namespace RPAxe.AutoTest
         private static float Rpm(Vessel v) =>
             Mathf.Abs(Vector3.Dot(v.rootPart.Rigidbody.angularVelocity, v.ReferenceTransform.up)) * 60f / (2f * Mathf.PI);
 
+        /// <summary>Turns the whole craft about its long axis at this rate, as one rigid body.</summary>
+        private static void SetSpin(Vessel v, float rpm)
+        {
+            Vector3 w = v.ReferenceTransform.up * (rpm * 2f * Mathf.PI / 60f), com = v.CoM, drift = v.rb_velocity;
+            foreach (Part p in v.Parts.Where(p => p.rb != null))
+            {
+                p.rb.angularVelocity = w;
+                p.rb.velocity = drift + Vector3.Cross(w, p.rb.worldCenterOfMass - com);
+            }
+        }
+
         private static bool CanHold(Vessel v, VesselAutopilot.AutopilotMode m) => v.Autopilot.CanSetMode(m);
 
         private static string Holds(Vessel v) => string.Join(", ", Enum.GetValues(typeof(VesselAutopilot.AutopilotMode))
@@ -435,18 +446,28 @@ namespace RPAxe.AutoTest
             yield return Burning(v, 2.5f);
             Check(ctl.Level != AxeControlLockerUtils.LockLevel.Unlocked, "unguided avionics cannot steer (" + ctl.Level + ")");
             Check(sb.Gained == 0.0 && sb.Status.Contains("rpm"), "a burn without spin does not count (" + sb.Status + ")");
+
+            // the pass mark is 15 rpm: a slow roll stays under it, a gentle deliberate spin passes
+            SetSpin(v, 11f);
+            yield return Burning(v, 1f);
+            Check(sb.Gained == 0.0 && Rpm(v) > 8f && Rpm(v) < 15f, "a slow roll does not count (" + Rpm(v).ToString("0.0") + " rpm; " + sb.Status + ")");
+            SetSpin(v, 19f);
+            yield return Burning(v, 0.6f);
+            Check(sb.Gained > 0.0 && Rpm(v) < 25f, "a gentle spin counts (" + Rpm(v).ToString("0.0") + " rpm, " + sb.Gained.ToString("0") + " m/s; " + sb.Status + ")");
+            double slow = sb.Gained;
+            SetSpin(v, 0f);
             Refill(v);
             foreach (Part p in v.Parts.Where(p => p.partInfo.name == "ROSmallSpinMotor")) p.force_activate();
             float best = 0f, spinEnd = Time.fixedTime + 5f;
-            while (Time.fixedTime < spinEnd && sb.State != ParameterState.Complete && sb.Gained < 300.0)
+            while (Time.fixedTime < spinEnd && sb.State != ParameterState.Complete && sb.Gained < slow + 300.0)
             {
                 best = Mathf.Max(best, Rpm(v));
                 RefillEngine(tim);
                 yield return new WaitForFixedUpdate();
             }
             Debug.Log(Tag + "two small spin motors: " + best.ToString("0") + " rpm so far on a " + v.GetTotalMass().ToString("0.00") + " t stage; " + sb.Title.Replace("\n", " | "));
-            Check(best > 30f, "two small spin motors reach the 30 rpm pass mark");
-            Check(sb.Gained > 0.0, "spinning, unguided and in space, the burn counts (" + sb.Gained.ToString("0") + " m/s)");
+            Check(best > 60f, "two small spin motors reach the 60 rpm the text asks for");
+            Check(sb.Gained > slow, "spinning, unguided and in space, the burn counts (" + sb.Gained.ToString("0") + " m/s)");
 
             // guidance on, still spinning: back to not counting
             axe.guidanceEnabled = true;
