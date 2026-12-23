@@ -4002,7 +4002,7 @@ nodes:
     discipline: Cryogenics
     tier: 10
     parents: [cryo_largeHydrolox]
-    flavor: "The 1972-76 gas-generator hydrolox engines maturing mark by mark in the shadow of the new reusable-engine programme — more thrust, tighter margins, no change to the single-start cycle underneath."
+    flavor: "The first generation of hydrogen engines gets a second wind while everyone watches the reusable engine take shape. More thrust from hardware you already fly, and more starts for two of them: the J-2S lights three times instead of once, the YF-75D eight times instead of twice."
     upgrades: [RFUpgrade_HM-7B, RFUpgrade_J-2S, RFUpgrade_YF-75D, RFUpgrade_M-1]  # HM-7B+ added 2026-07 (gap-fill; sits between HM-7B and HM-7B++ siblings here)
     # RFUpgrade_Vulcain-2 dropped (2026-12-17): it is the BASE config of cryoengine-vesuvius-1
     # (cryo_boosterGasGenHydrolox T11) and arrives with that part; the card here was a tier early.
@@ -4758,8 +4758,10 @@ nodes:
     discipline: Cryogenics
     tier: 12
     parents: [cryo_deployableNozzleExpander]
-    flavor: "Throttle a hydrogen expander to a tenth of its rated thrust and keep the turbine spinning on heat the chamber is barely making any more. Fifty starts instead of twenty, and a descent stage that can hover and pick its landing site rather than committing to one burn."
-    upgrades: [RFUpgrade_CECE-Base]
+    flavor: "Throttle a hydrogen expander to a tenth of its rated thrust and a descent stage can hover and pick its landing site instead of committing to one burn. The hard part is keeping the turbine spinning on heat the chamber is barely making. The CECE also starts fifty times. Its high-thrust version for the RL10B-2 keeps the fifty starts but gives up the throttle."
+    upgrades: [RFUpgrade_CECE-Base, RFUpgrade_CECE-High]
+    # CECE-High (2026-12-23) in from cryo_highThrustExpander. It does NOT throttle in RO's data (110 kN fixed);
+    # what it shares with CECE-Base (4.5-67 kN) is the fifty starts, so the flavor says which mark does what.
   - id: cryo_extendedBellExpander
     title: "Extended-Bell Expander Nozzle"
     discipline: Cryogenics
@@ -4800,7 +4802,7 @@ nodes:
     discipline: Cryogenics
     tier: 11
     parents: [cryo_gasGeneratorHydrolox]
-    flavor: "The gas-generator hydrolox upper grows up. Where the J-2 fired once, the LE-5 coasts and reignites ten times across a mission — the workhorse restartable upper of an operational launcher. Its own expander-bleed descendants split off to the expander lane."
+    flavor: "The gas-generator hydrolox upper grows up. Where the J-2 fired once, the LE-5 coasts and reignites ten times across a mission — the workhorse restartable upper of an operational launcher. Its expander-bleed successor, the LE-5A, is the next step on this line."
     parts: [ROE-LE5]
     upgrades: [RFUpgrade_RL10A-4, RFUpgrade_LR87-LH2-VacuumUpgrade, RFUpgrade_KVD-1, RFUpgrade_HM-7B+]
     # doctrine-4 fix (2026-07): LE-5B-2/LE-5B-3 are this node's own base part's (ROE-LE5) later marks -
@@ -4810,12 +4812,11 @@ nodes:
     discipline: Cryogenics
     tier: 12
     parents: [cryo_operationalHydroloxUpper]
-    flavor: "The LE-5 keeps maturing mark by mark — more restarts, a little more thrust, the same workhorse upper stage refined rather than replaced."
-    upgrades: [RFUpgrade_LE-5B-2, RFUpgrade_RL10A-4-1-2, RFUpgrade_RL10A-4-1N, RFUpgrade_LE-5B, RFUpgrade_AJ10-154, RFUpgrade_YF-75E, RFUpgrade_RL10C-2, RFUpgrade_HM-7B++]
-    # RL10A-4-1N (2026-12-17) moved in from cryo_refinedExpander T7, four tiers ahead of its part
-    # ROE-RL10A4N (T11). It sits beside RL10A-4-1-2, the same A-4-1 mark on the fixed nozzle. It cannot ride
-    # with its part as a same-year variant: it beats the base RL10A-4N on every axis (+7% thrust, 402 ->
-    # 740 s rated burn), so the base would be obsolete on arrival.
+    flavor: "Get more out of the hydrogen upper stages you already fly. The LE-5B gives up three seconds of Isp for a third more thrust, the RL10A-4-1-2 doubles its rated burn, and the YF-75 and HM-7 get their late marks."
+    upgrades: [RFUpgrade_LE-5B-2, RFUpgrade_RL10A-4-1-2, RFUpgrade_LE-5B, RFUpgrade_AJ10-154, RFUpgrade_YF-75E, RFUpgrade_HM-7B++]
+    # RL10A-4-1N and RL10C-2 left for cryo_highThrustExpander (2026-12-23): both belong to extendable-nozzle
+    # RL-10s (cryo_deployableNozzleExpander T11), which this gas-generator branch never requires.
+    # RL10A-4-1-2 stays: its engine (ROE-RL10Fixed, T4) is an ancestor of this node.
     # doctrine-4 catch: LE-5B-2/LE-5B-3's own base part (ROE-LE5) lives in cryo_operationalHydroloxUpper.
   - id: cryo_expanderBleedUpper
     title: "Expander-Bleed Restartable Upper"
@@ -6237,12 +6238,16 @@ nodes:
     discipline: Cryogenics
     tier: 12
     parents: [cryo_deployableNozzleExpander]
-    flavor: "Scale the closed expander cycle past the RL-10's own ceiling — two parallel American and European programs converge on the same bigger turbopump, the same clean cycle, roughly triple the thrust."
+    flavor: "Build the closed expander bigger than the RL-10 ever was. A larger turbopump on the same clean cycle gives the RL60 and MB-60 well over twice the thrust. The extendable-nozzle RL-10s get longer-burning marks here too: the RL10A-4-1N runs for 740 seconds instead of 402."
     parts: [cryoengine-pavonis-1, cryoengine-tharsis-1, ROE-MB35, ROE-MB60]
-    upgrades: [RFUpgrade_RD-0146D, RFUpgrade_CECE-High, RFUpgrade_RL10A-3-9]
+    upgrades: [RFUpgrade_RD-0146D, RFUpgrade_RL10A-4-1N, RFUpgrade_RL10C-2, RFUpgrade_RL10A-3-9]
     # doctrine-4 fix (2026-07): Vinci-180 (this node's OWN base parts' - cryoengine-pavonis-1/tharsis-1 -
     # same-era parallel-program sibling config, per this node's own flavor text) moved down to
     # cryo_expanderBoosterScale, its nearest later-tier sibling.
+    # 2026-12-23: RL10A-4-1N and RL10C-2 in from cryo_operationalHydroloxUpperII. They are the next marks of the
+    # extendable-nozzle RL-10s on this node's parent, so the player always owns the engine first. RL10A-4-1N
+    # can't ride with its part: it beats the base RL10A-4N on every axis (+7% thrust, 402 -> 740 s burn).
+    # CECE-High out to cryo_deepThrottleExpander: it shares a part with RL10C-2 (R1), and its gain is starts.
     # RD-0146D/CECE-High/RL10C-2/RL10C-2-1 moved down from cryo_deployableNozzleExpander
     # (own base parts ROE-RD0146/ROE-RL10B2 there).
     # ROE-MB35/MB60 (2026-07, band-5 gap sweep): the same closed-expander thrust class (XCOR/Aerojet

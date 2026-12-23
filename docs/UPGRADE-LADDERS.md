@@ -390,6 +390,14 @@ and outside the Merlin line, for `fd_densifiedPropellantKeroloxII` T14. `Merlin1
 every axis, so it moved on to the new `fd_rapidReuseKerolox` T15. **36 on review**, all one tier ahead or forks
 whose engine does not require their propellant.
 
+**A later tier is not enough: the node must also sit behind the engine (review, 2026-12-23).** This gate compares
+tiers only. `RL10A-4-1N` passed it at T12, but on the gas-generator branch, which never requires its engine
+(`cryo_deployableNozzleExpander` T11), so a player on the LE-5 line still got a card for an engine they did not
+own. When a mark moves for this reason, check that its new node *requires* the engine's node. Moved:
+`RL10A-4-1N` and `RL10C-2` → `cryo_highThrustExpander` T12; `CECE-High` → `cryo_deepThrottleExpander` T12, since
+it shares a part with `RL10C-2` (R1). Many other marks sit off their engine's path on purpose (R3, R6), so this
+is a review step and not a gate.
+
 ## 9. Order of work — ✅ ALL DONE (2026-07-27)
 
 > Every step below is complete. The gate reads **0 collapsed · 0 base-node · 0 descending · 14 split
