@@ -1313,3 +1313,29 @@ penalties too — each death also destroys `share × 100 × rate` funds (≈10,9
 contradicts this file's "ONLY CONTRACT REPUTATION CONVERTS" and needs a Harmony prefix on
 `Kerbalism.Misc.Kill` passing `VesselLoss` instead. Not the cause of the −170 above; the deaths in
 that log were all reverted.
+
+## 16. The RP-1 4.9 refresh: 2026-12-23, three more programs in the same total
+
+RP-1 4.9 added Operational Earth Observation, Advanced Earth Observation and Early Space Planes, and cut
+Asteroid Exploration's funding from 8.4M to 4.5M. The lifetime total stays 40M (Channel 1 exactly
+24,000,000), so the new programs are paid by everyone else, and Asteroid Exploration's cut covers most of it:
+
+| programme | 0.9.9 | with 4.9 |
+|---|--:|--:|
+| EarlySpacePlanes | - | 404,832 |
+| EarthObservationScience3 | - | 198,219 |
+| EarthObservationScience2 | - | 185,099 |
+| AsteroidExploration | 932,727 | 609,151 |
+| every other programme | 100% | 98% |
+
+Channel 1 is now 16 capstones (3,206,293) / 154 staged objectives (16,009,057) / 38 bonuses (4,784,650).
+First orbit stays affordable: `gate_feasibility.py` banks 606,037 at that gate, against 629,237 before. Part of
+that drop is not real yet: the tool reads reputation from the merged cache, which does not hold the two new Early
+Rocket Development contracts until KSP has been started.
+
+`SuborbRocketDev`'s capstone money moved with RP-1's label, from the 5,000 km contract to the 2,500 m/s burn.
+The 3,000 and 5,000 km contracts are optional now and pay reputation only.
+
+**The trap this caught.** RP-1 wrote `baseFunding = 2400000 // Slightly above ACO`. The generator read that as
+unfunded and dropped the programme: started, never paid, never concludable, nothing in the log. It now strips
+comments first and stops the build if any chartered programme has no money.

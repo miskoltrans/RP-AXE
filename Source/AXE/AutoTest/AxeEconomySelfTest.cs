@@ -26,7 +26,7 @@ namespace RPAxe
     ///      nothing, and that programme quietly pays less. Counted here.
     ///   1b. EVERY PROGRAMME PAYS BEFORE ITS BONUS. The §11 staging is what makes a programme
     ///      flyable without savings, and a bare count cannot see it fail: the two files above patch
-    ///      DISJOINT contract sets (15 capstones + 137 staged objectives), so if one stopped
+    ///      DISJOINT contract sets (capstones and staged objectives), so if one stopped
     ///      applying the combined count would still look healthy and the budget would still be
     ///      inside tolerance. This asserts the design property directly — every AXE_Complete_* must
     ///      have at least one CompleteContract objective that itself pays funds.

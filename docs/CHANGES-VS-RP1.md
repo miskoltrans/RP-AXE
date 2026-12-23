@@ -1,6 +1,6 @@
 # RP-AXE vs RP-1 — the changelist
 
-What RP-AXE 0.9 changes relative to RP-1 **v4.4.0.0** (the version its vendored config was synced
+What RP-AXE 0.9 changes relative to RP-1 **v4.9.0.0** (the version its vendored config was synced
 from, 2026-06-28). AXE runs on the same realism stack (RO / RSS / RealFuels / Kerbalism / RealAntennas
 / TestFlight / FAR …) and **replaces** RP-1's career plugin; it conflicts with RP-1 and never
 depends on it. Everything not listed here is RP-1 as-is: the vendored contracts and science configs
@@ -23,7 +23,7 @@ Design rationale lives in the docs each section links to; this file is the inven
 | Avionics | REPLACED | Box-sized steerable-mass capacity; overload corrupts control instead of locking |
 | Funds economy | REPLACED | 40M lifetime, paid by missions (capstones + program completion) and Administration |
 | Programs | REPLACED | Charter contracts, an onboarding DAG, earned conclusion; no funding curves |
-| Contracts | PORTED | RP-1's ~370 contract types on AXE's own ContractConfigurator types |
+| Contracts | PORTED | RP-1's ~395 contract types on AXE's own ContractConfigurator types |
 | Science | PORTED + NEW | RP-1's instrument suite + crewed science; KerbalismLab (65) integrated; Orbital Geochemistry added |
 | Facilities | CHANGED | Launchpad mass ladder, 11-level DSN, 8-level R&D science cap; VAB/SPH uncapped |
 | Simulator, airlaunch, launch-site switching | REPLACED / PORTED / KEPT | Free sim; airlaunch re-authored; KSCSwitcher free |
@@ -209,10 +209,10 @@ All of these lived in RP0.dll / KCT and are **REMOVED** with it (`docs/RESTART.m
 
 ## 6. Contracts and programs — PORTED contracts, REPLACED programs (`docs/PROGRAMS.md`, `docs/ECONOMY.md`)
 
-- **PORTED — RP-1's contracts**, 312 config files / ~370 contract types, byte-identical under
+- **PORTED — RP-1's contracts**, 337 config files / ~395 contract types, byte-identical under
   `seed/Contracts/`. The CC_RP0 parameter and requirement types they use are reimplemented in
   `AXE.dll` (`Source/AXE/Contracts/`: CollectScience, HasExperiment, HasSamples, ReachMach,
-  DownrangeDistance, HorizontalLanding, ReturnHome, Rendezvous, ImpactCB, AvionicsCheck, …).
+  DownrangeDistance, HorizontalLanding, HoldAttitude, DeltaVExpended, ReturnHome, Rendezvous, ImpactCB, AvionicsCheck, …).
 - **Fixups the plugin used to do at runtime**: duplicate contract names deduped (RP-1's
   ContractClobberer), the Uranus/Neptune moon-landing groups declared, First EVA's RP-1-only
   requirements rewritten, the First Docking `NewVessel` latch, titles for untitled science
@@ -223,9 +223,10 @@ All of these lived in RP0.dll / KCT and are **REMOVED** with it (`docs/RESTART.m
   "establish the network" masters stay.
 - **REPLACED — programs.** RP-1's `Programs.cfg` funding system (funding curves, nominal durations,
   slots, confidence, leaders, program UI) is not run. Instead every RP-1 program has a **"Begin
-  Program: X" charter contract** (35; the 5 RP-1 ships disabled stay dormant). Charters never expire.
+  Program: X" charter contract** (38; the 4 RP-1 ships disabled stay dormant). Charters never expire.
   The first three are open; each later program requires a predecessor to be **concluded**, forming an
-  onboarding DAG. A program ends only through its **"Conclude Program: X"** contract, offered once
+  onboarding DAG. Early Space Planes and Advanced Crewed Orbit are both open routes to the Moon and to
+  stations; RP-1 locks out the second once the first is taken. A program ends only through its **"Conclude Program: X"** contract, offered once
   every objective is flown; concluding stops its missions being offered and opens the next tier.
   There is no abandon path.
 - **PORTED — Mission Control active-contract limit** (3 / 5 / 7 / 10 / ∞ by facility level, RP-1's

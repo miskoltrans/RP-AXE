@@ -154,8 +154,8 @@ fresh session reads it with the Artifact tool). Once the SpaceDock and forum URL
 `resources` in `tools/gen_netkan.py` (`spacedock`, and `homepage` → the forum thread), regenerate,
 push `main`, re-upload the `.ckan` assets; link both from the README.
 
-Independent of the PR: delete `..\ksp_instance_cleanroom_gui` once the GUI run is done; RP-1 upstream is
-v4.5.0.0 against seed v4.4.0.0 (a sync pass, not a blocker).
+Independent of the PR: delete `..\ksp_instance_cleanroom_gui` once the GUI run is done; the seed is
+in step with RP-1 v4.9.0.0 (2026-12-23, branch `rp1-4.9-refresh`).
 
 To pick this up in a fresh session: *"Resume the RP-AXE release: read docs/RELEASE.md 'Resume here',
 then check https://github.com/KSP-CKAN/NetKAN/pull/12042 with `gh pr view 12042 --repo KSP-CKAN/NetKAN`."*
@@ -345,8 +345,9 @@ so a player's install cannot silently differ from the one the tree was built aga
   SystemHeat, …) are left to CKAN; listing them would only make the file harder to read.
 - `RP-AXE-deps.ckan` stays the dev-instance "perfect environment" (everything as hard deps, High
   graphics). It is what `tools/rebuild-instance.ps1` consumes.
-- Upstream RP-1 is at v4.5.0.0 on CKAN; the seed is vendored from v4.4.0.0. Not a release blocker
-  (the seed is self-contained), but a `tools/sync-seed.ps1` pass is due.
+- The seed is vendored from RP-1 v4.9.0.0 (synced 2026-12-23). Next pass: check out the new tag in `../RP-1`,
+  run `tools/sync-seed.ps1` then `tools/sync-rp1-parts.ps1`, commit that alone, then merge by hand into the
+  files `$designOwned` lists. Checklist: `docs/PLAN-0.9.10.md` step 1.
 
 ## AutoTest harness
 

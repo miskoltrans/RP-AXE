@@ -17,7 +17,9 @@ Counts are actual failures from the M1 `KSP.log`.
 | `DownrangeDistance` | param | 10 | **real** | Great-circle distance flown from lift-off point. |
 | `ReachMach` | param | 1 | **real** | `vessel.mach > mach`. |
 | `AcceptContractBehaviour` | behaviour | 2 | **real** | Auto-accepts named contract on a lifecycle event. |
-| `HorizontalLanding` | param | 19 | **real** | Glide check (horizontal speed > \|vertical\| × cot(descentAngle)), latched while airborne. Ported from RP-1. |
+| `HorizontalLanding` | param | 19 | **real** | RP-1 4.9's version: descent angle over the last 5 s before touchdown, a bounce keeps the result, a go-around drops it. |
+| `HoldAttitude` | param | 7 | **real** | Heading / pitch / roll within 5°, same maths as MechJeb's Surface Info. Ported from RP-1 4.9. |
+| `DeltaVExpended` | param | 2 | **real** | Thrust / mass integrated in flight; the running total survives a quickload (AXE). Ported from RP-1 4.9. |
 | `AvionicsCheck` | param | 12 | no-op | Avionics removed; RP-1's also auto-passed without it. |
 | `VesselBuiltAt` | param | 27 | no-op | KCT removed; RP-1's also auto-passed without it. |
 | `RP1Rendezvous` | param | 3 | no-op | Revisit: real proximity check (drop KCT "different-launch"). |

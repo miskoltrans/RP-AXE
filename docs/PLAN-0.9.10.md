@@ -1,6 +1,7 @@
 # Plan: 0.9.10
 
-**You are here: plan written 2026-12-23. No step has started.**
+**You are here: step 1 is done (2026-12-23), on branch `rp1-4.9-refresh`, not merged, not started in KSP. Next is
+step 2, after your OK and decision A.**
 
 Source: one player's feedback on 0.9.8, plus our decision to refresh from RP-1. 0.9.9 is tagged locally and stays
 as it is; everything below comes after it.
@@ -28,23 +29,35 @@ as it is; everything below comes after it.
 What changed upstream: 32 contract files added, 7 removed, 147 with changed settings (106 of those touch the same
 internal `define` key), 14 with changed text only. No changes to the RP-1 parts or engine files we copy.
 
-- [ ] New branch. Check out v4.9.0.0 in the local RP-1 clone, run `tools/sync-seed.ps1`.
-- [ ] The script's three text corrections still match; fix the ones RP-1 reworded.
-- [ ] Merge RP-1's changes by hand into the science files we keep our own copies of: `Configure.cfg`,
+- [x] New branch. Check out v4.9.0.0 in the local RP-1 clone, run `tools/sync-seed.ps1`.
+- [x] The script's three text corrections still match; fix the ones RP-1 reworded.
+- [x] Merge RP-1's changes by hand into the science files we keep our own copies of: `Configure.cfg`,
       `HardDriveConfigs.cfg`, four CrewScience files.
-- [ ] Two new contract checks in the plugin: `HoldAttitude` and `DeltaVExpended` (about 150 lines each in RP-1).
-- [ ] Early Rocket Development: the two new required contracts (hold attitudes in space; 2,500 m/s burn in space).
+- [x] Two new contract checks in the plugin: `HoldAttitude` and `DeltaVExpended` (about 150 lines each in RP-1).
+- [x] Early Rocket Development: the two new required contracts (hold attitudes in space; 2,500 m/s burn in space).
       The 3,000 km and 5,000 km contracts become optional.
-- [ ] Start contracts for the three new programs, in RP-1's own order: Earth Observation 2 after 1, 3 after 2,
+- [x] Start contracts for the three new programs, in RP-1's own order: Earth Observation 2 after 1, 3 after 2,
       Early Spaceplanes after X-Plane Research or Advanced Crewed Orbit (RP-1 also wants Early Crewed Orbit).
-- [ ] Regenerate program money (`tools/build_economy.py`) and compare before and after.
-- [ ] Our patches that name removed contracts. Known: `AxeDockingNewVesselLatch.cfg` names `first_SpaceplaneDocking`.
-- [ ] Every experiment, part and tech node the new contracts ask for exists in RP-AXE.
-- [ ] Read, do not copy: RP-1's changes to `Avionics.cfg`, `CustomBarnKit.cfg` and the plugin code we ported.
+- [x] Regenerate program money (`tools/build_economy.py`) and compare before and after.
+- [x] Our patches that name removed contracts. Known: `AxeDockingNewVesselLatch.cfg` names `first_SpaceplaneDocking`.
+- [x] Every experiment, part and tech node the new contracts ask for exists in RP-AXE.
+- [x] Read, do not copy: RP-1's changes to `Avionics.cfg`, `CustomBarnKit.cfg` and the plugin code we ported.
       Useful fixes go to the Inbox.
-- [ ] Update the version in `LICENSE.md`, `docs/CHANGES-VS-RP1.md` and `docs/RELEASE.md`.
+- [x] Update the version in `LICENSE.md`, `docs/CHANGES-VS-RP1.md` and `docs/RELEASE.md`.
 
-**Done when:** all checks pass and you have one short list of what players will notice.
+**Done.** What players will notice:
+
+- **Early Rocket Development** has two new required missions: hold three attitudes in space, then a 2,500 m/s burn in
+  space, which may be an unguided spinning stage. The 3,000 and 5,000 km missions are optional, reputation only.
+- **Three new programs, 28 missions:** Operational Earth Observation, Advanced Earth Observation, Early Space Planes.
+- **Spaceplanes are a second route** to the Moon and to space stations. RP-1 closes Advanced Crewed Orbit when you
+  take it; we leave both open.
+- **Asteroid Exploration** also asks for landings on Ceres and Vesta, and pays a third less (RP-1 halved it).
+- **Crew science:** the basic experiments work in every capsule, plus two new ones for Apollo-class capsules.
+- **Contract text** names the instrument to carry. Runway landings are judged over the last 5 seconds.
+
+What the refresh would have broken, now fixed: our edits inside two copied files (moved to `design/`), Earth science
+farmable again (RP-1 moved its patch later than ours), Early Space Planes never paying (a comment on RP-1's funding line).
 
 ## Step 2: workflow for mixing RP-1's contracts with ours
 
@@ -121,7 +134,7 @@ internal `define` key), 14 with changed text only. No changes to the RP-1 parts 
 
 | # | Question | Recommendation |
 |---|---|---|
-| A | Three new programs need money. Share today's total, or raise it? | Compare first (step 1), then decide |
+| A | Three new programs need money. Share today's total, or raise it? | **Share it** (built this way). Every other program pays 2% less; first orbit stays affordable. Table: `docs/ECONOMY.md` §16 |
 | B | Name of the early bus | "Deep-Space Bus: Prototype" |
 | C | Early bus weight after a test flight | Start at about 40% heavier than the real one |
 
@@ -132,3 +145,12 @@ Things found along the way. Not part of any step until we say so.
 - Ask the player whether "stability control" meant prograde and maneuver hold.
 - Some launch bases cost a lot on every launch: 30,000 funds for the largest base, 24,000 for the Saturn launcher,
   1 for a clamp. Decided to leave it (2026-12-23).
+- RP-1's new 2,500 m/s burn mission can be flown spinning, so it overlaps our spin contract. Ours still teaches it
+  first, at 1,000 m/s, so it should come before that one in the list (step 5).
+- RP-1 made newspaper front pages for 20 more milestones (first docking, Mars landing, ...). The reader is in RP-1's
+  own plugin; porting it would be a feature of its own.
+- RP-1 fixed two avionics annoyances worth checking in ours: battery charge resets when you change the core's type or
+  tonnage, and the control lock drops when you switch vessels in flight.
+- RP-1 now supports more part mods: Boring Crew Services, Dondi's Space Shuttle, RN's N1 rocket, more Kerbal Foundries
+  wheels. Only useful if we want those mods in the tree.
+- RP-1's `SustainedCruise` contract check exists but no contract uses it. Not ported.

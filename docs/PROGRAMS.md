@@ -15,52 +15,53 @@ Sorted by `baseFunding` (≈ progression order, early/cheap → late/expensive).
 
 | Program | baseFunding | curve | nGated | ~funds/contract |
 |---|--:|---|--:|--:|
-| SuborbRocketDev | 210,000 | SlowRampup | 7 | 30,000 |
+| SuborbRocketDev | 210,000 | SlowRampup | 9 | 23,333 |
 | SuborbRocketResearch | 210,000 | SlowRampup | 10 | 21,000 |
-| CommNetwork | 280,000 | – | 5 | 56,000 |
-| TargetedSats | 420,000 | – | 7 | 60,000 |
-| EarlySatellites | 532,000 | MildBackloaded | 8 | 66,500 |
+| CommNetwork | 280,000 | Flat | 5 | 56,000 |
+| TargetedSats | 420,000 | Flat | 7 | 60,000 |
+| EarlySatellites | 532,000 | MildBackloaded | 10 | 53,200 |
 | CommercialApplications1 | 560,000 | MildRampup | 10 | 56,000 |
 | EarthObservationScience1 | 560,000 | MildRampup | 10 | 56,000 |
 | SkoposCommercialApplications0 | 610,000 | MildRampup | 16 | 38,125 |
 | GEOCommNetwork | 700,000 | MildBackloaded | 4 | 175,000 |
+| EarthObservationScience2 | 720,000 | Flat | 11 | 65,454 |
 | CommercialApplications2 | 800,000 | MildBackloaded | 12 | 66,666 |
-| EarlyLunarProbes | 800,000 | – | 5 | 160,000 |
+| EarlyLunarProbes | 800,000 | Flat | 5 | 160,000 |
 | EarlyXPlanes | 800,000 | BimodalBackloaded | 14 | 57,142 |
+| EarthObservationScience3 | 800,000 | Flat | 9 | 88,888 |
 | SkoposCommercialApplications1 | 800,000 | MildBackloaded | 15 | 53,333 |
-| EarlySatellites-Heavy | 875,000 | – | 6 | 145,833 |
+| EarlySatellites-Heavy | 875,000 | Flat | 8 | 109,375 |
 | SkoposCommercialApplications2 | 900,000 | MildBackloaded | 24 | 37,500 |
 | CrewedOrbitEarly | 1,200,000 | MildBackloaded | 9 | 133,333 |
 | UncrewedLunarSurface | 1,375,000 | MildBackloaded | 8 | 171,875 |
 | SkoposCommercialApplications3 | 1,500,000 | MildBackloaded | 41 | 36,585 |
 | EarlyInnerPlanetProbes | 2,100,000 | Frontloaded | 6 | 350,000 |
 | CrewedOrbitAdv | 2,200,000 | MildBackloaded | 5 | 440,000 |
-| JupiterObservation | 4,000,000 | – | 7 | 571,428 |
-| SmallBodiesFlyby | 4,000,000 | – | 3 | 1,333,333 |
-| MarsSurfaceExp | 4,800,000 | – | 11 | 436,363 |
-| MercuryExploration | 4,800,000 | – | 5 | 960,000 |
-| VenusSurfaceExp | 4,800,000 | – | 5 | 960,000 |
+| EarlySpacePlanes | 2,400,000 | MildBackloaded | 8 | 300,000 |
+| JupiterObservation | 4,000,000 | Flat | 7 | 571,428 |
+| SmallBodiesFlyby | 4,000,000 | Flat | 3 | 1,333,333 |
+| AsteroidExploration | 4,500,000 | MildRampdown | 8 | 562,500 |
+| MarsSurfaceExp | 4,800,000 | Flat | 11 | 436,363 |
+| MercuryExploration | 4,800,000 | Flat | 5 | 960,000 |
+| VenusSurfaceExp | 4,800,000 | Flat | 4 | 1,200,000 |
 | CrewedOrbit | 5,200,000 | Backloaded | 14 | 371,428 |
-| OuterPlanetFlyby | 5,400,000 | – | 6 | 900,000 |
-| SaturnObservation | 5,500,000 | – | 11 | 500,000 |
-| AsteroidExploration | 8,400,000 | – | 6 | 1,400,000 |
+| OuterPlanetFlyby | 5,400,000 | Flat | 6 | 900,000 |
+| SaturnObservation | 5,500,000 | Flat | 11 | 500,000 |
 | EarlyLunarHabitation | 9,600,000 | Flat | 10 | 960,000 |
-| OuterGasGiantSurvey | 10,800,000 | – | 13 | 830,769 |
+| OuterGasGiantSurvey | 10,800,000 | Flat | 14 | 771,428 |
 | EarlyEarthSpaceStation | 14,300,000 | Mid | 7 | 2,042,857 |
 | CrewedLunar | 15,720,000 | StrongFrontloaded | 7 | 2,245,714 |
-| PlutoLandings | 25,200,000 | – | 7 | 3,600,000 |
+| PlutoLandings | 25,200,000 | Flat | 7 | 3,600,000 |
 | CrewedMarsExp | 40,000,000 | Mid | 10 | 4,000,000 |
 
 ### Referenced by contracts but NOT funded in Programs.cfg (assign funding during P3)
 These appear as `program = X` gates but have no `RP0_PROGRAM` baseFunding — pick values from
 sibling tiers:
-- `CrewedSpaceplaneDev` (7) — **deprecated** in RP-1 (`isDisabled`); we leave it un-chartered (M4),
-  so no funding needed unless re-enabled.
 - `SaturnMoonLandings` (9), `JupiterMoonLandings` (5), `UranusMoonLandings` (5),
   `NeptuneMoonLandings` (1) — outer-moon landings, late; **chartered in M4** (so they can be offered)
   but still unfunded; scale ~5–15M with OuterGasGiantSurvey / PlutoLandings. Tune later.
 
-(35 programs funded in `Programs.cfg`; 40 distinct programs referenced by contracts. RP-1 also has 4
+(Table read from RP-1 v4.9.0.0. RP-1 also has several
 `RP0_PROGRAM_MODIFIER` variant-funding blocks we ignore.)
 
 ## Economy model — the ground rules the P3 economy sits inside
@@ -195,7 +196,7 @@ missions and charters the next tier in the same click. Both generated texts say 
 contract's `description`/`completedMessage` and the charter's `notes` name the programs it opens,
 parsed from `ActivatePrograms.cfg` by `scan_successors()` so they cannot drift from the DAG.
 
-Two invariants this relies on, both verified across the current 35 programs and worth re-checking if
+Two invariants this relies on, both verified across the current 38 programs and worth re-checking if
 an objective is ever re-homed:
 
 - **A program's objectives must be gated on that same program.** An objective sitting behind an
@@ -262,7 +263,7 @@ Rules:
 - **Not program-gated → judged on exhaustion alone.** `AXEPrograms` (the charters), `Records`,
   `HumanRecords`. The charters gate on `ProgramConcluded`, which `Collect()` deliberately ignores: a
   charter must be visible precisely when its program is *not* active. Taken charters retire
-  individually, so the folder shrinks to the ones still on offer and disappears once all 35 are
+  individually, so the folder shrinks to the ones still on offer and disappears once all 38 are
   chartered.
 - **Flattened ANY, not ALL.** A contract naming several programs does so inside a `type = Any` OR
   group; verified across all 292 program-gated seed contracts that none ANDs two programs. So
@@ -289,10 +290,10 @@ an unreachable objective strands a program active for the whole career, and does
 
 **Status:** implemented and (charters-side) complete. `AxeProgramHandler` ScenarioModule + the
 `ActivateProgram` behaviour + a real `ProgramActive` requirement all live in `AXE.dll`
-(`Source/AXE/`). Charters are authored in `design/Programs/ActivatePrograms.cfg` — **all 35 live
+(`Source/AXE/`). Charters are authored in `design/Programs/ActivatePrograms.cfg` — **all 38 live
 programs** referenced by seed contracts now have a "Begin Program: …" charter, wired into an
-onboarding DAG (theme + funding order). The 5 programs RP-1 marks `isDisabled = true`
-(CommercialApplications1/2, GEOCommNetwork, CrewedOrbit, CrewedSpaceplaneDev) are **deliberately
+onboarding DAG (theme + funding order). The 4 programs RP-1 marks `isDisabled = true`
+(CommercialApplications1/2, GEOCommNetwork, CrewedOrbit) are **deliberately
 left un-chartered** so their contracts stay dormant, matching RP-1. The 4 outer-moon-landing
 programs are chartered but still need M3 funding.
 

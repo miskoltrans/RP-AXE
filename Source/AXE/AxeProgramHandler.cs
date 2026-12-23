@@ -17,9 +17,8 @@ namespace RPAxe
     /// concluding a program is what stops its member contracts being offered. The transition is
     /// one-way and earned: the only route is the generated "Conclude Program: X" contract, which is
     /// not offered until every one of the program's objectives has been completed. There is
-    /// deliberately no way to abandon a program you have started — of the 35 chartered programs, 34
-    /// can be finished by flying their objectives, so an abandon path would exist for one config bug
-    /// (see tools/build_economy.py's reachability gate).
+    /// deliberately no way to abandon a program you have started: every chartered program can
+    /// be finished by flying its objectives (tools/build_economy.py's reachability gate proves it).
     /// </summary>
     [KSPScenario(
         ScenarioCreationOptions.AddToNewCareerGames | ScenarioCreationOptions.AddToExistingCareerGames |
