@@ -47,6 +47,16 @@ live) and drives a real site switch — default **Cape Canaveral → Kourou**. I
 sets the live site but does **not** persist (OnSave only fires where `LastKSC` is active), which is
 why the check runs in the Tracking Station — the same place the player switches.
 
+**Gameplay test (`gameplayTest = true` or `-axe-autotest-gameplay`).** Plays the 0.9.10 features from the Space Center
+through the VAB into orbit: a program brings its pads, the Prototype Deep-Space Bus and its holds, RP-1's attitude and
+2,500 m/s contracts, and our spin contract with real spin motors. Prints PASS/FAIL lines under `[AXE][AutoTest][PLAY]`
+and ends with `RESULT`. It builds its own small craft and *places* it in orbit, so ascent and stage separation are not
+covered. New or changed contracts need KSP started twice before the result counts.
+
+**Career load test (`-axe-autotest-career=<folder>`).** Loads an existing save instead of a new game and compares it with
+its file: researched nodes, bought parts, money, craft, accepted contracts, programs, and the pads that started programs
+bring. Lines under `[AXE][AutoTest][CAREER]`. **Give it a copy of a save, never the save itself:** the game writes to it.
+
 **Screen tokens** (for `screens`, comma-separated, any order, repeats allowed):
 `RND`, `MISSIONCONTROL`, `ADMINISTRATION`, `ASTRONAUTCOMPLEX`. Unknown tokens are skipped with a
 warning. Examples: `screens = MISSIONCONTROL` (just contracts), `screens = RND, ASTRONAUTCOMPLEX, ADMINISTRATION`.

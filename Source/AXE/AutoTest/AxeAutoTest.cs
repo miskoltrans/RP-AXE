@@ -56,6 +56,12 @@ namespace RPAxe.AutoTest
         // Opt-in: before the screen walk, sample every body's biome map through ScienceUtil and check it
         // resolves to the biomes it defines (Sol ships its maps in the texture packs). See AxeBiomeSelfTest.
         public static bool BiomeTest = false;
+        // 0.9.10 gameplay features, Space Center -> VAB -> orbit (AxeGameplayTest). Off by default.
+        public static bool GameplayTest = false;
+        // Load this save folder instead of starting a new game, and compare it with its file (AxeCareerLoadTest).
+        // Command line only: -axe-autotest-career=<folder under saves/>. Always point it at a COPY.
+        public static string CareerSave = "";
+        public const string CareerFlag = "-axe-autotest-career=";
         // Opt-in: scroll the R&D view onto this tech id before its screenshot, so a change far from the
         // start node can be eyeballed (the default view only shows the start area). Command line only:
         // -axe-rndfocus=<techId>. Empty = leave the stock scroll alone.
@@ -96,12 +102,20 @@ namespace RPAxe.AutoTest
                     BiomeTest = true;
                     Debug.Log("[AXE][AutoTest] biome map test enabled via " + AxeBiomeSelfTest.CmdFlag + ".");
                 }
+                if (Environment.GetCommandLineArgs().Any(a => string.Equals(a, AxeGameplayTest.CmdFlag, StringComparison.OrdinalIgnoreCase)))
+                {
+                    Enabled = true;
+                    GameplayTest = true;
+                    Debug.Log("[AXE][AutoTest] gameplay test enabled via " + AxeGameplayTest.CmdFlag + ".");
+                }
             }
             catch { /* args/env unavailable */ }
             try
             {
                 string a = Environment.GetCommandLineArgs().FirstOrDefault(x => x.StartsWith(RndFocusFlag, StringComparison.OrdinalIgnoreCase));
                 if (a != null) RndFocus = a.Substring(RndFocusFlag.Length).Trim();
+                a = Environment.GetCommandLineArgs().FirstOrDefault(x => x.StartsWith(CareerFlag, StringComparison.OrdinalIgnoreCase));
+                if (a != null) { Enabled = true; CareerSave = a.Substring(CareerFlag.Length).Trim(); }
             }
             catch { /* args unavailable */ }
 
@@ -146,6 +160,7 @@ namespace RPAxe.AutoTest
             PriceCraftTest = ParseBool(n.GetValue("priceCraftTest"), PriceCraftTest);
             AvionicsTest = ParseBool(n.GetValue("avionicsTest"), AvionicsTest);
             BiomeTest = ParseBool(n.GetValue("biomeTest"), BiomeTest);
+            GameplayTest = ParseBool(n.GetValue("gameplayTest"), GameplayTest);
 
             if (n.HasValue("screens"))
             {
@@ -236,6 +251,10 @@ AXE_AUTOTEST
     // 1-degree grid and check each resolves to the biomes it defines (Sol ships its maps in the texture
     // packs). Results: [AXE][AutoTest][BIOME] lines. Also: -axe-autotest-biomes on the command line.
     biomeTest = false
+
+    // Opt-in test: program pads, the Prototype Deep-Space Bus and the spin contract, from the Space Center
+    // through the VAB into orbit. Results: [AXE][AutoTest][PLAY] lines. Also: -axe-autotest-gameplay.
+    gameplayTest = false
 }
 ";
     }
@@ -381,6 +400,13 @@ AXE_AUTOTEST
             EnsureCareerAllowed();   // bypasses RO's new-game dialog gate anyway, but harmless + defensive
             yield return null;
 
+            if (AutoTestConfig.CareerSave.Length > 0)
+            {
+                try { AxeCareerLoadTest.Load(AutoTestConfig.CareerSave); }
+                catch (Exception e) { Debug.LogError("[AXE][AutoTest] Failed to load '" + AutoTestConfig.CareerSave + "': " + e); }
+                yield break;
+            }
+
             try { CreateGame(mm); }
             catch (Exception e) { Debug.LogError("[AXE][AutoTest] Failed to create/start game: " + e); }
         }
@@ -441,6 +467,15 @@ AXE_AUTOTEST
                 Debug.Log("[AXE][AutoTest] Launching a probe for the avionics flight test...");
                 yield return AutoTestUtil.Dwell(1f);
                 if (AxeAvionicsFlightTest.Launch()) yield break;
+            }
+
+            // Gameplay test: its VAB and flight drivers carry on from here, and quit.
+            if (AxeGameplayTest.Requested)
+            {
+                Debug.Log("[AXE][AutoTest] Loading the VAB for the gameplay test...");
+                yield return AutoTestUtil.Dwell(1f);
+                EditorDriver.StartEditor(EditorFacility.VAB);
+                yield break;
             }
 
             // If the screen walk asked for the KSC-switch test, load the Tracking Station and let its
@@ -529,6 +564,13 @@ AXE_AUTOTEST
             if (AutoTestConfig.BiomeTest)
                 yield return AxeBiomeSelfTest.Run();
 
+            if (AutoTestConfig.CareerSave.Length > 0)
+                yield return AxeCareerLoadTest.Run();
+
+            // Before the screens, so the R&D screenshot shows pads a program brought.
+            if (AutoTestConfig.GameplayTest)
+                yield return AxeGameplayTest.RunSpaceCenter();
+
             foreach (ScreenDef s in defs)
             {
                 yield return VisitScreen(s);
@@ -588,6 +630,7 @@ AXE_AUTOTEST
                 FocusRnd(AutoTestConfig.RndFocus);
                 yield return AutoTestUtil.Dwell(1f);   // let the scroll + any re-clamp settle before the frame
             }
+            if (s.NeedsRnD && AutoTestConfig.GameplayTest) AxeGameplayTest.CheckTreeColours();
             CaptureShot(s.Key);
             yield return AutoTestUtil.Dwell(1f);   // let the async screenshot land
 
