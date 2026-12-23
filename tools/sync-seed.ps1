@@ -48,7 +48,10 @@ if (-not (Test-Path $rp1Data)) { throw "RP-1 GameData not found: $rp1Data" }
 
 # (a) whole folders, recursive (verbatim, incl. binary part assets under Parts/**)
 #     NOT 'Tree': RP-AXE builds its own tech tree from scratch (tree/nodes.yaml -> design/Tree/).
-$folders = @('Contracts', 'Science', 'Parts')
+#     Agencies = the FAI and Skopos: 218 contracts name them. Contract Configurator accepts an unknown
+#     agent without a word and the game then shows a random Kerbal company, which is what every release up
+#     to 0.9.8 did. Looks only: rewards are set after the agent has had its say.
+$folders = @('Agencies', 'Contracts', 'Science', 'Parts')
 
 # (b) loose root-level .cfg files, copied individually into seed/ root (MM applies regardless of path).
 #     Only files read by KEPT mods / stock that shape parts/tree/economy.
@@ -85,7 +88,6 @@ $excludeReason = [ordered]@{
     'Strategies'                 = 'Strategia / leaders system axed'
     'SCMData'                    = 'RP0.dll SpaceCenterManagement data'
     'KCT_Presets'                = 'build-time system axed (KCT not installed)'
-    'Agencies'                   = 'RP0 contract sponsors; not parts/tree'
     'Scenarios'                  = 'RP-AXE uses GenerousStart.cs / design start'
     'Filter_Extensions_Configs'  = 'replaced by design/Filter_Extensions_Configs/AxeFilter.cfg'
     'Localization'               = 'only axed-KCT loc keys referenced; LocPatches rewrites mgmt UI'
@@ -203,6 +205,14 @@ $textFixes = @(
     }
 )
 
+# --- agency logos: point them at our copy ----------------------------------------
+$agents = Join-Path $seedRoot 'Agencies\Agents.cfg'
+$text = [System.IO.File]::ReadAllText($agents)
+$count = [regex]::Matches($text, '= RP-1/Agencies/').Count
+[System.IO.File]::WriteAllText($agents, $text.Replace('= RP-1/Agencies/', '= RP-AXE/seed/Agencies/'), (New-Object System.Text.UTF8Encoding($false)))
+if ($count -eq 8) { Write-Host "  Agency logos: $count paths rewritten" -ForegroundColor Yellow }
+else { Write-Host "  !! Agency logos: $count paths rewritten, EXPECTED 8. Check seed\Agencies\Agents.cfg." -ForegroundColor Red }
+
 $contractsRoot = Join-Path $seedRoot 'Contracts'
 if (Test-Path $contractsRoot) {
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
@@ -276,7 +286,8 @@ if (Test-Path $readme) {
         # already stamped before: replace the previous stamp line
         $content = $content -replace '(?m)^- Synced from .*$', $line
     }
-    Set-Content $readme $content -Encoding UTF8
+    Set-Content $readme $content.TrimEnd() -Encoding UTF8
     Write-Host "Stamped provenance in seed/_README.md"
 }
 Write-Host "Done. Never edit files under seed/ -- put changes in design/." -ForegroundColor Green
+Write-Host "Next: python tools/contracts.py report  (what RP-1 changed in the contracts)" -ForegroundColor Green

@@ -20,7 +20,7 @@ CC-BY-NC-SA-4.0 or more permissive, so the whole ships under CC-BY-NC-SA-4.0.
 - **Realistic Progression One (RP-1)** — © the RP-0/RP-1 contributors
   (https://github.com/KSP-RO/RP-0/graphs/contributors), CC-BY-NC-SA-4.0.
   https://github.com/KSP-RO/RP-1
-  - `GameData/RP-AXE/seed/` is imported pristine from RP-1 v4.9.0.0 (Tree, Contracts, Science
+  - `GameData/RP-AXE/seed/` is imported pristine from RP-1 v4.9.0.0 (Tree, Contracts, Agencies, Science
     and Parts — including the part models and textures under `seed/Parts/`, some of which RP-1
     itself derives from **Bluedog Design Bureau** by CobaltWolf and team, CC-BY-NC-SA-4.0) and
     transformed by the ModuleManager patches in `GameData/RP-AXE/design/`.
