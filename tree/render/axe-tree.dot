@@ -719,7 +719,7 @@ digraph AXE {
   "fd_longMarchStorable" -> "fd_longMarchBoattail" [style=solid];
   "fd_longMarchStorable" -> "int_dongFangHong1" [style=solid];
   "fd_orbitalMultiChamber" -> "fd_sovietStorable" [style=solid];
-  "pc_ntoHypergolics" -> "fd_sovietStorable" [style=solid];
+  "pc_hypergolics" -> "fd_sovietStorable" [style=solid];
   "fd_largeChamber" -> "fd_saturnKerolox" [style=dashed,color="#f4d35e"];
   "fd_orbitalSoviet" -> "fd_saturnKerolox" [style=dashed,color="#f4d35e"];
   "met_nimonic" -> "met_cooledTurbine" [style=solid];
@@ -849,6 +849,7 @@ digraph AXE {
   "pc_orscDebut" -> "pc_n1ClosedCycle" [style=solid];
   "fd_regenCooling" -> "pc_protonStagedCombustion" [style=solid];
   "fd_sovietStorable" -> "pc_protonStagedCombustion" [style=solid];
+  "pc_ntoHypergolics" -> "pc_protonStagedCombustion" [style=solid];
   "pc_protonStagedCombustion" -> "pc_refinedStorableORSC" [style=solid];
   "pc_storableVernierFamily" -> "pc_refinedStorableORSC" [style=solid];
   "cryo_hydrogen" -> "nuc_nuclearThermalRocket" [style=solid];
@@ -907,6 +908,7 @@ digraph AXE {
   "fd_spacecraftPropulsion" -> "fd_advancedSpacecraftPropulsion" [style=solid];
   "fd_orbitalSoviet" -> "fd_engineMaturation" [style=solid];
   "fd_sovietStorable" -> "fd_engineMaturation" [style=solid];
+  "pc_ntoHypergolics" -> "fd_engineMaturation" [style=solid];
   "nuc_isotopePower" -> "nuc_fissionReactor" [style=solid];
   "nuc_cosmicRay" -> "nuc_fissionReactor" [style=solid];
   "int_geminiCapsule" -> "int_apolloCSM" [style=solid];

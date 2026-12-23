@@ -391,9 +391,12 @@ fork at its propellant node. When the engine's node already *requires* that node
 `anyToUnlock` node requires only what all its parents require), the player has the propellant before the
 engine, so the fork comes with the engine: its card sits on the engine's node. The gate now **fails** a fork
 card ahead of such an engine, and the ladder gate lets a fork sit on its own part's node (R5 exempt; R1 still
-counts classes *within* each new chemistry there). Moved: `R-40A-NTO` (was 5 tiers early), `XLR81-BA-5` (2),
-and the NTO forks of the Soviet storables on `fd_sovietStorable` (`RD-250-8D518`/`RD-250PM`, `RD-252-8D724`,
-`RD-855`, `RD-856`). A fork whose engine does *not* require its propellant node stays there under R3, card
+counts classes *within* each new chemistry there). Moved: `R-40A-NTO` (was 5 tiers early) and `XLR81-BA-5` (2).
+**First ask whether the engine should require that propellant at all.** The RD-215/219/855/856 start on nitric acid,
+yet `fd_sovietStorable` required NTO, so their NTO forks were forced. They rode with the engines from 2026-12-17; on
+2026-12-23 the prerequisite was fixed instead (`pc_hypergolics` T2, the fuel they start on) and `RD-250-8D518`/
+`RD-250PM`, `RD-252-8D724`, `RD-855` and `RD-856` went back to `pc_ntoHypergolics` T4, so researching the propellant
+upgrades the engine. `pc_protonStagedCombustion` and `fd_engineMaturation` (RD-262) now require NTO directly. A fork whose engine does *not* require its propellant node stays there under R3, card
 and all: `BNTR-Ammonia`/`BNTR-Methane`, `LEROS-2b`, `A-9`, `LR43/LR89-NA-3`, `RD-212-8D41`. Densified
 (`Cooled*`) configs are not propellant forks for this rule.
 

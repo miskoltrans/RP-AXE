@@ -1568,17 +1568,19 @@ nodes:
     discipline: PropellantChemistry
     tier: 4
     parents: [pc_hypergolics]
-    flavor: "Swap the fuming-nitric oxidiser for dinitrogen tetroxide — denser, hotter-burning, storable in the same tank — paired with unsymmetrical dimethylhydrazine that ignites the instant the two meet. The combination that scales the storable rocket from a spacecraft thruster up to a full orbital booster; every hypergolic launcher for decades runs on it."
+    flavor: "Swap fuming nitric acid for dinitrogen tetroxide. It burns hotter, keeps for years in the tank, and still ignites the instant it meets dimethylhydrazine. Engines that start out on acid get a tetroxide version here: the RD-215, the RD-219 and their steering engines gain 12 to 25 seconds of Isp, the YF-2 and YF-3 gain thrust. Every hypergolic launcher for decades runs on it."
     # HUB RE-ACCEPTED (2026-07, band-3 review #4): grown to 7 real dependents
     # (pc_fluorine, fd_longMarchStorable, fd_sovietStorable, fd_titanStorableConversion,
     # fd_pressureFedRestart, pc_storableVernierFamily, pc_storableRcsPropellants) — band-3 design's
     # last recorded count was 5, "recommend accepting as flavor... your call to override." Every
     # dependent is still a genuinely distinct vehicle/chemistry lineage drawing on the same foundational
     # breakthrough; re-confirmed and accepted at the current count rather than left stale.
-    upgrades: [RFUpgrade_YF-1B, RFUpgrade_YF-3A]
-    # 2026-12-17: the NTO configs of later engines (RD-250/252/855/856 on fd_sovietStorable T5, R-40A-NTO on
-    # gnc_bipropAttitudeThrust T9) moved onto those engines' nodes. Both nodes require this one, so the
-    # player has NTO by the time the engine arrives and gets its NTO config with it (UPGRADE-LADDERS 8d).
+    # 2026-12-23: fd_sovietStorable left (its engines start on acid); its two children that do burn NTO,
+    # pc_protonStagedCombustion and fd_engineMaturation (RD-262), now ask for it directly.
+    upgrades: [RFUpgrade_YF-1B, RFUpgrade_YF-3A, RFUpgrade_RD-250-8D518, RFUpgrade_RD-250PM, RFUpgrade_RD-252-8D724, RFUpgrade_RD-855, RFUpgrade_RD-856]
+    # 2026-12-17: R-40A-NTO moved onto its engine's node (gnc_bipropAttitudeThrust T9), which requires this one.
+    # RD-250/252/855/856 went the same way and came back 2026-12-23: the RD-215 family no longer requires NTO, so
+    # researching it is again what unlocks their NTO versions (UPGRADE-LADDERS 8d).
     # 2026-12-23: RD-214-8D59, RD-214U-8D59U and S5.2 moved to pc_akOxidiser. They burn kerosene and AK27
     # (nitric acid), and the 2026-07-27 pass that split the acid configs out had missed them.
   - id: pc_htpSustainer
@@ -1770,12 +1772,11 @@ nodes:
     title: "Storable Tandem Staging"
     discipline: FluidDynamics
     tier: 5
-    parents: [fd_orbitalMultiChamber, pc_ntoHypergolics]
-    flavor: "Two storable stages that can sit fuelled in a silo for years: a paired-chamber first stage and a vacuum second stage. They start on dimethylhydrazine and nitric acid, and each engine also comes in a nitrogen-tetroxide version worth 12 to 25 more seconds of Isp. The acid engines flew the R-14 and R-16 missiles, the tetroxide ones the R-36."
+    parents: [fd_orbitalMultiChamber, pc_hypergolics]
+    flavor: "Two storable stages that can sit fuelled in a silo for years: a paired-chamber first stage and a vacuum second stage, both on dimethylhydrazine and nitric acid. Research Dinitrogen-Tetroxide Oxidiser and each engine also gets a tetroxide version worth 12 to 25 more seconds of Isp. The acid engines flew the R-14 and R-16 missiles, the tetroxide ones the R-36."
     parts: [ROE-RD215, ROE-RD215_Single, ROE-RD219, ROE-RD855, ROE-RD856]
-    upgrades: [RFUpgrade_RD-250-8D518, RFUpgrade_RD-250PM, RFUpgrade_RD-252-8D724, RFUpgrade_RD-855, RFUpgrade_RD-856]
-    # NTO forks of this node's own engines (2026-12-17), moved in from pc_ntoHypergolics T4: this node requires
-    # NTO, so they ride with the engines (UPGRADE-LADDERS 8d). RD-250PM is a padding twin of RD-250-8D518.
+    # 2026-12-23: parent was pc_ntoHypergolics, but every engine here starts on UDMH + AK27 (nitric acid). Requiring
+    # NTO forced its NTO versions on the player first; they are now a parallel unlock on pc_ntoHypergolics T4.
   - id: fd_saturnKerolox
     title: "High-Pressure Kerolox Combustion"
     discipline: FluidDynamics
@@ -3303,7 +3304,7 @@ nodes:
     title: "Storable Staged Combustion"
     discipline: PropellantChemistry
     tier: 8
-    parents: [fd_regenCooling, fd_sovietStorable]
+    parents: [fd_regenCooling, fd_sovietStorable, pc_ntoHypergolics]
     flavor: "Bring staged combustion to the storables: route the preburner exhaust back through the chamber on nitrogen tetroxide and hydrazine, and the workhorse hypergolic booster gets its efficiency jump without ever needing a cryogen. The engine that is still flying."
     parts: [ROE-RD275, ROE-RD254, ROE-RD0210]
     # King RD-253/275. Parallel storable ORSC debut, sharing the regen-cooling root with the kerolox debut
@@ -3786,7 +3787,7 @@ nodes:
     title: "In-Place Production Uprating"
     discipline: FluidDynamics
     tier: 6
-    parents: [fd_orbitalSoviet, fd_sovietStorable]
+    parents: [fd_orbitalSoviet, fd_sovietStorable, pc_ntoHypergolics]
     flavor: "Take an engine already proven in flight and refine it in place — more thrust, higher reliability, crew-rating — without changing what it burns. The unglamorous production engineering that turns a working booster into a dependable one."
     upgrades: [RFUpgrade_RD-103M, RFUpgrade_RD-108-8D727, RFUpgrade_RD-0110, RFUpgrade_RD-262-11D26, RFUpgrade_Isayev-R17, RFUpgrade_AJ10-118E, RFUpgrade_G-1A, RFUpgrade_RD-108-11D511, RFUpgrade_RD-107A-14D22, RFUpgrade_RD-108A-14D21, RFUpgrade_LR87-AJ-5-Kero, RFUpgrade_LR87-AJ-7-Kero, RFUpgrade_LR87-AJ-9-Kero, RFUpgrade_LR91-AJ-5-Kero, RFUpgrade_LR91-AJ-7-Kero, RFUpgrade_LR91-AJ-9-Kero, RFUpgrade_LR79-NA-11, RFUpgrade_RZ.2-Mk4, RFUpgrade_RD-215M-8D613]
     # RD-107/108 11D512/11D511 marks (+ their later "P" syntin-fuelled marks) added (2026-07, shuttle/
