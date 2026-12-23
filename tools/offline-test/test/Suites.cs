@@ -30,6 +30,7 @@ static class Suites
             case "pads": Pads(a[1]); break;
             case "text": Text(); break;
             case "bus": Bus(a[1]); break;
+            case "rcs": Rcs(a[1]); break;
             default: throw new ArgumentException(a[0]);
         }
         foreach (string e in Errors.Distinct().Take(5)) Console.WriteLine("LOGGED " + e.Substring(0, Math.Min(400, e.Length)));
@@ -288,6 +289,63 @@ static class Suites
         b = Box(1, false); b.dead = true; Is(Holds(b) == 0, "a burnt-out box holds nothing");
         b = Box(1, false); b.guidanceEnabled = false; Is(Holds(b) == 0, "an unguided box holds nothing");
         b = Box(1, false); b.shieldedEnabled = false; Is(Holds(b) == 0, "the standard bus gives none of these holds");
+    }
+
+    // ------------------------------------------------------------------ RCS tech levels, with RealFuels' own + button
+    static string _press;
+    static bool Button(string text, ref bool __result) { __result = text == _press; return false; }
+    static bool Nothing() => false;
+    static bool Owned(ref int __result) { __result = 99; return false; }
+
+    static void Rcs(string cache)
+    {
+        Type tl = typeof(RealFuels.TechLevels.TechLevel), gui = typeof(RealFuels.EngineConfigTechLevels), eng = typeof(RealFuels.ModuleEngineConfigsBase);
+        ConfigNode all = ConfigNode.Load(cache);
+        RealFuels.TechLevels.TechLevel.globalTechLevels = all.GetNodes("UrlConfig").SelectMany(u => u.nodes.Cast<ConfigNode>()).Select(n => n.GetNode("RF_TECHLEVELS")).First(n => n != null);
+        HighLogic.CurrentGame.Mode = Game.Modes.CAREER;
+        ResearchAndDevelopment.Instance = Raw<ResearchAndDevelopment>();
+        var tech = new Dictionary<string, ProtoTechNode>(); Set(ResearchAndDevelopment.Instance, "protoTechNodes", tech);
+        ConfigNode L = RealFuels.TechLevels.TechLevel.globalTechLevels.GetNodes("ENGINETYPE").First(n => n.GetValue("name") == "L");
+        string[] node = Enumerable.Range(0, 8).Select(i => L.GetValue("TLTECH" + i)).ToArray();
+        void Know(params int[] levels) { tech.Clear(); foreach (int i in levels.Concat(new[] { 0 })) tech[node[i]] = new ProtoTechNode { techID = node[i], state = RDTech.State.Available }; }
+
+        foreach (MethodInfo m in typeof(GUILayout).GetMethods().Where(m => m.Name == "Button" && m.GetParameters()[0].ParameterType == typeof(string) && m.GetParameters().Length == 2)) H.Patch(m, Mine("Button", typeof(Suites)));
+        foreach (MethodInfo m in typeof(GUILayout).GetMethods().Where(m => m.Name == "BeginHorizontal" || m.Name == "EndHorizontal" || (m.Name == "Label" && m.GetParameters()[0].ParameterType == typeof(string)))) H.Patch(m, Mine("Nothing", typeof(Suites)));
+        foreach (string s in new[] { "SetConfiguration", "UpdateSymmetryCounterparts", "MarkWindowDirty" }) foreach (MethodInfo m in new[] { eng, typeof(RealFuels.ModuleEngineConfigs) }.SelectMany(t => t.GetMethods(Members).Where(m => m.Name == s && m.DeclaringType == t))) H.Patch(m, Mine("Nothing", typeof(Suites)));
+        Type ecm = eng.Assembly.GetType("RealFuels.EntryCostManager"); object costs = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(ecm);
+        foreach (FieldInfo f in ecm.GetFields(Members).Where(f => f.IsStatic && f.FieldType == ecm)) f.SetValue(null, costs);
+        H.Patch(ecm.GetMethod("TLUnlocked", Members), Mine("Owned", typeof(Suites)));
+
+        List<ConfigNode> parts = all.GetNodes("UrlConfig").SelectMany(u => u.GetNodes("PART")).SelectMany(p => p.GetNodes("MODULE"))
+            .Where(m => (m.GetValue("name") ?? "").Contains("EngineConfigs") && m.HasValue("engineType") && m.HasValue("techLevel") && int.Parse(m.GetValue("techLevel")) >= 0 && m.GetValue("engineType").StartsWith("L")).ToList();
+        // press RealFuels' + (or -) until it stops moving; returns the level it stops at
+        int Climb(ConfigNode part, int from, string button = "+")
+        {
+            var m = Raw<RealFuels.ModuleEngineConfigs>();
+            m.techNodes = part; m.config = part.GetNodes("CONFIG").FirstOrDefault(c => c.GetValue("name") == part.GetValue("configuration")) ?? part.GetNodes("CONFIG").FirstOrDefault();
+            m.engineType = part.GetValue("engineType"); m.techLevel = from; m.minTechLevel = 0; m.origTechLevel = int.Parse(part.GetValue("origTechLevel"));
+            m.maxTechLevel = RealFuels.TechLevels.TechLevel.MaxTL(part, m.engineType);
+            object g = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(gui); Set(g, "_module", m); _press = button;
+            for (int i = 0; i < 12; i++) gui.GetMethod("DrawTechLevelButtons", Members).Invoke(g, new object[] { "x" });
+            return m.techLevel;
+        }
+        bool Every(int stops, int from = 0, string button = "+") => parts.All(p => Climb(p, from, button) == stops);
+        Is(parts.Count > 80, parts.Count + " thrusters with tech levels found");
+        Know(1, 3, 4, 5);
+        bool stuck = Every(1);
+        H.CreateClassProcessor(typeof(RPAxe.ModuleAxeAvionics).Assembly.GetType("RPAxe.AxeTechLevelLadder")).Patch();
+        Is(stuck, "RealFuels alone: levels 1, 3, 4, 5 researched, every thruster is stuck at 1");
+        Is(Every(5), "with ours: every thruster climbs to 5");
+        Is(Every(0, 5, "-"), "and back down to 0");
+        Know(1, 3, 4, 5, 7); Is(Every(7), "level 6 skipped: every thruster climbs to 7");
+        Know(1, 2, 3, 4, 5, 6, 7); Is(Every(7), "nothing skipped: 7, as before");
+        Know(); Is(Every(0), "nothing researched: stays at 0");
+        Know(1); Is(Every(1), "level 1 only: stops at 1, level 2 is not given away");
+        Know(1, 2); Is(Every(2), "levels 1 and 2: stops at 2, so the optional node still gives its level early");
+        Know(1, 3); Is(Every(3), "levels 1 and 3: stops at 3");
+        Is(parts.All(p => !RealFuels.TechLevels.TechLevel.CanTL(null, p, "L", 8) && !RealFuels.TechLevels.TechLevel.CanTL(null, p, "L", -1)), "a level that does not exist stays refused");
+        Know(1); var w = System.Diagnostics.Stopwatch.StartNew(); for (int i = 0; i < 1000; i++) for (int l = 0; l < 8; l++) RealFuels.TechLevels.TechLevel.CanTL(null, parts[0], "L", l);
+        double ms = w.Elapsed.TotalMilliseconds / 1000; Is(ms < 1, "asking for all 8 levels takes " + ms.ToString("0.00") + " ms");
     }
 
     // ------------------------------------------------------------------ text and version files

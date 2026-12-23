@@ -9,6 +9,7 @@
     <Reference Include="..\unity\UnityEngine*.dll" />
     <Reference Include="$(M)\Assembly-CSharp.dll" /><Reference Include="$(M)\Assembly-CSharp-firstpass.dll" />
     <Reference Include="$(KSPRoot)\GameData\ContractConfigurator\ContractConfigurator.dll" />
+    <Reference Include="$(KSPRoot)\GameData\RealFuels\Plugins\RealFuels.dll" />
     <Reference Include="$(KSPRoot)\GameData\000_Harmony\0Harmony.dll" />
     <Reference Include="$(KSPRoot)\GameData\ModuleManager.*.dll" />
     <Reference Include="..\..\..\GameData\RP-AXE\Plugins\AXE.dll" />
