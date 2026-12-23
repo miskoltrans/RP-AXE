@@ -1,0 +1,331 @@
+contract	program	kind	title	verdict	note	reviewed
+recordCrewedAlt			Crewed Altitude Record of @crewedTargetAltitudeKM km.	keep		4.9.0.0
+recordCrewedCount			Crew Count Record of @crewedTargetCount Crew	keep		4.9.0.0
+recordCrewedDuration			Crewed Duration Record of @crewedTargetDuration	keep		4.9.0.0
+recordCrewedSpeed			Crewed Speed Record of @crewedTargetSpeed m/s.	keep		4.9.0.0
+recordUncrewedAlt			Uncrewed Altitude Record of @uncrewedTargetAltitudeKM km.	keep		4.9.0.0
+recordUncrewedSpeed			Uncrewed Speed Record of @uncrewedTargetSpeed m/s.	keep		4.9.0.0
+CeresRoboticSampleReturn	AsteroidExploration	optional	Ceres Robotic Sample Return	keep		4.9.0.0
+landingCeres	AsteroidExploration	required	Ceres Landing (Uncrewed)	keep		4.9.0.0
+landingVesta	AsteroidExploration	required	Vesta Landing (Uncrewed)	keep		4.9.0.0
+orbitCeres	AsteroidExploration	required	Ceres Orbit	keep		4.9.0.0
+orbitCeres_Rep	AsteroidExploration	optional	Ceres Orbital Science Probe	keep		4.9.0.0
+orbitVesta	AsteroidExploration	required	Vesta Orbit	keep		4.9.0.0
+orbitVesta_Rep	AsteroidExploration	optional	Vesta Orbital Science Probe	keep		4.9.0.0
+VestaRoboticSampleReturn	AsteroidExploration	optional	Vesta Robotic Sample Return	keep		4.9.0.0
+EarlyComNetwork3	CommNetwork	required	Early Communications Network (3 Satellites)	keep		4.9.0.0
+EarlyComNetwork4	CommNetwork	required	Early Communications Network (4 Satellites)	keep		4.9.0.0
+ComTestSat	CommNetwork/TargetedSats	optional	Communications Test Satellite	keep		4.9.0.0
+EarlyComSat	CommNetwork/TargetedSats	optional	Commercial Communications Satellite (Early)	keep		4.9.0.0
+FirstComSat	CommNetwork/TargetedSats	required	First Communications Satellite	keep		4.9.0.0
+EarlyComNetwork3-CA	CommercialApplications1	required	Early Communications Network (3 Satellites)	skip	its program is switched off, in RP-1 too	4.9.0.0
+EarlyComNetwork4-CA	CommercialApplications1	required	Early Communications Network (4 Satellites)	skip	its program is switched off, in RP-1 too	4.9.0.0
+EarlyComSat-CA	CommercialApplications1	optional	Commercial Communications Satellite (Early)	skip	its program is switched off, in RP-1 too	4.9.0.0
+EarlyMolniyaSat	CommercialApplications1	optional	Molniya Communications Satellite (Early)	skip	its program is switched off, in RP-1 too	4.9.0.0
+EarlyNavNetwork3	CommercialApplications1	required	Early Navigation Network (3 Satellites)	skip	its program is switched off, in RP-1 too	4.9.0.0
+EarlyNavNetwork4	CommercialApplications1	required	Early Navigation Network (4 Satellites)	skip	its program is switched off, in RP-1 too	4.9.0.0
+EarlyNavSat-CA	CommercialApplications1	optional	Commercial Navigation Satellite (Early)	skip	its program is switched off, in RP-1 too	4.9.0.0
+FirstComSat-CA	CommercialApplications1	required	First Communications Satellite	skip	its program is switched off, in RP-1 too	4.9.0.0
+FirstMolniyaSat-CA	CommercialApplications1	required	First Molniya Orbit Satellite	skip	its program is switched off, in RP-1 too	4.9.0.0
+FirstNavSat-CA	CommercialApplications1	required	First Navigational Satellite	skip	its program is switched off, in RP-1 too	4.9.0.0
+FirstGeosync	CommercialApplications2	optional	Geosynchronous Test Satellite	skip	its program is switched off, in RP-1 too	4.9.0.0
+FirstTargetedMolniya	CommercialApplications2	optional	Targeted Molniya Orbit Satellite	skip	its program is switched off, in RP-1 too	4.9.0.0
+FirstTargetedTundra	CommercialApplications2	required	Targeted Tundra Orbit Satellite	skip	its program is switched off, in RP-1 too	4.9.0.0
+FirstTundraSat@CommApp2	CommercialApplications2	optional	Tundra Orbit Test Satellite	skip	same contract is defined twice in RP-1; the other copy is used	4.9.0.0
+GEORepeatComSats	CommercialApplications2	optional	Geostationary Commercial Communications Satellite	skip	its program is switched off, in RP-1 too	4.9.0.0
+MolniyaNetwork3	CommercialApplications2	required	Molniya Communications Network (3 Satellites)	skip	its program is switched off, in RP-1 too	4.9.0.0
+MolniyaRepeatComSats	CommercialApplications2	optional	Molniya Commercial Communications Satellite	skip	its program is switched off, in RP-1 too	4.9.0.0
+TundraRepeatComSats	CommercialApplications2	optional	Tundra Commercial Communications Satellite	skip	its program is switched off, in RP-1 too	4.9.0.0
+FirstGEOSat	CommercialApplications2/GEOCommNetwork	required	Geostationary Test Satellite	skip	its program is switched off, in RP-1 too	4.9.0.0
+FirstTargetedGeo	CommercialApplications2/GEOCommNetwork	required	Targeted Geostationary Satellite	skip	its program is switched off, in RP-1 too	4.9.0.0
+GeoComSatNetwork3	CommercialApplications2/GEOCommNetwork	required	Geostationary Communications Network (3 Satellites)	skip	its program is switched off, in RP-1 too	4.9.0.0
+GeoComSatNetwork4	CommercialApplications2/GEOCommNetwork	required	Geostationary Communications Network (4 Satellites)	skip	its program is switched off, in RP-1 too	4.9.0.0
+CrewedLunarOrbitRepeat	CrewedLunar	optional	Crewed Lunar Orbit	keep		4.9.0.0
+first_MoonFlybyCrewed	CrewedLunar	required	Crewed Lunar Flyby	keep		4.9.0.0
+first_MoonLandingCrewed	CrewedLunar	required	First Human Moon Landing	adjust	our titles on its unnamed science goals	4.9.0.0
+first_MoonLandingCrewedDirect	CrewedLunar	required	First Human Moon Landing (Direct)	adjust	our titles on its unnamed science goals	4.9.0.0
+FirstCrewedLunarOrbit	CrewedLunar	required	First Crewed Lunar Orbit	adjust	our titles on its unnamed science goals	4.9.0.0
+MoonExtendedStayCrew	CrewedLunar	optional	Crewed Moon Landing & Rover Exploration	keep		4.9.0.0
+RepeatMoonLandingCrew	CrewedLunar	capstone	Crewed Targeted Moon Landing	keep		4.9.0.0
+CollectCrewedMarsSurfaceScience	CrewedMarsExp	required	Collect Crewed Mars Surface Science	keep		4.9.0.0
+CrewedMarsLandingRepeat	CrewedMarsExp	optional	Crewed Mars Landing	keep		4.9.0.0
+CrewedPhobosLandingSurfaceScience	CrewedMarsExp	required	Crewed Phobos Landing and Surface Science	keep		4.9.0.0
+DeimosLandingCrew	CrewedMarsExp	optional	Deimos Landing (Crewed)	keep		4.9.0.0
+first_MarsFlybyCrewed	CrewedMarsExp	optional	Flyby Mars (Crewed)	keep		4.9.0.0
+FirstCrewedMarsLanding	CrewedMarsExp	required	First Crewed Mars Landing	keep		4.9.0.0
+FirstCrewedMarsOrbit	CrewedMarsExp	required	First Crewed Mars Orbit	keep		4.9.0.0
+MarsRoboticSampleReturn	CrewedMarsExp	required	Mars Robotic Sample Return	keep		4.9.0.0
+MarsVenusFlybyCrewed	CrewedMarsExp	optional	Mars Opposition Venus Flyby (Crewed)	keep		4.9.0.0
+PhobosLandingCrew	CrewedMarsExp	optional	Phobos Landing (Crewed)	keep		4.9.0.0
+first_Docking	CrewedOrbit/CrewedOrbitAdv	capstone	First Docking	adjust	asks for our docking node; the new-vessel goal stays met after docking	4.9.0.0
+first_EVA	CrewedOrbit/CrewedOrbitAdv	required	First EVA	adjust	asks for our nodes, also accepts the Voskhod airlock, no Astronaut Complex level	4.9.0.0
+OrbitalFlight2	CrewedOrbit/CrewedOrbitAdv	optional	Orbital Flight with Maneuvers and 2+ Crew	keep		4.9.0.0
+OrbitalFlight3	CrewedOrbit/CrewedOrbitAdv	optional	Orbital Flight with at Least Three Crew	keep		4.9.0.0
+Rendezvous	CrewedOrbit/CrewedOrbitAdv	required	First Rendezvous	keep		4.9.0.0
+CollectCrewedScienceBasic	CrewedOrbit/CrewedOrbitEarly	capstone	Collect Basic Crew Science	adjust	our titles on its unnamed science goals	4.9.0.0
+CrewedSuborbital	CrewedOrbit/CrewedOrbitEarly	optional	Suborbital Flight (Crewed)	keep		4.9.0.0
+first_OrbitCrewed	CrewedOrbit/CrewedOrbitEarly	required	First Orbital Flight (Crewed)	keep		4.9.0.0
+OrbitalFlight1	CrewedOrbit/CrewedOrbitEarly	optional	Orbital Flight (One Crew)	keep		4.9.0.0
+OrbitalTestFlight	CrewedOrbit/CrewedOrbitEarly	required	Orbital Test Flight (Uncrewed)	keep		4.9.0.0
+OrbitalTestFlightAnimal	CrewedOrbit/CrewedOrbitEarly	optional	Orbital Test Flight (Animal Crew)	keep		4.9.0.0
+OrbitRecovery	CrewedOrbit/CrewedOrbitEarly	optional	Reach Orbit & Return Safely to Earth	keep		4.9.0.0
+SuborbitalTestFlight	CrewedOrbit/CrewedOrbitEarly	optional	Suborbital Test Flight (Uncrewed)	keep		4.9.0.0
+first_OrbitRecover	CrewedOrbit/CrewedOrbitEarly/EarthObservationScience1	required	Reach Orbital Speed & Return Safely to Earth	keep		4.9.0.0
+CollectProtoStationScience	EarlyEarthSpaceStation	required	Collect Prototype Crewed Station Science	adjust	our titles on its unnamed science goals	4.9.0.0
+CollectSecondGenerationStationScience	EarlyEarthSpaceStation	capstone	Collect Second Generation Station Science	adjust	our titles on its unnamed science goals	4.9.0.0
+first_spaceStation	EarlyEarthSpaceStation	required	First Space Station	keep		4.9.0.0
+prototype_spaceStation_launch	EarlyEarthSpaceStation	optional	Prototype Space Station	keep		4.9.0.0
+secondGen_spaceStation	EarlyEarthSpaceStation	capstone	Second Generation Space Station	keep		4.9.0.0
+supplyProtoStation	EarlyEarthSpaceStation	optional	Prototype Space Station Supply	adjust	the new-vessel goal stays met after docking	4.9.0.0
+supplySecondGenerationStation	EarlyEarthSpaceStation	optional	Second Generation Station Supply	adjust	the new-vessel goal stays met after docking	4.9.0.0
+flybyMars	EarlyInnerPlanetProbes	required	Mars Flyby	keep		4.9.0.0
+flybyVenus	EarlyInnerPlanetProbes	required	Venus Flyby	keep		4.9.0.0
+orbitMars	EarlyInnerPlanetProbes	required	Mars Orbit	keep		4.9.0.0
+orbitVenus	EarlyInnerPlanetProbes	required	Venus Orbit	keep		4.9.0.0
+MarsOrbitRepeatable	EarlyInnerPlanetProbes/MarsSurfaceExp	optional	Mars Orbital Science Probe	keep		4.9.0.0
+VenusOrbitRepeatable	EarlyInnerPlanetProbes/VenusSurfaceExp	optional	Venus Orbital Science Probe	keep		4.9.0.0
+MoonLandingCrew1Month	EarlyLunarHabitation	required	Month-long Crewed Lunar Stay	keep		4.9.0.0
+MoonLandingCrew1Year	EarlyLunarHabitation	optional	12-month Crewed Lunar Stay	keep		4.9.0.0
+MoonLandingCrew2Week	EarlyLunarHabitation	required	Two-week Crewed Lunar Stay	keep		4.9.0.0
+MoonLandingCrew3Month	EarlyLunarHabitation	required	Three-month Crewed Lunar Stay	keep		4.9.0.0
+MoonLandingCrew6Month	EarlyLunarHabitation	capstone	Six-month Crewed Lunar Stay	keep		4.9.0.0
+MoonOrbitCrewedPolar	EarlyLunarHabitation	optional	Crewed 28-day Lunar Polar Orbit	keep		4.9.0.0
+MoonSpaceStation	EarlyLunarHabitation	optional	Moon Space Station	keep		4.9.0.0
+MoonSpaceStation12Month	EarlyLunarHabitation	optional	12 Month Lunar Orbital Stay	keep		4.9.0.0
+MoonSpaceStation3Month	EarlyLunarHabitation	optional	3 Month Lunar Orbital Stay	keep		4.9.0.0
+MoonSpaceStation6Month	EarlyLunarHabitation	optional	6 Month Lunar Orbital Stay	keep		4.9.0.0
+LunarFlyby	EarlyLunarProbes	required	Lunar Flyby (Uncrewed)	keep		4.9.0.0
+LunarImpactor	EarlyLunarProbes	required	First Lunar Impactor	adjust	pays science: the impact is the experiment	4.9.0.0
+LunarImpactorOptional	EarlyLunarProbes	optional	Lunar Impactor	adjust	pays science: the impact is the experiment	4.9.0.0
+LunarOrbiter	EarlyLunarProbes	capstone	First Lunar Orbiter (Uncrewed)	keep		4.9.0.0
+LunarOrbiterOptional	EarlyLunarProbes	optional	Lunar Orbiter (Uncrewed)	keep		4.9.0.0
+AtmoSat	EarlySatellites	required	Atmospheric Analysis Satellite	keep		4.9.0.0
+Downrange6000	EarlySatellites	optional	Downrange Milestone (6000 km)	keep		4.9.0.0
+Downrange7500	EarlySatellites	optional	Downrange Milestone (7500 km)	keep		4.9.0.0
+FirstPolarSat	EarlySatellites	required	First Polar Orbit Satellite	keep		4.9.0.0
+FirstSatellite	EarlySatellites	required	First Artificial Satellite	keep		4.9.0.0
+FirstScienceSat	EarlySatellites	required	First Scientific Satellite	keep		4.9.0.0
+FirstSolarSat	EarlySatellites	required	First Solar-Powered Satellite	keep		4.9.0.0
+FirstSunSyncSat	EarlySatellites	optional	First Sun-Synchronous Orbit Satellite	keep		4.9.0.0
+Downrange6000-Heavy	EarlySatellites-Heavy	optional	Downrange Milestone (6000 km)	keep		4.9.0.0
+Downrange7500-Heavy	EarlySatellites-Heavy	optional	Downrange Milestone (7500 km)	keep		4.9.0.0
+FirstBioSat-Heavy	EarlySatellites-Heavy	required	First Biological Satellite (400 kg)	keep		4.9.0.0
+FirstPolarSat-Heavy	EarlySatellites-Heavy	required	First Polar Orbit Satellite (400 kg)	keep		4.9.0.0
+FirstSatellite-Heavy	EarlySatellites-Heavy	required	First Artificial Satellite (30 kg)	keep		4.9.0.0
+FirstScienceSat-Heavy	EarlySatellites-Heavy	required	First Scientific Satellite (1000 kg)	keep		4.9.0.0
+Downrange	EarlySatellites/EarlySatellites-Heavy/SuborbRocketDev	optional	Downrange Milestone (5000 km)	keep		4.9.0.0
+DownrangeEarly	EarlySatellites/EarlySatellites-Heavy/SuborbRocketDev	optional	Downrange Milestone (3000 km)	keep		4.9.0.0
+Spaceplane_1Crew_Rep	EarlySpacePlanes	optional	Orbital Spaceplane (One Crew)	keep		4.9.0.0
+Spaceplane_2Crew_Rep	EarlySpacePlanes	optional	Orbital Spaceplane with Maneuvers and 2+ Crew	keep		4.9.0.0
+Spaceplane_3Crew_Rep	EarlySpacePlanes	optional	Orbital Spaceplane with at Least Three Crew	keep		4.9.0.0
+Spaceplane_Demo	EarlySpacePlanes	required	Suborbital Demonstration Spaceplane Flight (Crewed)	keep		4.9.0.0
+Spaceplane_Demo_Rep	EarlySpacePlanes	optional	Suborbital Research Spaceplane Flight	keep		4.9.0.0
+Spaceplane_Docking	EarlySpacePlanes	capstone	First Docking by Spaceplane	adjust	asks for our docking node; the new-vessel goal stays met after docking	4.9.0.0
+Spaceplane_Orbital	EarlySpacePlanes	required	First Orbital Spaceplane Flight	keep		4.9.0.0
+Spaceplane_RDV	EarlySpacePlanes	required	First Rendezvous by Spaceplane	keep		4.9.0.0
+BreakSoundBarrier	EarlyXPlanes	required	Break the Sound Barrier (Crewed)	keep		4.9.0.0
+RocketPlaneDevelopmentOptional	EarlyXPlanes	optional	Experimental Rocketplanes - Optional	keep		4.9.0.0
+XPlanesHighAltitude	EarlyXPlanes	required	X-Planes (High Altitude)	keep		4.9.0.0
+XPlanesHighAltitudeOptional	EarlyXPlanes	optional	X-Planes (High Altitude) - Optional	keep		4.9.0.0
+XPlanesHypersonic	EarlyXPlanes	required	X-Planes (Hypersonic)	keep		4.9.0.0
+XPlanesHypersonicOptional	EarlyXPlanes	optional	X-Planes (Hypersonic) Optional	keep		4.9.0.0
+XPlanesKarman	EarlyXPlanes	capstone	X-Planes (Karman Line)	keep		4.9.0.0
+XPlanesStratosphericResearch	EarlyXPlanes	required	X-Planes (Stratospheric Research)	keep		4.9.0.0
+XPlanesStratosphericResearchOptional	EarlyXPlanes	optional	X-Planes (Stratospheric Research) Optional	keep		4.9.0.0
+XPlanesSuborbital	EarlyXPlanes	optional	X-Planes (Suborbital)	keep		4.9.0.0
+XPlanesSupersonicMach2	EarlyXPlanes	required	X-Planes (Mach 2 Supersonic)	keep		4.9.0.0
+XPlanesSupersonicOptionalHigh	EarlyXPlanes	optional	X-Planes (High Supersonic) Optional	keep		4.9.0.0
+XPlanesSupersonicOptionalLow	EarlyXPlanes	optional	X-Planes (Low Supersonic) Optional	keep		4.9.0.0
+first_FirstFlight	EarlyXPlanes/SuborbRocketDev/SuborbRocketResearch	optional	First Launch	adjust	pays 6 science: no instrument exists yet	4.9.0.0
+EOSCherenkov	EarthObservationScience1	required	Cherenkov Detection Beyond LEO	keep		4.9.0.0
+EOSCorona	EarthObservationScience1	required	Dedicated Earth Imaging Satellite	keep		4.9.0.0
+EOSCoronaRep	EarthObservationScience1	optional	Improved Earth Imaging Satellite	keep		4.9.0.0
+EOSCosmicRay1	EarthObservationScience1	required	Cosmic Ray Satellite Beyond LEO	keep		4.9.0.0
+EOSGrav1	EarthObservationScience1	optional	Gravimetric Satellite	keep		4.9.0.0
+EOSIRRad1	EarthObservationScience1	required	Infrared Radiometry Satellite	keep		4.9.0.0
+EOSIRRad2	EarthObservationScience1	optional	Infrared Radiometry Satellite, Follow-On	keep		4.9.0.0
+EOSIRRad3	EarthObservationScience1	optional	Infrared Radiometry Satellite, Follow-On (Polar)	keep		4.9.0.0
+EOSMagScan1	EarthObservationScience1	required	Magnetometry Satellite	keep		4.9.0.0
+EOS2ATS1	EarthObservationScience2	required	Geostationary Weather Satellite	keep		4.9.0.0
+EOS2Hexagon	EarthObservationScience2	required	High Resolution Earth Imaging Satellite	keep		4.9.0.0
+EOS2HexagonRep	EarthObservationScience2	optional	Improved High Resolution Earth Imaging Satellite	keep		4.9.0.0
+EOS2Midas1	EarthObservationScience2	required	Rocket Launch Monitoring Satellite	keep		4.9.0.0
+EOS2MidasRep	EarthObservationScience2	optional	Operational Early Warning Satellite	keep		4.9.0.0
+EOS2Nimbus1	EarthObservationScience2	required	Meteorological Satellite	keep		4.9.0.0
+EOS2NimbusRep	EarthObservationScience2	optional	Operational Meteorological Satellite	keep		4.9.0.0
+EOS2OGO1	EarthObservationScience2	required	Orbiting Geophysical Observatory	keep		4.9.0.0
+EOS2OGORep	EarthObservationScience2	optional	Operational Geophysical Observatory	keep		4.9.0.0
+EOS2Vela1	EarthObservationScience2	required	Nuclear Test Monitoring Satellite	keep		4.9.0.0
+EOS2VelaRep	EarthObservationScience2	optional	Operational Nuclear Detection Satellite	keep		4.9.0.0
+EOS3ERTS	EarthObservationScience3	required	Earth Resources Technology Satellite (ERTS)	keep		4.9.0.0
+EOS3GEOS	EarthObservationScience3	required	Geodetic Earth Orbiting Satellite	keep		4.9.0.0
+EOS3GEOSRep	EarthObservationScience3	optional	Operational Geodetic Satellite	keep		4.9.0.0
+EOS3GOES	EarthObservationScience3	required	Geostationary Operational Environmental Satellite	keep		4.9.0.0
+EOS3GOESRep	EarthObservationScience3	optional	Operational Geostationary Weather Satellite	keep		4.9.0.0
+EOS3Kennen	EarthObservationScience3	required	High Resolution Digital Earth Imaging Satellite	keep		4.9.0.0
+EOS3KennenRep	EarthObservationScience3	optional	High Resolution Digital Earth Imaging Satellite	keep		4.9.0.0
+EOS3Magsat	EarthObservationScience3	required	Crustal Magnetic Mapping	keep		4.9.0.0
+EOS3Nimbus7	EarthObservationScience3	required	Environmental Monitoring Satellite	keep		4.9.0.0
+landingCallisto	JupiterMoonLandings	required	Callisto Landing (Uncrewed)	keep		4.9.0.0
+landingEuropa	JupiterMoonLandings	required	Europa Landing (Uncrewed)	keep		4.9.0.0
+landingGanymede	JupiterMoonLandings	required	Ganymede Landing (Uncrewed)	keep		4.9.0.0
+landingIo	JupiterMoonLandings	required	Io Landing (Uncrewed)	keep		4.9.0.0
+orbitJupiter_Rep	JupiterMoonLandings/JupiterObservation	optional	Jupiter Orbital Science Probe	keep		4.9.0.0
+flybyCallisto	JupiterObservation	required	Callisto Flyby	keep		4.9.0.0
+flybyEuropa	JupiterObservation	required	Europa Flyby	keep		4.9.0.0
+flybyGanymede	JupiterObservation	required	Ganymede Flyby	keep		4.9.0.0
+flybyIo	JupiterObservation	required	Io Flyby	keep		4.9.0.0
+orbitJupiter	JupiterObservation	required	Jupiter Orbit	keep		4.9.0.0
+probeJupiter	JupiterObservation	optional	Jupiter Atmospheric Probe	keep		4.9.0.0
+flybyDeimos	MarsSurfaceExp	optional	Deimos Flyby	keep		4.9.0.0
+flybyPhobos	MarsSurfaceExp	optional	Phobos Flyby	keep		4.9.0.0
+landingDeimos	MarsSurfaceExp	optional	Deimos Landing	keep		4.9.0.0
+landingMars	MarsSurfaceExp	required	Mars Landing	keep		4.9.0.0
+landingMarsRepeatable	MarsSurfaceExp	optional	Mars Landing	keep		4.9.0.0
+landingPhobos	MarsSurfaceExp	optional	Phobos Landing	keep		4.9.0.0
+probeMars	MarsSurfaceExp	optional	Mars Atmospheric Probe	keep		4.9.0.0
+roverMars	MarsSurfaceExp	capstone	Mars Rover	adjust	asks for our heatshield node	4.9.0.0
+roverMarsRepeatable	MarsSurfaceExp	optional	Mars Rover	adjust	asks for our heatshield node	4.9.0.0
+samplesPhobos	MarsSurfaceExp	optional	Phobos Sample Return	keep		4.9.0.0
+landingMercury	MercuryExploration	capstone	Mercury Landing	keep		4.9.0.0
+landingMercuryRepeatable	MercuryExploration	optional	Mercury Landing	keep		4.9.0.0
+orbitMercury	MercuryExploration	required	Mercury Orbit	keep		4.9.0.0
+orbitMercury_Rep	MercuryExploration	optional	Mercury Orbital Science Probe	keep		4.9.0.0
+roverMercury	MercuryExploration	optional	Mercury Rover	adjust	asks for our heatshield node	4.9.0.0
+landingTriton@NeptuneMoonLandings	NeptuneMoonLandings	required	Triton Landing (Uncrewed)	keep		4.9.0.0
+flybyAriel	OuterGasGiantSurvey	required	Ariel Flyby	keep		4.9.0.0
+flybyMiranda	OuterGasGiantSurvey	required	Miranda Flyby	keep		4.9.0.0
+flybyOberon	OuterGasGiantSurvey	required	Oberon Flyby	keep		4.9.0.0
+flybyTitania	OuterGasGiantSurvey	required	Titania Flyby	keep		4.9.0.0
+flybyTriton	OuterGasGiantSurvey	required	Triton Flyby	keep		4.9.0.0
+flybyUmbriel	OuterGasGiantSurvey	required	Umbriel Flyby	keep		4.9.0.0
+landingTriton@OuterGasGiantSurvey	OuterGasGiantSurvey	optional	Triton Landing	skip	same contract is defined twice in RP-1; the other copy is used	4.9.0.0
+orbitNeptune	OuterGasGiantSurvey	required	Neptune Orbit	keep		4.9.0.0
+orbitNeptune_Rep	OuterGasGiantSurvey	optional	Neptune Orbital Science Probe	keep		4.9.0.0
+orbitUranus	OuterGasGiantSurvey	required	Uranus Orbit	keep		4.9.0.0
+orbitUranus_Rep	OuterGasGiantSurvey	optional	Uranus Orbital Science Probe	keep		4.9.0.0
+probeNeptune	OuterGasGiantSurvey	required	Neptune Atmospheric Probe	keep		4.9.0.0
+probeUranus	OuterGasGiantSurvey	required	Uranus Atmospheric Probe	keep		4.9.0.0
+flybyTitan	OuterGasGiantSurvey/SaturnObservation	required	Titan Flyby	keep		4.9.0.0
+flybyCharon	OuterPlanetFlyby	optional	Charon Flyby	keep		4.9.0.0
+flybyJupiter	OuterPlanetFlyby	required	Jupiter Flyby	keep		4.9.0.0
+flybyNeptune	OuterPlanetFlyby	required	Neptune Flyby	keep		4.9.0.0
+flybyPluto	OuterPlanetFlyby	required	Pluto Flyby	keep		4.9.0.0
+flybySaturn	OuterPlanetFlyby	required	Saturn Flyby	keep		4.9.0.0
+flybyUranus	OuterPlanetFlyby	required	Uranus Flyby	keep		4.9.0.0
+landingCharon	PlutoLandings	required	Charon Landing	keep		4.9.0.0
+landingCharonRepeat	PlutoLandings	optional	Charon Landing	keep		4.9.0.0
+landingPluto	PlutoLandings	required	Pluto Landing	keep		4.9.0.0
+landingPlutoRepeat	PlutoLandings	optional	Pluto Landing	keep		4.9.0.0
+orbitPluto	PlutoLandings	required	Pluto Orbit	keep		4.9.0.0
+roverCharon	PlutoLandings	optional	Charon Rover	adjust	asks for our heatshield node	4.9.0.0
+roverPluto	PlutoLandings	optional	Pluto Rover	adjust	asks for our heatshield node	4.9.0.0
+landingDione	SaturnMoonLandings	required	Dione Landing (Uncrewed)	keep		4.9.0.0
+landingEnceladus	SaturnMoonLandings	required	Enceladus Landing (Uncrewed)	keep		4.9.0.0
+landingIapetus	SaturnMoonLandings	required	Iapetus Landing (Uncrewed)	keep		4.9.0.0
+landingMimas	SaturnMoonLandings	required	Mimas Landing (Uncrewed)	keep		4.9.0.0
+landingRhea	SaturnMoonLandings	required	Rhea Landing (Uncrewed)	keep		4.9.0.0
+landingTethys	SaturnMoonLandings	required	Tethys Landing (Uncrewed)	keep		4.9.0.0
+landingTitan	SaturnMoonLandings	required	Titan Landing (Uncrewed)	keep		4.9.0.0
+roverTitan	SaturnMoonLandings	optional	Titan Rover	adjust	asks for our heatshield node	4.9.0.0
+orbitSaturn_Rep	SaturnMoonLandings/SaturnObservation	optional	Saturn Orbital Science Probe	keep		4.9.0.0
+flybyDione	SaturnObservation	required	Dione Flyby	keep		4.9.0.0
+flybyEnceladus	SaturnObservation	required	Enceladus Flyby	keep		4.9.0.0
+flybyIapetus	SaturnObservation	required	Iapetus Flyby	keep		4.9.0.0
+flybyMimas	SaturnObservation	required	Mimas Flyby	keep		4.9.0.0
+flybyRhea	SaturnObservation	required	Rhea Flyby	keep		4.9.0.0
+flybyTethys	SaturnObservation	required	Tethys Flyby	keep		4.9.0.0
+orbitSaturn	SaturnObservation	required	Saturn Orbit	keep		4.9.0.0
+probeSaturn	SaturnObservation	required	Saturn Atmospheric Probe	keep		4.9.0.0
+probeTitan	SaturnObservation	required	Titan Atmospheric Probe	keep		4.9.0.0
+EarlyNavNetwork3-SCA	SkoposCommercialApplications0	required	Early Navigation Network (3 Satellites)	keep		4.9.0.0
+EarlyNavNetwork4-SCA	SkoposCommercialApplications0	required	Early Navigation Network (4 Satellites)	keep		4.9.0.0
+EarlyNavSat-SCA	SkoposCommercialApplications0	optional	Commercial Navigation Satellite (Early)	keep		4.9.0.0
+FirstComSat-SCA	SkoposCommercialApplications0	optional	First Low Orbit Communications Satellite	keep		4.9.0.0
+FirstNavSat-SCA	SkoposCommercialApplications0	required	First Navigational Satellite	keep		4.9.0.0
+intermittent_paris_moscow_tv	SkoposCommercialApplications0	required	Experimental Paris-Moscow Television	keep		4.9.0.0
+intermittent_soviet_tv	SkoposCommercialApplications0	required	Experimental Soviet Television	keep		4.9.0.0
+intermittent_transatlantic_tv	SkoposCommercialApplications0	required	Experimental Transatlantic Television	keep		4.9.0.0
+intermittent_transpacific_tv	SkoposCommercialApplications0	required	Experimental Transpacific Television	keep		4.9.0.0
+syncom_ship_to_shore	SkoposCommercialApplications0	optional	Experimental Ship-to-Shore Communications	keep		4.9.0.0
+syncom_transatlantic_tv	SkoposCommercialApplications0	optional	Experimental Transatlantic Telephony	keep		4.9.0.0
+syncom_transpacific_tv	SkoposCommercialApplications0	optional	Experimental Transpacific Telephony	keep		4.9.0.0
+FirstGEOSat-SCA	SkoposCommercialApplications0/SkoposCommercialApplications1/SkoposCommercialApplications2/SkoposCommercialApplications3	optional	Geostationary Test Satellite	keep		4.9.0.0
+FirstGeosync-SCA	SkoposCommercialApplications0/SkoposCommercialApplications1/SkoposCommercialApplications2/SkoposCommercialApplications3	optional	Geosynchronous Test Satellite	keep		4.9.0.0
+FirstMolniyaSat-SCA	SkoposCommercialApplications0/SkoposCommercialApplications1/SkoposCommercialApplications2/SkoposCommercialApplications3	optional	First Molniya Orbit Satellite	keep		4.9.0.0
+FirstTundraSat-SCA	SkoposCommercialApplications0/SkoposCommercialApplications1/SkoposCommercialApplications2/SkoposCommercialApplications3	optional	Tundra Orbit Test Satellite	keep		4.9.0.0
+our_world_tv	SkoposCommercialApplications1	capstone	<i>Our World</i>	keep		4.9.0.0
+l1_havana_tv	SkoposCommercialApplications1/SkoposCommercialApplications2/SkoposCommercialApplications3	optional	Moscow-Havana Telecommunications - Level 1	keep		4.9.0.0
+l1_indian_ocean_tv	SkoposCommercialApplications1/SkoposCommercialApplications2/SkoposCommercialApplications3	optional	Indian Ocean Telecommunications - Level 1	keep		4.9.0.0
+l1_north_atlantic_tv	SkoposCommercialApplications1/SkoposCommercialApplications2/SkoposCommercialApplications3	required	North Atlantic Telecommunications - Level 1	keep		4.9.0.0
+l1_north_pacific_tv	SkoposCommercialApplications1/SkoposCommercialApplications2/SkoposCommercialApplications3	required	North Pacific Telecommunications - Level 1	keep		4.9.0.0
+l1_orbita	SkoposCommercialApplications1/SkoposCommercialApplications2/SkoposCommercialApplications3	required	Soviet Television - Level 1	keep		4.9.0.0
+l1_paris_moscow_tv	SkoposCommercialApplications1/SkoposCommercialApplications2/SkoposCommercialApplications3	required	Paris–Moscow Telecommunications - Level 1	keep		4.9.0.0
+l1_south_pacific_tv	SkoposCommercialApplications1/SkoposCommercialApplications2/SkoposCommercialApplications3	optional	South Pacific Telecommunications - Level 1	keep		4.9.0.0
+l1_soviet_tracking_ships	SkoposCommercialApplications1/SkoposCommercialApplications2/SkoposCommercialApplications3	optional	Soviet Tracking Ships - Level 1	keep		4.9.0.0
+l1_ulaanbaatar_tv	SkoposCommercialApplications1/SkoposCommercialApplications2/SkoposCommercialApplications3	optional	Moscow-Ulaanbaatar Television - Level 1	keep		4.9.0.0
+l1_us_tracking_ships	SkoposCommercialApplications1/SkoposCommercialApplications2/SkoposCommercialApplications3	optional	US Tracking Ships - Level 1	keep		4.9.0.0
+l2_atlantic_tv	SkoposCommercialApplications2/SkoposCommercialApplications3	required	North Atlantic Telecommunications - Level 2	keep		4.9.0.0
+l2_havana_tv	SkoposCommercialApplications2/SkoposCommercialApplications3	required	Moscow-Havana Telecommunications - Level 2	keep		4.9.0.0
+l2_indian_ocean_tv	SkoposCommercialApplications2/SkoposCommercialApplications3	required	Indian Ocean Telecommunications - Level 2	keep		4.9.0.0
+l2_intersputnik_europe	SkoposCommercialApplications2/SkoposCommercialApplications3	required	Intersputnik - Eastern Europe - Level 1	keep		4.9.0.0
+l2_moscow_dc	SkoposCommercialApplications2/SkoposCommercialApplications3	optional	Moscow-Washington Hotline - Level 1	keep		4.9.0.0
+l2_orbita	SkoposCommercialApplications2/SkoposCommercialApplications3	required	Soviet Telecommunications - Level 2	keep		4.9.0.0
+l2_pacific_tv	SkoposCommercialApplications2/SkoposCommercialApplications3	required	Pacific Telecommunications - Level 2	keep		4.9.0.0
+l2_paris_moscow_tv	SkoposCommercialApplications2/SkoposCommercialApplications3	optional	Paris–Moscow Telecommunications - Level 2	keep		4.9.0.0
+l2_soviet_tracking_ships	SkoposCommercialApplications2/SkoposCommercialApplications3	optional	Soviet Tracking Ships - Level 2	keep		4.9.0.0
+l2_us_tracking_ships	SkoposCommercialApplications2/SkoposCommercialApplications3	optional	US Tracking Ships - Level 2	keep		4.9.0.0
+l3_atlantic_tv	SkoposCommercialApplications3	required	North Atlantic Telecommunications - Level 3	keep		4.9.0.0
+l3_canunet	SkoposCommercialApplications3	optional	Canadian Domestic Telecommunications - Level 1	keep		4.9.0.0
+l3_canunet_rtv_test	SkoposCommercialApplications3	optional	(PLACEHOLDER CONTRACT) Canadian Remote TV - Level 1	keep		4.9.0.0
+l3_domestic_us	SkoposCommercialApplications3	optional	US Domestic Telecommunications - Level 1	keep		4.9.0.0
+l3_ekran_test	SkoposCommercialApplications3	optional	(PLACEHOLDER CONTRACT) Soviet Direct-to-Home Television - Level 1	keep		4.9.0.0
+l3_hbo_us_test	SkoposCommercialApplications3	optional	(PLACEHOLDER CONTRACT) US Domestic TV Recieve-Only Service - Level 1	keep		4.9.0.0
+l3_hermes_remote_tv	SkoposCommercialApplications3	optional	Experimental Ku-band Remote Television	keep		4.9.0.0
+l3_indian_ocean_tv	SkoposCommercialApplications3	required	Indian Ocean Telecommunications - Level 3	keep		4.9.0.0
+l3_intersputnik_asia	SkoposCommercialApplications3	required	Intersputnik - Asia - Level 1	keep		4.9.0.0
+l3_intersputnik_caribbean	SkoposCommercialApplications3	required	Intersputnik - Caribbean - Level 2	keep		4.9.0.0
+l3_marisat	SkoposCommercialApplications3	optional	Maritime Satellite Communications - Level 3	keep		4.9.0.0
+l3_moskva	SkoposCommercialApplications3	required	Soviet Telecommunications - Level 3	keep		4.9.0.0
+l3_pacific_tv	SkoposCommercialApplications3	required	Pacific Telecommunications - Level 3	keep		4.9.0.0
+l3_paris_moscow_tv	SkoposCommercialApplications3	optional	Paris–Moscow Telecommunications - Level 3	keep		4.9.0.0
+l3_soviet_tracking_ships	SkoposCommercialApplications3	optional	Soviet Tracking Ships - Level 3	keep		4.9.0.0
+l3_us_territories	SkoposCommercialApplications3	optional	US Remote Territories Telecommunications - Level 1	keep		4.9.0.0
+l3_volna	SkoposCommercialApplications3	optional	Soviet Maritime Satellite Communications - Level 3	keep		4.9.0.0
+flybyCeres	SmallBodiesFlyby	required	Ceres Flyby	keep		4.9.0.0
+flybyMercury	SmallBodiesFlyby	required	Mercury Flyby	keep		4.9.0.0
+flybyVesta	SmallBodiesFlyby	required	Vesta Flyby	keep		4.9.0.0
+DistanceSoundingDifficult	SuborbRocketDev	optional	Downrange Distance LV Development (Difficult)	keep		4.9.0.0
+DownrangeInSpaceControl	SuborbRocketDev	required	Demonstrate Attitude Control In Space	keep		4.9.0.0
+DownrangeInSpaceIgnition	SuborbRocketDev	capstone	Demonstrate Engine Ignition In Space	keep		4.9.0.0
+DownrangeSoundingIntermediate	SuborbRocketDev	optional	Downrange Distance LV Development (Intermediate)	keep		4.9.0.0
+SuborbitalReturn	SuborbRocketDev	required	Reach a Suborbital Trajectory & Return (uncrewed)	keep		4.9.0.0
+KarmanLine	SuborbRocketDev/SuborbRocketResearch	required	Karman Line	keep		4.9.0.0
+SoundingDifficult	SuborbRocketResearch	optional	Altitude Sounding Rocket (Difficult)	keep		4.9.0.0
+SoundingIntermediate	SuborbRocketResearch	optional	Altitude Sounding Rocket (Intermediate)	keep		4.9.0.0
+SoundingRocketAdvancedBio	SuborbRocketResearch	capstone	First Advanced Biological Suborbital Experiment	keep		4.9.0.0
+SoundingRocketAdvancedBioOptional	SuborbRocketResearch	optional	Advanced Biological Suborbital Experiment	keep		4.9.0.0
+SoundingRocketBio	SuborbRocketResearch	required	First Low Space Biological Experimentation	keep		4.9.0.0
+SoundingRocketBioOptional	SuborbRocketResearch	optional	Low Space Biological Experimentation	keep		4.9.0.0
+SoundingRocketFilm	SuborbRocketResearch	required	First Low Space Film Return	keep		4.9.0.0
+SoundingRocketFilmOptional	SuborbRocketResearch	optional	Low Space Film Return	keep		4.9.0.0
+FirstMolniyaSat	TargetedSats	required	First Molniya Orbit Satellite	keep		4.9.0.0
+FirstNavSat	TargetedSats	required	First Navigational Satellite	keep		4.9.0.0
+FirstTundraSat@TargetedSats	TargetedSats	capstone	First Tundra Orbit Satellite	keep		4.9.0.0
+FirstWeatherSat	TargetedSats	required	First Weather Satellite	keep		4.9.0.0
+MoonLanding	UncrewedLunarSurface	required	First Lunar Landing (Uncrewed)	keep		4.9.0.0
+MoonLandingFarSide	UncrewedLunarSurface	capstone	First Far Side Lunar Landing (Uncrewed)	keep		4.9.0.0
+MoonLandingFarSideOptional	UncrewedLunarSurface	optional	Far Side Lunar Landing (Uncrewed)	keep		4.9.0.0
+MoonLandingOptional	UncrewedLunarSurface	optional	Lunar Landing (Uncrewed)	keep		4.9.0.0
+MoonLandingReturn	UncrewedLunarSurface	optional	Lunar Landing & Sample Return (Uncrewed)	keep		4.9.0.0
+MoonOrbiter	UncrewedLunarSurface	required	First Lunar Orbiter & Mapper (Uncrewed)	keep		4.9.0.0
+MoonOrbiterOptional	UncrewedLunarSurface	optional	Lunar Orbiter & Mapper (Uncrewed)	keep		4.9.0.0
+MoonRover	UncrewedLunarSurface	optional	Lunar Rover (Uncrewed)	adjust	asks for our heatshield node	4.9.0.0
+landingAriel	UranusMoonLandings	required	Ariel Landing (Uncrewed)	keep		4.9.0.0
+landingMiranda	UranusMoonLandings	required	Miranda Landing (Uncrewed)	keep		4.9.0.0
+landingOberon	UranusMoonLandings	required	Oberon Landing (Uncrewed)	keep		4.9.0.0
+landingTitania	UranusMoonLandings	required	Titania Landing (Uncrewed)	keep		4.9.0.0
+landingUmbriel	UranusMoonLandings	required	Umbriel Landing (Uncrewed)	keep		4.9.0.0
+landingVenus	VenusSurfaceExp	capstone	Venus Landing	keep		4.9.0.0
+landingVenusRepeatable	VenusSurfaceExp	optional	Venus Landing	keep		4.9.0.0
+probeVenus	VenusSurfaceExp	optional	Venus Atmospheric Probe	keep		4.9.0.0

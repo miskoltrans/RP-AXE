@@ -172,11 +172,13 @@ If `dotnet` resolves the wrong toolchain, mirror RP-1's approach: it pins Roslyn
 
 ## Vendoring & keeping it fresh
 
-- `tools/sync-seed.ps1` vendors RP-1's `Tree/`, `Contracts/`, `Science/` into
+- `tools/sync-seed.ps1` vendors RP-1's `Contracts/`, `Agencies/`, `Science/`, `Parts/` and a slice of `Tree/` into
   `GameData/RP-AXE/seed/` and stamps the RP-1 version into `seed/_README.md`. Run it when RP-1
   updates. `seed/` is committed (the mod ships self-contained).
 - **Never edit `seed/`.** All RP-AXE changes are ModuleManager patches in `GameData/RP-AXE/design/`,
   applied `:AFTER[...]`/`:FINAL` and tagged `:FOR[RP-AXE]`. This keeps re-vendoring a clean diff.
+- **Contracts** have their own review list and check: `tools/contracts.py`, guide in `docs/contracts/README.md`.
+  Run `python tools/contracts.py check` after touching any contract, tech node id, program or experiment.
 
 ## Config iteration (no rebuild needed)
 
