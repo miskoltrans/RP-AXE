@@ -15,6 +15,20 @@ namespace RPAxe.Contracts
     {
         private void Start()
         {
+            Apply();
+            GameEvents.OnKSCFacilityUpgraded.Add(OnFacilityUpgraded);
+        }
+
+        private void OnDestroy() => GameEvents.OnKSCFacilityUpgraded.Remove(OnFacilityUpgraded);
+
+        // A Mission Control upgrade raises the limit; without this it applied only after leaving the scene.
+        private void OnFacilityUpgraded(Upgradeables.UpgradeableFacility facility, int level)
+        {
+            if (facility != null && facility.name == "MissionControl") Apply();
+        }
+
+        private void Apply()
+        {
             if (HighLogic.CurrentGame == null || HighLogic.CurrentGame.Mode != Game.Modes.CAREER)
                 return;
 

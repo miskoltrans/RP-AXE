@@ -10,7 +10,7 @@ namespace RPAxe.Contracts
     // an enabled Kerbalism experiment module whose experiment (or one it includes) matches expId.
     // Ported from RP-1's RP1HasExperiment; AXE ships Kerbalism, so this is a hard-referenced check
     // (KSPCommunityFixes' FindModulesImplementingReadOnly swapped for the stock FindModulesImplementing;
-    // RP-1's localized/ScienceDB title replaced with a plain fallback). Previously a no-op stand-in.
+    // RP-1's localized/ScienceDB title replaced with plain English). Previously a no-op stand-in.
     public class RP1HasExperimentFactory : ParameterFactory
     {
         protected string experiment;
@@ -34,10 +34,17 @@ namespace RPAxe.Contracts
         public RP1HasExperiment(string experiment, string title) : base(title)
         {
             this.experiment = experiment;
-            this.title = string.IsNullOrEmpty(title) ? $"Carry a {experiment} experiment" : title;
         }
 
-        protected override string GetParameterTitle() => title;
+        // None of the vendored contracts gives this parameter a title, so the experiment's own name is
+        // what the player reads. Falls back to the id, without keeping it, until Kerbalism's ScienceDB
+        // has loaded. Saves from before 0.9.10 hold "Carry a <id> experiment"; those are re-read too.
+        protected override string GetParameterTitle()
+        {
+            if (!string.IsNullOrEmpty(title) && title != $"Carry a {experiment} experiment") return title;
+            string name = ScienceDB.GetExperimentInfo(experiment)?.Title;
+            return string.IsNullOrEmpty(name) ? $"Carry the {experiment} experiment" : title = $"Carry the {name} experiment";
+        }
 
         protected override void OnParameterLoad(ConfigNode node)
         {
