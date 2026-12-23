@@ -206,6 +206,11 @@ namespace RPAxe
         // Guided-only second axis, VAB-frozen: Shielded uses its own full ladder (mass/cost/hibernate-depth),
         // not a multiplier on Unshielded. Blocked until at least one Shielded tier is researched.
         [KSPField(isPersistant = true)] public bool shieldedEnabled = false;
+        // Which vector holds this Deep-Space Bus gives: a stock SAS level (1 = prograde/retrograde, the Prototype
+        // rung; 3 = everything). Stamped in the VAB with the mass, because the best researched rung is re-read in
+        // flight and a flying Prototype must not turn into the full bus the day the next node is researched.
+        // -1 = built before the Prototype existed, when every Deep-Space Bus was the full one.
+        [KSPField(isPersistant = true)] public int busSasLevel = -1;
         // Flight-only deep sleep: cuts EC draw to the current hibernate depth and suspends control until woken.
         [KSPField(isPersistant = true)] public bool hibernating = false;
         // ---- permanent shutdown (RP-1's ModuleAvionics.canPermaDisable / dead) ----
@@ -449,32 +454,33 @@ namespace RPAxe
         static float[] _ladKosEcPerInstr =
         { 0.000001f, 0.000001f, 0.000004f, 0.000002f, 0.000001f, 0.0000004f, 0.0000002f, 0.0000001f, 0.00000008f, 0.00000004f, 0.00000001f, 0.00000001f, 0.00000001f, 0.00000001f };
         // Shielded axis (ground-truthed against RP-1's real Deep-Space AVIONICSCONFIG for indices 4-13,
-        // "basicAvionics" on -- RP-1 has no Deep-Space data before that). Indices 0-3 ("start" through
-        // "earlyAvionics") have no RP-1 equivalent to port; reused from the Unshielded ladder verbatim
-        // (matches _ladMass/_ladCost at the same indices) so the ladder has no gaps for tree/tooling
-        // symmetry. The Deep-Space TOGGLE itself is gated by ShieldedUnlocked, which is `_bestShieldedIdx
+        // "basicAvionics" on -- RP-1 has no Deep-Space data before that). Index 3 is AXE's own Prototype
+        // rung (2026-12-23): 35% heavier than the Unshielded tier beside it, 45% heavier than the first real
+        // rung. Indices 0-2 have no RP-1 equivalent to port; reused from the Unshielded ladder verbatim
+        // so the ladder has no gaps for tree/tooling symmetry. The Deep-Space TOGGLE itself is gated by ShieldedUnlocked, which is `_bestShieldedIdx
         // >= 0` -- i.e. "a real rung is researched", NOT a hardcoded tech id. (Corrected 2026-08-05: this
         // comment used to claim "gnc_basicAvionics", which never matched the implementation below and is
         // doubly wrong now that shd_basicAvionics moved to T5 off gnc_earlyAvionics.)
         //
-        // Indices 0-3 are why the toggle cannot simply be moved earlier: their shMass/shCost are COPIES of
-        // the Unshielded values, so a rung there would sell the deep-space bus at zero premium -- and they
-        // carry no shTech, so ApplyShieldedTier skips them regardless.
+        // Indices 0-2 are COPIES of the Unshielded values, so a rung there would sell the deep-space bus at
+        // zero premium; they carry no shTech, so ApplyShieldedTier skips them.
         static float[] _ladShMass =
-        { 87.99f, 87.99f, 69.712f, 59.13f, 55.168f, 46.794f, 39.69f, 33.665f, 28.554f, 24.22f, 20.543f, 17.424f, 14.779f, 12.536f };
+        { 87.99f, 87.99f, 69.712f, 80f, 55.168f, 46.794f, 39.69f, 33.665f, 28.554f, 24.22f, 20.543f, 17.424f, 14.779f, 12.536f };
         static float[] _ladShCost =
-        { 48.12f, 48.12f, 51.56f, 54.13f, 85.26f, 89.52f, 94.0f, 98.7f, 88.28f, 70.62f, 56.5f, 45.2f, 36.16f, 28.93f };
+        { 48.12f, 48.12f, 51.56f, 81.2f, 85.26f, 89.52f, 94.0f, 98.7f, 88.28f, 70.62f, 56.5f, 45.2f, 36.16f, 28.93f };
         // The tree node that gates each Shielded rung (2026-07-14): the Shielded axis is its OWN research
         // investment on the shd_* lane, NOT free with the guided gnc_/comp_ tier at the same index. Indices
-        // 0-3 have no shd_ node ("" = no real Shielded rung here; their _ladShMass is reused-for-symmetry only
+        // 0-2 have no shd_ node ("" = no real Shielded rung here; their _ladShMass is reused-for-symmetry only
         // and is never selectable without an shTech). Parsed from TIER{shTech=...} in AxeAvionicsCore.cfg;
         // this is the in-code fallback. Must stay index-aligned with _ladShMass/_ladShCost.
         static string[] _ladShTech =
         {
-            "", "", "", "", "shd_basicAvionics",
+            "", "", "", "shd_prototypeBus", "shd_basicAvionics",
             "shd_interplanetaryAvionics", "shd_digitalGuidanceComputer", "shd_realTimeFlightComputer", "shd_networkedAvionics",
             "shd_multiplyRedundantFlightComputer", "shd_distributedAvionicsBus", "shd_softwareDefinedFlightControl", "shd_interoperableAvionicsStandard", "shd_commercialOffTheShelfAvionics"
         };
+        // Vector holds per Deep-Space rung, as a stock SAS level (TIER{shSasLevel}, default 3 = all of them).
+        static int[] _ladShSas = { 3, 3, 3, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 };
         // Unshielded hibernate depth: <=0 sentinel = can't hibernate. First 9 tiers can't; the last 5
         // (advancedAvionics-equivalent on) reach a shallow 0.1 — ground-truthed against RP-1's real
         // disabledPowerFactor boundary.
@@ -557,6 +563,7 @@ namespace RPAxe
             var shMass = new List<float>();
             var shCost = new List<float>();
             var shTechs = new List<string>();
+            var shSas = new List<int>();
             var unshHib = new List<float>();
             foreach (ConfigNode t in tiers)
             {
@@ -588,6 +595,9 @@ namespace RPAxe
                 t.TryGetValue("shMassFactor", ref shm);
                 t.TryGetValue("shCostFactor", ref shc);
                 t.TryGetValue("unshHibernateFactor", ref uh);
+                int sas = 3;
+                t.TryGetValue("shSasLevel", ref sas);
+                shSas.Add(sas);
                 string sht = t.GetValue("shTech") ?? "";   // shd_* node gating this Shielded rung ("" = none)
                 cost.Add(cf); scCost.Add(scc); hasSci.Add(hsc);
                 kosDisk.Add(kd); kosCostFactor.Add(kcf); kosMassFactor.Add(kmf); kosEcPerInstr.Add(kec);
@@ -627,6 +637,7 @@ namespace RPAxe
             _ladShMass = shMass.ToArray();
             _ladShCost = shCost.ToArray();
             _ladShTech = shTechs.ToArray();
+            _ladShSas = shSas.ToArray();
             _ladUnshHibernate = unshHib.ToArray();
         }
 
@@ -1067,11 +1078,13 @@ namespace RPAxe
                 _shMassFactor = _ladShMass[best];
                 _shCostFactor = _ladShCost[best];
             }
+            if (HighLogic.LoadedSceneIsEditor)
+                busSasLevel = best >= 0 && best < _ladShSas.Length ? _ladShSas[best] : -1;
         }
 
         // Smoke-test accessor (AutoTest): reports which shd_* node gates each Shielded rung, straight from the
         // parsed static ladder (populated by the prefab's OnLoad). Confirms the config's TIER{shTech=...} wired
-        // through to the plugin. Expect 10 gates, shd_basicAvionics .. shd_commercialOffTheShelfAvionics.
+        // through to the plugin. Expect 11 gates, shd_prototypeBus .. shd_commercialOffTheShelfAvionics.
         internal static string ShieldedLadderReport()
         {
             var gates = new List<string>();
@@ -1086,7 +1099,7 @@ namespace RPAxe
         // ladder rather than assumed. Confirms the config's TIER{unshHibernateFactor=...} wired through.
         // Expect Unshielded to start at index 9 (comp_multiplyRedundantFlightComputer = RP-1's
         // advancedAvionics, the first NE tier carrying disabledPowerFactor) at depth 0.1, and Shielded at
-        // index 4 (shd_basicAvionics), matching RP-1's Deep-Space having the field on every rung.
+        // index 3 (shd_prototypeBus, AXE's own rung below RP-1's first).
         internal static string HibernateLadderReport()
         {
             int firstUnsh = -1;
@@ -1099,7 +1112,7 @@ namespace RPAxe
             string unshTech = (firstUnsh >= 0 && firstUnsh < _ladTech.Length) ? _ladTech[firstUnsh] : "none";
             string shTech = (firstSh >= 0 && firstSh < _ladShTech.Length) ? _ladShTech[firstSh] : "none";
             return "shutdownStarts unshielded=" + firstUnsh + " (expect 9, " + unshTech + ") depth=" + unshDepth.ToString("0.###")
-                 + " | shielded=" + firstSh + " (expect 4, " + shTech + ")"
+                 + " | shielded=" + firstSh + " (expect 3, " + shTech + ")"
                  + " | scienceCore=never";
         }
 
@@ -1395,7 +1408,12 @@ namespace RPAxe
         // gyros, so it can HOLD an attitude (stock SAS level 0) but cannot acquire prograde/normal/target/
         // node -- those need an orbital frame. Pure bus tie: no SOI, distance or tech check beyond owning
         // the bus.
-        public bool ProvidesAttitudeReference => !dead && guidanceEnabled && ShieldedActive;
+        // The Prototype rung is the exception inside the bus: a horizon sensor finds which way it is moving but not
+        // where the stars are, so it gives prograde and retrograde through stock SAS and nothing else. It is NOT a
+        // full reference, so MechJeb's SmartASS and node executor stay off.
+        int HoldLevel => dead || !guidanceEnabled || !ShieldedActive ? 0 : busSasLevel >= 0 ? busSasLevel : fullSasLevel;
+        public bool ProvidesAttitudeReference => HoldLevel >= fullSasLevel;
+        public bool ProvidesPartialReference => HoldLevel > 0 && HoldLevel < fullSasLevel;
 
         // Drives THIS part's ModuleSAS only. Vessel level resolves as a MAX across parts via
         // part.PartValues.AutopilotSkill, so vessel-MAX falls out for free. The crewed exemption does NOT:
@@ -1410,13 +1428,13 @@ namespace RPAxe
         {
             if (_sas == null) _sas = part.FindModuleImplementing<ModuleSAS>();
             if (_sas == null) return;
-            _sas.targetSASServiceLevel = ProvidesAttitudeReference ? fullSasLevel : 0;
+            _sas.targetSASServiceLevel = HoldLevel;
         }
         ModuleSAS _sas;
         // Whether the Shielded TOGGLE itself is unlocked. Now that each Shielded rung gates on its own shd_*
         // node (see ApplyShieldedTier + _ladShTech), _bestShieldedIdx becomes >= 0 exactly when the player has
         // researched a real Shielded tier -- so the toggle tracks that directly (first appears once
-        // shd_basicAvionics is researched). No separate hardcoded tech gate needed.
+        // shd_prototypeBus or shd_basicAvionics is researched). No separate hardcoded tech gate needed.
         public bool ShieldedUnlocked => _bestShieldedIdx >= 0;
         float EffectiveMassFactor() => ShieldedActive ? _shMassFactor : _massFactor;
         float EffectiveCostFactor() => ShieldedActive ? _shCostFactor : _costFactor;
@@ -2019,7 +2037,7 @@ namespace RPAxe
             mt.guiActiveEditor = true;
             mt.guiName = guidanceEnabled ? "Switch to Unguided" : "Switch to Guided";
 
-            // Shielding selector: VAB-only, Guided-only, blocked until ShieldedUnlocked (gnc_basicAvionics).
+            // Shielding selector: VAB-only, Guided-only, blocked until ShieldedUnlocked (shd_prototypeBus).
             BaseEvent sh = Events[nameof(ToggleShielding)];
             sh.guiActive = false;
             sh.guiActiveEditor = guidanceEnabled && ShieldedUnlocked;
@@ -2075,8 +2093,9 @@ namespace RPAxe
                            : ScienceCoreMode ? (_scAllowAxial ? "Unguided — axial thrust only (spin-stabilized)"
                                                               : "Unguided — no steering")
                            : !GuidanceUnlocked ? "Guided — guidance not yet researched (dumb)"
-                           : shieldedEnabled ? "Guided — Shielded — guidance active"
-                           : "Guided — Unshielded — guidance active";
+                           : !shieldedEnabled ? "Guided — Standard Bus — guidance active"
+                           : ProvidesPartialReference ? "Guided — Deep-Space Bus Prototype — holds prograde and retrograde"
+                           : "Guided — Deep-Space Bus — holds every vector";
         }
 
         // VAB-only: pick the as-built model. Firing onEditorShipModified re-runs the full editor recompute;
@@ -2191,14 +2210,15 @@ namespace RPAxe
             return "Unified avionics core: command, guidance, electric power, science storage and flight computer.\n\n"
                  + "<b>Model</b> (chosen in the VAB, fixed at launch):\n"
                  + "• <b>Guided</b> — full 3-axis control; size the box's hardware segment for the vessel "
-                 + "mass you want to steer (shown as Capacity). Going over capacity doesn't lock control, it "
-                 + "costs a smoothly rising power penalty instead. Needs the guidance tech to steer; until "
+                 + "mass you want to steer (shown as Capacity). Going over capacity doesn't lock control, but "
+                 + "the craft steers worse the further over it is, and is hopeless at about 20%. Needs the guidance tech to steer; until "
                  + "then the craft flies dumb.\n"
                  + "• <b>Unguided</b> — no steering, but a fraction of the mass and almost no power; "
                  + "from improved avionics it permits axial-thrust spin-stabilization.\n\n"
-                 + "<b>Shielded</b> (Guided only, unlocked later): its own heavier/pricier hardware ladder, "
-                 + "in exchange for being able to shut down from its own first tier, and more deeply — "
-                 + "Unshielded only earns a shallower shutdown late in the ladder.\n\n"
+                 + "<b>Deep-Space Bus</b> (Guided only, unlocked later): heavier and dearer hardware that knows where "
+                 + "it is pointing. The Prototype holds prograde and retrograde; the Basic bus and later ones hold "
+                 + "every direction and let MechJeb execute maneuver nodes. All of them can shut down to save power "
+                 + "on a long coast, far deeper than a standard bus ever learns to.\n\n"
                  + "A crewed pod or a separate probe core always restores full control regardless of model.\n\n"
                  + "<b>Power draw</b> runs live off the vehicle's <i>dry</i> mass, drawn through the vessel's "
                  + "normal electric charge system — an empty battery loses control the same way it would for "

@@ -50,16 +50,21 @@ handled entirely by comms (RealAntennas).
 > since `build_tree.py` requires forward edges and `gnc_basicAvionics` is itself T5). Rationale:
 > `tel_dopplerRanging` (commsTL1, "Lunar Range Comms") is T4, so the gap between "can talk to the Moon"
 > and "can build something that survives there" is now one tier instead of two. **That gap is the
-> mechanic, not slack** — it is the flyby-and-impactor era. Do not close it to zero: ladder indices 0-3
-> carry `shMassFactor` copied verbatim from their Unshielded values, so a T4 rung would grant the
-> deep-space bus at *zero* premium, and index 3 has no `shTech` so it is not selectable at all.
+> mechanic, not slack** — it is the flyby-and-impactor era.
+>
+> **SUPERSEDED IN PART 2026-12-23 (user call after player feedback): the gap can now be bought out of.**
+> `shd_prototypeBus` ("Deep-Space Bus — Prototype", T4, 29 science) sits at ladder index 3 with its own
+> numbers: `shMassFactor` 80 (Basic: 55.168; about 169 kg against 119 kg on a 500 kg craft), `shCostFactor`
+> 81.2, `shSasLevel` 1. It holds prograde and retrograde through stock SAS and may hibernate; every other
+> hold and MechJeb's SmartASS and node executor still need the Basic bus. It is a side branch: no node may
+> require it, and it never makes the Basic bus cheaper. The hold level is stamped into the craft in the VAB
+> (`busSasLevel`), so a flying Prototype stays one after the next node is researched.
 >
 > Known consequence of the re-parent, accepted not fixed: this rung no longer requires its paired
 > Unshielded tier, so `gnc_earlyAvionics` (idx 3, massFactor 59.13) + this node yields the idx-4
 > Deep-Space factors (55.168) — lighter than the player's own Unshielded tier, though dearer (85.26 vs
 > 54.13). That is a cross-*generation* comparison; the invariant that matters (same-tier premium,
-> 55.168 > 50.153 at idx 4) still holds. Fixing it would mean authoring idx-3 Deep-Space numbers RP-1
-> never had.
+> 55.168 > 50.153 at idx 4) still holds.
 
 Tech-gated second choice, only available once appropriate tech is researched (mirrors RP-1: Deep-Space wasn't
 available from `start`, it unlocked around Near-Earth's `basicAvionics`-equivalent point). Unguided/
@@ -87,13 +92,13 @@ capability, or the tree will appear to sell star trackers twice.
 
 **Rule — PURE BUS TIE (user call 2026-08-05): "SAS 0 and controller off for Standard, everywhere."**
 
-| | Standard bus | Deep-Space Bus | crewed |
-|---|---|---|---|
-| stock SAS | `targetSASServiceLevel` **0** (gyro attitude-hold only) | 3 (full) | 3, always |
-| MechJeb `SmartASS` | disabled | on | on |
-| MechJeb `NodeExecutor` | disabled | on | on |
-| MechJeb **ascent guidance** | **ON — never gated, by anything** | on | on |
-| everything else in MechJeb | untouched | untouched | untouched |
+| | Standard bus | Prototype bus | Deep-Space Bus | crewed |
+|---|---|---|---|---|
+| stock SAS | `targetSASServiceLevel` **0** (gyro attitude-hold only) | 1 (+ prograde, retrograde) | 3 (full) | 3, always |
+| MechJeb `SmartASS` | disabled | disabled | on | on |
+| MechJeb `NodeExecutor` | disabled | disabled | on | on |
+| MechJeb **ascent guidance** | **ON — never gated, by anything** | on | on | on |
+| everything else in MechJeb | untouched | untouched | untouched | untouched |
 
 No SOI check, no distance check, no tech check beyond owning the bus. The scoped-to-outside-Earth-SOI
 alternative was offered and **rejected** — a pure bus tie is the gameplay. Resolved across two rounds:

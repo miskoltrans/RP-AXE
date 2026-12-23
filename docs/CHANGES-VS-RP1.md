@@ -106,6 +106,10 @@ All of these lived in RP0.dll / KCT and are **REMOVED** with it (`docs/RESTART.m
   a second start. The RN probe packs hang off two **off-start charter chains** (`hire_JPL` /
   `hire_OKB`, chronological by real flight date); ModularLaunchPads is an off-start Ground Support
   chain.
+- **NEW — launch pads come free with a program.** Pads are for looks, a clamp does the same job. Starting the
+  matching program unlocks the pad's node with all its parts (`design/Programs/AxeProgramPads.cfg`,
+  `Source/AXE/AxeProgramPads.cs`), on load too for programs already started. Prices are unchanged for anyone who wants
+  a pad before its program.
 - **Science is the only progression gate, and it costs ~300k** (RP-1's whole tree ≈ 115k). The
   solar system holds ~3.9M theoretical, so the tree is finished by exploring broadly. Per-tier rate
   table in `docs/SCIENCE.md` §4; the `scalar` dial is 0.72.
@@ -155,7 +159,8 @@ All of these lived in RP0.dll / KCT and are **REMOVED** with it (`docs/RESTART.m
   box from it. MAX across active cores (RP-1's anti-stacking rule) is kept.
 - **Same 13 tech tiers**, 1:1 by node, plus RP-1's `start` floor rung. Two orthogonal VAB toggles:
   Guided / Unguided (RP-1's Near-Earth / Science-Core) and Standard / **Deep-Space Bus** (RP-1's
-  Deep-Space, now a whole-bus premium with its own 10-rung ladder on the `shd_*` lane). The
+  Deep-Space, now a whole-bus premium with its own 10-rung ladder on the `shd_*` lane, plus a
+  Prototype rung of ours at tier 4: 29 science, about 40% heavier, prograde and retrograde only). The
   separate Deep-Space range model is gone; range is comms' job.
 - **CHANGED — over capacity never locks the procedural core.** RP-1 hard-locks attitude **and
   throttle** in three states. AXE corrupts control instead: zero stick in → zero out, any input →

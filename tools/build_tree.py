@@ -1768,7 +1768,7 @@ IMPL_FAMILIES = [
      "Avionics capability tiers",
      "SHIPPED — the tier effect is applied by AXE.dll's ModuleAxeAvionics, which reads the researched "
      "tech node DIRECTLY off the TIER ladder in design/Tree/AxeAvionicsCore.cfg: `tech =` for the 13 "
-     "Guided rungs (ApplyTier) and `shTech =` for the 10 Radiation-Shielded rungs (ApplyShieldedTier). "
+     "Guided rungs (ApplyTier) and `shTech =` for the 11 Deep-Space Bus rungs (ApplyShieldedTier). "
      "The plugin never consults the grant tokens — they carry no stat MODULE and exist only so the "
      "capability is visible in R&D (AxeGrantUpgradeUnlock marks them unlocked on research).",
      True),
@@ -1911,14 +1911,22 @@ def _avionics_main_desc(rp1, node_title, tiers, order):
     parts.append("<color=#7fd3ff>Applied automatically when this node is researched.</color>")
     return " ".join(parts)
 
+OWN_AVIONICS_TOKENS = {"Deep-Space-prototypeBus"}   # AXE's own rungs: no seed PARTUPGRADE to retitle
+
 def _avionics_shd_desc(rp1, node_title):
-    """Token description for a Radiation-Shielded (deep-space) avionics tier."""
-    lead = ("Enables the Shielded avionics toggle" if rp1 == "basicAvionics"
-            else "Advances the shielded avionics ladder")
-    return (f"<b>{node_title}</b> {lead} — a dedicated deep-space tier "
-            f"(its own mass and cost curve, plus a deeper avionics shutdown available from its first tier) "
-            f"for operating through radiation belts "
-            f"and on interplanetary cruise. <color=#7fd3ff>Applied automatically when this node is researched.</color>")
+    """Token description for a Deep-Space Bus tier: what the player gets, in the words the part menu uses."""
+    if rp1 == "prototypeBus":
+        body = ("Your probes can hold prograde and retrograde, and shut their avionics down to save power on a long "
+                "coast. In the VAB, set the avionics to Guided and press Switch to Deep-Space Bus. It is heavy: about "
+                "40% more than the Basic bus that follows. Other holds and MechJeb node execution wait for that one.")
+    elif rp1 == "basicAvionics":
+        body = ("Your probes can hold every direction (prograde, normal, radial, target, maneuver), let MechJeb execute "
+                "maneuver nodes, and shut their avionics down to save power on a long coast. In the VAB, set the "
+                "avionics to Guided and press Switch to Deep-Space Bus. Heavier and dearer than the standard bus.")
+    else:
+        body = "A lighter Deep-Space Bus with a lower power draw. Same holds, same MechJeb node execution."
+    return (f"<b>{node_title}</b> {body} "
+            f"<color=#7fd3ff>Applied automatically when this node is researched.</color>")
 
 def _dsn_desc(level):
     """(title, description) for a Deep Space Network tracking-station level token."""
@@ -1953,7 +1961,7 @@ def emit_grant_upgrades(nodes):
                 av.append((g, "Avionics Core Upgrade", d))
             elif g.startswith("Deep-Space-"):
                 d = _avionics_shd_desc(g[len("Deep-Space-"):], nt)
-                av.append((g, "Shielded Avionics Upgrade", d))
+                av.append((g, "Deep-Space Bus Upgrade", d))
             elif g.startswith("RP0Level") and g.endswith("TrackingStation"):
                 ml = re.search(r'RP0Level(\d+)TrackingStation', g)
                 if not ml: continue
@@ -1972,6 +1980,11 @@ def emit_grant_upgrades(nodes):
          "// AxePartPlacement.cfg (parked on `parking`, then overridden onto the granting node).", ""]
     L.append("// --- avionics tiers: retitle/redescribe the seed's Science-Core-*/Deep-Space-* tokens (AXE language) ---")
     for name, title, desc in av:
+        if name in OWN_AVIONICS_TOKENS:
+            L += ["PARTUPGRADE", "{", f"\tname = {name}", "\tpartIcon = proceduralAvionics",
+                  "\tentryCost = 0", "\tcost = 0", "\tmanufacturer = Generic", f"\ttitle = {title}",
+                  "\tbasicInfo = Avionics Core capability tier.", f"\tdescription = {desc}", "}"]
+            continue
         L += [f"@PARTUPGRADE[{name}]:FOR[RP-AXE]", "{",
               f"\t%title = {title}", "\t%basicInfo = Avionics Core capability tier.",
               f"\t%description = {desc}", "}"]

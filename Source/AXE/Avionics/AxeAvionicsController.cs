@@ -435,6 +435,18 @@ namespace RPAxe
             return false;
         }
 
+        /// <summary>Only the messages ask: the Prototype bus gives prograde and retrograde through stock SAS, so
+        /// "no attitude reference" would be wrong on it, but it opens none of MechJeb.</summary>
+        bool VesselHasPartialReference()
+        {
+            Vessel v = _vessel;
+            if (v == null || v.Parts == null) return false;
+            for (int i = 0; i < v.Parts.Count; i++)
+                foreach (PartModule m in v.Parts[i].Modules)
+                    if (m is ModuleAxeAvionics a && a.ProvidesPartialReference) return true;
+            return false;
+        }
+
         // Enable/disable only the two frame-dependent clients. Everything else MechJeb offers -- ascent
         // guidance, docking, rendezvous, landing, throttle, warp helper, every readout window -- is
         // untouched, because none of it needs to know absolute attitude.
@@ -453,7 +465,9 @@ namespace RPAxe
                     if (mod != null) _mjModuleEnabled.SetValue(mod, allowed, null);
                 }
                 if (!allowed)
-                    Announce("No attitude reference — vector holds and node execution unavailable. Deep-Space Bus required.");
+                    Announce(VesselHasPartialReference()
+                        ? "Deep-Space Bus Prototype — SAS holds prograde and retrograde. Other holds and node execution need the full Deep-Space Bus."
+                        : "No attitude reference — vector holds and node execution unavailable. Deep-Space Bus required.");
             }
         }
 

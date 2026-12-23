@@ -9,7 +9,7 @@ what exists and what implements it — but they are finished work, not backlog. 
 in the tree on purpose; an unwired family is **the list to work through when building it**, not a
 reason to drop it.
 
-**0 grants awaiting wiring; 33 wired, across 33 nodes; 0 nodes with an explicit impl note.**
+**0 grants awaiting wiring; 34 wired, across 34 nodes; 0 nodes with an explicit impl note.**
 
 ## Deep Space Network / tracking-station levels (10) — WIRED
 
@@ -28,14 +28,15 @@ _SHIPPED — the 11-level ladder + DSN gain are re-provided by design/Settings/A
 | `RP0Level10TrackingStation` | `tel_kaBandDownlink` | T13 | Ka-Band High-Rate Downlink |
 | `RP0Level11TrackingStation` | `tel_opticalDownlink` | T14 | Optical Deep-Space Downlink |
 
-## Avionics capability tiers (23) — WIRED
+## Avionics capability tiers (24) — WIRED
 
-_SHIPPED — the tier effect is applied by AXE.dll's ModuleAxeAvionics, which reads the researched tech node DIRECTLY off the TIER ladder in design/Tree/AxeAvionicsCore.cfg: `tech =` for the 13 Guided rungs (ApplyTier) and `shTech =` for the 10 Radiation-Shielded rungs (ApplyShieldedTier). The plugin never consults the grant tokens — they carry no stat MODULE and exist only so the capability is visible in R&D (AxeGrantUpgradeUnlock marks them unlocked on research)._
+_SHIPPED — the tier effect is applied by AXE.dll's ModuleAxeAvionics, which reads the researched tech node DIRECTLY off the TIER ladder in design/Tree/AxeAvionicsCore.cfg: `tech =` for the 13 Guided rungs (ApplyTier) and `shTech =` for the 11 Deep-Space Bus rungs (ApplyShieldedTier). The plugin never consults the grant tokens — they carry no stat MODULE and exist only so the capability is visible in R&D (AxeGrantUpgradeUnlock marks them unlocked on research)._
 
 | grant | node | tier | title |
 |---|---|---|---|
 | `Science-Core-postWarAvionics` | `gnc_postWarAvionics` | T1 | Gyroscopic Autopilot |
 | `Science-Core-avionicsPrototypes` | `gnc_avionicsPrototypes` | T2 | Analog Inertial Guidance |
+| `Deep-Space-prototypeBus` | `shd_prototypeBus` | T4 | Deep-Space Bus — Prototype |
 | `Science-Core-earlyAvionics` | `gnc_earlyAvionics` | T4 | Stable-Platform Guidance |
 | `Deep-Space-basicAvionics` | `shd_basicAvionics` | T5 | Deep-Space Bus — Basic |
 | `Science-Core-basicAvionics` | `gnc_basicAvionics` | T5 | Miniaturised Inertial Guidance |

@@ -502,7 +502,7 @@ namespace RPAxe
             }
 
             guidanceStatus = shielded
-                ? (ShieldingActive ? "Guided — Shielded — guidance active"
+                ? (ShieldingActive ? "Guided — Deep-Space Bus — holds every vector"
                                    : "Guided — hardening not yet researched")
                 : "Guided — guidance active";
         }
