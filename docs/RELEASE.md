@@ -4,9 +4,17 @@ Artifacts: `RP-AXE.netkan` (CKAN metadata), `GameData/RP-AXE/RP-AXE.version` (KS
 place the version number lives**), `GameData/RP-AXE/RP-AXE-Changelog.cfg` + `CHANGELOG.md`,
 `LICENSE.md` (CC-BY-NC-SA-4.0). Target: **KSP 1.12.0–1.12.5**. Only `GameData/RP-AXE/` ships.
 
-## Resume here (state as of 2026-12-23)
+## Resume here (state as of 2026-12-24)
 
-**0.9.10 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.10 (pre-release, tag `v0.9.10` =
+**0.9.11 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.11 (pre-release, tag `v0.9.11` =
+`df85728`, eight assets; zip sha256 `f4a72523…4d41`, 55.5 MB, a copy in `dist/` for SpaceDock). One fix on top of 0.9.10:
+a researched RCS tech level also gives every level below it (`Source/AXE/PartModules/AxeTechLevelLadder.cs`, a Harmony
+postfix on RealFuels' `TechLevel.CanTL`); levels 2 and 6 sit on nodes a player can skip. No tree change. Proven with
+`tools/offline_test.py` on the release build (the `rcs` suite presses RealFuels' own + button on all 85 thrusters);
+**KSP was not started**, so on its next start look for "Harmony patches applied: ... 0 failed". The launch kit's "Update to
+0.9.11" section covers 0.9.9 to 0.9.11 for the forum.
+
+Before that: **0.9.10** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.10 (pre-release, tag `v0.9.10` =
 `903445f`, eight assets; zip sha256 `d9a86d06…9019`, 55.5 MB, a copy in `dist/` for SpaceDock). RP-1 4.9.0.0, launch pads
 free with a program, the Prototype bus, our first own contract. Proven before publishing: `tools/offline_test.py` all
 green at the tag, `contracts.py check`, `check_tech_refs --cache`, settings, experiment and engine gates OK. **KSP was not
