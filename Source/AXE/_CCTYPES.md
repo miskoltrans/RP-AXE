@@ -20,7 +20,8 @@ Counts are actual failures from the M1 `KSP.log`.
 | `HorizontalLanding` | param | 19 | **real** | RP-1 4.9's version: descent angle over the last 5 s before touchdown, a bounce keeps the result, a go-around drops it. |
 | `HoldAttitude` | param | 7 | **real** | Heading / pitch / roll within 5°, same maths as MechJeb's Surface Info. Ported from RP-1 4.9. |
 | `DeltaVExpended` | param | 2 | **real** | Thrust / mass integrated in flight; the running total survives a quickload (AXE). Ported from RP-1 4.9. |
-| `AvionicsCheck` | param | 12 | no-op | Avionics removed; RP-1's also auto-passed without it. |
+| `SpinBurn` | param | 1 | **real** (AXE-only) | Speed gained above an altitude while spinning about the thrust line with nothing aboard that can steer. For `AXE_SpinStabilizedUpperStage`. Says why it is not counting. |
+| `AvionicsCheck` | param | 12 | **real** | Met while AXE's avionics control lock is off; the continuous variant fails for good once control was lost. |
 | `VesselBuiltAt` | param | 27 | no-op | KCT removed; RP-1's also auto-passed without it. |
 | `RP1Rendezvous` | param | 3 | no-op | Revisit: real proximity check (drop KCT "different-launch"). |
 | `RP1NoDocking` | param | 1 | no-op | Revisit. |

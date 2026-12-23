@@ -114,7 +114,7 @@ FirstPolarSat-Heavy	EarlySatellites-Heavy	required	First Polar Orbit Satellite (
 FirstSatellite-Heavy	EarlySatellites-Heavy	required	First Artificial Satellite (30 kg)	keep		4.9.0.0
 FirstScienceSat-Heavy	EarlySatellites-Heavy	required	First Scientific Satellite (1000 kg)	keep		4.9.0.0
 Downrange	EarlySatellites/EarlySatellites-Heavy/SuborbRocketDev	optional	Downrange Milestone (5000 km)	keep		4.9.0.0
-DownrangeEarly	EarlySatellites/EarlySatellites-Heavy/SuborbRocketDev	optional	Downrange Milestone (3000 km)	keep		4.9.0.0
+DownrangeEarly	EarlySatellites/EarlySatellites-Heavy/SuborbRocketDev	optional	Downrange Milestone (3000 km)	adjust	says how an unguided upper stage keeps its aim (AxeContractText.cfg)	4.9.0.0
 Spaceplane_1Crew_Rep	EarlySpacePlanes	optional	Orbital Spaceplane (One Crew)	keep		4.9.0.0
 Spaceplane_2Crew_Rep	EarlySpacePlanes	optional	Orbital Spaceplane with Maneuvers and 2+ Crew	keep		4.9.0.0
 Spaceplane_3Crew_Rep	EarlySpacePlanes	optional	Orbital Spaceplane with at Least Three Crew	keep		4.9.0.0
@@ -136,7 +136,7 @@ XPlanesSuborbital	EarlyXPlanes	optional	X-Planes (Suborbital)	keep		4.9.0.0
 XPlanesSupersonicMach2	EarlyXPlanes	required	X-Planes (Mach 2 Supersonic)	keep		4.9.0.0
 XPlanesSupersonicOptionalHigh	EarlyXPlanes	optional	X-Planes (High Supersonic) Optional	keep		4.9.0.0
 XPlanesSupersonicOptionalLow	EarlyXPlanes	optional	X-Planes (Low Supersonic) Optional	keep		4.9.0.0
-first_FirstFlight	EarlyXPlanes/SuborbRocketDev/SuborbRocketResearch	optional	First Launch	adjust	pays 6 science: no instrument exists yet	4.9.0.0
+first_FirstFlight	EarlyXPlanes/SuborbRocketDev/SuborbRocketResearch	optional	First Launch	adjust	pays 6 science (FirstLaunchScience.cfg); no wiki to point to (AxeContractText.cfg)	4.9.0.0
 EOSCherenkov	EarthObservationScience1	required	Cherenkov Detection Beyond LEO	keep		4.9.0.0
 EOSCorona	EarthObservationScience1	required	Dedicated Earth Imaging Satellite	keep		4.9.0.0
 EOSCoronaRep	EarthObservationScience1	optional	Improved Earth Imaging Satellite	keep		4.9.0.0
