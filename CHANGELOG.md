@@ -3,6 +3,36 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
+## 0.9.9 — playtest balance: an engine's versions no longer come before the engine
+
+- **You are never forced to unlock an engine's version before the engine itself.** A player noticed
+  the RL10B-2 unlocking at tier 7, four tiers before the extendable-nozzle RL-10 it belongs to. A
+  check of every engine found 18 versions like it:
+  - **Ten now come with their engine, free:** RL10B-2, RL10A-4N, R-40A on NTO, XLR81-BA-5 (Agena),
+    AJ10-118K, AJ10-153, LEROS-1c, Castor 1 sea-level, WP-7 and F135-PW-600.
+  - **Three are real upgrades, so they now come later:** RL10A-4-1N (Higher-Thrust Closed Expander,
+    tier 12), Atar 09K-50 (Sustained-Cruise Afterburning Turbojet, tier 7) and WS-10B
+    (Fifth-Generation Fighter Turbofan, tier 12).
+  - **Five stay on Dinitrogen-Tetroxide Oxidiser (NTO), and their engines no longer need that node:**
+    RD-250, RD-250PM, RD-252, RD-855 and RD-856. The RD-215 family starts on nitric acid, so Storable
+    Tandem Staging now needs Amine-Nitrate Hypergolics instead: 105 science from the start instead
+    of 134. Researching NTO upgrades those engines.
+- **Versions sit with the technology that makes them possible.**
+  - **Merlin** improves one tier at a time: 1D (tier 13), 1D+ (tier 14, on chilled propellant), then
+    Block 5 (tier 15, new node Rapid-Reuse Kerolox Booster Engine).
+  - **LE-5A** has its own node, Expander-Bleed Restartable Upper (tier 12), which now leads to the
+    LE-9. The LE-9 costs 4,875 science from the start instead of 3,212.
+  - **RD-214, RD-214U and S5.2** burn nitric acid, so they moved from the NTO node to Inhibited
+    Nitric-Acid Oxidiser. The RD-213 comes free with the RD-211.
+  - **RL10A-5**, the sea-level RL-10, moved to Sea-Level Hydrolox Nozzle (tier 12).
+  - Vinci 180, RL10C-2, RL10C-2-1, Vulcain 2 and RB162-4D come free with their engines.
+- **New text on 11 nodes and two new titles:** High-Thrust Reusable Kerolox and Densified-Propellant
+  Kerolox.
+- **Old saves:** versions you already bought stay yours, and craft already flying are not affected.
+  If you have not bought one of these yet, you now need its new node first: Merlin 1D+, Block 5,
+  LE-5A, RL10A-4-1N, RL10A-5, RD-214, RD-214U, S5.2, Atar 09K-50, WS-10B. Prices follow the tier, so
+  most of them cost more funds than before. The R&D screen layout shifts.
+
 ## 0.9.8 — playtest balance: solids by role
 
 - **Solid motors are organised by what you build with them, not by propellant chemistry.** A
