@@ -2,7 +2,7 @@
 window.TREE = {
  "meta": {
   "generated": "2026-12-23 11:25",
-  "commit": "680bb40",
+  "commit": "dd5415b",
   "nodes": 534,
   "parts": 1800,
   "grants": 33,
@@ -3576,7 +3576,9 @@ window.TREE = {
      }
     }
    ],
-   "upgrades": [],
+   "upgrades": [
+    "RFUpgrade_RD-213-8D13"
+   ],
    "grants": [],
    "experiments": [],
    "pos": [
@@ -12228,8 +12230,10 @@ window.TREE = {
    "parts": [],
    "upgrades": [
     "RFUpgrade_AJ10-118D",
-    "RFUpgrade_RD-213-8D13",
+    "RFUpgrade_RD-214-8D59",
+    "RFUpgrade_RD-214U-8D59U",
     "RFUpgrade_RD-217-8D515",
+    "RFUpgrade_S5.2",
     "RFUpgrade_XLR81-BA-7",
     "RFUpgrade_YF-1A"
    ],
@@ -12250,9 +12254,6 @@ window.TREE = {
    "flavor": "Swap the fuming-nitric oxidiser for dinitrogen tetroxide — denser, hotter-burning, storable in the same tank — paired with unsymmetrical dimethylhydrazine that ignites the instant the two meet. The combination that scales the storable rocket from a spacecraft thruster up to a full orbital booster; every hypergolic launcher for decades runs on it.",
    "parts": [],
    "upgrades": [
-    "RFUpgrade_RD-214-8D59",
-    "RFUpgrade_RD-214U-8D59U",
-    "RFUpgrade_S5.2",
     "RFUpgrade_YF-1B",
     "RFUpgrade_YF-3A"
    ],
@@ -13192,7 +13193,7 @@ window.TREE = {
    "tier": 4,
    "cost": 29,
    "anyToUnlock": false,
-   "flavor": "A storable-hypergolic upper that coasts dark through a long parking orbit and relights on command — the engine that stops being a single burn and becomes a manoeuvring stage. Agena's XLR81 shuts down and restarts in space: the key to circularising, changing plane, and the rendezvous still to come.",
+   "flavor": "Relight a pump-fed engine after a long coast in orbit, and one upper stage can circularise, change plane or line up a rendezvous. The trick is spinning the turbopump back up on propellant that has drifted away from the tank outlet. The Soviet KTDU-5A and S5.23 light twice. The Agena starts out as a single burn and gains its restart with the XLR81-BA-7, on Inhibited Nitric-Acid Oxidiser.",
    "parts": [
     {
      "name": "RO-KTDU5A",
@@ -15843,7 +15844,7 @@ window.TREE = {
    "tier": 5,
    "cost": 58,
    "anyToUnlock": false,
-   "flavor": "The storable answer as a tandem missile stack: a paired-chamber first stage and a vacuum second stage, all on dimethylhydrazine and nitric-acid oxidiser, sat fuelled in a silo for years. The R-14 and R-16 engines — propulsion built to wait, then go.",
+   "flavor": "Two storable stages that can sit fuelled in a silo for years: a paired-chamber first stage and a vacuum second stage. They start on dimethylhydrazine and nitric acid, and each engine also comes in a nitrogen-tetroxide version worth 12 to 25 more seconds of Isp. The acid engines flew the R-14 and R-16 missiles, the tetroxide ones the R-36.",
    "parts": [
     {
      "name": "ROE-RD215",

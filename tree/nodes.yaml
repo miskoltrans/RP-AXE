@@ -291,6 +291,9 @@ nodes:
     parents: [fd_verniers]
     flavor: "Scale the clustered-chamber approach to a meganewton — a bank of chambers on a common turbopump delivering booster thrust without ever risking one large unstable chamber. The storable orbital boosters (RD-211, YF-2) that lofted payloads on propellant you could keep in the tank for years."
     parts: [YF2_Engine, YF2_with_shell, ROE-RD211]
+    upgrades: [RFUpgrade_RD-213-8D13]
+    # RD-213-8D13 (2026-12-23) rides with ROE-RD211, in from pc_akOxidiser (same tier). RP-1 dates it to the
+    # RD-211's own year: more thrust for less Isp and burn time, a variant (UPGRADE-LADDERS 8a).
   - id: fd_matureOrbital
     title: "High-Expansion Vacuum Nozzles"
     discipline: FluidDynamics
@@ -1557,10 +1560,12 @@ nodes:
     tier: 4
     parents: [pc_storables, pc_hypergolics]
     flavor: "Red fuming nitric acid dissolves the tank it is stored in; add a fraction of a percent of hydrofluoric acid and it lays down a fluoride film that stops the attack instead. The oxidiser that was only ever a laboratory problem becomes something a missile can sit fuelled with for years."
-    upgrades: [RFUpgrade_XLR81-BA-7, RFUpgrade_RD-217-8D515, RFUpgrade_YF-1A, RFUpgrade_AJ10-118D, RFUpgrade_RD-213-8D13]
+    upgrades: [RFUpgrade_XLR81-BA-7, RFUpgrade_RD-217-8D515, RFUpgrade_YF-1A, RFUpgrade_AJ10-118D, RFUpgrade_RD-214-8D59, RFUpgrade_RD-214U-8D59U, RFUpgrade_S5.2]
     # LADDER PASS (2026-07-27): pulled out of pc_ntoHypergolics, whose subject is dinitrogen tetroxide.
     # None of these burn NTO -- they are IRFNA-III and AK27, i.e. inhibited nitric acid, a different
     # oxidiser with a different problem. The NTO configs (RD-250 family, YF-1B) stayed behind.
+    # 2026-12-23: RD-214/RD-214U/S5.2 in from pc_ntoHypergolics (all Kerosene+AK27). RD-213-8D13 out to
+    # fd_orbitalMultiChamber: RD-213 and RD-214 are two classes of one part and can't share a node (R1).
   - id: pc_ntoHypergolics
     title: "Dinitrogen-Tetroxide Oxidiser"
     discipline: PropellantChemistry
@@ -1573,10 +1578,12 @@ nodes:
     # last recorded count was 5, "recommend accepting as flavor... your call to override." Every
     # dependent is still a genuinely distinct vehicle/chemistry lineage drawing on the same foundational
     # breakthrough; re-confirmed and accepted at the current count rather than left stale.
-    upgrades: [RFUpgrade_YF-1B, RFUpgrade_YF-3A, RFUpgrade_RD-214-8D59, RFUpgrade_RD-214U-8D59U, RFUpgrade_S5.2]
+    upgrades: [RFUpgrade_YF-1B, RFUpgrade_YF-3A]
     # 2026-12-17: the NTO configs of later engines (RD-250/252/855/856 on fd_sovietStorable T5, R-40A-NTO on
     # gnc_bipropAttitudeThrust T9) moved onto those engines' nodes. Both nodes require this one, so the
     # player has NTO by the time the engine arrives and gets its NTO config with it (UPGRADE-LADDERS 8d).
+    # 2026-12-23: RD-214-8D59, RD-214U-8D59U and S5.2 moved to pc_akOxidiser. They burn kerosene and AK27
+    # (nitric acid), and the 2026-07-27 pass that split the acid configs out had missed them.
   - id: pc_htpSustainer
     title: "Multi-Chamber Peroxide Combustion"
     discipline: PropellantChemistry
@@ -1665,7 +1672,7 @@ nodes:
     discipline: FluidDynamics
     tier: 4
     parents: [pc_hypergolics]
-    flavor: "A storable-hypergolic upper that coasts dark through a long parking orbit and relights on command — the engine that stops being a single burn and becomes a manoeuvring stage. Agena's XLR81 shuts down and restarts in space: the key to circularising, changing plane, and the rendezvous still to come."
+    flavor: "Relight a pump-fed engine after a long coast in orbit, and one upper stage can circularise, change plane or line up a rendezvous. The trick is spinning the turbopump back up on propellant that has drifted away from the tank outlet. The Soviet KTDU-5A and S5.23 light twice. The Agena starts out as a single burn and gains its restart with the XLR81-BA-7, on Inhibited Nitric-Acid Oxidiser."
     parts: [ROE-Agena, RO-KTDU5A, ROE-S523]
     # SPLIT 2026-07-29 (tier-balance audit, docs/TIER-BALANCE.md 3d). This node held 9 engines spanning
     # 4-200 kN -- the only FluidDynamics node in its lane over 5 parts -- and its own name did not hold:
@@ -1767,7 +1774,7 @@ nodes:
     discipline: FluidDynamics
     tier: 5
     parents: [fd_orbitalMultiChamber, pc_ntoHypergolics]
-    flavor: "The storable answer as a tandem missile stack: a paired-chamber first stage and a vacuum second stage, all on dimethylhydrazine and nitric-acid oxidiser, sat fuelled in a silo for years. The R-14 and R-16 engines — propulsion built to wait, then go."
+    flavor: "Two storable stages that can sit fuelled in a silo for years: a paired-chamber first stage and a vacuum second stage. They start on dimethylhydrazine and nitric acid, and each engine also comes in a nitrogen-tetroxide version worth 12 to 25 more seconds of Isp. The acid engines flew the R-14 and R-16 missiles, the tetroxide ones the R-36."
     parts: [ROE-RD215, ROE-RD215_Single, ROE-RD219, ROE-RD855, ROE-RD856]
     upgrades: [RFUpgrade_RD-250-8D518, RFUpgrade_RD-250PM, RFUpgrade_RD-252-8D724, RFUpgrade_RD-855, RFUpgrade_RD-856]
     # NTO forks of this node's own engines (2026-12-17), moved in from pc_ntoHypergolics T4: this node requires
