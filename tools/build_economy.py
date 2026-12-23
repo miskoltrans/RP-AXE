@@ -317,7 +317,9 @@ def derive_objectives(prog, labels, by_program):
 
 def load_programs(src):
     progs = []
-    txt = open(src, encoding="utf-8", errors="replace").read()
+    # Comments off first: RP-1 writes `baseFunding = 2400000 // Slightly above ACO`, and a value that
+    # does not parse used to read as "unfunded" and drop the whole programme without a word.
+    txt = re.sub(r"//[^\n]*", "", open(src, encoding="utf-8", errors="replace").read())
     for b in blocks(txt, "RP0_PROGRAM"):
         if val(b, "isDisabled") == "true":
             continue  # AXE leaves RP-1's deprecated programmes un-chartered
@@ -371,13 +373,17 @@ def scan_charters():
 
 
 def scan_successors():
-    """programme -> [programmes whose charter it unlocks by being CONCLUDED].
+    """programme -> [(programme whose charter it unlocks by being CONCLUDED, what else that needs)].
 
     Charters gate on `REQUIREMENT { type = ProgramConcluded }` (see the header of
     design/Programs/ActivatePrograms.cfg for why it is conclusion and not activity). That makes
     concluding a programme the thing that opens the next tier, which the completion contract has to
     SAY: without it the text reads as pure loss ("its missions stop being offered") and a player
     optimising for missions available would rationally never conclude anything, stalling the career.
+
+    "What else" is the `title` of the charter's other requirements, so a charter with two conditions
+    (Early Space Planes) is not advertised as if one of them were enough. A requirement that ALSO
+    accepts the programme merely being active is skipped: concluding it is not what opens the charter.
 
     Parsed off the same file the game reads rather than kept as a second list here, so re-homing a
     programme in the DAG cannot leave the advertised unlock lying.
@@ -390,15 +396,27 @@ def scan_successors():
         program = val(body, "program")   # first `program =` is the ActivateProgram behaviour's
         if not program:
             continue
-        for req in re.findall(r"REQUIREMENT\s*\n\s*\{(.*?)\n\t\}", body, re.S):
-            if "type = ProgramConcluded" not in req:
+        reqs = re.findall(r"^\tREQUIREMENT\s*\n\s*\{(.*?)\n\t\}", body, re.S | re.M)
+        for i, req in enumerate(reqs):
+            if "type = ProgramConcluded" not in req or "type = ProgramActive" in req:
                 continue
+            also = [val(r, "title") for j, r in enumerate(reqs) if j != i]
+            if not all(also):
+                sys.exit(f"charter for {program} has several requirements, and one has no title to tell the player")
             for m in re.finditer(r"program = (\S+)", req):
-                out[m.group(1)].append(program)
+                out[m.group(1)].append((program, also))
     return out
 
 
+def openers(succ, by_name, program):
+    """Titles of the programmes that concluding `program` charters, each with its other condition."""
+    return [ptitle(by_name[s]["title"])
+            + (f" (also needs: {'; '.join(a[:1].lower() + a[1:] for a in also)})" if also else "")
+            for s, also in succ.get(program, []) if s in by_name]
+
+
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")   # a Windows console is cp1252 and cannot print the summary
     src = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SRC
     if not os.path.exists(src):
         sys.exit(f"Programs.cfg not found at {src}")
@@ -410,6 +428,16 @@ def main():
     # offered, and therefore which programmes can be concluded (see prune_unreachable).
     charters = scan_charters()
     chartered = set(charters.values())
+
+    unfunded = chartered - {p["name"] for p in progs}
+    if unfunded:
+        sys.exit("chartered in ActivatePrograms.cfg but not a live, funded RP0_PROGRAM (wrong name, or "
+                 "its baseFunding did not parse) -- it could never pay or be concluded: "
+                 + ", ".join(sorted(unfunded)))
+    uncharted = {p["name"] for p in progs if by_program.get(p["name"])} - chartered
+    if uncharted:
+        print("WARNING: funded and has contracts, but no AXE_Begin_ charter starts it: "
+              + ", ".join(sorted(uncharted)))
 
     # Recover funded programmes whose OBJECTIVES block is empty upstream (see derive_objectives).
     derived, dropped = [], []
@@ -549,9 +577,8 @@ def main():
 // AxeProgramHandler.Conclude(), which drops the programme out of the active set, so it stops
 // satisfying `ProgramActive` and its member contracts stop being offered — including the repeatable
 // ones. Closure is earned, never chosen: this contract is not offered until every objective is
-// complete, and there is no path to abandon a programme mid-flight. Of the 35 chartered programmes
-// 34 can be finished by flying their objectives, so an abandon path would have existed to serve one
-// upstream config artefact, which the reachability gate in the generator now prunes instead.
+// complete, and there is no path to abandon a programme mid-flight. Every chartered programme can be
+// finished by flying its objectives; the reachability gate in the generator prunes any that could not.
 //
 // Contracts of the programme the player has ALREADY ACCEPTED survive and stay flyable; only the
 // offering stops. That is ProgramActiveRequirement's `checkOnActiveContract = false` (AXE diverges
@@ -602,7 +629,7 @@ CONTRACT_GROUP
             # stall the career — promise there is no deadline (AXE gates nothing by time, so nothing
             # can expire — unsaid, players feel rushed into concluding before they have farmed the
             # repeatables), and stay on one line (KSP config is line-based).
-            opens = [ptitle(by_name[s]["title"]) for s in succ.get(p["name"], []) if s in by_name]
+            opens = openers(succ, by_name, p["name"])
             unlock = (f" Concluding it charters the next programs: {', '.join(sorted(opens))}."
                       if opens else "")
             f.write(f"\tdescription = Every objective of the {ptitle(p['title'])} program has been met. "
@@ -751,7 +778,7 @@ CONTRACT_GROUP
             # false the moment conclusion shipped. Three halves of the promise now matter: nothing
             # forces you to conclude and nothing expires, concluding is one-way, and concluding is
             # how the programs below this one get chartered at all.
-            opens = [ptitle(by_name[s]["title"]) for s in succ.get(program, []) if s in by_name]
+            opens = openers(succ, by_name, program)
             unlock = (f" Concluding it is also what charters {', '.join(sorted(opens))}."
                       if opens else "")
             f.write(f"\t%notes = {worth} Your difficulty settings scale rewards on top of that, so "
