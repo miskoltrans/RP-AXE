@@ -11,7 +11,6 @@
     What it vendors into seed/Parts/:
       - RP-1/GameData/RP-1/Parts/**            (the 36 new parts + their 163 bundled assets, verbatim)
       - Tree/ProceduralAvionics.cfg            (single file: the proceduralAvionics +PART clone)
-      - Science/Experiments/BioSample.cfg      (single file: the BioCapsule part + its experiment)
 
     Path transform: RP-1's part configs reference assets by the absolute GameData path
     "RP-1/Parts/...". Since there is no RP-1/ folder in an AXE install, every vendored .cfg has
@@ -20,7 +19,7 @@
     never hand-edited (put AXE changes in design/).
 
     Deliberately NOT vendored: RP-1's Tree/ and Science/ wholesale (that is RP-1's tech tree +
-    science system, which RP-AXE is rebuilding). Only the two part-defining outlier files above.
+    science system, which RP-AXE is rebuilding). Only the part-defining outlier file above.
 
 .EXAMPLE
     pwsh tools/sync-rp1-parts.ps1
@@ -28,14 +27,16 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Rp1Path = (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'RP-1')
+    [string]$Rp1Path
 )
 
 $ErrorActionPreference = 'Stop'
+# Resolved here, not as the parameter default: Windows PowerShell 5.1 leaves $PSScriptRoot empty there.
+if (-not $Rp1Path) { $Rp1Path = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'RP-1' }
 $repoRoot   = Split-Path -Parent $PSScriptRoot
 $rp1Data    = Join-Path $Rp1Path 'GameData\RP-1'
 $partsDest  = Join-Path $repoRoot 'GameData\RP-AXE\seed\Parts'
-$extraDest  = Join-Path $partsDest '_RP-AXE-extra'   # the single-file outliers from Tree/ & Science/
+$extraDest  = Join-Path $partsDest '_RP-AXE-extra'   # the single-file outlier from Tree/
 
 if (-not (Test-Path (Join-Path $rp1Data 'Parts'))) { throw "RP-1 Parts not found: $rp1Data\Parts" }
 
@@ -63,9 +64,15 @@ $cfgN = (Get-ChildItem $partsDest -Recurse -Filter *.cfg -File).Count
 $astN = (Get-ChildItem $partsDest -Recurse -File | Where-Object { $_.Extension -in '.mu','.dds','.png' }).Count
 Write-Host "Vendored RP-1/Parts/ -> seed/Parts/  ($cfgN cfgs, $astN assets)"
 
-# --- 2. vendor the two part-defining outliers (single files) ---
+# --- 1b. drop what design\ owns (same rule as $designOwned in sync-seed.ps1; this script copies Parts\ again) ---
+$us2 = Join-Path $partsDest 'Science\US2.cfg'          # -> design\Science\US2.cfg
+if (Test-Path $us2) { Remove-Item $us2 -Force; Write-Host "  Stripped design-owned Parts\Science\US2.cfg" -ForegroundColor Yellow }
+
+# --- 2. vendor the part-defining outlier (single file) ---
 New-Item -ItemType Directory -Path $extraDest -Force | Out-Null
-$outliers = @('Tree\ProceduralAvionics.cfg', 'Science\Experiments\BioSample.cfg')
+# BioSample.cfg is NOT here any more: sync-seed.ps1 vendors all of Science\, so a copy would define the
+# BioCapsule part twice.
+$outliers = @('Tree\ProceduralAvionics.cfg')
 foreach ($rel in $outliers) {
     $from = Join-Path $rp1Data $rel
     if (-not (Test-Path $from)) { Write-Warning "skip (missing): $from"; continue }

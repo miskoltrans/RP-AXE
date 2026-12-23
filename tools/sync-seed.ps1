@@ -32,10 +32,12 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Rp1Path = (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'RP-1')
+    [string]$Rp1Path
 )
 
 $ErrorActionPreference = 'Stop'
+# Resolved here, not as the parameter default: Windows PowerShell 5.1 leaves $PSScriptRoot empty there.
+if (-not $Rp1Path) { $Rp1Path = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'RP-1' }
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $seedRoot = Join-Path $repoRoot 'GameData\RP-AXE\seed'
 $rp1Data  = Join-Path $Rp1Path 'GameData\RP-1'
