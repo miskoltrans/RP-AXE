@@ -197,10 +197,11 @@ PROGRAM_ERA = {
           "EarthObservationScience1", "SkoposCommercialApplications0"],
     "C": ["CrewedOrbitEarly", "EarlyLunarProbes", "SkoposCommercialApplications1",
           "EarlyInnerPlanetProbes"],
-    "D": ["UncrewedLunarSurface", "CrewedOrbitAdv", "SkoposCommercialApplications2"],
+    "D": ["UncrewedLunarSurface", "CrewedOrbitAdv", "EarlySpacePlanes", "EarthObservationScience2",
+          "SkoposCommercialApplications2"],
     "E": ["CrewedLunar"],
     "F": ["EarlyEarthSpaceStation", "EarlyLunarHabitation", "SkoposCommercialApplications3",
-          "OuterPlanetFlyby"],
+          "OuterPlanetFlyby", "EarthObservationScience3"],
     "G": ["MarsSurfaceExp", "VenusSurfaceExp", "MercuryExploration", "SmallBodiesFlyby",
           "JupiterObservation", "AsteroidExploration"],
     "H": ["SaturnObservation", "OuterGasGiantSurvey", "JupiterMoonLandings", "SaturnMoonLandings",
@@ -248,7 +249,7 @@ def era_reputation(names):
             cur.append(s)
     return sum(v * pf * REP_MULT for k, (v, pf) in rows.items() if k in names)
 
-ERA_A_CONTRACTS = set("""KarmanLine SuborbitalReturn DownrangeEarly Downrange SoundingRocketFilm
+ERA_A_CONTRACTS = set("""KarmanLine SuborbitalReturn DownrangeInSpaceControl DownrangeInSpaceIgnition SoundingRocketFilm
 SoundingRocketBio SoundingRocketAdvancedBio BreakSoundBarrier XPlanesSupersonicMach2
 XPlanesStratosphericResearch XPlanesHighAltitude XPlanesHypersonic XPlanesKarman""".split())
 

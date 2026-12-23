@@ -80,6 +80,10 @@ DISPOSITIONS = {
                               "construction rush, subsidies, contract applicants. Read by RP0.dll, so "
                               "the node is not even present in the merged cache (live=node absent).",
 
+    # RP-1 4.8 split facility upkeep out of the upgrade prices into its own key. AXE has no upkeep.
+    **{f"CUSTOMBARNKIT/{b}/yearlyMaintenance": "CUT: no upkeep in AXE (docs/PROGRAMS.md, time is not gated)."
+       for b in ("ADMINISTRATION", "ASTRONAUTS", "MISSION", "TRACKING")},
+
     # --- kept sections where AXE deliberately runs the STOCK value ---
     "CUSTOMBARNKIT/ADMINISTRATION/levels":
         "STOCK, deliberate: AXE keeps the 3-level Administration and stock strategies (they are "
