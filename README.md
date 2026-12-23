@@ -64,6 +64,8 @@ design ([below](#coming-from-rp-1-what-changed-in-avionics)).
   science than the tree costs, so you progress by going wider, not by farming. KerbalismLab station
   science is in and balanced.
 - **No management.** Stockalike career with RP1 missions.
+- **Launch pads come free with a program.** Start a program in Mission Control and its pads unlock with every part
+  included; the briefing says which ones. You can also research a pad earlier.
 - **Engineering challenges.** RO curated parts, in real solar system.
 
 The full inventory of what differs from RP-1 (removed, replaced, ported, changed) is
