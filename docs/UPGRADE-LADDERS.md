@@ -421,6 +421,8 @@ limit (2.96 → 3.35). **32 parallel marks on review.**
   closed-expander RL-10 branch and introduced the bleed cycle a second time, while the LE-5A node led nowhere.
 - `Vinci-180`, a closed expander, left that node and rides with the RL60 on `cryo_highThrustExpander` T12 (§8a).
 - `RL10A-4-1N` moved from the LE-5 branch (`cryo_operationalHydroloxUpperII`) to `cryo_highThrustExpander` T12.
+- `RL10A-5` left the LE-9 node too, for `cryo_seaLevelHydroloxNozzle` T12: the LE-9 move had put this RL-10 mark at
+  the end of the LE-5 line. It is a sea-level nozzle fork (ispSL 341), like the `-SL` marks already there.
 - `RL10C-2` and `RL10C-2-1` match the RL10B-2 on thrust and Isp, so their cards are dropped and they come free with it.
 
 ## 9. Order of work — ✅ ALL DONE (2026-07-27)

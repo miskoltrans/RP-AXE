@@ -4862,10 +4862,11 @@ nodes:
     discipline: Cryogenics
     tier: 12
     parents: [cryo_ssme]
-    flavor: "Re-cut a vacuum-optimised hydrolox bell short enough to run at sea level without the exhaust tearing itself off the wall. You give up vacuum specific impulse to get an engine that can light on the pad — the price of a hydrogen first stage rather than a hydrogen upper."
-    upgrades: [RFUpgrade_M-1SL, RFUpgrade_HG-3-SL]
+    flavor: "Re-cut a vacuum-optimised hydrolox bell short enough to run at sea level without the exhaust tearing itself off the wall. You give up vacuum specific impulse to get an engine that can light on the pad: the price of a hydrogen first stage rather than a hydrogen upper. The RL10A-5 gets the same cut for a rocket that takes off and lands on its tail, and it throttles down to about a quarter of its thrust."
+    upgrades: [RFUpgrade_M-1SL, RFUpgrade_HG-3-SL, RFUpgrade_RL10A-5]
     # LADDER PASS (2026-07-27): the -SL marks are a NOZZLE fork (ispSL 285 -> 352 against the vacuum
     # bells), not a further uprating step. One class, so both ride here under R4.
+    # RL10A-5 (DC-X, ispSL 341) joined 2026-12-23 from the LE-9 node: the same nozzle fork on the RL-10.
   - id: cryo_reusableTurbopumpUprating
     title: "Reusable Turbopump Uprating"
     discipline: Cryogenics
@@ -6286,10 +6287,10 @@ nodes:
     parents: [cryo_expanderBleedUpper]
     flavor: "Grow the LE-5A's open expander into a core-stage engine. An expander's thrust was always capped by the heat a small chamber could collect; dumping the turbine gas overboard instead of feeding it back through the chamber breaks that cap. The LE-9 makes twelve times the LE-5A's thrust, and it lights at sea level."
     parts: [cryoengine-fuji-1]
-    upgrades: [RFUpgrade_RL10A-5]
     # 2026-12-23: parent was cryo_deployableNozzleExpander, the closed-expander RL-10 branch, so this node introduced
     # the bleed cycle a second time and cryo_expanderBleedUpper (LE-5A) led nowhere. LE-5A -> LE-9 is one line.
     # Vinci-180 left for cryo_highThrustExpander: a closed expander, so not this branch.
+    # RL10A-5 left the same day for cryo_seaLevelHydroloxNozzle: it is a closed expander, stranded here by the new parent.
     # King LE-9 (real H3 core engine, 1471 kN - triple the thrust of any prior expander in this tree).
   - id: cryo_fullFlowMethalox
     title: "Full-Flow Staged-Combustion Methalox"
