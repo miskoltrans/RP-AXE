@@ -763,6 +763,7 @@ namespace RPAxe.RnD
             {
                 string id = __instance?.tech?.techID;
                 if (id == null || !AxeTreeMeta.Nodes.TryGetValue(id, out AxeTreeMeta.NodeMeta m)) return;
+                KeepResearchedGreen(__instance);
                 StateRing(__instance);   // per-node state halo (researchable = cyan; researched/locked = off)
                 AlignNode(__instance);   // trim the 70x70 tile rect to the logical 64x64 + centre the ring/icon
                 if (!AxeTreeMeta.Render.DiscColor) return;
@@ -789,11 +790,21 @@ namespace RPAxe.RnD
             catch (Exception e) { Debug.LogException(e); }
         }
 
+        // Stock greys out ANY node whose parents are not researched, even one you own. A program can bring a pad
+        // before its neighbour is researched (AxeProgramPads), and that pad has to look owned: green, with its
+        // count of parts still to buy, and "researched" in the side panel.
+        private static void KeepResearchedGreen(RDNode n)
+        {
+            if (n.state != RDNode.State.FADED || !n.IsResearched) return;
+            n.SetButtonState(RDNode.State.RESEARCHED);
+            n.graphics.SetAvailablePartsCircle(n.PartsNotUnlocked());
+        }
+
         // An edge's colour. Provenance (the source's discipline) is only worth showing while the source is still
         // AHEAD of the player — once it's researched the edge is history, so it joins the done-green the source's
         // own tile wears. Un-researched sources keep the receded discipline hue (which lane is this coming from).
         internal static Color EdgeColor(RDNode src, Color disc)
-            => src != null && src.state == RDNode.State.RESEARCHED ? DoneTile : StateTint(disc, true);
+            => src != null && src.tech != null && src.IsResearched ? DoneTile : StateTint(disc, true);
 
         // Recede = desaturate the colour toward its own grey + dim the alpha (locked nodes / un-researched edges).
         private static Color StateTint(Color c, bool recede)
