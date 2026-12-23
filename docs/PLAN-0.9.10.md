@@ -1,7 +1,7 @@
 # Plan: 0.9.10
 
-**You are here: step 1 is done (2026-12-23), on branch `rp1-4.9-refresh`, not merged, not started in KSP. Next is
-step 2, after your OK and decision A.**
+**You are here: steps 1 and 2 are done (2026-12-23), on branch `rp1-4.9-refresh`, not merged, not started in KSP. Next
+is step 3, after your OK.**
 
 Source: one player's feedback on 0.9.8, plus our decision to refresh from RP-1. 0.9.9 is tagged locally and stays
 as it is; everything below comes after it.
@@ -23,6 +23,7 @@ as it is; everything below comes after it.
 | 3 | A new optional, heavier Deep-Space Bus at 29 science. **No** hand-flying contract. |
 | 4 | New optional contract: Spin-Stabilized Upper Stage, as drafted. |
 | 5 | No KSP session now. One test session at the end. |
+| 6 | The three new RP-1 programs **share** today's total money (2026-12-23). Table: `docs/ECONOMY.md` §16. |
 
 ## Step 1: RP-1 refresh (4.4.0.0 to 4.9.0.0)
 
@@ -65,10 +66,18 @@ farmable again (RP-1 moved its patch later than ours), Early Space Planes never 
 - `design/Contracts/`: our changes to RP-1's contracts (money, science, tech names, text).
 - `design/Contracts/Axe/` (new): contracts we wrote. One file each, names start with `AXE_`.
 
-- [ ] A report that lists only new, changed and removed RP-1 contracts since the last refresh.
-- [ ] One table with a verdict for each: keep, adjust, replace or skip. The next refresh starts from it.
-- [ ] A check that fails when a contract uses something we don't have: a missing contract check, tech node or program.
-- [ ] A contract card template (see step 5).
+- [x] A report that lists only new, changed and removed RP-1 contracts since the last refresh.
+- [x] One table with a verdict for each: keep, adjust, replace or skip. The next refresh starts from it.
+- [x] A check that fails when a contract uses something we don't have: a missing contract check, tech node or program.
+- [x] A contract card template (see step 5).
+
+**Done.** Guide: `docs/contracts/README.md`. Tool: `tools/contracts.py` (report, accept, check).
+
+- 330 RP-1 contracts: 286 keep, 21 adjust, 23 skip (21 in programs RP-1 switched off itself, 2 defined twice), 0 replace.
+- The 4.9 refresh through the report: 32 new, 50 changed settings, 24 text only, 7 removed.
+- The check was tried on 19 copies, 17 of them broken on purpose. It judged every one correctly.
+- It found a bug every release has had: we never copied RP-1's agencies, so contracts from the FAI and Skopos showed a
+  random Kerbal company. Fixed. Looks only, rewards were never affected.
 
 ## Step 3: launch pads unlock with programs
 
@@ -120,7 +129,9 @@ farmable again (RP-1 moved its patch later than ours), Early Space Planes never 
 
 - [ ] Plugin: a spin check. Pick the minimum spin rate; confirm it in flight.
 - [ ] Contract text that walks through the four steps. Spin motors are already in the starting parts.
-- [ ] Fix old text: "Near-Earth avionics" (we call it Guided), and First Launch pointing to a wiki we don't have.
+- [ ] Fix old text: "Near-Earth avionics" (we call it Guided), First Launch pointing to a wiki we don't have, and 11
+      requirement lines in 10 contracts that name RP-1 tech nodes ("Lunar Rated Heatshields", "Early Docking Procedures",
+      "Second Generation Capsules", "Prototype Spaceplanes").
 
 ## Step 6: KSP test session, when you're ready
 
@@ -134,7 +145,6 @@ farmable again (RP-1 moved its patch later than ours), Early Space Planes never 
 
 | # | Question | Recommendation |
 |---|---|---|
-| A | Three new programs need money. Share today's total, or raise it? | **Share it** (built this way). Every other program pays 2% less; first orbit stays affordable. Table: `docs/ECONOMY.md` §16 |
 | B | Name of the early bus | "Deep-Space Bus: Prototype" |
 | C | Early bus weight after a test flight | Start at about 40% heavier than the real one |
 
@@ -154,3 +164,5 @@ Things found along the way. Not part of any step until we say so.
 - RP-1 now supports more part mods: Boring Crew Services, Dondi's Space Shuttle, RN's N1 rocket, more Kerbal Foundries
   wheels. Only useful if we want those mods in the tree.
 - RP-1's `SustainedCruise` contract check exists but no contract uses it. Not ported.
+- Our own "Begin" and "Conclude" program contracts name no agency either, so those still show a random Kerbal company.
+  Could be the FAI, or an agency of our own.
