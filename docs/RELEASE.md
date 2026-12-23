@@ -6,7 +6,17 @@ place the version number lives**), `GameData/RP-AXE/RP-AXE-Changelog.cfg` + `CHA
 
 ## Resume here (state as of 2026-12-23)
 
-**0.9.9 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.9 (pre-release, tag `v0.9.9` =
+**0.9.10 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.10 (pre-release, tag `v0.9.10` =
+`903445f`, eight assets; zip sha256 `d9a86d06…9019`, 55.5 MB, a copy in `dist/` for SpaceDock). RP-1 4.9.0.0, launch pads
+free with a program, the Prototype bus, our first own contract. Proven before publishing: `tools/offline_test.py` all
+green at the tag, `contracts.py check`, `check_tech_refs --cache`, settings, experiment and engine gates OK. **KSP was not
+started at the tag** (the user's call): the last KSP runs were earlier the same day, before the attitude-contract fix and the
+15 rpm spin mark (gameplay 59/59, older career 17/17). If a report says a contract will not load, look at those two first.
+Nobody has flown the new missions from the ground. All eight downloaded assets match the build; Discord green; Pages needed
+`gh workflow run pages.yml --ref main`. SpaceDock + forum: the launch kit's "Update to 0.9.10" section (the forum reply also
+covers 0.9.9: the last forum post was 0.9.8).
+
+Before that: **0.9.9** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.9 (pre-release, tag `v0.9.9` =
 `ceed08d`, eight assets; zip sha256 `83e98abf…286c`, 55.3 MB, a copy in `dist/` for SpaceDock). Playtest balance,
 tree-only: no engine config unlocks before its engine (18 did), configs sit with their technology, a build gate that
 keeps it so. No `Source/` change. Proven before publishing, on the dev instance at the tag: `-axe-autotest` SUCCESS,

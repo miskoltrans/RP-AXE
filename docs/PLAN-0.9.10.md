@@ -1,8 +1,7 @@
 # Plan: 0.9.10
 
-**You are here: steps 1 to 5 are done and tested in KSP (2026-12-23), on branch `rp1-4.9-refresh`, not merged, not
-released. Everything was tested again without KSP the same day (`python tools/offline_test.py`), after the last fix.
-What is left: your OK for the release. A hand-flown launch (step 6) is still open.**
+**You are here: 0.9.10 is released (2026-12-23). Still open: a launch flown by hand (step 6), the open decisions below, and
+the Inbox. New work gets a new plan.**
 
 Source: one player's feedback on 0.9.8, plus our decision to refresh from RP-1. 0.9.9 is released
 (2026-12-23); everything below comes after it.
