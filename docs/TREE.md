@@ -360,8 +360,8 @@ rides with the motor (the ladder gate's same-year exemption, docs/UPGRADE-LADDER
   catalog with its motor, whichever parent the player came through. Was on `pc_largeSegmentedBooster`.
 - `RFUpgrade_Castor-120/Saddle` (1986, a thrust-curve shape) → `pc_filamentWoundSolid` with Castor 120.
 - `RFUpgrade_Castor-1-SL` is a real rung (1959 vs the XM-20's 1956; +15% Isp, +7% thrust) but inside one tier,
-  so it should not cost a node: → `pc_compositeSolid` T3, the parent of the only way in to Castor 1, so it arrives
-  with the motor. The XM-20 base is then never worth picking; the vacuum nozzle of the same year stays on
+  so it should not cost a node: it comes free with the motor (no card since 2026-12-23; its card on
+  `pc_compositeSolid` T3, Castor 1's only parent, was a forced unlock). The XM-20 base is then never worth picking; the vacuum nozzle of the same year stays on
   `pc_retroKick`, the vacuum line.
 
 **Removed:** the seven `RFTech-solids-tltech` icons. They leveled only the procedural SRB, the one TechLevel-driven

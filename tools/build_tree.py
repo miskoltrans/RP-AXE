@@ -2019,8 +2019,10 @@ def _ladder_perf():
 
 def _engine_carriers():
     """config -> [(part, is_base)] from engine-stats.tsv: which engine parts carry each RealFuels CONFIG,
-    and whether it is that part's default. `single` (a part's only config) counts as its base."""
+    and whether it is that part's default. A part's only config counts as its base, flagged `single` or not
+    (F135-PW-600 carries no flag)."""
     out = collections.defaultdict(list)
+    rows = []
     path = os.path.join(REPO, "manifest", "engine-stats.tsv")
     if not os.path.exists(path): return out
     with open(path, encoding="utf-8") as f:
@@ -2030,7 +2032,9 @@ def _engine_carriers():
             c = ln.rstrip("\n").split("\t")
             if len(c) <= max(pi, ci, bi): continue
             part, cfg = c[pi].strip(), c[ci].strip()
-            if part and cfg: out[cfg].append((part, c[bi].strip() in ("base", "single")))
+            if part and cfg: rows.append((part, cfg, c[bi].strip() in ("base", "single")))
+    count = collections.Counter(p for p, _, _ in rows)
+    for part, cfg, base in rows: out[cfg].append((part, base or count[part] == 1))
     return out
 
 def _base_only_configs(carriers):
@@ -2054,8 +2058,7 @@ def _part_home_family():
     return {p: v[1] for p, v in best.items()}
 
 def check_card_before_part(p2n, u2n, by):
-    """Build gate: an RFUpgrade_<config> card must not unlock at an EARLIER tier than every engine part
-    that can use the config.
+    """Build gate: the player must never be FORCED to unlock an engine config before the engine.
 
     Found by a player (2026-12-17): "RL10B-2 unlocks before the extendable-nozzle RL10". The RL10B-2 card
     sat on cryo_refinedExpander T7 while its only part, ROE-RL10B2, sits on cryo_deployableNozzleExpander
@@ -2065,16 +2068,14 @@ def check_card_before_part(p2n, u2n, by):
 
       ERROR   the config is the default on every part carrying it: the card is pure noise; drop the token
               (the config arrives with the part).
-      ERROR   a propellant FORK (a chemistry other than the engine's default one) whose engine's node
-              already REQUIRES the node the card sits on: the player has the propellant before the engine,
-              so the fork rides with the engine, on its node (user call, 2026-12-17). "Requires" means on
-              every path in: an `anyToUnlock` node requires only what all of its parents require.
-      REVIEW  a later mark gated ahead of its engine. A one-tier lead is usually a crossover enabler
-              (a material or chemistry node ahead of the engine that uses it, R3); listed, not failed.
-              A fork whose engine does NOT require its propellant node stays there (R3)."""
+      ERROR   a FORCED config: every engine that can use it sits on a node that already REQUIRES the card's
+              node (user call: propellant forks 2026-12-17, every config 2026-12-23). A fork or same-year
+              variant rides with the engine, on its node; a stronger mark moves to a later node. "Requires"
+              means on every path in: an `anyToUnlock` node requires only what all of its parents require.
+      REVIEW  a PARALLEL config on an earlier tier: the engine does not require the card's node, so the
+              player chooses it. Allowed when the node's technology explains the variant (R3: an alloy, a
+              propellant, cooled blades); listed, not failed."""
     carriers = _engine_carriers()
-    perf = _ladder_perf()
-    home = _part_home_family()
     req = {}
     def required(x):
         if x not in req:
@@ -2082,7 +2083,7 @@ def check_card_before_part(p2n, u2n, by):
             sets = [{q} | required(q) for q in (by[x].get("parents") or []) if q in by]
             req[x] = (set.intersection(*sets) if by[x].get("anyToUnlock") else set.union(*sets)) if sets else set()
         return req[x]
-    base, fork, review = [], [], []
+    base, forced, review = [], [], []
     for tok, node in u2n.items():
         if not tok.startswith("RFUpgrade_") or node not in by: continue
         cfg = tok[len("RFUpgrade_"):]
@@ -2091,29 +2092,28 @@ def check_card_before_part(p2n, u2n, by):
         t = by[node]["tier"]
         fp = min(cs, key=lambda x: by[p2n[x[0]]]["tier"])[0]
         first = by[p2n[fp]]["tier"]
-        if t >= first: continue
         row = (tok, node, t, fp, p2n[fp], first)
-        fam = _propfam(perf.get(cfg, {}).get("propellants"))[0] if cfg in perf else None
-        isfork = bool(fam and home.get(fp) and fam != home[fp])
+        ahead = all(node in required(p2n[p]) for p, _ in cs)      # a same_tier parent is ahead without a lower tier
+        if t >= first and not ahead: continue
         if all(b for _, b in cs): base.append(row)
-        elif isfork and all(node in required(p2n[p]) for p, _ in cs): fork.append(row)
+        elif ahead: forced.append(row)
         else: review.append(row)
-    if not (base or fork or review):
+    if not (base or forced or review):
         print("card-before-part gate: clean -- no engine-config card unlocks ahead of its engine"); return []
-    print(f"card-before-part gate: {len(base)} base-config card(s) ahead of their part, {len(fork)} propellant "
-          f"fork(s) ahead of an engine that requires them, {len(review)} mark(s) ahead of their engine (review)"
+    print(f"card-before-part gate: {len(base)} base-config card(s) ahead of their part, {len(forced)} config(s) "
+          f"FORCED before their engine, {len(review)} parallel mark(s) on an earlier tier (review)"
           f"  [docs/UPGRADE-LADDERS.md §8d]")
     for tok, node, t, fp, pn, first in sorted(base, key=lambda r: r[2] - r[5]):
         print(f"   BASE ! {tok} @ {node} T{t}: default config of {fp} @ {pn} T{first} -- drop the card")
-    for tok, node, t, fp, pn, first in sorted(fork, key=lambda r: r[2] - r[5]):
-        print(f"   FORK ! {tok} @ {node} T{t}: {fp} @ {pn} T{first} already requires {node} -- ride with the engine")
+    for tok, node, t, fp, pn, first in sorted(forced, key=lambda r: r[2] - r[5]):
+        print(f"   FORCED ! {tok} @ {node} T{t}: {fp} @ {pn} T{first} requires {node} -- ride with the engine or move later")
     for tok, node, t, fp, pn, first in sorted(review, key=lambda r: (r[2] - r[5], r[0]))[:12]:
         print(f"   MARK ~ {tok} @ {node} T{t}, {first - t} tier(s) before {fp} @ {pn} T{first}")
     if len(review) > 12: print(f"   MARK ... and {len(review) - 12} more")
-    if (base or fork) and not os.environ.get("AXE_LADDER_SOFT"):
-        die(f"{len(base)} base-config card(s) and {len(fork)} propellant fork(s) unlock before their engine -- "
+    if (base or forced) and not os.environ.get("AXE_LADDER_SOFT"):
+        die(f"{len(base)} base-config card(s) and {len(forced)} forced config(s) unlock before their engine -- "
             f"see above. These are invariants, not warnings; set AXE_LADDER_SOFT=1 to downgrade while mid-edit.")
-    return base + fork + review
+    return base + forced + review
 
 def _is_electric(p):
     """True for an ELECTRIC-propulsion config (ion, Hall, MPD, pulsed-inductive, VASIMR).
@@ -2443,6 +2443,14 @@ def check_techlevel_ladders(by, u2n, hard=True):
             f"This is an invariant, not a warning; set AXE_LADDER_SOFT=1 to downgrade while mid-edit.")
     return d1 + d3
 
+# Non-default configs that come free with their engine ON PURPOSE, so their card needs no node: an unplaced
+# config stays on its part's node (engine_config_ladders). Listed here so the inventory below does not
+# report them as ladder holes. All 2026-12-23, docs/UPGRADE-LADDERS.md 8d.
+RIDES_WITH_ENGINE = {
+    "RFUpgrade_Castor-1-SL",    # was forced on Castor 1's only parent
+    "RFUpgrade_WP-7",           # was forced on the R-11's parent; same thrust as the base R-11F-300
+}
+
 def check_unplaced_upgrades(u2n, grant2n):
     """Inventory of the PARTUPGRADEs that fell through to `parking` — the upgrade-side twin of the
     "N unplaced parts -> parking" line emitted next to the placement patch.
@@ -2460,7 +2468,8 @@ def check_unplaced_upgrades(u2n, grant2n):
       dormant   KEEP-engine-dormant: the config's engine is absent from our RO, so the upgrade is inert
                 until a mod adds it (RESTART.md T3). Expected; counted, not listed.
       riding    a KEEP card whose config is the DEFAULT on every part carrying it: the config arrives with
-                its part, so the card needs no node (check_card_before_part). Counted, not listed."""
+                its part, so the card needs no node (check_card_before_part), or RIDES_WITH_ENGINE. Counted, not
+                listed."""
     placed = set(u2n) | set(grant2n or {})
     def read(fn):
         path = os.path.join(REPO, "manifest", fn)
@@ -2472,11 +2481,11 @@ def check_unplaced_upgrades(u2n, grant2n):
     cur = [r for r in read("upgrades-curated.tsv")
            if r.get("name") and r["name"] not in placed and r.get("disposition", "").startswith("KEEP")]
     dormant = [r for r in cur if r["disposition"] == "KEEP-engine-dormant"]
-    baseonly = {"RFUpgrade_" + c for c in _base_only_configs(_engine_carriers())}
+    baseonly = {"RFUpgrade_" + c for c in _base_only_configs(_engine_carriers())} | RIDES_WITH_ENGINE
     riding = [r for r in cur if r["disposition"] != "KEEP-engine-dormant" and r["name"] in baseonly]
     keep = [r for r in cur if r["disposition"] != "KEEP-engine-dormant" and r["name"] not in baseonly]
     extra = ", ".join(x for x in (f"{len(dormant)} dormant" if dormant else "",
-                                  f"{len(riding)} base-config card(s) riding their part" if riding else "") if x)
+                                  f"{len(riding)} card(s) riding their part" if riding else "") if x)
     if not (live or keep):
         print(f"unplaced upgrades: clean -- every live + curated-KEEP upgrade is homed"
               f"{f' ({extra}, expected)' if extra else ''}")

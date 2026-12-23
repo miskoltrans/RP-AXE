@@ -373,11 +373,8 @@ nodes:
     # as the already-accepted elec_transistor/aero_subsonicWing hubs. Each dependent is a genuinely
     # distinct lineage drawing on the same AP-composite breakthrough, not padding. Accepted as-is.
     parts: [ROE-BabySergeant, ROE-BabySergeantX3, ROE-BabySergeantX11, ROE-GCRC]
-    upgrades: [RFUpgrade_Castor-1-SL]
-    # RFUpgrade_Castor-1-SL (2026-12-16, solids role rework): Castor 1's sea-level config (220 s SL, against
-    # the XM-20 base's 191 s) -- the strap-on Castor. It cannot sit on pc_strapOnSolids with its own part
-    # (ladder rule R5), and its old home pc_scoutSolids is now the vacuum line. Here it is the parent of the
-    # only way in to Castor 1, on the composite-grain chemistry Castor 1 burns, so the motor arrives with it.
+    # Castor-1-SL (2026-12-23): card dropped. It sat here, the only way in to Castor 1, so the player was forced to
+    # unlock the config before the motor (UPGRADE-LADDERS 8d). The config now arrives with ROE-Castor1.
   - id: pc_hypergolics
     title: "Amine-Nitrate Hypergolics"
     discipline: PropellantChemistry
@@ -1629,7 +1626,7 @@ nodes:
     flavor: "More payload without a new rocket. Strap solid motors around a liquid core and light them on the ground for extra liftoff thrust, then drop the burnt-out cases and fly on. Or skip the core and make a solid the whole first stage. Three Castors made the Thor-Delta the Thrust-Augmented Delta; one Algol lifts an all-solid Scout."
     parts: [ROE-Castor1, ROE-Castor1_Inline, ROE-Algol1, ROE-Algol1_Inline]
     # Solids role rework (2026-12-16, playtest): the MEDIUM-booster line (Castor -> Algol -> GEM) starts
-    # here. Algol I (Scout's first stage) moved in from pc_scoutSolids (Castor-1-SL went to the parent):
+    # here. Algol I (Scout's first stage) moved in from pc_scoutSolids (Castor-1-SL comes with Castor 1 since 2026-12-23):
     # strap-ons and solid first stages fill one role, and following it used to cross three branches.
   - id: pc_retroKick
     title: "Vacuum-Start Solid Impulse"
@@ -1814,7 +1811,12 @@ nodes:
     tier: 4
     parents: [met_nimonic]
     flavor: "Drill fine passages through each turbine blade and bleed compressor air through them, filming the metal in cool gas so the turbine can face a far hotter gas stream than it could survive bare. The step past a better alloy — run the fire hotter and every jet behind it gains thrust."
-    upgrades: [RFUpgrade_AL-7F-1, RFUpgrade_Atar101E-3, RFUpgrade_Avon200R, RFUpgrade_J57-P-20A, RFUpgrade_J75-P-19, RFUpgrade_J79-GE-5C, RFUpgrade_J85-GE-5, RFUpgrade_RD-9AF2-300, RFUpgrade_WP-7, RFUpgrade_WP-6A, RFUpgrade_PT6A-27, RFUpgrade_PT6A-28, RFUpgrade_Atar09K-50, RFUpgrade_RD-9BF-811, RFUpgrade_WP-6A-III]
+    upgrades: [RFUpgrade_AL-7F-1, RFUpgrade_Atar101E-3, RFUpgrade_Avon200R, RFUpgrade_J57-P-20A, RFUpgrade_J75-P-19, RFUpgrade_J79-GE-5C, RFUpgrade_J85-GE-5, RFUpgrade_RD-9AF2-300, RFUpgrade_WP-6A, RFUpgrade_PT6A-27, RFUpgrade_PT6A-28, RFUpgrade_RD-9BF-811, RFUpgrade_WP-6A-III, RFUpgrade_R-15BD-300]
+    # 2026-12-23: WP-7 and Atar09K-50 left. av_highTempTurbojet T5, the only node with their engines, REQUIRES this
+    # one, so both configs were forced before the engine (UPGRADE-LADDERS 8d). WP-7 matches the base R-11F-300, so
+    # its card is dropped and the config comes with the engine; Atar09K-50 (+20% thrust) -> av_mach2Turbojet.
+    # R-15BD-300 is back from av_mach2Turbojet: its engine never requires this node, so this is a parallel unlock,
+    # and cooled blades are what its gain (Mach limit 2.96 -> 3.35) comes from.
     # 3 more upgrades added (2026-07, part-count-pass find): in the original engine census, dropped
     # somewhere between that census and the summary table used to author this node — never actually placed.
   - id: av_turboprop
@@ -3008,9 +3010,8 @@ nodes:
     parents: [av_afterburner, av_variableStator]
     flavor: "Push the afterburning and variable-stator tricks together into one engine built for sustained Mach 2 cruise, not just a burst through the transonic wall — Concorde's Olympus, the MiG-21's R-13, the MiG-25's R-15."
     parts: [RO-Olympus593, nfa-turbofan-25-2, RO-R13, RO-R15BD, nfa-turbojet-25-1, RO-R25F]
-    upgrades: [RFUpgrade_AL-7F-2, RFUpgrade_WP-7A, RFUpgrade_Avon302, RFUpgrade_J79-GE-8, RFUpgrade_R-11F2S-300, RFUpgrade_WP-7B, RFUpgrade_WP-7BM, RFUpgrade_R-15BD-300]
-    # RFUpgrade_R-15BD-300 (2026-12-17) rides with RO-R15BD, moved in from met_cooledTurbine T4, three tiers
-    # ahead of the engine. RP-1 dates it to the R-15B-300's own year at the same thrust: a variant (§8a).
+    upgrades: [RFUpgrade_AL-7F-2, RFUpgrade_WP-7A, RFUpgrade_Avon302, RFUpgrade_J79-GE-8, RFUpgrade_R-11F2S-300, RFUpgrade_WP-7B, RFUpgrade_WP-7BM, RFUpgrade_Atar09K-50]
+    # RFUpgrade_Atar09K-50 (2026-12-23) in from met_cooledTurbine: the Mirage F1's sustained-Mach-2 mark.
     # nfa-turbojet-25-1 (GE4 SST) + RO-R25F (R-25) added 2026-07 (band-3 lunar batch): more Mach-2+ turbojets.
     # nfa-turbofan-25-2 is the SAME Olympus 593 engine as RO-Olympus593, just the NearFutureAeronautics
     # mod's own wrapper — same part-count-pass pattern as ROE-AJ10Mid/Early (two curated sources, one
@@ -4264,7 +4265,10 @@ nodes:
     parents: [av_advancedJetEngines]
     flavor: "The high-bypass turbofan family, matured a generation past its first marks — more bypass, hotter cores, a real production engine flying airliners instead of a prototype on a test stand."
     parts: [SXTKe90TurboJet]
-    upgrades: [RFUpgrade_CF6-50E2, RFUpgrade_CF34-1A, RFUpgrade_F135-PW-600, RFUpgrade_WS-10B]
+    upgrades: [RFUpgrade_CF6-50E2, RFUpgrade_CF34-1A]
+    # 2026-12-23: F135-PW-600 and WS-10B left. Their engines sit on av_fourthGenFighterTurbofan, which requires this
+    # node, so both were forced early. F135-PW-600 is its engine's only config (card dropped); WS-10B (+9% thrust)
+    # -> av_fifthGenFighterTurbofan, after the engine.
     # King D-18T (SXTKe90TurboJet) - genuine next-generation base-part king past the CF6/JetEngine family
     # homed at T7-T8. Doctrine-4 catches: CF6-50E2/CF6-80A/CF34-1A, same high-bypass lineage (bases in
     # av_highBypassTurbofan T7).
@@ -5256,7 +5260,7 @@ nodes:
     tier: 12
     parents: [av_fourthGenFighterTurbofan]
     flavor: "Single-crystal blades, a full-authority digital controller and a core hot enough that the metal is running above its own melting point behind a film of cooling air. Supercruise without afterburner, and a service life measured against the airframe's rather than the season's."
-    upgrades: [RFUpgrade_AL-41F-1S, RFUpgrade_F100-PW-229EEP, RFUpgrade_WP-13FI]
+    upgrades: [RFUpgrade_AL-41F-1S, RFUpgrade_F100-PW-229EEP, RFUpgrade_WP-13FI, RFUpgrade_WS-10B]
   - id: av_combinedCycleSSTO
     title: "Combined-Cycle Air-Breathing Rocket"
     discipline: AirBreathing

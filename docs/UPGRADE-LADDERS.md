@@ -343,7 +343,17 @@ internal ordering. That is how `PITV-Hydrazine-1200` (737 kW) sat on a T5 propel
 its own host part — undetected. Ordering rungs *within* each propellant branch would catch that class
 directly.
 
-### 8d. A card never comes before its engine (2026-12-17)
+### 8d. A config is never forced before its engine (2026-12-17, rule settled 2026-12-23)
+
+**The rule (user call, 2026-12-23).** What matters is whether the player has a choice:
+
+| | Meaning | Verdict |
+|---|---|---|
+| **Forced** | The config's node is a prerequisite of its engine's node, on every path in | Never. Fails the build |
+| **Parallel, explained** | The engine does not need that node, and the node's technology is what makes the variant possible (an alloy, a propellant, cooled blades) | Allowed, on any tier (R3) |
+| **Parallel, unexplained** | The engine does not need that node, and the node is about something else, usually another engine's line | A story problem, not a gating bug. Discuss before moving |
+
+Tiers alone cannot tell these apart, so check the prerequisites.
 
 **Player report:** "the RL10B-2 config is unlocked before the actual extendable-nozzle RL10". True: the
 `RFUpgrade_RL10B-2` card sat on `cryo_refinedExpander` T7, and its only part, `ROE-RL10B2`, sits on
@@ -361,8 +371,10 @@ any placed part carrying that config (`engine-stats.tsv`):
   a paid step for "RL10"); most base configs have no card at all (RL10A-1, LE-5, J-2). `check_unplaced_upgrades`
   counts these as "riding their part" rather than as ladder holes. Fails the build; `AXE_LADDER_SOFT=1`
   downgrades.
-- **REVIEW: a later mark ahead of its engine.** Listed, not failed. A one-tier lead is usually a crossover
-  enabler, such as a material or chemistry node ahead of the engine that uses it (R3).
+- **ERROR: a forced config** (since 2026-12-23; propellant forks only from 2026-12-17). Every engine that can use
+  it already requires the card's node. A fork or same-year variant rides with the engine; an equal one drops its
+  card and comes free (`RIDES_WITH_ENGINE`); a stronger mark moves to a later node.
+- **REVIEW: a parallel config on an earlier tier.** Listed, not failed.
 
 At introduction: **5 base cards → 0** (RL10B-2, RL10A-4N, RB162-4D, AJ10-118K, Vulcain-2 dropped), plus two
 marks re-homed: `RL10A-4-1N` T7 → `cryo_operationalHydroloxUpperII` T12 beside its fixed-nozzle twin
@@ -390,13 +402,18 @@ and outside the Merlin line, for `fd_densifiedPropellantKeroloxII` T14. `Merlin1
 every axis, so it moved on to the new `fd_rapidReuseKerolox` T15. **36 on review**, all one tier ahead or forks
 whose engine does not require their propellant.
 
-**A later tier is not enough: the node must also sit behind the engine (review, 2026-12-23).** This gate compares
-tiers only. `RL10A-4-1N` passed it at T12, but on the gas-generator branch, which never requires its engine
-(`cryo_deployableNozzleExpander` T11), so a player on the LE-5 line still got a card for an engine they did not
-own. When a mark moves for this reason, check that its new node *requires* the engine's node. Moved:
-`RL10A-4-1N` and `RL10C-2` → `cryo_highThrustExpander` T12; `CECE-High` → `cryo_deepThrottleExpander` T12, since
-it shares a part with `RL10C-2` (R1). Many other marks sit off their engine's path on purpose (R3, R6), so this
-is a review step and not a gate.
+**The last five forced configs (2026-12-23).** The gate compared tiers only and listed these with the parallel marks:
+
+| Config | Was on | Now |
+|---|---|---|
+| `Castor-1-SL` | `pc_compositeSolid` T3 | free with Castor 1 |
+| `WP-7` | `met_cooledTurbine` T4 | free with the R-11 (same thrust as its base config) |
+| `F135-PW-600` | `av_secondGenTurbofan` T9 | card dropped, its engine's only config |
+| `Atar09K-50` | `met_cooledTurbine` T4 | `av_mach2Turbojet` T7 (+20 % thrust; parallel) |
+| `WS-10B` | `av_secondGenTurbofan` T9 | `av_fifthGenFighterTurbofan` T12 (+9 % thrust; after its engine) |
+
+`R-15BD-300` went back to `met_cooledTurbine` T4: it was parallel there, and cooled blades explain its higher Mach
+limit (2.96 → 3.35). **32 parallel marks on review.**
 
 ## 9. Order of work — ✅ ALL DONE (2026-07-27)
 
