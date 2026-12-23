@@ -18,4 +18,5 @@ far more than that on a small stage, and rolling a light first stage by hand get
 **Why it exists:** a player asked why steering is locked so far up the tree, and suggested a contract that teaches the
 trick instead of leaving players to find it (feedback on 0.9.8).
 
-**Flown:** see `docs/PLAN-0.9.10.md`, step 6.
+**Flown:** 2026-12-23, by the automatic test: in orbit, two small spin motors, 147 rpm, 1,000 m/s, paid 3 science.
+Not yet from the ground: ascent and separation are still to fly by hand (`docs/PLAN-0.9.10.md`, step 6).

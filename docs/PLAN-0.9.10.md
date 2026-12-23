@@ -1,7 +1,7 @@
 # Plan: 0.9.10
 
-**You are here: steps 1 and 2 are done (2026-12-23), on branch `rp1-4.9-refresh`, not merged, not started in KSP. Next
-is step 3, after your OK.**
+**You are here: steps 1 to 5 are done and tested in KSP (2026-12-23), on branch `rp1-4.9-refresh`, not merged, not
+released. What is left: fly it once by hand (step 6), your two open decisions, then the release.**
 
 Source: one player's feedback on 0.9.8, plus our decision to refresh from RP-1. 0.9.9 is tagged locally and stays
 as it is; everything below comes after it.
@@ -145,18 +145,25 @@ and points to this one.
 
 ## Step 6: KSP test session, when you're ready
 
-- [ ] 0.9.9 needs its own boot before it can be released.
-- [ ] 0.9.10: start KSP twice (new contracts only load fully on the second start), then the repo's boot checks.
-- [ ] Fly: the attitude contract, the 2,500 m/s burn, the spin contract, an early-bus lunar probe.
-- [ ] Load an existing career: pads arrive, nothing else is lost.
-- [ ] Changelog, including: careers partway through Early Rocket Development must fly the two new contracts.
+- [x] 0.9.9 needs its own boot before it can be released. Done 2026-12-23: started, walked through R&D and Mission Control, release checks OK.
+- [x] 0.9.10: start KSP twice, then the repo's boot checks. Second start: 59 of 59 checks passed, all repo checks OK.
+- [x] In orbit, by the automatic test: the attitude contract, the 2,500 m/s burn, the spin contract (with real spin
+  motors, 147 rpm), and which holds each bus gives.
+- [ ] **By hand: one real launch.** The test puts its craft straight into orbit, so nobody has flown the ascent, the
+  separation of a spinning stage, or a lunar probe on the Prototype bus.
+- [x] Load an existing career (a copy of the October one): 5 pads arrived with every part, nothing was lost.
+- [x] Changelog draft in `CHANGELOG.md`. The in-game copy and the version number wait for the release.
+
+Found by the test and fixed: a pad you got before its neighbour was researched looked locked in R&D.
+
+How to run both tests again: `Source/AXE/AutoTest/README.md`.
 
 ## Open decisions
 
 | # | Question | Recommendation |
 |---|---|---|
-| B | Name of the early bus | "Deep-Space Bus: Prototype" |
-| C | Early bus weight after a test flight | Start at about 40% heavier than the real one |
+| B | Name of the early bus | Built as "Deep-Space Bus — Prototype". Keep it |
+| C | Early bus weight after a test flight | Built 42% heavier (169 kg against 119 kg to steer 0.5 t). Decide after flying one to the Moon |
 
 ## Inbox
 
