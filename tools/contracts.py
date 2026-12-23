@@ -562,6 +562,37 @@ def check(args):
         if len(need) > 1:
             problems["needs two programs active at once"].append(f"{n}: {', '.join(sorted(need))}")
 
+    # --- launch pads that come free with a program: list, tree and briefing must agree
+    texts = {}
+    for path, text in read_dir(AXE / "design" / "Tree"):
+        for n in parse(text).walk() if "RDNode" in text else ():
+            if n.name == "RDNode" and n.get("id"):
+                texts[n.get("id")] = (n.get("title") or "", n.get("description") or "")
+    pads = [p for path, text in read_dir(AXE / "design" / "Programs") if "AXE_PROGRAM_PADS" in text
+            for r in parse(text).nodes if r.name == "AXE_PROGRAM_PADS" for p in r.children("PAD")]
+    bad = problems["launch pads and programs disagree"]
+    for p in pads:
+        tech, progs = p.get("tech"), p.all("program")
+        title, text = texts.get(tech, (None, ""))
+        if title is None:
+            bad.append(f"{tech}: no such tech node")
+            continue
+        for q in progs:
+            charter = world.live.get(world.charter.get(q))
+            if charter is None:
+                bad.append(f"{tech}: nothing begins program {q}")
+                continue
+            name = charter.get("title").split(": ", 1)[-1]
+            brief = charter.get("description") if world.exact else " ".join(
+                v for _, head, _, _, patch in world.patches if selected(charter, head)
+                for k, v in patch.values if k.strip("@ ^").startswith("description"))
+            if title not in brief:
+                bad.append(f"{tech}: the briefing of {name} does not mention {title}")
+            if name not in text:
+                bad.append(f"{tech}: its R&D text does not mention {name}")
+    bad += [f"{t}: a launch pad no program brings" for t in texts
+            if t.startswith("gs_") and t != "gs_launchClamps" and t not in {p.get("tech") for p in pads}]
+
     # --- contracts we wrote ourselves
     mine = contracts_in(read_dir(OWN)) if OWN.exists() else {}
     for n, c in mine.items():

@@ -1,6 +1,7 @@
 using ContractConfigurator;
 using Contracts;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace RPAxe
@@ -61,6 +62,7 @@ namespace RPAxe
             {
                 Debug.Log("[AXE] Program activated: " + program);
                 AxeProgramGroupVisibility.Sync();
+                AxeProgramPads.Grant(new[] { program });
             }
         }
 
@@ -129,6 +131,8 @@ namespace RPAxe
             if (!ContractSystem.loaded || ContractSystem.Instance == null) return;
             List<Contract> finished = ContractSystem.Instance.ContractsFinished;
             if (finished == null) return;
+            // Same rule for R&D, which the pads below are written into.
+            if (ResearchAndDevelopment.Instance != null && !AxeProgramPads.Ready) return;
 
             _reconcilePending = false;
             foreach (Contract c in finished)
@@ -148,6 +152,9 @@ namespace RPAxe
                                  + "ConcludeProgram behaviour.)");
                 Conclude(program);
             }
+
+            // Careers that started a program before pads came with it.
+            AxeProgramPads.Grant(new HashSet<string>(_active.Concat(_concluded)));
 
             // Unconditional, not just when the repair loop changed something: `enabled` is static
             // per KSP session, so a save loaded after another one carries the previous career's

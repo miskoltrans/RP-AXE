@@ -315,3 +315,10 @@ Replaces RP-1's `ProgramHandler`. Pure-config + the `ProgramActive` requirement 
    Early programs gate on this for onboarding; late/exotic ones can be left fully open.
 
 Depends on M2 validating (contracts must actually load before gating them is meaningful).
+
+### A program brings its launch pads
+
+`design/Programs/AxeProgramPads.cfg` lists which program unlocks which `gs_*` node. `AxeProgramPads.Grant` runs when a
+program starts and once per load for every program started or concluded. It sets the node available at its real science
+cost and marks its parts bought, posts one message, and does nothing if there is nothing new. `tools/contracts.py check`
+fails if the list, the tree, the program's briefing or the node's text disagree. Decided 2026-12-23 after player feedback.
