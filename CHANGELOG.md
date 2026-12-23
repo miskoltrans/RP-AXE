@@ -3,6 +3,14 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
+## 0.9.11 — RCS thrusters no longer get stuck at tech level 1
+
+- **Researching an RCS tech level now also gives you every level below it.** RealFuels raises a thruster one level at a
+  time, and levels 2 and 6 sit on optional nodes (Interchangeable-Part Manufacture and Cryogenic Reaction-Control Feed).
+  If you skipped the first one, your thrusters stayed at level 1 even with levels 3, 4 and 5 researched. The tree has not
+  changed: the optional nodes still give their level earlier. Careers that were stuck are fixed when they load; set the
+  new level on your thrusters in the VAB.
+
 ## 0.9.10 — RP-1 4.9, free launch pads, an early bus, our first contract
 
 - **Everything in RP-1 4.9.0.0**, up from 4.4.0.0:
