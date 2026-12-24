@@ -50,30 +50,37 @@ namespace RPAxe
             return given;
         }
 
-        /// <summary>True if this changed anything: the node was locked, or some of its parts were not bought.</summary>
-        private static bool Unlock(string tech)
+        /// <summary>Research a node for free, at the tree's science price, with no parts bought. Null if the tree has
+        /// no such node. <paramref name="opened"/> is false when the player already had it.</summary>
+        internal static ProtoTechNode Open(string tech, out bool opened)
         {
+            opened = false;
             ResearchAndDevelopment rnd = ResearchAndDevelopment.Instance;
             int cost = ScienceCost(tech);
             if (cost < 0)
             {
-                Debug.LogWarning("[AXE] Program pads: no tech node " + tech + " in the tree, skipped.");
-                return false;
+                Debug.LogWarning("[AXE] No tech node " + tech + " in the tree, skipped.");
+                return null;
             }
             ProtoTechNode node = rnd.GetTechState(tech);
-            bool changed = false;
-            if (node == null || node.state != RDTech.State.Available)
+            if (node != null && node.state == RDTech.State.Available) return node;
+            node = new ProtoTechNode
             {
-                node = new ProtoTechNode
-                {
-                    techID = tech,
-                    state = RDTech.State.Available,
-                    scienceCost = cost,
-                    partsPurchased = new List<AvailablePart>()
-                };
-                rnd.SetTechState(tech, node);
-                changed = true;
-            }
+                techID = tech,
+                state = RDTech.State.Available,
+                scienceCost = cost,
+                partsPurchased = new List<AvailablePart>()
+            };
+            rnd.SetTechState(tech, node);
+            opened = true;
+            return node;
+        }
+
+        /// <summary>True if this changed anything: the node was locked, or some of its parts were not bought.</summary>
+        private static bool Unlock(string tech)
+        {
+            ProtoTechNode node = Open(tech, out bool changed);
+            if (node == null) return false;
             foreach (AvailablePart part in PartLoader.LoadedPartsList)
             {
                 if (part.TechRequired != tech || node.partsPurchased.Contains(part)) continue;

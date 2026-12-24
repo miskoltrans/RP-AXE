@@ -28,6 +28,7 @@ static class Suites
             case "landing": Landing(); break;
             case "missions": Missions(a[1], int.Parse(a[2]), int.Parse(a[3]), a.Skip(4).ToArray()); break;
             case "pads": Pads(a[1]); break;
+            case "moved": Moved(a[1]); break;
             case "text": Text(); break;
             case "bus": Bus(a[1]); break;
             case "rcs": Rcs(a[1]); break;
@@ -244,6 +245,53 @@ static class Suites
         }
         Career(); Is(Grant("NoSuchProgram").Count == 0 && tech.Count == 1, "a program without pads brings nothing");
         Career(); int count = Grant(list.SelectMany(p => p.GetValues("program")).Distinct().ToArray()).Count; Is(count == list.Count, "a career with all of them gets all " + list.Count + " pads at once");
+    }
+
+    // ------------------------------------------------------------------ parts that moved: you keep what you bought
+    static bool MovedNodes(string typeName, ref ConfigNode[] __result) { __result = typeName == "AXE_MOVED_PARTS" ? _padConfig.ToArray() : new ConfigNode[0]; return false; }
+    static bool MovedTell(List<string> opened) { Told.AddRange(opened); return false; }
+
+    static void Moved(string dir)
+    {
+        Type moved = typeof(RPAxe.Contracts.SpinBurn).Assembly.GetType("RPAxe.AxeMovedParts");
+        H.Patch(typeof(GameDatabase).GetMethod("GetConfigNodes", new[] { typeof(string) }), Mine("MovedNodes", typeof(Suites)));
+        H.Patch(typeof(AssetBase).GetProperty("RnDTechTree").GetGetMethod(), Mine("Tree", typeof(Suites)));
+        H.Patch(typeof(RDTechTree).GetMethod("GetTreeConfigNode"), Mine("TreeNode", typeof(Suites)));
+        H.Patch(typeof(ResearchAndDevelopment).GetMethod("GetTechnologyTitle"), Mine("Title", typeof(Suites)));
+        H.Patch(moved.GetMethod("Tell", Members), Mine("MovedTell", typeof(Suites)));
+        _rdTree = Raw<RDTechTree>(); Set(null, "_instance", Raw<GameDatabase>(), typeof(GameDatabase));
+        // The tree and the list come from the repo, not from the game's cache: this must hold before KSP has seen them.
+        _tree = ConfigNode.Load(System.IO.Path.Combine(dir, "AxeTechTree.cfg")).nodes.Cast<ConfigNode>().First(n => n.GetNodes("RDNode").Length > 100);
+        _padConfig = ConfigNode.Load(System.IO.Path.Combine(dir, "AxeMovedParts.cfg")).GetNodes("AXE_MOVED_PARTS").ToList();
+        List<ConfigNode> moves = _padConfig.SelectMany(c => c.GetNodes("MOVE")).ToList();
+        var loader = Raw<PartLoader>(); Set(null, "Instance", loader, typeof(PartLoader));
+        // KSP itself turns _ into . in part names, so the loaded parts are named that way here too.
+        loader.loadedParts = moves.Select(m => new AvailablePart { name = m.GetValue("part").Replace('_', '.'), title = m.GetValue("part"), TechRequired = m.GetValue("to") }).ToList();
+        ResearchAndDevelopment.Instance = Raw<ResearchAndDevelopment>();
+        var tech = new Dictionary<string, ProtoTechNode>(); Set(ResearchAndDevelopment.Instance, "protoTechNodes", tech);
+        MethodInfo apply = moved.GetMethod("Apply", Members);
+        List<string> Apply() { Told.Clear(); return (List<string>)apply.Invoke(null, null); }
+        ProtoTechNode Have(string id, params AvailablePart[] p) => tech[id] = new ProtoTechNode { techID = id, state = RDTech.State.Available, partsPurchased = p.ToList() };
+        AvailablePart Part(ConfigNode m) => loader.loadedParts.First(p => p.title == m.GetValue("part"));
+
+        tech.Clear(); Have(moves[0].GetValue("from"), Part(moves[0])); tech["start"] = null; tech.Remove("start");
+        Is(Apply().Count == 0 && tech.Count == 1, "nothing is written before R&D has loaded its save");
+        foreach (ConfigNode m in moves)
+        {
+            string from = m.GetValue("from"), to = m.GetValue("to"); AvailablePart part = Part(m);
+            tech.Clear(); Have("start"); Have(from, part);
+            Is(Apply().Count == 1 && Told.Count == 1 && tech.ContainsKey(to) && tech[to].state == RDTech.State.Available && tech[to].partsPurchased.SequenceEqual(new[] { part }) && tech[from].partsPurchased.Count == 0,
+                part.title + ": bought before the move, so " + to + " is researched, with only that part bought");
+            Is(tech[to].scienceCost == int.Parse(_tree.GetNodes("RDNode").First(n => n.GetValue("id") == to).GetValue("cost")), "  at the tree's science price");
+            Is(Apply().Count == 0 && Told.Count == 0 && tech[to].partsPurchased.Count == 1, "  next load: nothing changes and nothing is said");
+            tech.Clear(); Have("start"); Have(from);
+            Is(Apply().Count == 0 && !tech.ContainsKey(to), "  old node researched but the part not bought (every new career): nothing is given");
+            tech.Clear(); Have("start"); Have(from, part); Have(to);
+            Is(Apply().Count == 0 && Told.Count == 0 && tech[to].partsPurchased.SequenceEqual(new[] { part }), "  new node already researched: the part stays bought, no message");
+            tech.Clear(); Have("start"); Is(Apply().Count == 0 && tech.Count == 1, "  neither node: nothing happens");
+        }
+        tech.Clear(); Have("start"); Have(moves[0].GetValue("from"), Part(moves[0])); Part(moves[0]).TechRequired = "elsewhere";
+        Is(Apply().Count == 0 && !tech.ContainsKey(moves[0].GetValue("to")), "a line that no longer matches the part's node gives nothing");
     }
 
     // ------------------------------------------------------------------ the Deep-Space Bus and its Prototype
