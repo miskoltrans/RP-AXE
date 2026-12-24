@@ -138,7 +138,7 @@ ALIAS = {"Scatterer-config-default": "Scatterer-config", "Scatterer-sunflare-def
 # mods -> IVAs) with no way for us to annotate or suppress them.
 DESCRIPTION = (
     "RP-AXE is a career for the Realism Overhaul stack that replaces RP-1's career plugin: a tech tree of about "
-    "530 nodes built from scratch and organised by engineering discipline, science as the only gate, no build "
+    "520 nodes built from scratch and organised by engineering discipline, science as the only gate, no build "
     "times, facility upkeep, tooling or crew training. It conflicts with RP-1; install one or the other.\n\n"
     "INSTALLING. The easy path is an RP-AXE Express preset (RSS-High, RSS-Low, or Sol; on the GitHub release page "
     "until the presets reach the CKAN registry): it carries the recommended tools and a graphics set as hard "

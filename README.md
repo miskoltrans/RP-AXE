@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="https://miskoltrans.github.io/RP-AXE/">
-    <img src="docs/screenshots/entire-tree.png" width="400" alt="The whole RP-AXE tech tree, zoomed out: ~530 nodes in 21 discipline lanes">
+    <img src="docs/screenshots/entire-tree.png" width="400" alt="The whole RP-AXE tech tree, zoomed out: ~520 nodes in 21 discipline lanes">
   </a>
   <br><sub>The whole tree. Click through for the standalone viewer.</sub>
 </p>
@@ -55,7 +55,7 @@ design ([below](#coming-from-rp-1-what-changed-in-avionics)).
 
 ## What you get
 
-- **A tech tree built from scratch.** ~530 nodes by engineering discipline: metallurgy, propellant
+- **A tech tree built from scratch.** ~520 nodes by engineering discipline: metallurgy, propellant
   chemistry, cryogenics, microelectronics, guidance, telecommunications, nuclear, life support and so
   on. Every node is a real breakthrough with its own flavour text, not "Advanced Engines III". Parts
   sit on the breakthrough that made them hard, so a lander comes together from nodes across the tree.
