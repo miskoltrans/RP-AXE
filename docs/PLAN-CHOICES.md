@@ -1,12 +1,50 @@
 # Plan: meaningful choices in the tree
 
-**You are here (2026-12-24): findings 1, 2, 3, 5 and 6 are done in the tree, committed locally, not released. Next: the
-dead-end check for engines, then you pick which of its nodes to fix. Findings 4, 7 and 8 are open.**
+**You are here (2026-12-24): findings 1, 2, 3, 5 and 6 are done in the tree, committed locally, not released. The
+dead-end check for engines is done, see "Engine dead ends"; you pick which fixes to build. Findings 4, 7 and 8 are open.**
 
 ## The rule (user, 2026-12-24)
 
 **Meaningful choices are the most important thing in the tree.** A dead end is only fine when it is a big trade-off: clearly
 the best at something, right now, in return for leading nowhere. Most dead ends are not, so they go.
+
+## Engine dead ends (2026-12-24, proposals, nothing built)
+
+`python tools/dead_ends.py` lists every engine node that leads nowhere: 79, of which 38 below T14 can be judged. 12 are
+pointless, 25 thin, 1 earns its place (`pc_hydyne`). The fixes below were built together in a scratch copy: build and all
+gates clean, 524 nodes, 4 pointless left, the same choice verdict at every stop of `choice_walk.py --sure`.
+
+**Give it a road** (`ANY` = `anyToUnlock`):
+
+| Node | New parents | Science to reach it |
+|---|---|---|
+| `fd_longMarchStorable` T5 | `fd_storableSustainer` (Viking, YF-3) instead of `fd_orbitalMultiChamber`, + `pc_ntoHypergolics` | 134, as before |
+| `fd_gasGeneratorCeiling` T8 | ANY: `fd_saturnKerolox`, `fd_engineMaturation`, `fd_titanStorableConversion` | 483 / 602 / 674 |
+| `cryo_deepThrottleHydrolox` T9 | ANY: `cryo_gasGeneratorHydrolox`, `cryo_extendedBurnExpander` | 1,028 / 1,089 |
+| `pc_fluorineOxidizerChemistry` T10 | `pc_juno_ClF3` instead of `pc_refinedStorableORSC` | 1,084, was 1,942 |
+| `cryo_matureGasGeneratorHydrolox` T10 | ANY: `cryo_largeHydrolox`, `cryo_toroidalAerospikeNozzle` | 1,748 either way |
+| `pc_operationalStorableORSC` T11 | ANY: `pc_refinedStorableORSCII`, `pc_stagedCombustionCeiling` | 2,986 either way |
+| `fd_reusableGasGenKerolox` T12 | ANY: `fd_terminalGasGenKerolox`, `fd_advancedGasGenKerolox` | 3,471 either way |
+| `pc_modularORSCII` T13 | ANY: `pc_modularORSC`, `pc_restartableClosedCycle` | 5,984 / 4,940 |
+
+**Fold it** (7 nodes, 6,437 science):
+
+| Node that goes | Its engines go to |
+|---|---|
+| `pc_htpSustainer` T4 | Gamma-2, -8 to `pc_stentor` T3, where the Gamma-8 is the best booster under 8 t by 5% |
+| `cryo_toroidalAerospikeNozzleII` T10 | J-2T-250K to `cryo_matureGasGeneratorHydrolox` T10 |
+| `pc_rd270Variants` T11 | RD-270M to `pc_operationalStorableORSC` T11 |
+| `pc_throttledClosedCycle` T10, `pc_refinedMixtureClosedCycle` T11 | NK-21 to `pc_zenitKerolox` T10, NK-39 to `pc_rg1Uprating` T11 |
+| `pc_americanORSCKerolox` T12 | AR-1, RS-84 to `pc_modularORSC` T12; AJ26-58, -60, NK-9-2009 to `pc_restartableClosedCycle` T12 (now from `pc_zenitKerolox`) |
+| `pc_extendedNozzleUpper` T12 | RD-58M-CCN to `cmp_compositeNozzleExtension` T14 |
+
+Owners of moved parts (Gamma, AR-1, RS-84) need a line in `AxeMovedParts.cfg`; every folded node needs its text reviewed.
+Also builds clean: the early AJ10 versions (AJ10-42, -101A, -118) on `fd_blowdownRestart` instead of the Agena's node.
+
+**Tried and dropped:** folding `cryo_extendedBurnExpander` (RL10A-3-3A) away. It removed the only real choice at T8.
+**Left alone:** 23 thin nodes, mostly upgrades worth having if you fly that engine; `cryo_tripropellant`,
+`cryo_expanderBoosterScale`, `cryo_boosterHydroloxCeiling`, `comp_digitalEngineControl` (T12-13, reuse and fuel switching are
+not modelled); 31 solid, jet, electric, nuclear and thruster nodes that need another test.
 
 ## The question
 
