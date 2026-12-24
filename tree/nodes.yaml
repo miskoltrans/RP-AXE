@@ -4994,8 +4994,11 @@ nodes:
     title: "Gridded Ion Electrostatic Thruster"
     discipline: ElectricalPower
     tier: 12
-    parents: [ep_hallEffectThruster]
-    flavor: "A different way to throw ions: accelerate them through charged grids instead of a magnetic field, and the exhaust speed climbs higher still. NSTAR flew on Deep Space 1 — the first time an ion engine, not a chemical rocket, was the main drive of a probe to another world."
+    parents: [ep_hallEffectThruster, elec_galliumArsenideCell]
+    anyToUnlock: true
+    # Solar opens the ion engine (2026-12-24, user): Deep Space 1 flew NSTAR on cells made with gallium arsenide.
+    # Gridded ion never came out of the Hall thruster, so either road is fine. docs/PLAN-CHOICES.md, 11.
+    flavor: "Throw ions through charged grids instead of a magnetic field, and the exhaust goes faster still. That means less propellant for the same trip, as long as you're patient. NSTAR flew on Deep Space 1, the first probe to use an ion engine as its main drive, and it ran on solar cells made with gallium arsenide."
     parts: [ionEngine]
   - id: ep_pulsedInductive
     title: "Pulsed Inductive Thruster"

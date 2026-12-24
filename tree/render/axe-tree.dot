@@ -1016,7 +1016,8 @@ digraph AXE {
   "pc_allSolidStaging" -> "pc_gemStrapOnCatalog" [style=dashed,color="#f4d35e"];
   "ep_higherPowerHallThruster" -> "ep_operationalHall" [style=solid];
   "ep_operationalHall" -> "ep_highPowerHall" [style=solid];
-  "ep_hallEffectThruster" -> "ep_griddedIon" [style=solid];
+  "ep_hallEffectThruster" -> "ep_griddedIon" [style=dashed,color="#f4d35e"];
+  "elec_galliumArsenideCell" -> "ep_griddedIon" [style=dashed,color="#f4d35e"];
   "ep_higherPowerHallThruster" -> "ep_pulsedInductive" [style=solid];
   "ep_highPowerHall" -> "ep_kryptonFeed" [style=solid];
   "ep_higherPowerHallThruster" -> "ep_kilowattPPU" [style=solid];
