@@ -1,0 +1,1378 @@
+tier	role	verdict	node	useful	leads_to	job	engine	gap_pct	best_engine
+2	first stage	ONE ANSWER	fd_turbopumpFeed	0	72	first-s	Model A-9	80	NAA-75-110 A-6
+2	first stage	ONE ANSWER	met_stainlessSteel	1	69	first-s	NAA-75-110 A-6	0	NAA-75-110 A-6
+2	first stage	ONE ANSWER	pc_ethanol90	0	2	first-s	RD-101	100	NAA-75-110 A-6
+2	first stage	ONE ANSWER	pc_htp	0	9	first-s	Gamma-201	35	NAA-75-110 A-6
+2	first stage	ONE ANSWER	pc_hypergolics	0	47	first-s	Model39cI	101	NAA-75-110 A-6
+2	upper stage	ONE ANSWER	fd_turbopumpFeed	0	72	up-s	Model A-9	20	Gamma-201
+2	upper stage	ONE ANSWER	pc_htp	1	9	up-s	Gamma-201	0	Gamma-201
+2	upper stage	ONE ANSWER	pc_hypergolics	0	47	up-s	Model39cI	99	Gamma-201
+3	first stage	CHOICE	fd_singleChamber	1	41	first-s	NAA-75-110 A-7	0	NAA-75-110 A-7
+3	first stage	CHOICE	fd_singleChamber	1	41	first-m	NAA-75-110 A-7	24	NAA-75-110 A-6H
+3	first stage	CHOICE	met_nimonic	0	30	first-s	S3.42T	381	NAA-75-110 A-7
+3	first stage	CHOICE	pc_hydyne	1	1	first-s	NAA-75-110 A-6H	5	NAA-75-110 A-7
+3	first stage	CHOICE	pc_hydyne	1	1	first-m	NAA-75-110 A-6H	0	NAA-75-110 A-6H
+3	upper stage	CHOICE	cryo_hydroloxPrototype	1	33	up-s	RZ20-Mk1	0	X-405H
+3	upper stage	CHOICE	fd_singleChamber	1	41	up-s	X-405H	0	X-405H
+3	upper stage	CHOICE	met_nimonic	0	30	up-s	S3.42T	129	X-405H
+3	leaving orbit	ONE ANSWER	cryo_hydroloxPrototype	1	33	moon-s	RZ20-Mk1	0	RZ20-Mk1
+3	leaving orbit	ONE ANSWER	fd_singleChamber	0	41	moon-s	X-405H	32	RZ20-Mk1
+3	leaving orbit	ONE ANSWER	met_nimonic	0	30	moon-s	S3.42T	44	RZ20-Mk1
+4	first stage	CHOICE	fd_blowdownRestart	0	0	first-s	Juno45k-BI	677	RD-214U-8D59U
+4	first stage	CHOICE	fd_largeChamber	1	38	first-s	LR89-NA-3	9	RD-214U-8D59U
+4	first stage	CHOICE	fd_largeChamber	1	38	first-m	LR89-NA-3	38	LR89-NA-5
+4	first stage	CHOICE	fd_orbitalMultiChamber	0	13	first-s	RD-213-8D13	19	RD-214U-8D59U
+4	first stage	CHOICE	fd_orbitalMultiChamber	0	13	first-m	RD-211-8D57	151	LR89-NA-5
+4	first stage	CHOICE	fd_orbitalSoviet	0	39	first-s	RD-107-8D728	43	RD-214U-8D59U
+4	first stage	CHOICE	fd_orbitalSoviet	0	39	first-m	RD-107-11D512	12	LR89-NA-5
+4	first stage	CHOICE	fd_regenCooling	1	27	first-s	LR89-NA-6	6	RD-214U-8D59U
+4	first stage	CHOICE	fd_regenCooling	1	27	first-m	LR89-NA-5	0	LR89-NA-5
+4	first stage	CHOICE	fd_restartableUpper	0	11	first-s	S5.23	155	RD-214U-8D59U
+4	first stage	CHOICE	fd_storableSustainer	0	1	first-s	Viking-2	33	RD-214U-8D59U
+4	first stage	CHOICE	fd_storableSustainer	0	1	first-m	Viking-5	40	LR89-NA-5
+4	first stage	CHOICE	pc_akOxidiser	1	0	first-s	RD-214U-8D59U	0	RD-214U-8D59U
+4	first stage	CHOICE	pc_akOxidiser	1	0	first-m	RD-214U-8D59U	16	LR89-NA-5
+4	first stage	CHOICE	pc_htpSustainer	0	1	first-s	Gamma-8	71	RD-214U-8D59U
+4	first stage	CHOICE	pc_htpSustainer	0	1	first-m	Gamma-8	132	LR89-NA-5
+4	first stage	CHOICE	pc_ntoHypergolics	0	33	first-s	YF-3A	61	RD-214U-8D59U
+4	first stage	CHOICE	pc_ntoHypergolics	0	33	first-m	YF-2 YF-1B	91	LR89-NA-5
+4	upper stage	CHOICE	cryo_expanderCycle	1	32	up-s	RL10A-1	0	RL10A-1
+4	upper stage	CHOICE	cryo_expanderCycle	1	32	up-m	RL10A-1	6	S5.23
+4	upper stage	CHOICE	fd_blowdownRestart	0	0	up-s	AJ10-138	41	RL10A-1
+4	upper stage	CHOICE	fd_blowdownRestart	0	0	up-m	Juno45k-BI	112	S5.23
+4	upper stage	CHOICE	fd_orbitalMultiChamber	0	13	up-s	YF-2 YF-1	254	RL10A-1
+4	upper stage	CHOICE	fd_orbitalMultiChamber	0	13	up-m	YF-2 YF-1	124	S5.23
+4	upper stage	CHOICE	fd_restartableUpper	1	11	up-s	S5.23	6	RL10A-1
+4	upper stage	CHOICE	fd_restartableUpper	1	11	up-m	S5.23	0	S5.23
+4	upper stage	CHOICE	fd_storableSustainer	0	1	up-s	YF-3	35	RL10A-1
+4	upper stage	CHOICE	fd_storableSustainer	0	1	up-m	Viking-4	27	S5.23
+4	upper stage	CHOICE	pc_akOxidiser	1	0	up-s	XLR81-BA-7	5	RL10A-1
+4	upper stage	CHOICE	pc_akOxidiser	1	0	up-m	XLR81-BA-7	33	S5.23
+4	upper stage	CHOICE	pc_htpSustainer	0	1	up-s	Gamma-2	48	RL10A-1
+4	upper stage	CHOICE	pc_htpSustainer	0	1	up-m	Gamma-8	75	S5.23
+4	upper stage	CHOICE	pc_ntoHypergolics	0	33	up-s	YF-3A	30	RL10A-1
+4	upper stage	CHOICE	pc_ntoHypergolics	0	33	up-m	YF-3A	28	S5.23
+4	leaving orbit	CHOICE	cryo_expanderCycle	1	32	moon-s	RL10A-1	32	KTDU-5A
+4	leaving orbit	CHOICE	cryo_expanderCycle	1	32	moon-m	RL10A-1	0	RL10A-1
+4	leaving orbit	CHOICE	fd_blowdownRestart	0	0	moon-s	AstrisII	26	KTDU-5A
+4	leaving orbit	CHOICE	fd_blowdownRestart	0	0	moon-m	AJ10-138	39	RL10A-1
+4	leaving orbit	CHOICE	fd_orbitalMultiChamber	0	13	moon-s	YF-2 YF-1	854	KTDU-5A
+4	leaving orbit	CHOICE	fd_orbitalMultiChamber	0	13	moon-m	YF-2 YF-1	202	RL10A-1
+4	leaving orbit	CHOICE	fd_restartableUpper	1	11	moon-s	KTDU-5A	0	KTDU-5A
+4	leaving orbit	CHOICE	fd_restartableUpper	1	11	moon-m	S5.23	24	RL10A-1
+4	leaving orbit	CHOICE	fd_storableSustainer	0	1	moon-s	XLR81-BA-3	56	KTDU-5A
+4	leaving orbit	CHOICE	fd_storableSustainer	0	1	moon-m	YF-3	50	RL10A-1
+4	leaving orbit	CHOICE	pc_akOxidiser	0	0	moon-s	XLR81-BA-7	49	KTDU-5A
+4	leaving orbit	CHOICE	pc_akOxidiser	0	0	moon-m	XLR81-BA-7	31	RL10A-1
+4	leaving orbit	CHOICE	pc_htpSustainer	0	1	moon-s	Gamma-2	79	KTDU-5A
+4	leaving orbit	CHOICE	pc_htpSustainer	0	1	moon-m	Gamma-2	61	RL10A-1
+4	leaving orbit	CHOICE	pc_ntoHypergolics	0	33	moon-s	YF-3A	159	KTDU-5A
+4	leaving orbit	CHOICE	pc_ntoHypergolics	0	33	moon-m	YF-3A	46	RL10A-1
+4	probe	ONE ANSWER	fd_blowdownRestart	0	0	moon-orb	AJ10-138	41	KTDU-5A
+4	probe	ONE ANSWER	fd_blowdownRestart	0	0	moon-land	Juno6k-BI	24	KTDU-5A
+4	probe	ONE ANSWER	fd_restartableUpper	1	11	moon-orb	KTDU-5A	0	KTDU-5A
+4	probe	ONE ANSWER	fd_restartableUpper	1	11	moon-land	KTDU-5A	0	KTDU-5A
+4	probe	ONE ANSWER	pc_akOxidiser	0	0	moon-orb	XLR81-BA-7	27	KTDU-5A
+4	probe	ONE ANSWER	pc_akOxidiser	0	0	moon-land	XLR81-BA-7	27	KTDU-5A
+5	first stage	ONE ANSWER	fd_longMarchStorable	0	3	first-s	YF-22	28	RD-855
+5	first stage	ONE ANSWER	fd_longMarchStorable	0	3	first-m	YF-20	26	LR89-NA-5
+5	first stage	ONE ANSWER	fd_longMarchStorable	0	3	first-l	YF-20	28	RD-215 RD-250PM
+5	first stage	ONE ANSWER	fd_matureOrbital	0	1	first-s	RD-0108	134	RD-855
+5	first stage	ONE ANSWER	fd_matureOrbital	0	1	first-m	RD-0108	133	LR89-NA-5
+5	first stage	ONE ANSWER	fd_sovietStorable	1	8	first-s	RD-855	0	RD-855
+5	first stage	ONE ANSWER	fd_sovietStorable	1	8	first-m	RD-219 RD-252-8D724	8	LR89-NA-5
+5	first stage	ONE ANSWER	fd_sovietStorable	1	8	first-l	RD-215 RD-250PM	0	RD-215 RD-250PM
+5	first stage	ONE ANSWER	fd_spacecraftPropulsion	0	5	first-s	XLR81-BA-1	262	RD-855
+5	first stage	ONE ANSWER	fd_titanTandem	0	1	first-s	LR87-AJ-3	20	RD-855
+5	first stage	ONE ANSWER	fd_titanTandem	0	1	first-m	LR87-AJ-3	19	LR89-NA-5
+5	first stage	ONE ANSWER	fd_titanTandem	0	1	first-l	LR87-AJ-3	85	RD-215 RD-250PM
+5	upper stage	ONE ANSWER	fd_longMarchStorable	0	3	up-s	YF-23	10	RD-0105
+5	upper stage	ONE ANSWER	fd_longMarchStorable	0	3	up-m	YF-20	29	RD-0108
+5	upper stage	ONE ANSWER	fd_matureOrbital	1	1	up-s	RD-0105	0	RD-0105
+5	upper stage	ONE ANSWER	fd_matureOrbital	1	1	up-m	RD-0108	0	RD-0108
+5	upper stage	ONE ANSWER	fd_sovietStorable	0	8	up-s	RD-855	13	RD-0105
+5	upper stage	ONE ANSWER	fd_sovietStorable	0	8	up-m	RD-219 RD-252-8D724	12	RD-0108
+5	upper stage	ONE ANSWER	fd_spacecraftPropulsion	0	5	up-s	XLR81-BA-1	23	RD-0105
+5	upper stage	ONE ANSWER	fd_spacecraftPropulsion	0	5	up-m	XLR81-BA-1	35	RD-0108
+5	upper stage	ONE ANSWER	fd_titanTandem	0	1	up-s	LR91-AJ-3	57	RD-0105
+5	upper stage	ONE ANSWER	fd_titanTandem	0	1	up-m	LR91-AJ-3	32	RD-0108
+5	leaving orbit	CHOICE	fd_longMarchStorable	1	3	moon-s	YF-23	0	YF-23
+5	leaving orbit	CHOICE	fd_longMarchStorable	1	3	moon-m	YF-23	25	RL10A-1
+5	leaving orbit	CHOICE	fd_matureOrbital	0	1	moon-s	RD-0105	52	YF-23
+5	leaving orbit	CHOICE	fd_matureOrbital	0	1	moon-m	RD-0105	17	RL10A-1
+5	leaving orbit	CHOICE	fd_sovietStorable	1	8	moon-s	RD-856	4	YF-23
+5	leaving orbit	CHOICE	fd_sovietStorable	1	8	moon-m	RD-855	22	RL10A-1
+5	leaving orbit	CHOICE	fd_spacecraftPropulsion	1	5	moon-s	C-1	1	YF-23
+5	leaving orbit	CHOICE	fd_spacecraftPropulsion	1	5	moon-m	XLR81-BA-1	35	RL10A-1
+5	leaving orbit	CHOICE	fd_titanTandem	0	1	moon-s	LR91-AJ-3	304	YF-23
+5	leaving orbit	CHOICE	fd_titanTandem	0	1	moon-m	LR91-AJ-3	52	RL10A-1
+5	probe	UPGRADE	fd_spacecraftPropulsion	1	5	moon-orb	KTDU-35 S5_60	48	KTDU-5A
+5	probe	UPGRADE	fd_spacecraftPropulsion	1	5	moon-land	KTDU-35 S5_60	47	KTDU-5A
+5	probe	UPGRADE	fd_spacecraftPropulsion	1	5	soft	Agena-D Model8250	0	Agena-D Model8250
+5	probe	UPGRADE	fd_spacecraftPropulsion	1	5	many	C-1	0	C-1
+5	probe	UPGRADE	fd_spacecraftPropulsion	1	5	planet-m	KTDU-35 S5_60	7	AJ10-138
+6	first stage	CHOICE	fd_engineMaturation	1	0	first-s	LR87-AJ-9-Kero	16	RD-855
+6	first stage	CHOICE	fd_engineMaturation	1	0	first-m	LR87-AJ-9-Kero	0	LR87-AJ-9-Kero
+6	first stage	CHOICE	fd_engineMaturation	1	0	first-l	LR87-AJ-7-Kero	14	E-1
+6	first stage	CHOICE	fd_longMarchBoattail	0	0	first-s	YF-21 YF-20	315	RD-855
+6	first stage	CHOICE	fd_longMarchBoattail	0	0	first-m	YF-21 YF-20	41	LR87-AJ-9-Kero
+6	first stage	CHOICE	fd_longMarchBoattail	0	0	first-l	YF-21 YF-20	66	E-1
+6	first stage	CHOICE	fd_saturnKerolox	1	35	first-s	H-1C H-1-165K	21	RD-855
+6	first stage	CHOICE	fd_saturnKerolox	1	35	first-m	E-1	7	LR87-AJ-9-Kero
+6	first stage	CHOICE	fd_saturnKerolox	1	35	first-l	E-1	0	E-1
+6	first stage	CHOICE	fd_vacuumExpansion	1	0	first-s	LR89-NA-7.1	20	RD-855
+6	first stage	CHOICE	fd_vacuumExpansion	1	0	first-m	LR89-NA-7.1	2	LR87-AJ-9-Kero
+6	first stage	CHOICE	fd_vacuumExpansion	1	0	first-l	LR89-NA-7.1	21	E-1
+6	first stage	CHOICE	pc_larchPeroxide	0	0	first-s	Gamma Larch-8	78	RD-855
+6	first stage	CHOICE	pc_larchPeroxide	0	0	first-m	Gamma Larch-8	115	LR87-AJ-9-Kero
+6	first stage	CHOICE	pc_udmhBoosterFuel	0	0	first-s	LR79 S-3FH	42	RD-855
+6	first stage	CHOICE	pc_udmhBoosterFuel	0	0	first-m	LR79 S-3FH	30	LR87-AJ-9-Kero
+6	first stage	CHOICE	pc_udmhBoosterFuel	0	0	first-l	LR79 S-3FH	91	E-1
+6	upper stage	CHOICE	fd_engineMaturation	1	0	up-s	G-1A	16	YF-23B
+6	upper stage	CHOICE	fd_engineMaturation	1	0	up-m	RD-0110	8	RD-109/119 RD-119-8D710
+6	upper stage	CHOICE	fd_engineMaturation	1	0	up-l	RD-0110	0	RD-0110
+6	upper stage	CHOICE	fd_longMarchBoattail	0	0	up-s	YF-21 YF-20	519	YF-23B
+6	upper stage	CHOICE	fd_longMarchBoattail	0	0	up-m	YF-21 YF-20	143	RD-109/119 RD-119-8D710
+6	upper stage	CHOICE	fd_longMarchBoattail	0	0	up-l	YF-21 YF-20	33	RD-0110
+6	upper stage	CHOICE	fd_saturnKerolox	0	35	up-s	H-1C H-1-165K	111	YF-23B
+6	upper stage	CHOICE	fd_saturnKerolox	0	35	up-m	H-1C H-1-165K	39	RD-109/119 RD-119-8D710
+6	upper stage	CHOICE	fd_saturnKerolox	0	35	up-l	E-1	18	RD-0110
+6	upper stage	CHOICE	fd_vacuumExpansion	1	0	up-s	YF-23B	0	YF-23B
+6	upper stage	CHOICE	fd_vacuumExpansion	1	0	up-m	RD-109/119 RD-119-8D710	0	RD-109/119 RD-119-8D710
+6	upper stage	CHOICE	fd_vacuumExpansion	1	0	up-l	RL10A-3-1	10	RD-0110
+6	upper stage	CHOICE	pc_fluorine	1	1	up-s	XLR81-LF2-SPS	10	YF-23B
+6	upper stage	CHOICE	pc_fluorine	1	1	up-m	XLR81-LF2-SPS	12	RD-109/119 RD-119-8D710
+6	upper stage	CHOICE	pc_larchPeroxide	0	0	up-s	Gamma Larch-2	57	YF-23B
+6	upper stage	CHOICE	pc_larchPeroxide	0	0	up-m	Gamma Larch-8	58	RD-109/119 RD-119-8D710
+6	leaving orbit	CHOICE	fd_engineMaturation	0	0	moon-s	AJ10-118E	88	YF-23B
+6	leaving orbit	CHOICE	fd_engineMaturation	0	0	moon-m	G-1A	25	XLR81-LF2-SPS
+6	leaving orbit	CHOICE	fd_longMarchBoattail	0	0	moon-s	YF-21 YF-20	2375	YF-23B
+6	leaving orbit	CHOICE	fd_longMarchBoattail	0	0	moon-m	YF-21 YF-20	370	XLR81-LF2-SPS
+6	leaving orbit	CHOICE	fd_saturnKerolox	0	35	moon-s	H-1C H-1-165K	535	YF-23B
+6	leaving orbit	CHOICE	fd_saturnKerolox	0	35	moon-m	H-1C H-1-165K	101	XLR81-LF2-SPS
+6	leaving orbit	CHOICE	fd_vacuumExpansion	1	0	moon-s	YF-23B	0	YF-23B
+6	leaving orbit	CHOICE	fd_vacuumExpansion	1	0	moon-m	RL10A-3-1	6	XLR81-LF2-SPS
+6	leaving orbit	CHOICE	pc_fluorine	1	1	moon-s	XLR81-LF2-SPS	65	YF-23B
+6	leaving orbit	CHOICE	pc_fluorine	1	1	moon-m	XLR81-LF2-SPS	0	XLR81-LF2-SPS
+6	leaving orbit	CHOICE	pc_larchPeroxide	0	0	moon-s	Gamma Larch-2	104	YF-23B
+6	leaving orbit	CHOICE	pc_larchPeroxide	0	0	moon-m	Gamma Larch-2	47	XLR81-LF2-SPS
+6	probe	ONE ANSWER	fd_engineMaturation	1	0	moon-orb	AJ10-118E	63	KTDU-5A
+6	probe	ONE ANSWER	fd_engineMaturation	1	0	moon-land	AJ10-118E	32	KTDU-5A
+6	probe	ONE ANSWER	fd_engineMaturation	1	0	many	AJ10-118E	49	C-1
+6	probe	ONE ANSWER	fd_engineMaturation	1	0	planet-m	AJ10-118E	7	AJ10-138
+6	probe	ONE ANSWER	fd_vacuumExpansion	0	0	moon-orb	XLR81-BA-11	15	KTDU-5A
+6	probe	ONE ANSWER	fd_vacuumExpansion	0	0	moon-land	XLR81-BA-11	17	KTDU-5A
+7	first stage	ONE ANSWER	cryo_refinedExpander	0	9	first-s	RL10A-3-3	1228	RD-855
+7	first stage	ONE ANSWER	fd_blendedStorableFuel	0	0	first-s	Viking-4C	39	RD-855
+7	first stage	ONE ANSWER	fd_blendedStorableFuel	0	0	first-m	Viking-5B	44	LR87-AJ-9-Kero
+7	first stage	ONE ANSWER	fd_blendedStorableFuel	0	0	first-l	Viking-5B	56	E-1
+7	first stage	ONE ANSWER	fd_clusteredThrustGrowth	1	0	first-s	YF-20 YF-25K	33	RD-855
+7	first stage	ONE ANSWER	fd_clusteredThrustGrowth	1	0	first-m	YF-20C	18	LR87-AJ-9-Kero
+7	first stage	ONE ANSWER	fd_clusteredThrustGrowth	1	0	first-l	YF-20C	24	E-1
+7	first stage	ONE ANSWER	fd_clusteredThrustGrowth	1	0	first-xl	YF-21 YF-20C	7	E-1
+7	first stage	ONE ANSWER	fd_titanStorableConversion	0	0	first-s	LR87-AJ-9	26	RD-855
+7	first stage	ONE ANSWER	fd_titanStorableConversion	0	0	first-m	LR87-AJ-9	12	LR87-AJ-9-Kero
+7	first stage	ONE ANSWER	fd_titanStorableConversion	0	0	first-l	LR87-AJ-9	17	E-1
+7	first stage	ONE ANSWER	fd_titanStorableConversion	0	0	first-xl	LR87-AJ-9	30	E-1
+7	first stage	ONE ANSWER	pc_juno_ClF3	0	0	first-s	Juno45k-BII	423	RD-855
+7	first stage	ONE ANSWER	pc_storableVernierFamily	0	6	first-s	RD-0203	18	RD-855
+7	first stage	ONE ANSWER	pc_storableVernierFamily	0	6	first-m	RD-0203	43	LR87-AJ-9-Kero
+7	first stage	ONE ANSWER	pc_storableVernierFamily	0	6	first-l	RD-0206	141	E-1
+7	upper stage	CHOICE	cryo_refinedExpander	1	9	up-s	RL10A-3-3	17	YF-23B
+7	upper stage	CHOICE	cryo_refinedExpander	1	9	up-m	RL10A-3-3	5	RD-109/119 RD-119-8D710
+7	upper stage	CHOICE	cryo_refinedExpander	1	9	up-l	RL10A-3-3	0	RL10A-3-3
+7	upper stage	CHOICE	fd_blendedStorableFuel	0	0	up-s	Viking-4C	110	YF-23B
+7	upper stage	CHOICE	fd_blendedStorableFuel	0	0	up-m	Viking-4C	40	RD-109/119 RD-119-8D710
+7	upper stage	CHOICE	fd_blendedStorableFuel	0	0	up-l	Viking-4C	34	RL10A-3-3
+7	upper stage	CHOICE	fd_clusteredThrustGrowth	0	0	up-s	X-405H-3	12	YF-23B
+7	upper stage	CHOICE	fd_clusteredThrustGrowth	0	0	up-m	X-405H-3	10	RD-109/119 RD-119-8D710
+7	upper stage	CHOICE	fd_clusteredThrustGrowth	0	0	up-l	X-405H-3	10	RL10A-3-3
+7	upper stage	CHOICE	fd_titanStorableConversion	0	0	up-s	LR91-AJ-5	55	YF-23B
+7	upper stage	CHOICE	fd_titanStorableConversion	0	0	up-m	LR91-AJ-7	19	RD-109/119 RD-119-8D710
+7	upper stage	CHOICE	fd_titanStorableConversion	0	0	up-l	LR91-AJ-7	18	RL10A-3-3
+7	upper stage	CHOICE	pc_hdaOxidiser	1	3	up-s	XLR81 Model8096-HDA	10	YF-23B
+7	upper stage	CHOICE	pc_hdaOxidiser	1	3	up-m	XLR81 Model8096-HDA	31	RD-109/119 RD-119-8D710
+7	upper stage	CHOICE	pc_juno_ClF3	0	0	up-s	Juno6k-BII	48	YF-23B
+7	upper stage	CHOICE	pc_juno_ClF3	0	0	up-m	Juno6k-BII	76	RD-109/119 RD-119-8D710
+7	upper stage	CHOICE	pc_storableVernierFamily	0	6	up-s	RD-0203	54	YF-23B
+7	upper stage	CHOICE	pc_storableVernierFamily	0	6	up-m	RD-0206	15	RD-109/119 RD-119-8D710
+7	upper stage	CHOICE	pc_storableVernierFamily	0	6	up-l	RD-0206	17	RL10A-3-3
+7	leaving orbit	CHOICE	cryo_refinedExpander	1	9	moon-s	RL10A-3-3	69	YF-23B
+7	leaving orbit	CHOICE	cryo_refinedExpander	1	9	moon-m	RL10A-3-3	3	XLR81-LF2-SPS
+7	leaving orbit	CHOICE	cryo_refinedExpander	1	9	moon-l	RL10A-3-3	0	RL10A-3-3
+7	leaving orbit	CHOICE	fd_blendedStorableFuel	0	0	moon-s	Viking-4C	527	YF-23B
+7	leaving orbit	CHOICE	fd_blendedStorableFuel	0	0	moon-m	Viking-4C	100	XLR81-LF2-SPS
+7	leaving orbit	CHOICE	fd_clusteredThrustGrowth	0	0	moon-s	X-405H-3	118	YF-23B
+7	leaving orbit	CHOICE	fd_clusteredThrustGrowth	0	0	moon-m	X-405H-3	28	XLR81-LF2-SPS
+7	leaving orbit	CHOICE	fd_clusteredThrustGrowth	0	0	moon-l	X-405H-3	22	RL10A-3-3
+7	leaving orbit	CHOICE	fd_continuousThrottleDescent	0	4	moon-s	MR-80B	93	YF-23B
+7	leaving orbit	CHOICE	fd_titanStorableConversion	0	0	moon-s	LR91-AJ-5	281	YF-23B
+7	leaving orbit	CHOICE	fd_titanStorableConversion	0	0	moon-m	LR91-AJ-5	58	XLR81-LF2-SPS
+7	leaving orbit	CHOICE	pc_hdaOxidiser	0	3	moon-s	XLR81 Model8096-HDA	68	YF-23B
+7	leaving orbit	CHOICE	pc_hdaOxidiser	0	3	moon-m	XLR81 Model8096-HDA	32	XLR81-LF2-SPS
+7	leaving orbit	CHOICE	pc_juno_ClF3	0	0	moon-s	Juno6k-BII	55	YF-23B
+7	leaving orbit	CHOICE	pc_juno_ClF3	0	0	moon-m	Juno6k-BII	42	XLR81-LF2-SPS
+7	leaving orbit	CHOICE	pc_storableVernierFamily	1	6	moon-s	RD-0207	3	YF-23B
+7	leaving orbit	CHOICE	pc_storableVernierFamily	1	6	moon-m	RD-0203	52	XLR81-LF2-SPS
+7	probe	CHOICE	fd_clusteredThrustGrowth	0	0	moon-orb	X-405H-3	25	KTDU-5A
+7	probe	CHOICE	fd_clusteredThrustGrowth	0	0	moon-land	X-405H-3	36	KTDU-5A
+7	probe	CHOICE	fd_continuousThrottleDescent	1	4	moon-orb	MR-80B	237	KTDU-5A
+7	probe	CHOICE	fd_continuousThrottleDescent	1	4	moon-land	MR-80B	55	KTDU-5A
+7	probe	CHOICE	fd_continuousThrottleDescent	1	4	soft	MR-80B	0	MR-80B
+7	probe	CHOICE	fd_continuousThrottleDescent	1	4	many	MR-80B	34	C-1
+7	probe	CHOICE	fd_continuousThrottleDescent	1	4	planet-m	MR-80B	45	XLR81 Model8096-HDA
+7	probe	CHOICE	pc_hdaOxidiser	1	3	moon-orb	XLR81 Model8096-HDA	12	KTDU-5A
+7	probe	CHOICE	pc_hdaOxidiser	1	3	moon-land	XLR81 Model8096-HDA	15	KTDU-5A
+7	probe	CHOICE	pc_hdaOxidiser	1	3	planet-m	XLR81 Model8096-HDA	0	XLR81 Model8096-HDA
+7	probe	CHOICE	pc_juno_ClF3	1	0	moon-orb	Juno6k-BII	24	KTDU-5A
+7	probe	CHOICE	pc_juno_ClF3	1	0	moon-land	Juno6k-BII	16	KTDU-5A
+7	probe	CHOICE	pc_juno_ClF3	1	0	planet-m	Juno6k-BII	7	XLR81 Model8096-HDA
+8	first stage	ONE ANSWER	cryo_extendedBurnExpander	0	0	first-s	RL10A-3-3A	1135	RD-855
+8	first stage	ONE ANSWER	cryo_gasGeneratorHydrolox	0	21	first-s	AJ23-65 LR87-LH2-SustainerUpgrade	312	RD-855
+8	first stage	ONE ANSWER	cryo_gasGeneratorHydrolox	0	21	first-m	AJ23-65 LR87-LH2-SustainerUpgrade	338	E-1-468k
+8	first stage	ONE ANSWER	cryo_gasGeneratorHydrolox	0	21	first-l	AJ23-65 LR87-LH2-SustainerUpgrade	342	F-1-1.5M
+8	first stage	ONE ANSWER	fd_gasGeneratorCeiling	1	9	first-s	LR79-NA-13	20	RD-855
+8	first stage	ONE ANSWER	fd_gasGeneratorCeiling	1	9	first-m	E-1-468k	0	E-1-468k
+8	first stage	ONE ANSWER	fd_gasGeneratorCeiling	1	9	first-l	F-1-1.5M	0	F-1-1.5M
+8	first stage	ONE ANSWER	fd_gasGeneratorCeiling	1	9	first-xl	F-1-1.5M	0	F-1-1.5M
+8	first stage	ONE ANSWER	pc_orscDebut	0	19	first-s	NK-9-1969	22	RD-855
+8	first stage	ONE ANSWER	pc_orscDebut	0	19	first-m	NK-9-1969	97	E-1-468k
+8	first stage	ONE ANSWER	pc_orscDebut	0	19	first-l	NK-9-1969	258	F-1-1.5M
+8	first stage	ONE ANSWER	pc_protonStagedCombustion	0	6	first-s	RD-0208	47	RD-855
+8	first stage	ONE ANSWER	pc_protonStagedCombustion	0	6	first-m	RD-253	40	E-1-468k
+8	first stage	ONE ANSWER	pc_protonStagedCombustion	0	6	first-l	RD-253	25	F-1-1.5M
+8	first stage	ONE ANSWER	pc_protonStagedCombustion	0	6	first-xl	RD-253	41	F-1-1.5M
+8	upper stage	CHOICE	cryo_extendedBurnExpander	1	0	up-s	RL10A-3-3A	21	YF-23B
+8	upper stage	CHOICE	cryo_extendedBurnExpander	1	0	up-m	RL10A-3-3A	7	RD-109/119 RD-119-8D710
+8	upper stage	CHOICE	cryo_extendedBurnExpander	1	0	up-l	RL10A-3-3A	7	AJ23-65 LR87-LH2-SustainerUpgrade
+8	upper stage	CHOICE	cryo_gasGeneratorHydrolox	1	21	up-s	RZ20-Mk2	16	YF-23B
+8	upper stage	CHOICE	cryo_gasGeneratorHydrolox	1	21	up-m	RZ20-Mk2	7	RD-109/119 RD-119-8D710
+8	upper stage	CHOICE	cryo_gasGeneratorHydrolox	1	21	up-l	AJ23-65 LR87-LH2-SustainerUpgrade	0	AJ23-65 LR87-LH2-SustainerUpgrade
+8	upper stage	CHOICE	fd_advancedSpacecraftPropulsion	0	4	up-s	KTDU-425	17	YF-23B
+8	upper stage	CHOICE	fd_gasGeneratorCeiling	1	9	up-s	X-405H-4	12	YF-23B
+8	upper stage	CHOICE	fd_gasGeneratorCeiling	1	9	up-m	X-405H-4	10	RD-109/119 RD-119-8D710
+8	upper stage	CHOICE	fd_gasGeneratorCeiling	1	9	up-l	X-405H-4	8	AJ23-65 LR87-LH2-SustainerUpgrade
+8	upper stage	CHOICE	fd_pressureFedRestart	0	3	up-s	AJ10-137	63	YF-23B
+8	upper stage	CHOICE	fd_pressureFedRestart	0	3	up-m	AJ10-137	72	RD-109/119 RD-119-8D710
+8	upper stage	CHOICE	pc_orscDebut	1	19	up-s	S1_5400	2	YF-23B
+8	upper stage	CHOICE	pc_orscDebut	1	19	up-m	NK-9V	12	RD-109/119 RD-119-8D710
+8	upper stage	CHOICE	pc_orscDebut	1	19	up-l	NK-9-1969	19	AJ23-65 LR87-LH2-SustainerUpgrade
+8	upper stage	CHOICE	pc_protonStagedCombustion	1	6	up-s	RD-0208	70	YF-23B
+8	upper stage	CHOICE	pc_protonStagedCombustion	1	6	up-m	RD-0208	17	RD-109/119 RD-119-8D710
+8	upper stage	CHOICE	pc_protonStagedCombustion	1	6	up-l	RD-254-11D44	5	AJ23-65 LR87-LH2-SustainerUpgrade
+8	leaving orbit	CHOICE	cryo_extendedBurnExpander	1	0	moon-s	RL10A-3-3A	78	YF-23B
+8	leaving orbit	CHOICE	cryo_extendedBurnExpander	1	0	moon-m	RL10A-3-3A	4	XLR81-LF2-SPS
+8	leaving orbit	CHOICE	cryo_extendedBurnExpander	1	0	moon-l	RL10A-3-3A	0	RL10A-3-3A
+8	leaving orbit	CHOICE	cryo_extendedBurnExpander	1	0	moon-xl	RL10A-3-3A	1	AJ23-65 LR87-LH2-SustainerUpgrade
+8	leaving orbit	CHOICE	cryo_gasGeneratorHydrolox	1	21	moon-s	AJ10-133-LH	46	YF-23B
+8	leaving orbit	CHOICE	cryo_gasGeneratorHydrolox	1	21	moon-m	RZ20-Mk2	6	XLR81-LF2-SPS
+8	leaving orbit	CHOICE	cryo_gasGeneratorHydrolox	1	21	moon-l	YF-75	1	RL10A-3-3A
+8	leaving orbit	CHOICE	cryo_gasGeneratorHydrolox	1	21	moon-xl	AJ23-65 LR87-LH2-SustainerUpgrade	0	AJ23-65 LR87-LH2-SustainerUpgrade
+8	leaving orbit	CHOICE	fd_advancedSpacecraftPropulsion	0	4	moon-s	KTDU-425	33	YF-23B
+8	leaving orbit	CHOICE	fd_advancedSpacecraftPropulsion	0	4	moon-m	KTDU-425	22	XLR81-LF2-SPS
+8	leaving orbit	CHOICE	fd_gasGeneratorCeiling	0	9	moon-s	X-405H-4	119	YF-23B
+8	leaving orbit	CHOICE	fd_gasGeneratorCeiling	0	9	moon-m	X-405H-4	27	XLR81-LF2-SPS
+8	leaving orbit	CHOICE	fd_gasGeneratorCeiling	0	9	moon-l	X-405H-4	20	RL10A-3-3A
+8	leaving orbit	CHOICE	fd_gasGeneratorCeiling	0	9	moon-xl	X-405H-4	18	AJ23-65 LR87-LH2-SustainerUpgrade
+8	leaving orbit	CHOICE	fd_pressureFedRestart	0	3	moon-s	AJ10-137	234	YF-23B
+8	leaving orbit	CHOICE	fd_pressureFedRestart	0	3	moon-m	AJ10-137	64	XLR81-LF2-SPS
+8	leaving orbit	CHOICE	fd_pressureFedRestart	0	3	moon-l	AJ10-137	43	RL10A-3-3A
+8	leaving orbit	CHOICE	fd_pressureFedRestart	0	3	moon-xl	AJ10-137	40	AJ23-65 LR87-LH2-SustainerUpgrade
+8	leaving orbit	CHOICE	pc_orscDebut	0	19	moon-s	S1_5400	72	YF-23B
+8	leaving orbit	CHOICE	pc_orscDebut	0	19	moon-m	S1_5400	20	XLR81-LF2-SPS
+8	leaving orbit	CHOICE	pc_protonStagedCombustion	0	6	moon-s	RD-0208	310	YF-23B
+8	leaving orbit	CHOICE	pc_protonStagedCombustion	0	6	moon-m	RD-0208	57	XLR81-LF2-SPS
+8	probe	ONE ANSWER	fd_advancedSpacecraftPropulsion	1	4	moon-orb	KTDU-425	0	KTDU-425
+8	probe	ONE ANSWER	fd_advancedSpacecraftPropulsion	1	4	moon-land	KTDU-425	1	KTDU-5A
+8	probe	ONE ANSWER	fd_advancedSpacecraftPropulsion	1	4	soft	KTDU-425	22	MR-80B
+8	probe	ONE ANSWER	fd_advancedSpacecraftPropulsion	1	4	many	KTDU-425	27	C-1
+8	probe	ONE ANSWER	fd_advancedSpacecraftPropulsion	1	4	planet-m	KTDU-425	0	KTDU-425
+8	probe	ONE ANSWER	fd_gasGeneratorCeiling	0	9	moon-orb	X-405H-4	30	KTDU-425
+8	probe	ONE ANSWER	fd_gasGeneratorCeiling	0	9	moon-land	X-405H-4	36	KTDU-5A
+8	probe	ONE ANSWER	fd_pressureFedRestart	0	3	moon-orb	AJ10-137	106	KTDU-425
+8	probe	ONE ANSWER	fd_pressureFedRestart	0	3	moon-land	AJ10-137	86	KTDU-5A
+8	probe	ONE ANSWER	fd_pressureFedRestart	0	3	many	AJ10-137	114	C-1
+8	probe	ONE ANSWER	fd_pressureFedRestart	0	3	planet-m	AJ10-137	27	KTDU-425
+8	probe	ONE ANSWER	pc_storableRcsPropellants	0	8	many	Agena-D ISPS-HDA	38	C-1
+8	crew ship	CHOICE	fd_advancedSpacecraftPropulsion	1	4	service	KTDU-425	5	AJ10-137
+8	crew ship	CHOICE	fd_advancedSpacecraftPropulsion	1	4	oms	KTDU-425	13	AJ10-137
+8	crew ship	CHOICE	fd_pressureFedRestart	1	3	service	AJ10-137	0	AJ10-137
+8	crew ship	CHOICE	fd_pressureFedRestart	1	3	oms	AJ10-137	0	AJ10-137
+9	first stage	ONE ANSWER	cryo_deepThrottleHydrolox	0	10	first-s	LR129 XLR129-P-1	762	RD-855
+9	first stage	ONE ANSWER	cryo_deepThrottleHydrolox	0	10	first-m	LR129 XLR129-P-1	565	E-1-500k
+9	first stage	ONE ANSWER	cryo_deepThrottleHydrolox	0	10	first-l	LR129 XLR129-P-1	583	F-1-1.52M
+9	first stage	ONE ANSWER	cryo_deepThrottleHydrolox	0	10	first-xl	LR129 XLR129-P-1	1236	F-1B
+9	first stage	ONE ANSWER	cryo_largeHydrolox	0	4	first-s	AJ23-65 LR87-LH2-Vacuum	316	RD-855
+9	first stage	ONE ANSWER	cryo_largeHydrolox	0	4	first-m	AJ23-65 LR87-LH2-Vacuum	408	E-1-500k
+9	first stage	ONE ANSWER	cryo_largeHydrolox	0	4	first-l	M-1-Spec	309	F-1-1.52M
+9	first stage	ONE ANSWER	cryo_largeHydrolox	0	4	first-xl	M-1-Spec	375	F-1B
+9	first stage	ONE ANSWER	cryo_toroidalAerospikeNozzle	0	1	first-s	J-2T-200K	483	RD-855
+9	first stage	ONE ANSWER	cryo_toroidalAerospikeNozzle	0	1	first-m	J-2T-200K	378	E-1-500k
+9	first stage	ONE ANSWER	cryo_toroidalAerospikeNozzle	0	1	first-l	J-2T-200K	369	F-1-1.52M
+9	first stage	ONE ANSWER	cryo_toroidalAerospikeNozzle	0	1	first-xl	J-2T-200K	424	F-1B
+9	first stage	ONE ANSWER	fd_gasGeneratorApex	1	8	first-s	LR87-AJ-11-Kero	21	RD-855
+9	first stage	ONE ANSWER	fd_gasGeneratorApex	1	8	first-m	E-1-500k	0	E-1-500k
+9	first stage	ONE ANSWER	fd_gasGeneratorApex	1	8	first-l	F-1-1.52M	0	F-1-1.52M
+9	first stage	ONE ANSWER	fd_gasGeneratorApex	1	8	first-xl	F-1B	0	F-1B
+9	first stage	ONE ANSWER	fd_matureKeroloxClusterUprating	0	2	first-s	H-1C H-1-200K	24	RD-855
+9	first stage	ONE ANSWER	fd_matureKeroloxClusterUprating	0	2	first-m	H-1C H-1-200K	36	E-1-500k
+9	first stage	ONE ANSWER	fd_matureKeroloxClusterUprating	0	2	first-l	H-1C H-1-205K	28	F-1-1.52M
+9	first stage	ONE ANSWER	pc_n1ClosedCycle	0	13	first-s	NK-15V-Original-NoGimbal	77	RD-855
+9	first stage	ONE ANSWER	pc_n1ClosedCycle	0	13	first-m	NK-15V-Original-NoGimbal	43	E-1-500k
+9	first stage	ONE ANSWER	pc_n1ClosedCycle	0	13	first-l	NK-15-Original-NoGimbal	37	F-1-1.52M
+9	first stage	ONE ANSWER	pc_n1ClosedCycle	0	13	first-xl	NK-15-Original-NoGimbal	147	F-1B
+9	first stage	ONE ANSWER	pc_refinedStorableORSC	0	5	first-s	RD-0203U	19	RD-855
+9	first stage	ONE ANSWER	pc_refinedStorableORSC	0	5	first-m	RD-253-Mk2	53	E-1-500k
+9	first stage	ONE ANSWER	pc_refinedStorableORSC	0	5	first-l	RD-253-Mk2	23	F-1-1.52M
+9	first stage	ONE ANSWER	pc_refinedStorableORSC	0	5	first-xl	RD-253-Mk2	41	F-1B
+9	upper stage	CHOICE	cryo_deepThrottleHydrolox	1	10	up-s	AJ10-133-Hylas	0	AJ10-133-Hylas
+9	upper stage	CHOICE	cryo_deepThrottleHydrolox	1	10	up-m	AJ10-133-Hylas	7	RD-109/119 RD-119-8D710
+9	upper stage	CHOICE	cryo_deepThrottleHydrolox	1	10	up-l	RD-57	9	J-2T-200K
+9	upper stage	CHOICE	cryo_largeHydrolox	1	4	up-s	RL10A-3-3B	29	AJ10-133-Hylas
+9	upper stage	CHOICE	cryo_largeHydrolox	1	4	up-m	RL10A-3-3B	5	RD-109/119 RD-119-8D710
+9	upper stage	CHOICE	cryo_largeHydrolox	1	4	up-l	AJ23-65 LR87-LH2-Vacuum	3	J-2T-200K
+9	upper stage	CHOICE	cryo_toroidalAerospikeNozzle	1	1	up-s	J-2T-200K	309	AJ10-133-Hylas
+9	upper stage	CHOICE	cryo_toroidalAerospikeNozzle	1	1	up-m	J-2T-200K	53	RD-109/119 RD-119-8D710
+9	upper stage	CHOICE	cryo_toroidalAerospikeNozzle	1	1	up-l	J-2T-200K	0	J-2T-200K
+9	upper stage	CHOICE	fd_deepThrottleLanding	0	1	up-s	KTDU-417 11D417	41	AJ10-133-Hylas
+9	upper stage	CHOICE	fd_deepThrottleLanding	0	1	up-m	Lunar LMDE-H	84	RD-109/119 RD-119-8D710
+9	upper stage	CHOICE	fd_gasGeneratorApex	0	8	up-s	LR91-AJ-11-Kero	84	AJ10-133-Hylas
+9	upper stage	CHOICE	fd_gasGeneratorApex	0	8	up-m	LR91-AJ-11-Kero	17	RD-109/119 RD-119-8D710
+9	upper stage	CHOICE	fd_gasGeneratorApex	0	8	up-l	LR87-AJ-11-Kero	21	J-2T-200K
+9	upper stage	CHOICE	fd_matureKeroloxClusterUprating	0	2	up-s	H-1C H-1-200K	133	AJ10-133-Hylas
+9	upper stage	CHOICE	fd_matureKeroloxClusterUprating	0	2	up-m	H-1C H-1-200K	39	RD-109/119 RD-119-8D710
+9	upper stage	CHOICE	fd_matureKeroloxClusterUprating	0	2	up-l	H-1C H-1-205K	31	J-2T-200K
+9	upper stage	CHOICE	fd_restartableUpperMaturation	0	3	up-s	XLR81 Model8096-39	18	AJ10-133-Hylas
+9	upper stage	CHOICE	fd_restartableUpperMaturation	0	3	up-m	XLR81 Model8096-39	27	RD-109/119 RD-119-8D710
+9	upper stage	CHOICE	fd_reusableOMSEngine	0	0	up-s	AJ10-190-OMS	66	AJ10-133-Hylas
+9	upper stage	CHOICE	nuc_nuclearThermalRocket	0	11	up-s	KIWIB48-Hydrogen	1621	AJ10-133-Hylas
+9	upper stage	CHOICE	nuc_nuclearThermalRocket	0	11	up-m	KIWIB48-Hydrogen	712	RD-109/119 RD-119-8D710
+9	upper stage	CHOICE	nuc_nuclearThermalRocket	0	11	up-l	KIWIB48-Hydrogen	616	J-2T-200K
+9	upper stage	CHOICE	pc_closedCycleUpper	1	4	up-s	S1.5400/RD-58 11D33M	10	AJ10-133-Hylas
+9	upper stage	CHOICE	pc_closedCycleUpper	1	4	up-m	S1.5400/RD-58 11D33M	9	RD-109/119 RD-119-8D710
+9	upper stage	CHOICE	pc_mmh	1	2	up-s	XLR81 Model8096L	9	AJ10-133-Hylas
+9	upper stage	CHOICE	pc_mmh	1	2	up-m	XLR81 Model8096L	4	RD-109/119 RD-119-8D710
+9	upper stage	CHOICE	pc_n1ClosedCycle	1	13	up-s	NK-9V/21/19/39/31 NK-19	90	AJ10-133-Hylas
+9	upper stage	CHOICE	pc_n1ClosedCycle	1	13	up-m	NK-9V/21/19/39/31 NK-19	12	RD-109/119 RD-119-8D710
+9	upper stage	CHOICE	pc_n1ClosedCycle	1	13	up-l	NK-9V/21/19/39/31 NK-19	9	J-2T-200K
+9	upper stage	CHOICE	pc_refinedStorableORSC	1	5	up-s	RD-0203U	70	AJ10-133-Hylas
+9	upper stage	CHOICE	pc_refinedStorableORSC	1	5	up-m	RD-0213	13	RD-109/119 RD-119-8D710
+9	upper stage	CHOICE	pc_refinedStorableORSC	1	5	up-l	RD-0213	8	J-2T-200K
+9	leaving orbit	CHOICE	cryo_deepThrottleHydrolox	1	10	moon-s	AJ10-133-Hylas	20	YF-23B
+9	leaving orbit	CHOICE	cryo_deepThrottleHydrolox	1	10	moon-m	AJ10-133-Hylas	0	AJ10-133-Hylas
+9	leaving orbit	CHOICE	cryo_deepThrottleHydrolox	1	10	moon-l	RD-57	1	RL10A-3-3B
+9	leaving orbit	CHOICE	cryo_deepThrottleHydrolox	1	10	moon-xl	RD-57	1	J-2T-200K
+9	leaving orbit	CHOICE	cryo_largeHydrolox	1	4	moon-s	RL10A-3-3B	74	YF-23B
+9	leaving orbit	CHOICE	cryo_largeHydrolox	1	4	moon-m	RL10A-3-3B	6	AJ10-133-Hylas
+9	leaving orbit	CHOICE	cryo_largeHydrolox	1	4	moon-l	RL10A-3-3B	0	RL10A-3-3B
+9	leaving orbit	CHOICE	cryo_largeHydrolox	1	4	moon-xl	J-2X	2	J-2T-200K
+9	leaving orbit	CHOICE	cryo_toroidalAerospikeNozzle	1	1	moon-s	J-2T-200K	821	YF-23B
+9	leaving orbit	CHOICE	cryo_toroidalAerospikeNozzle	1	1	moon-m	J-2T-200K	116	AJ10-133-Hylas
+9	leaving orbit	CHOICE	cryo_toroidalAerospikeNozzle	1	1	moon-l	J-2T-200K	2	RL10A-3-3B
+9	leaving orbit	CHOICE	cryo_toroidalAerospikeNozzle	1	1	moon-xl	J-2T-200K	0	J-2T-200K
+9	leaving orbit	CHOICE	fd_deepThrottleLanding	0	1	moon-s	KTDU-417 11D417	39	YF-23B
+9	leaving orbit	CHOICE	fd_deepThrottleLanding	0	1	moon-m	KTDU-417 11D417	24	AJ10-133-Hylas
+9	leaving orbit	CHOICE	fd_deepThrottleLanding	0	1	moon-l	Lunar LMDE-H	53	RL10A-3-3B
+9	leaving orbit	CHOICE	fd_gasGeneratorApex	0	8	moon-s	LR91-AJ-11-Kero	354	YF-23B
+9	leaving orbit	CHOICE	fd_gasGeneratorApex	0	8	moon-m	LR91-AJ-11-Kero	68	AJ10-133-Hylas
+9	leaving orbit	CHOICE	fd_matureKeroloxClusterUprating	0	2	moon-s	H-1C H-1-200K	537	YF-23B
+9	leaving orbit	CHOICE	fd_matureKeroloxClusterUprating	0	2	moon-m	H-1C H-1-200K	105	AJ10-133-Hylas
+9	leaving orbit	CHOICE	fd_restartableUpperMaturation	0	3	moon-s	KTDU-425A	32	YF-23B
+9	leaving orbit	CHOICE	fd_restartableUpperMaturation	0	3	moon-m	KTDU-425A	23	AJ10-133-Hylas
+9	leaving orbit	CHOICE	fd_reusableOMSEngine	0	0	moon-s	AJ10-190-OMS	73	YF-23B
+9	leaving orbit	CHOICE	fd_reusableOMSEngine	0	0	moon-m	AJ10-190-OMS	44	AJ10-133-Hylas
+9	leaving orbit	CHOICE	fd_reusableOMSEngine	0	0	moon-l	AJ10-190-Orion	40	RL10A-3-3B
+9	leaving orbit	CHOICE	gnc_bipropAttitudeThrust	1	5	moon-s	R-4D-11	4	YF-23B
+9	leaving orbit	CHOICE	gnc_bipropAttitudeThrust	1	5	moon-m	R-40B	51	AJ10-133-Hylas
+9	leaving orbit	CHOICE	nuc_nuclearThermalRocket	1	11	moon-s	KIWIB48-Hydrogen	5295	YF-23B
+9	leaving orbit	CHOICE	nuc_nuclearThermalRocket	1	11	moon-m	KIWIB48-Hydrogen	763	AJ10-133-Hylas
+9	leaving orbit	CHOICE	nuc_nuclearThermalRocket	1	11	moon-l	KIWIB48-Hydrogen	34	RL10A-3-3B
+9	leaving orbit	CHOICE	nuc_nuclearThermalRocket	1	11	moon-xl	KIWIB48-Hydrogen	3	J-2T-200K
+9	leaving orbit	CHOICE	pc_closedCycleUpper	0	4	moon-s	S1.5400/RD-58 11D33M	67	YF-23B
+9	leaving orbit	CHOICE	pc_closedCycleUpper	0	4	moon-m	S1.5400/RD-58 11D33M	20	AJ10-133-Hylas
+9	leaving orbit	CHOICE	pc_mmh	0	2	moon-s	XLR81 Model8096L	61	YF-23B
+9	leaving orbit	CHOICE	pc_mmh	0	2	moon-m	XLR81 Model8096L	23	AJ10-133-Hylas
+9	leaving orbit	CHOICE	pc_mmh	0	2	moon-l	XLR81 Model8096L	17	RL10A-3-3B
+9	leaving orbit	CHOICE	pc_mmh	0	2	moon-xl	XLR81 Model8096L	22	J-2T-200K
+9	leaving orbit	CHOICE	pc_n1ClosedCycle	0	13	moon-s	NK-9V/21/19/39/31 NK-19	380	YF-23B
+9	leaving orbit	CHOICE	pc_n1ClosedCycle	0	13	moon-m	NK-9V/21/19/39/31 NK-19	67	AJ10-133-Hylas
+9	leaving orbit	CHOICE	pc_n1ClosedCycle	0	13	moon-l	N1 4x_NK-21	32	RL10A-3-3B
+9	leaving orbit	CHOICE	pc_n1ClosedCycle	0	13	moon-xl	N1 4x_NK-21	24	J-2T-200K
+9	leaving orbit	CHOICE	pc_refinedStorableORSC	1	5	moon-s	RD-0214	4	YF-23B
+9	leaving orbit	CHOICE	pc_refinedStorableORSC	1	5	moon-m	RD-0214	36	AJ10-133-Hylas
+9	probe	CHOICE	fd_deepThrottleLanding	1	1	moon-orb	KTDU-417 11D417	0	KTDU-417 11D417
+9	probe	CHOICE	fd_deepThrottleLanding	1	1	moon-land	KTDU-417 11D417	9	R-40B
+9	probe	CHOICE	fd_deepThrottleLanding	1	1	soft	KTDU-417 11D417	26	MR-80B
+9	probe	CHOICE	fd_deepThrottleLanding	1	1	many	KTDU-417 11D417	28	R-4D-11
+9	probe	CHOICE	fd_deepThrottleLanding	1	1	planet-m	KTDU-417 11D417	0	KTDU-417 11D417
+9	probe	CHOICE	fd_restartableUpperMaturation	1	3	moon-orb	KTDU-425A	0	KTDU-417 11D417
+9	probe	CHOICE	fd_restartableUpperMaturation	1	3	moon-land	KTDU-425A	8	R-40B
+9	probe	CHOICE	fd_restartableUpperMaturation	1	3	many	KTDU-425A	39	R-4D-11
+9	probe	CHOICE	fd_restartableUpperMaturation	1	3	planet-m	KTDU-425A	1	KTDU-417 11D417
+9	probe	CHOICE	fd_reusableOMSEngine	1	0	moon-orb	AJ10-190-OMS	32	KTDU-417 11D417
+9	probe	CHOICE	fd_reusableOMSEngine	1	0	moon-land	AJ10-190-OMS	26	R-40B
+9	probe	CHOICE	fd_reusableOMSEngine	1	0	many	AJ10-190-OMS	40	R-4D-11
+9	probe	CHOICE	fd_reusableOMSEngine	1	0	planet-m	AJ10-190-OMS	8	KTDU-417 11D417
+9	probe	CHOICE	gnc_bipropAttitudeThrust	1	5	moon-orb	R-40B	14	KTDU-417 11D417
+9	probe	CHOICE	gnc_bipropAttitudeThrust	1	5	moon-land	R-40B	0	R-40B
+9	probe	CHOICE	gnc_bipropAttitudeThrust	1	5	many	R-4D-11	0	R-4D-11
+9	probe	CHOICE	gnc_bipropAttitudeThrust	1	5	planet-m	R-40B	6	KTDU-417 11D417
+9	probe	CHOICE	pc_mmh	1	2	moon-orb	XLR81 Model8096L	7	KTDU-417 11D417
+9	probe	CHOICE	pc_mmh	1	2	moon-land	XLR81 Model8096L	17	R-40B
+9	probe	CHOICE	pc_mmh	1	2	many	XLR81 Model8096L	38	R-4D-11
+9	probe	CHOICE	pc_mmh	1	2	planet-m	XLR81 Model8096L	0	KTDU-417 11D417
+9	probe	CHOICE	pc_n1ClosedCycle	0	13	moon-orb	N1 4x_NK-21	725	KTDU-417 11D417
+9	probe	CHOICE	pc_n1ClosedCycle	0	13	moon-land	N1 4x_NK-21	860	R-40B
+9	probe	CHOICE	pc_n1ClosedCycle	0	13	many	N1 4x_NK-21	1156	R-4D-11
+9	probe	CHOICE	pc_n1ClosedCycle	0	13	planet-m	N1 4x_NK-21	240	KTDU-417 11D417
+9	crew ship	CHOICE	fd_deepThrottleLanding	1	1	land-crew	Lunar LMDE-H	0	Lunar LMDE-H
+9	crew ship	CHOICE	fd_deepThrottleLanding	1	1	service	KTDU-417 11D417	7	XLR81 Model8096L
+9	crew ship	CHOICE	fd_deepThrottleLanding	1	1	oms	Lunar LMDE-H	9	AJ10-190-OMS
+9	crew ship	CHOICE	fd_restartableUpperMaturation	1	3	service	AJ10-138A	15	XLR81 Model8096L
+9	crew ship	CHOICE	fd_restartableUpperMaturation	1	3	oms	AJ10-138A	10	AJ10-190-OMS
+9	crew ship	CHOICE	fd_reusableOMSEngine	1	0	service	AJ10-190-OMS	4	XLR81 Model8096L
+9	crew ship	CHOICE	fd_reusableOMSEngine	1	0	oms	AJ10-190-OMS	0	AJ10-190-OMS
+9	crew ship	CHOICE	gnc_bipropAttitudeThrust	1	5	service	R-40B	8	XLR81 Model8096L
+9	crew ship	CHOICE	pc_mmh	1	2	service	XLR81 Model8096L	0	XLR81 Model8096L
+9	crew ship	CHOICE	pc_mmh	1	2	oms	XLR81 Model8096L	1	AJ10-190-OMS
+9	crew ship	CHOICE	pc_n1ClosedCycle	0	13	service	N1 4x_NK-21	50	XLR81 Model8096L
+9	crew ship	CHOICE	pc_n1ClosedCycle	0	13	oms	N1 4x_NK-21	26	AJ10-190-OMS
+10	first stage	ONE ANSWER	cryo_matureGasGeneratorHydrolox	0	0	first-s	J-2S	464	RD-855
+10	first stage	ONE ANSWER	cryo_matureGasGeneratorHydrolox	0	0	first-m	J-2S	388	E-1-575k
+10	first stage	ONE ANSWER	cryo_matureGasGeneratorHydrolox	0	0	first-l	M-1	295	E-1-575k
+10	first stage	ONE ANSWER	cryo_matureGasGeneratorHydrolox	0	0	first-xl	M-1	323	F-1A
+10	first stage	ONE ANSWER	cryo_toroidalAerospikeNozzleII	0	0	first-s	J-2T-250K	487	RD-855
+10	first stage	ONE ANSWER	cryo_toroidalAerospikeNozzleII	0	0	first-m	J-2T-250K	385	E-1-575k
+10	first stage	ONE ANSWER	cryo_toroidalAerospikeNozzleII	0	0	first-l	J-2T-250K	314	E-1-575k
+10	first stage	ONE ANSWER	cryo_toroidalAerospikeNozzleII	0	0	first-xl	J-2T-250K	363	F-1A
+10	first stage	ONE ANSWER	cryo_uprateRestartableHydrolox	0	8	first-s	HG-3	578	RD-855
+10	first stage	ONE ANSWER	cryo_uprateRestartableHydrolox	0	8	first-m	HG-3	493	E-1-575k
+10	first stage	ONE ANSWER	cryo_uprateRestartableHydrolox	0	8	first-l	LR129-P-1	467	E-1-575k
+10	first stage	ONE ANSWER	cryo_uprateRestartableHydrolox	0	8	first-xl	LR129-P-1	709	F-1A
+10	first stage	ONE ANSWER	fd_keroloxClusterCeiling	1	1	first-s	H-1C H-2-250K	23	RD-855
+10	first stage	ONE ANSWER	fd_keroloxClusterCeiling	1	1	first-m	E-1-575k	0	E-1-575k
+10	first stage	ONE ANSWER	fd_keroloxClusterCeiling	1	1	first-l	E-1-575k	0	E-1-575k
+10	first stage	ONE ANSWER	fd_keroloxClusterCeiling	1	1	first-xl	F-1A	0	F-1A
+10	first stage	ONE ANSWER	pc_fluorineOxidizerChemistry	0	0	first-s	RD-301	1282	RD-855
+10	first stage	ONE ANSWER	pc_refinedStorableORSCII	0	1	first-s	RD-0213-Mk2	32	RD-855
+10	first stage	ONE ANSWER	pc_refinedStorableORSCII	0	1	first-m	RD-253-Mk4	57	E-1-575k
+10	first stage	ONE ANSWER	pc_refinedStorableORSCII	0	1	first-l	RD-253-Mk4	22	E-1-575k
+10	first stage	ONE ANSWER	pc_refinedStorableORSCII	0	1	first-xl	RD-253-Mk4	36	F-1A
+10	first stage	ONE ANSWER	pc_rg1	0	3	first-s	NK-9-1972	21	RD-855
+10	first stage	ONE ANSWER	pc_rg1	0	3	first-m	NK-9-1972	74	E-1-575k
+10	first stage	ONE ANSWER	pc_rg1	0	3	first-l	NK-9-1972	138	E-1-575k
+10	first stage	ONE ANSWER	pc_stagedCombustionCeiling	0	1	first-s	RD-254 RD-277M-14D16M	117	RD-855
+10	first stage	ONE ANSWER	pc_stagedCombustionCeiling	0	1	first-m	RD-254 RD-277M-14D16M	71	E-1-575k
+10	first stage	ONE ANSWER	pc_stagedCombustionCeiling	0	1	first-l	RD-270	11	E-1-575k
+10	first stage	ONE ANSWER	pc_stagedCombustionCeiling	0	1	first-xl	RD-270	18	F-1A
+10	first stage	ONE ANSWER	pc_throttledClosedCycle	0	2	first-s	NK-9V/21/19/39/31 NK-21	117	RD-855
+10	first stage	ONE ANSWER	pc_throttledClosedCycle	0	2	first-m	NK-9V/21/19/39/31 NK-21	235	E-1-575k
+10	first stage	ONE ANSWER	pc_zenitKerolox	0	9	first-s	NK-15V/43 NK-43-Original-NoGimbal	82	RD-855
+10	first stage	ONE ANSWER	pc_zenitKerolox	0	9	first-m	NK-15V/43 NK-43-Original-NoGimbal	43	E-1-575k
+10	first stage	ONE ANSWER	pc_zenitKerolox	0	9	first-l	NK-15/33 NK-33-Original-NoGimbal	17	E-1-575k
+10	first stage	ONE ANSWER	pc_zenitKerolox	0	9	first-xl	NK-15/33 NK-33-Original-NoGimbal	83	F-1A
+10	upper stage	CHOICE	cryo_matureGasGeneratorHydrolox	1	0	up-s	HM-7B	44	AJ10-133-Hylas
+10	upper stage	CHOICE	cryo_matureGasGeneratorHydrolox	1	0	up-m	HM-7B	14	RD-109/119 RD-119-8D710
+10	upper stage	CHOICE	cryo_matureGasGeneratorHydrolox	1	0	up-l	J-2S	1	J-2T-250K
+10	upper stage	CHOICE	cryo_toroidalAerospikeNozzleII	1	0	up-s	J-2T-250K	316	AJ10-133-Hylas
+10	upper stage	CHOICE	cryo_toroidalAerospikeNozzleII	1	0	up-m	J-2T-250K	54	RD-109/119 RD-119-8D710
+10	upper stage	CHOICE	cryo_toroidalAerospikeNozzleII	1	0	up-l	J-2T-250K	0	J-2T-250K
+10	upper stage	CHOICE	cryo_uprateRestartableHydrolox	1	8	up-s	CE-7.5	37	AJ10-133-Hylas
+10	upper stage	CHOICE	cryo_uprateRestartableHydrolox	1	8	up-m	CE-7.5	9	RD-109/119 RD-119-8D710
+10	upper stage	CHOICE	cryo_uprateRestartableHydrolox	1	8	up-l	HG-3	5	J-2T-250K
+10	upper stage	CHOICE	fd_keroloxClusterCeiling	0	1	up-s	H-1C H-2-250K	131	AJ10-133-Hylas
+10	upper stage	CHOICE	fd_keroloxClusterCeiling	0	1	up-m	H-1C H-2-250K	37	RD-109/119 RD-119-8D710
+10	upper stage	CHOICE	fd_keroloxClusterCeiling	0	1	up-l	H-1C H-2-250K	30	J-2T-250K
+10	upper stage	CHOICE	fd_lunarSurfaceMobility	0	0	up-s	Lunar LMDE-J	62	AJ10-133-Hylas
+10	upper stage	CHOICE	fd_lunarSurfaceMobility	0	0	up-m	Lunar LMDE-J	82	RD-109/119 RD-119-8D710
+10	upper stage	CHOICE	nuc_fullScaleNTRTesting	0	10	up-s	Phoebus1N50-Hydrogen	1298	AJ10-133-Hylas
+10	upper stage	CHOICE	nuc_fullScaleNTRTesting	0	10	up-m	Phoebus1N50-Hydrogen	273	RD-109/119 RD-119-8D710
+10	upper stage	CHOICE	nuc_fullScaleNTRTesting	0	10	up-l	Phoebus1N50-Hydrogen	111	J-2T-250K
+10	upper stage	CHOICE	pc_fluorineOxidizerChemistry	1	0	up-s	RD-301	36	AJ10-133-Hylas
+10	upper stage	CHOICE	pc_fluorineOxidizerChemistry	1	0	up-m	RD-301	7	RD-109/119 RD-119-8D710
+10	upper stage	CHOICE	pc_fluorineOxidizerChemistry	1	0	up-l	RD-301	9	J-2T-250K
+10	upper stage	CHOICE	pc_mon	1	1	up-s	XLR81 Model8096B	6	AJ10-133-Hylas
+10	upper stage	CHOICE	pc_mon	1	1	up-m	XLR81 Model8096B	1	RD-109/119 RD-119-8D710
+10	upper stage	CHOICE	pc_refinedStorableORSCII	1	1	up-s	RD-0213-Mk2	79	AJ10-133-Hylas
+10	upper stage	CHOICE	pc_refinedStorableORSCII	1	1	up-m	RD-0213-Mk2	13	RD-109/119 RD-119-8D710
+10	upper stage	CHOICE	pc_refinedStorableORSCII	1	1	up-l	RD-0213-Mk2	9	J-2T-250K
+10	upper stage	CHOICE	pc_rg1	1	3	up-s	RD-58	21	AJ10-133-Hylas
+10	upper stage	CHOICE	pc_rg1	1	3	up-m	RD-58	7	RD-109/119 RD-119-8D710
+10	upper stage	CHOICE	pc_rg1	1	3	up-l	NK-9-1972	12	J-2T-250K
+10	upper stage	CHOICE	pc_stagedCombustionCeiling	0	1	up-s	RD-254 RD-277M-14D16M	195	AJ10-133-Hylas
+10	upper stage	CHOICE	pc_stagedCombustionCeiling	0	1	up-m	RD-254 RD-277M-14D16M	39	RD-109/119 RD-119-8D710
+10	upper stage	CHOICE	pc_stagedCombustionCeiling	0	1	up-l	RD-254 RD-277M-14D16M	19	J-2T-250K
+10	upper stage	CHOICE	pc_throttledClosedCycle	1	2	up-s	NK-9V/21/19/39/31 NK-21	74	AJ10-133-Hylas
+10	upper stage	CHOICE	pc_throttledClosedCycle	1	2	up-m	NK-9V/21/19/39/31 NK-21	10	RD-109/119 RD-119-8D710
+10	upper stage	CHOICE	pc_throttledClosedCycle	1	2	up-l	NK-9V/21/19/39/31 NK-21	10	J-2T-250K
+10	upper stage	CHOICE	pc_zenitKerolox	1	9	up-s	RD-8	5	AJ10-133-Hylas
+10	upper stage	CHOICE	pc_zenitKerolox	1	9	up-m	RD-0124	2	RD-109/119 RD-119-8D710
+10	upper stage	CHOICE	pc_zenitKerolox	1	9	up-l	RD-0124	1	J-2T-250K
+10	leaving orbit	CHOICE	cryo_matureGasGeneratorHydrolox	1	0	moon-s	HM-7B	96	YF-23B
+10	leaving orbit	CHOICE	cryo_matureGasGeneratorHydrolox	1	0	moon-m	HM-7B	10	AJ10-133-Hylas
+10	leaving orbit	CHOICE	cryo_matureGasGeneratorHydrolox	1	0	moon-l	YF-75D	0	YF-75D
+10	leaving orbit	CHOICE	cryo_matureGasGeneratorHydrolox	1	0	moon-xl	YF-75D	6	Phoebus1N50-Hydrogen
+10	leaving orbit	CHOICE	cryo_toroidalAerospikeNozzleII	1	0	moon-s	J-2T-250K	829	YF-23B
+10	leaving orbit	CHOICE	cryo_toroidalAerospikeNozzleII	1	0	moon-m	J-2T-250K	118	AJ10-133-Hylas
+10	leaving orbit	CHOICE	cryo_toroidalAerospikeNozzleII	1	0	moon-l	J-2T-250K	6	YF-75D
+10	leaving orbit	CHOICE	cryo_toroidalAerospikeNozzleII	1	0	moon-xl	J-2T-250K	6	Phoebus1N50-Hydrogen
+10	leaving orbit	CHOICE	cryo_uprateRestartableHydrolox	1	8	moon-s	CE-7.5	88	YF-23B
+10	leaving orbit	CHOICE	cryo_uprateRestartableHydrolox	1	8	moon-m	CE-7.5	7	AJ10-133-Hylas
+10	leaving orbit	CHOICE	cryo_uprateRestartableHydrolox	1	8	moon-l	CE-7.5	3	YF-75D
+10	leaving orbit	CHOICE	cryo_uprateRestartableHydrolox	1	8	moon-xl	HG-3	13	Phoebus1N50-Hydrogen
+10	leaving orbit	CHOICE	fd_keroloxClusterCeiling	0	1	moon-s	H-1C H-2-250K	534	YF-23B
+10	leaving orbit	CHOICE	fd_keroloxClusterCeiling	0	1	moon-m	H-1C H-2-250K	104	AJ10-133-Hylas
+10	leaving orbit	CHOICE	fd_lunarSurfaceMobility	0	0	moon-s	Lunar RS-18	57	YF-23B
+10	leaving orbit	CHOICE	fd_lunarSurfaceMobility	0	0	moon-m	Lunar RS-18	36	AJ10-133-Hylas
+10	leaving orbit	CHOICE	fd_lunarSurfaceMobility	0	0	moon-l	Lunar LMDE-J	57	YF-75D
+10	leaving orbit	CHOICE	nuc_fullScaleNTRTesting	1	10	moon-s	Phoebus1N50-Hydrogen	3573	YF-23B
+10	leaving orbit	CHOICE	nuc_fullScaleNTRTesting	1	10	moon-m	Phoebus1N50-Hydrogen	508	AJ10-133-Hylas
+10	leaving orbit	CHOICE	nuc_fullScaleNTRTesting	1	10	moon-l	Phoebus1N50-Hydrogen	18	YF-75D
+10	leaving orbit	CHOICE	nuc_fullScaleNTRTesting	1	10	moon-xl	Phoebus1N50-Hydrogen	0	Phoebus1N50-Hydrogen
+10	leaving orbit	CHOICE	pc_fluorineOxidizerChemistry	1	0	moon-s	RD-301	103	YF-23B
+10	leaving orbit	CHOICE	pc_fluorineOxidizerChemistry	1	0	moon-m	RD-301	13	AJ10-133-Hylas
+10	leaving orbit	CHOICE	pc_fluorineOxidizerChemistry	1	0	moon-l	RD-301	7	YF-75D
+10	leaving orbit	CHOICE	pc_fluorineOxidizerChemistry	1	0	moon-xl	RD-301	19	Phoebus1N50-Hydrogen
+10	leaving orbit	CHOICE	pc_mon	0	1	moon-s	XLR81 Model8096B	52	YF-23B
+10	leaving orbit	CHOICE	pc_mon	0	1	moon-m	XLR81 Model8096B	20	AJ10-133-Hylas
+10	leaving orbit	CHOICE	pc_mon	0	1	moon-l	XLR81 Model8096B	18	YF-75D
+10	leaving orbit	CHOICE	pc_mon	0	1	moon-xl	XLR81 Model8096B	26	Phoebus1N50-Hydrogen
+10	leaving orbit	CHOICE	pc_refinedStorableORSCII	0	1	moon-s	RD-0213-Mk2	304	YF-23B
+10	leaving orbit	CHOICE	pc_refinedStorableORSCII	0	1	moon-m	RD-0213-Mk2	58	AJ10-133-Hylas
+10	leaving orbit	CHOICE	pc_rg1	0	3	moon-s	RD-58	111	YF-23B
+10	leaving orbit	CHOICE	pc_rg1	0	3	moon-m	RD-58	25	AJ10-133-Hylas
+10	leaving orbit	CHOICE	pc_rg1	0	3	moon-l	RD-58	28	YF-75D
+10	leaving orbit	CHOICE	pc_rg1	0	3	moon-xl	RD-58	48	Phoebus1N50-Hydrogen
+10	leaving orbit	CHOICE	pc_stagedCombustionCeiling	0	1	moon-s	RD-254 RD-277M-14D16M	784	YF-23B
+10	leaving orbit	CHOICE	pc_stagedCombustionCeiling	0	1	moon-m	RD-254 RD-277M-14D16M	129	AJ10-133-Hylas
+10	leaving orbit	CHOICE	pc_throttledClosedCycle	0	2	moon-s	NK-9V/21/19/39/31 NK-21	311	YF-23B
+10	leaving orbit	CHOICE	pc_throttledClosedCycle	0	2	moon-m	NK-9V/21/19/39/31 NK-21	58	AJ10-133-Hylas
+10	leaving orbit	CHOICE	pc_zenitKerolox	0	9	moon-s	RD-8	27	YF-23B
+10	leaving orbit	CHOICE	pc_zenitKerolox	0	9	moon-m	RD-8	14	AJ10-133-Hylas
+10	leaving orbit	CHOICE	pc_zenitKerolox	0	9	moon-l	RD-0124	15	YF-75D
+10	leaving orbit	CHOICE	pc_zenitKerolox	0	9	moon-xl	RD-0124	21	Phoebus1N50-Hydrogen
+10	probe	CHOICE	cryo_matureGasGeneratorHydrolox	0	0	moon-orb	YF-75D	58	AJ10-133-Hylas
+10	probe	CHOICE	cryo_matureGasGeneratorHydrolox	0	0	moon-land	YF-75D	68	AJ10-133-Hylas
+10	probe	CHOICE	cryo_matureGasGeneratorHydrolox	0	0	soft	J-2S	576	MR-80B
+10	probe	CHOICE	cryo_toroidalAerospikeNozzleII	0	0	moon-orb	J-2T-250K	368	AJ10-133-Hylas
+10	probe	CHOICE	cryo_toroidalAerospikeNozzleII	0	0	moon-land	J-2T-250K	399	AJ10-133-Hylas
+10	probe	CHOICE	cryo_toroidalAerospikeNozzleII	0	0	soft	J-2T-250K	618	MR-80B
+10	probe	CHOICE	cryo_uprateRestartableHydrolox	0	8	moon-orb	CE-7.5	24	AJ10-133-Hylas
+10	probe	CHOICE	cryo_uprateRestartableHydrolox	0	8	moon-land	CE-7.5	32	AJ10-133-Hylas
+10	probe	CHOICE	cryo_uprateRestartableHydrolox	0	8	soft	RL10A-3-7	130	MR-80B
+10	probe	CHOICE	fd_lunarSurfaceMobility	0	0	moon-orb	Lunar RS-18	57	AJ10-133-Hylas
+10	probe	CHOICE	fd_lunarSurfaceMobility	0	0	moon-land	Lunar RS-18	24	AJ10-133-Hylas
+10	probe	CHOICE	fd_lunarSurfaceMobility	0	0	soft	Lunar LMDE-J	50	MR-80B
+10	probe	CHOICE	fd_lunarSurfaceMobility	0	0	many	Lunar LMDE-J	79	R-4D-11
+10	probe	CHOICE	fd_lunarSurfaceMobility	0	0	planet-m	Lunar LMDE-J	20	XLR81 Model8096B
+10	probe	CHOICE	nuc_fullScaleNTRTesting	0	10	moon-orb	Phoebus1N50-Hydrogen	1555	AJ10-133-Hylas
+10	probe	CHOICE	nuc_fullScaleNTRTesting	0	10	moon-land	Phoebus1N50-Hydrogen	1776	AJ10-133-Hylas
+10	probe	CHOICE	nuc_fullScaleNTRTesting	0	10	soft	Phoebus1N50-Hydrogen	2799	MR-80B
+10	probe	CHOICE	pc_fluorineOxidizerChemistry	0	0	moon-orb	RD-301	37	AJ10-133-Hylas
+10	probe	CHOICE	pc_fluorineOxidizerChemistry	0	0	moon-land	RD-301	43	AJ10-133-Hylas
+10	probe	CHOICE	pc_mon	1	1	moon-orb	XLR81 Model8096B	27	AJ10-133-Hylas
+10	probe	CHOICE	pc_mon	1	1	moon-land	XLR81 Model8096B	17	AJ10-133-Hylas
+10	probe	CHOICE	pc_mon	1	1	many	XLR81 Model8096B	33	R-4D-11
+10	probe	CHOICE	pc_mon	1	1	planet-m	XLR81 Model8096B	0	XLR81 Model8096B
+10	probe	CHOICE	pc_rg1	0	3	moon-orb	RD-58	56	AJ10-133-Hylas
+10	probe	CHOICE	pc_rg1	0	3	moon-land	RD-58	49	AJ10-133-Hylas
+10	probe	CHOICE	pc_zenitKerolox	1	9	moon-orb	RD-8	16	AJ10-133-Hylas
+10	probe	CHOICE	pc_zenitKerolox	1	9	moon-land	RD-8	6	AJ10-133-Hylas
+10	probe	CHOICE	pc_zenitKerolox	1	9	soft	NK-15V/43 NK-43-Original-NoGimbal	428	MR-80B
+10	probe	CHOICE	pc_zenitKerolox	1	9	many	N1 4x_NK-39	1080	R-4D-11
+10	probe	CHOICE	pc_zenitKerolox	1	9	planet-m	NK-15V/43 NK-43-Original-NoGimbal	92	XLR81 Model8096B
+10	crew ship	CHOICE	cryo_matureGasGeneratorHydrolox	1	0	land-crew	J-2S	12	XLR81-LF2-SPS
+10	crew ship	CHOICE	cryo_matureGasGeneratorHydrolox	1	0	service	YF-75D	0	RL10A-3-3
+10	crew ship	CHOICE	cryo_toroidalAerospikeNozzleII	0	0	land-crew	J-2T-250K	13	XLR81-LF2-SPS
+10	crew ship	CHOICE	cryo_uprateRestartableHydrolox	1	8	land-crew	RL10A-3-7	4	XLR81-LF2-SPS
+10	crew ship	CHOICE	cryo_uprateRestartableHydrolox	1	8	service	RL10A-3-7	1	RL10A-3-3
+10	crew ship	CHOICE	cryo_uprateRestartableHydrolox	1	8	oms	RL10A-3-7	2	AJ10-190-OMS
+10	crew ship	CHOICE	fd_lunarSurfaceMobility	1	0	land-crew	Lunar LMDE-J	36	XLR81-LF2-SPS
+10	crew ship	CHOICE	fd_lunarSurfaceMobility	1	0	service	Lunar RS-18	14	RL10A-3-3
+10	crew ship	CHOICE	fd_lunarSurfaceMobility	1	0	oms	Lunar RS-18	7	AJ10-190-OMS
+10	crew ship	CHOICE	nuc_fullScaleNTRTesting	0	10	land-crew	Phoebus1N50-Hydrogen	58	XLR81-LF2-SPS
+10	crew ship	CHOICE	nuc_fullScaleNTRTesting	0	10	service	NERVA_XE-Hydrogen	76	RL10A-3-3
+10	crew ship	CHOICE	nuc_fullScaleNTRTesting	0	10	oms	NERVA_XE-Hydrogen	13	AJ10-190-OMS
+10	crew ship	CHOICE	pc_mon	1	1	service	XLR81 Model8096B	5	RL10A-3-3
+10	crew ship	CHOICE	pc_mon	1	1	oms	XLR81 Model8096B	1	AJ10-190-OMS
+10	crew ship	CHOICE	pc_zenitKerolox	0	9	land-crew	NK-15V/43 NK-43-Original-NoGimbal	24	XLR81-LF2-SPS
+10	crew ship	CHOICE	pc_zenitKerolox	0	9	service	RD-120	22	RL10A-3-3
+10	crew ship	CHOICE	pc_zenitKerolox	0	9	oms	RD-120	12	AJ10-190-OMS
+11	first stage	ONE ANSWER	cryo_boosterGasGenHydrolox	0	2	first-s	YF-77	410	RD-855
+11	first stage	ONE ANSWER	cryo_boosterGasGenHydrolox	0	2	first-m	Space STME	467	E-1-Upgrade2
+11	first stage	ONE ANSWER	cryo_boosterGasGenHydrolox	0	2	first-l	M-1U	316	E-1-Upgrade2
+11	first stage	ONE ANSWER	cryo_boosterGasGenHydrolox	0	2	first-xl	M-1U	297	F-1A
+11	first stage	ONE ANSWER	cryo_deployableNozzleExpander	0	7	first-s	RL10A-4N	1011	RD-855
+11	first stage	ONE ANSWER	cryo_operationalHydroloxUpper	0	3	first-s	AJ23-65 LR87-LH2-VacuumUpgrade	356	RD-855
+11	first stage	ONE ANSWER	cryo_operationalHydroloxUpper	0	3	first-m	AJ23-65 LR87-LH2-VacuumUpgrade	456	E-1-Upgrade2
+11	first stage	ONE ANSWER	cryo_operationalHydroloxUpper	0	3	first-l	AJ23-65 LR87-LH2-VacuumUpgrade	480	E-1-Upgrade2
+11	first stage	ONE ANSWER	cryo_ssme	0	7	first-s	HG-3A	598	RD-855
+11	first stage	ONE ANSWER	cryo_ssme	0	7	first-m	LR129-P-2	392	E-1-Upgrade2
+11	first stage	ONE ANSWER	cryo_ssme	0	7	first-l	LR129-P-2	419	E-1-Upgrade2
+11	first stage	ONE ANSWER	cryo_ssme	0	7	first-xl	RS-25	573	F-1A
+11	first stage	ONE ANSWER	fd_advancedGasGenKerolox	0	0	first-s	STBE-1A	195	RD-855
+11	first stage	ONE ANSWER	fd_advancedGasGenKerolox	0	0	first-m	STBE-1A	34	E-1-Upgrade2
+11	first stage	ONE ANSWER	fd_advancedGasGenKerolox	0	0	first-l	STBE-1A	15	E-1-Upgrade2
+11	first stage	ONE ANSWER	fd_advancedGasGenKerolox	0	0	first-xl	STBE-1A	19	F-1A
+11	first stage	ONE ANSWER	fd_keroloxClusterApex	1	0	first-s	H-1C H-2-300K	26	RD-855
+11	first stage	ONE ANSWER	fd_keroloxClusterApex	1	0	first-m	E-1-Upgrade2	0	E-1-Upgrade2
+11	first stage	ONE ANSWER	fd_keroloxClusterApex	1	0	first-l	E-1-Upgrade2	0	E-1-Upgrade2
+11	first stage	ONE ANSWER	fd_keroloxClusterApex	1	0	first-xl	E-1-Upgrade2	7	F-1A
+11	first stage	ONE ANSWER	fd_terminalGasGenKerolox	0	5	first-s	LR87-AJ-11A	30	RD-855
+11	first stage	ONE ANSWER	fd_terminalGasGenKerolox	0	5	first-m	E-1A_KS	13	E-1-Upgrade2
+11	first stage	ONE ANSWER	fd_terminalGasGenKerolox	0	5	first-l	E-1A_KS	11	E-1-Upgrade2
+11	first stage	ONE ANSWER	fd_terminalGasGenKerolox	0	5	first-xl	E-1A_KS	16	F-1A
+11	first stage	ONE ANSWER	nuc_ammoniaWorkingFluid	0	2	first-s	Peewee PEWEE100-Ammonia	8562	RD-855
+11	first stage	ONE ANSWER	pc_multiChamberORSC	0	3	first-s	YF-100	200	RD-855
+11	first stage	ONE ANSWER	pc_multiChamberORSC	0	3	first-m	YF-100	123	E-1-Upgrade2
+11	first stage	ONE ANSWER	pc_multiChamberORSC	0	3	first-l	RD-170	22	E-1-Upgrade2
+11	first stage	ONE ANSWER	pc_multiChamberORSC	0	3	first-xl	RD-170	19	F-1A
+11	first stage	ONE ANSWER	pc_operationalStorableORSC	0	0	first-s	RD-0213-Mk3	32	RD-855
+11	first stage	ONE ANSWER	pc_operationalStorableORSC	0	0	first-m	RD-275M	65	E-1-Upgrade2
+11	first stage	ONE ANSWER	pc_operationalStorableORSC	0	0	first-l	RD-275M	31	E-1-Upgrade2
+11	first stage	ONE ANSWER	pc_operationalStorableORSC	0	0	first-xl	RD-275M	44	F-1A
+11	first stage	ONE ANSWER	pc_rd270Variants	0	0	first-s	RD-270M-8D420M	818	RD-855
+11	first stage	ONE ANSWER	pc_rd270Variants	0	0	first-m	RD-270M-8D420M	455	E-1-Upgrade2
+11	first stage	ONE ANSWER	pc_rd270Variants	0	0	first-l	RD-270M-8D420M	309	E-1-Upgrade2
+11	first stage	ONE ANSWER	pc_rd270Variants	0	0	first-xl	RD-270M-8D420M	319	F-1A
+11	first stage	ONE ANSWER	pc_refinedMixtureClosedCycle	0	1	first-s	NK-9V/21/19/39/31 NK-39	135	RD-855
+11	first stage	ONE ANSWER	pc_refinedMixtureClosedCycle	0	1	first-m	NK-9V/21/19/39/31 NK-39	256	E-1-Upgrade2
+11	upper stage	CHOICE	cryo_boosterGasGenHydrolox	1	2	up-s	YF-77	249	XLR81 Model8096C
+11	upper stage	CHOICE	cryo_boosterGasGenHydrolox	1	2	up-m	YF-77	50	RL10C-1
+11	upper stage	CHOICE	cryo_boosterGasGenHydrolox	1	2	up-l	YF-77	4	AJ23-65 LR87-LH2-VacuumUpgrade
+11	upper stage	CHOICE	cryo_deployableNozzleExpander	1	7	up-s	RL10A-4N	47	XLR81 Model8096C
+11	upper stage	CHOICE	cryo_deployableNozzleExpander	1	7	up-m	RL10C-1	0	RL10C-1
+11	upper stage	CHOICE	cryo_deployableNozzleExpander	1	7	up-l	RL10C-1	4	AJ23-65 LR87-LH2-VacuumUpgrade
+11	upper stage	CHOICE	cryo_operationalHydroloxUpper	1	3	up-s	RL10A-4	41	XLR81 Model8096C
+11	upper stage	CHOICE	cryo_operationalHydroloxUpper	1	3	up-m	RL10A-4	14	RL10C-1
+11	upper stage	CHOICE	cryo_operationalHydroloxUpper	1	3	up-l	AJ23-65 LR87-LH2-VacuumUpgrade	0	AJ23-65 LR87-LH2-VacuumUpgrade
+11	upper stage	CHOICE	cryo_ssme	1	7	up-s	HG-3A	392	XLR81 Model8096C
+11	upper stage	CHOICE	cryo_ssme	1	7	up-m	HG-3A	80	RL10C-1
+11	upper stage	CHOICE	cryo_ssme	1	7	up-l	HG-3A	7	AJ23-65 LR87-LH2-VacuumUpgrade
+11	upper stage	CHOICE	fd_advancedGasGenKerolox	0	0	up-s	STBE-1A	401	XLR81 Model8096C
+11	upper stage	CHOICE	fd_advancedGasGenKerolox	0	0	up-m	STBE-3	95	RL10C-1
+11	upper stage	CHOICE	fd_advancedGasGenKerolox	0	0	up-l	STBE-3	18	AJ23-65 LR87-LH2-VacuumUpgrade
+11	upper stage	CHOICE	fd_keroloxClusterApex	0	0	up-s	H-1C H-2-300K	138	XLR81 Model8096C
+11	upper stage	CHOICE	fd_keroloxClusterApex	0	0	up-m	H-1C H-2-300K	45	RL10C-1
+11	upper stage	CHOICE	fd_keroloxClusterApex	0	0	up-l	E-1-Upgrade2	26	AJ23-65 LR87-LH2-VacuumUpgrade
+11	upper stage	CHOICE	fd_multiRestartStorableUpper	0	2	up-s	AJ23 AJ10-153	14	XLR81 Model8096C
+11	upper stage	CHOICE	fd_multiRestartStorableUpper	0	2	up-m	AJ23 AJ10-151-OMS	41	RL10C-1
+11	upper stage	CHOICE	fd_terminalGasGenKerolox	1	5	up-s	XLR81 Model8096C	0	XLR81 Model8096C
+11	upper stage	CHOICE	fd_terminalGasGenKerolox	1	5	up-m	XLR81 Model8096C	7	RL10C-1
+11	upper stage	CHOICE	fd_terminalGasGenKerolox	1	5	up-l	LR105 RS-56-OSA	20	AJ23-65 LR87-LH2-VacuumUpgrade
+11	upper stage	CHOICE	nuc_ammoniaWorkingFluid	0	2	up-s	Peewee PEWEE100-Ammonia	564	XLR81 Model8096C
+11	upper stage	CHOICE	nuc_ammoniaWorkingFluid	0	2	up-m	Peewee PEWEE100-Ammonia	108	RL10C-1
+11	upper stage	CHOICE	nuc_ammoniaWorkingFluid	0	2	up-l	NERVA-I-Ammonia	42	AJ23-65 LR87-LH2-VacuumUpgrade
+11	upper stage	CHOICE	nuc_flightRatedNTR	0	9	up-s	Peewee PEWEE100-Hydrogen	581	XLR81 Model8096C
+11	upper stage	CHOICE	nuc_flightRatedNTR	0	9	up-m	Peewee PEWEE100-Hydrogen	117	RL10C-1
+11	upper stage	CHOICE	nuc_flightRatedNTR	0	9	up-l	Peewee PEWEE100-Hydrogen	95	AJ23-65 LR87-LH2-VacuumUpgrade
+11	upper stage	CHOICE	pc_multiChamberORSC	0	3	up-s	YF-100	285	XLR81 Model8096C
+11	upper stage	CHOICE	pc_multiChamberORSC	0	3	up-m	YF-100	63	RL10C-1
+11	upper stage	CHOICE	pc_multiChamberORSC	0	3	up-l	YF-100	26	AJ23-65 LR87-LH2-VacuumUpgrade
+11	upper stage	CHOICE	pc_operationalStorableORSC	1	0	up-s	RD-0213-Mk3	83	XLR81 Model8096C
+11	upper stage	CHOICE	pc_operationalStorableORSC	1	0	up-m	RD-0210-Mk3	15	RL10C-1
+11	upper stage	CHOICE	pc_operationalStorableORSC	1	0	up-l	RD-0210-Mk3	4	AJ23-65 LR87-LH2-VacuumUpgrade
+11	upper stage	CHOICE	pc_rd270Variants	0	0	up-s	RD-270M-8D420M	725	XLR81 Model8096C
+11	upper stage	CHOICE	pc_rd270Variants	0	0	up-m	RD-270M-8D420M	171	RL10C-1
+11	upper stage	CHOICE	pc_rd270Variants	0	0	up-l	RD-270M-8D420M	40	AJ23-65 LR87-LH2-VacuumUpgrade
+11	upper stage	CHOICE	pc_refinedMixtureClosedCycle	1	1	up-s	NK-9V/21/19/39/31 NK-39	77	XLR81 Model8096C
+11	upper stage	CHOICE	pc_refinedMixtureClosedCycle	1	1	up-m	NK-9V/21/19/39/31 NK-39	11	RL10C-1
+11	upper stage	CHOICE	pc_refinedMixtureClosedCycle	1	1	up-l	NK-9V/21/19/39/31 NK-39	4	AJ23-65 LR87-LH2-VacuumUpgrade
+11	upper stage	CHOICE	pc_rg1Uprating	1	2	up-s	RD-58M	23	XLR81 Model8096C
+11	upper stage	CHOICE	pc_rg1Uprating	1	2	up-m	RD-58M	9	RL10C-1
+11	upper stage	CHOICE	pc_rg1Uprating	1	2	up-l	RD-58M	11	AJ23-65 LR87-LH2-VacuumUpgrade
+11	leaving orbit	CHOICE	cryo_boosterGasGenHydrolox	0	2	moon-s	YF-77	616	R-4D-11
+11	leaving orbit	CHOICE	cryo_boosterGasGenHydrolox	0	2	moon-m	YF-77	87	AJ10-133-Hylas
+11	leaving orbit	CHOICE	cryo_boosterGasGenHydrolox	0	2	moon-l	YF-77	25	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	cryo_boosterGasGenHydrolox	0	2	moon-xl	YF-77	23	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	cryo_deployableNozzleExpander	1	7	moon-s	RL10A-4N	101	R-4D-11
+11	leaving orbit	CHOICE	cryo_deployableNozzleExpander	1	7	moon-m	RL10A-4N	8	AJ10-133-Hylas
+11	leaving orbit	CHOICE	cryo_deployableNozzleExpander	1	7	moon-l	RL10C-2-1	9	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	cryo_deployableNozzleExpander	1	7	moon-xl	RL10C-2-1	11	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	cryo_operationalHydroloxUpper	1	3	moon-s	RL10A-4	89	R-4D-11
+11	leaving orbit	CHOICE	cryo_operationalHydroloxUpper	1	3	moon-m	RL10A-4	7	AJ10-133-Hylas
+11	leaving orbit	CHOICE	cryo_operationalHydroloxUpper	1	3	moon-l	RL10A-4	16	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	cryo_operationalHydroloxUpper	1	3	moon-xl	RL10A-4	19	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	cryo_ssme	0	7	moon-s	HG-3A	1013	R-4D-11
+11	leaving orbit	CHOICE	cryo_ssme	0	7	moon-m	HG-3A	143	AJ10-133-Hylas
+11	leaving orbit	CHOICE	cryo_ssme	0	7	moon-l	HG-3A	31	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	cryo_ssme	0	7	moon-xl	HG-3A	25	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	fd_advancedGasGenKerolox	0	0	moon-s	STBE-3	1645	R-4D-11
+11	leaving orbit	CHOICE	fd_advancedGasGenKerolox	0	0	moon-m	STBE-3	250	AJ10-133-Hylas
+11	leaving orbit	CHOICE	fd_advancedGasGenKerolox	0	0	moon-l	STBE-3	55	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	fd_advancedGasGenKerolox	0	0	moon-xl	STBE-3	45	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	fd_keroloxClusterApex	0	0	moon-s	H-1C H-2-300K	550	R-4D-11
+11	leaving orbit	CHOICE	fd_keroloxClusterApex	0	0	moon-m	H-1C H-2-300K	105	AJ10-133-Hylas
+11	leaving orbit	CHOICE	fd_multiRestartStorableUpper	0	2	moon-s	AJ23 AJ10-153	15	R-4D-11
+11	leaving orbit	CHOICE	fd_multiRestartStorableUpper	0	2	moon-m	AJ23 AJ10-153	15	AJ10-133-Hylas
+11	leaving orbit	CHOICE	fd_multiRestartStorableUpper	0	2	moon-l	AJ23 AJ10-151-OMS	40	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	fd_terminalGasGenKerolox	0	5	moon-s	XLR81 Model8096C	28	R-4D-11
+11	leaving orbit	CHOICE	fd_terminalGasGenKerolox	0	5	moon-m	XLR81 Model8096C	15	AJ10-133-Hylas
+11	leaving orbit	CHOICE	fd_terminalGasGenKerolox	0	5	moon-l	XLR81 Model8096C	35	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	fd_terminalGasGenKerolox	0	5	moon-xl	XLR81 Model8096C	39	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	gnc_deepSpaceApogeeEngine	1	2	moon-s	R-4D-15	0	R-4D-11
+11	leaving orbit	CHOICE	nuc_ammoniaWorkingFluid	0	2	moon-s	Peewee PEWEE100-Ammonia	1336	R-4D-11
+11	leaving orbit	CHOICE	nuc_ammoniaWorkingFluid	0	2	moon-m	Peewee PEWEE100-Ammonia	186	AJ10-133-Hylas
+11	leaving orbit	CHOICE	nuc_ammoniaWorkingFluid	0	2	moon-l	Peewee PEWEE100-Ammonia	25	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	nuc_ammoniaWorkingFluid	0	2	moon-xl	Peewee PEWEE100-Ammonia	17	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	nuc_flightRatedNTR	1	9	moon-s	Peewee PEWEE100-Hydrogen	1139	R-4D-11
+11	leaving orbit	CHOICE	nuc_flightRatedNTR	1	9	moon-m	Peewee PEWEE100-Hydrogen	141	AJ10-133-Hylas
+11	leaving orbit	CHOICE	nuc_flightRatedNTR	1	9	moon-l	Peewee PEWEE100-Hydrogen	0	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	nuc_flightRatedNTR	1	9	moon-xl	Peewee PEWEE100-Hydrogen	0	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	pc_multiChamberORSC	0	3	moon-s	YF-100	1069	R-4D-11
+11	leaving orbit	CHOICE	pc_multiChamberORSC	0	3	moon-m	YF-100	167	AJ10-133-Hylas
+11	leaving orbit	CHOICE	pc_multiChamberORSC	0	3	moon-l	YF-100	49	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	pc_multiChamberORSC	0	3	moon-xl	YF-100	51	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	pc_operationalStorableORSC	0	0	moon-s	RD-0213-Mk3	312	R-4D-11
+11	leaving orbit	CHOICE	pc_operationalStorableORSC	0	0	moon-m	RD-0210-Mk3	55	AJ10-133-Hylas
+11	leaving orbit	CHOICE	pc_rd270Variants	0	0	moon-s	RD-270M-8D420M	2411	R-4D-11
+11	leaving orbit	CHOICE	pc_rd270Variants	0	0	moon-m	RD-270M-8D420M	357	AJ10-133-Hylas
+11	leaving orbit	CHOICE	pc_refinedMixtureClosedCycle	0	1	moon-s	NK-9V/21/19/39/31 NK-39	312	R-4D-11
+11	leaving orbit	CHOICE	pc_refinedMixtureClosedCycle	0	1	moon-m	NK-9V/21/19/39/31 NK-39	54	AJ10-133-Hylas
+11	leaving orbit	CHOICE	pc_rg1Uprating	0	2	moon-s	RD-58M	114	R-4D-11
+11	leaving orbit	CHOICE	pc_rg1Uprating	0	2	moon-m	RD-58M	23	AJ10-133-Hylas
+11	leaving orbit	CHOICE	pc_rg1Uprating	0	2	moon-l	RD-58M	32	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	pc_rg1Uprating	0	2	moon-xl	RD-58M	37	Peewee PEWEE100-Hydrogen
+11	probe	CHOICE	cryo_boosterGasGenHydrolox	0	2	moon-orb	YF-77	271	AJ10-133-Hylas
+11	probe	CHOICE	cryo_boosterGasGenHydrolox	0	2	moon-land	YF-77	297	AJ23 AJ10-153
+11	probe	CHOICE	cryo_deployableNozzleExpander	0	7	moon-orb	RL10A-4N	30	AJ10-133-Hylas
+11	probe	CHOICE	cryo_deployableNozzleExpander	0	7	moon-land	RL10A-4N	40	AJ23 AJ10-153
+11	probe	CHOICE	cryo_operationalHydroloxUpper	0	3	moon-orb	RL10A-4	25	AJ10-133-Hylas
+11	probe	CHOICE	cryo_operationalHydroloxUpper	0	3	moon-land	RL10A-4	34	AJ23 AJ10-153
+11	probe	CHOICE	cryo_ssme	0	7	moon-orb	HG-3A	460	AJ10-133-Hylas
+11	probe	CHOICE	cryo_ssme	0	7	moon-land	HG-3A	509	AJ23 AJ10-153
+11	probe	CHOICE	fd_advancedGasGenKerolox	0	0	moon-orb	STBE-3	806	AJ10-133-Hylas
+11	probe	CHOICE	fd_advancedGasGenKerolox	0	0	moon-land	STBE-3	772	AJ23 AJ10-153
+11	probe	CHOICE	fd_advancedGasGenKerolox	0	0	soft	STBE-1A	892	MR-80B
+11	probe	CHOICE	fd_multiRestartStorableUpper	1	2	moon-orb	AJ23 AJ10-153	8	AJ10-133-Hylas
+11	probe	CHOICE	fd_multiRestartStorableUpper	1	2	moon-land	AJ23 AJ10-153	0	AJ23 AJ10-153
+11	probe	CHOICE	fd_multiRestartStorableUpper	1	2	many	AJ23 AJ10-153	14	R-4D-15
+11	probe	CHOICE	fd_multiRestartStorableUpper	1	2	planet-m	AJ23 AJ10-153	0	AJ23 AJ10-153
+11	probe	CHOICE	fd_terminalGasGenKerolox	1	5	moon-orb	XLR81 Model8096C	12	AJ10-133-Hylas
+11	probe	CHOICE	fd_terminalGasGenKerolox	1	5	moon-land	XLR81 Model8096C	6	AJ23 AJ10-153
+11	probe	CHOICE	fd_terminalGasGenKerolox	1	5	many	XLR81 Model8096C	23	R-4D-15
+11	probe	CHOICE	fd_terminalGasGenKerolox	1	5	planet-m	XLR81 Model8096C	1	AJ23 AJ10-153
+11	probe	CHOICE	gnc_deepSpaceApogeeEngine	1	2	moon-orb	R-42	27	AJ10-133-Hylas
+11	probe	CHOICE	gnc_deepSpaceApogeeEngine	1	2	moon-land	R-42	4	AJ23 AJ10-153
+11	probe	CHOICE	gnc_deepSpaceApogeeEngine	1	2	many	R-4D-15	0	R-4D-15
+11	probe	CHOICE	gnc_deepSpaceApogeeEngine	1	2	planet-m	R-42	10	AJ23 AJ10-153
+11	probe	CHOICE	nuc_ammoniaWorkingFluid	0	2	moon-orb	Peewee PEWEE100-Ammonia	572	AJ10-133-Hylas
+11	probe	CHOICE	nuc_ammoniaWorkingFluid	0	2	moon-land	Peewee PEWEE100-Ammonia	655	AJ23 AJ10-153
+11	probe	CHOICE	nuc_ammoniaWorkingFluid	0	2	soft	Peewee PEWEE100-Ammonia	1039	MR-80B
+11	probe	CHOICE	nuc_ammoniaWorkingFluid	0	2	many	Peewee PEWEE100-Ammonia	865	R-4D-15
+11	probe	CHOICE	nuc_ammoniaWorkingFluid	0	2	planet-m	Peewee PEWEE100-Ammonia	186	AJ23 AJ10-153
+11	probe	CHOICE	nuc_flightRatedNTR	0	9	moon-orb	Peewee PEWEE100-Hydrogen	446	AJ10-133-Hylas
+11	probe	CHOICE	nuc_flightRatedNTR	0	9	moon-land	Peewee PEWEE100-Hydrogen	565	AJ23 AJ10-153
+11	probe	CHOICE	nuc_flightRatedNTR	0	9	soft	Peewee PEWEE100-Hydrogen	1012	MR-80B
+11	probe	CHOICE	pc_multiChamberORSC	0	3	moon-orb	YF-100	522	AJ10-133-Hylas
+11	probe	CHOICE	pc_multiChamberORSC	0	3	moon-land	YF-100	500	AJ23 AJ10-153
+11	probe	CHOICE	pc_rg1Uprating	0	2	moon-orb	RD-58M	52	AJ10-133-Hylas
+11	probe	CHOICE	pc_rg1Uprating	0	2	moon-land	RD-58M	49	AJ23 AJ10-153
+11	crew ship	CHOICE	cryo_boosterGasGenHydrolox	0	2	service	YF-77	21	RL10A-4
+11	crew ship	CHOICE	cryo_boosterGasGenHydrolox	0	2	oms	YF-77	15	AJ23 AJ10-151-OMS
+11	crew ship	CHOICE	cryo_deployableNozzleExpander	1	7	service	RL10A-4N	0	RL10A-4
+11	crew ship	CHOICE	cryo_deployableNozzleExpander	1	7	oms	RL10C-1	2	AJ23 AJ10-151-OMS
+11	crew ship	CHOICE	cryo_operationalHydroloxUpper	1	3	service	RL10A-4	0	RL10A-4
+11	crew ship	CHOICE	cryo_operationalHydroloxUpper	1	3	oms	RL10A-4	3	AJ23 AJ10-151-OMS
+11	crew ship	CHOICE	fd_advancedGasGenKerolox	0	0	land-crew	STBE-3	40	XLR81-LF2-SPS
+11	crew ship	CHOICE	fd_multiRestartStorableUpper	1	2	service	AJ23 AJ10-151-OMS	4	RL10A-4
+11	crew ship	CHOICE	fd_multiRestartStorableUpper	1	2	oms	AJ23 AJ10-151-OMS	0	AJ23 AJ10-151-OMS
+11	crew ship	CHOICE	fd_terminalGasGenKerolox	1	5	service	XLR81 Model8096C	5	RL10A-4
+11	crew ship	CHOICE	fd_terminalGasGenKerolox	1	5	oms	XLR81 Model8096C	1	AJ23 AJ10-151-OMS
+11	crew ship	CHOICE	nuc_ammoniaWorkingFluid	1	2	land-crew	Peewee PEWEE100-Ammonia	21	XLR81-LF2-SPS
+11	crew ship	CHOICE	nuc_ammoniaWorkingFluid	1	2	service	Peewee PEWEE100-Ammonia	27	RL10A-4
+11	crew ship	CHOICE	nuc_ammoniaWorkingFluid	1	2	oms	Peewee PEWEE100-Ammonia	6	AJ23 AJ10-151-OMS
+11	crew ship	CHOICE	nuc_flightRatedNTR	1	9	land-crew	Peewee PEWEE100-Hydrogen	4	XLR81-LF2-SPS
+11	crew ship	CHOICE	nuc_flightRatedNTR	1	9	service	Peewee PEWEE100-Hydrogen	15	RL10A-4
+11	crew ship	CHOICE	nuc_flightRatedNTR	1	9	oms	Peewee PEWEE100-Hydrogen	4	AJ23 AJ10-151-OMS
+11	crew ship	CHOICE	pc_multiChamberORSC	1	3	service	YF-100	26	RL10A-4
+11	crew ship	CHOICE	pc_multiChamberORSC	1	3	oms	YF-100	5	AJ23 AJ10-151-OMS
+12	first stage	ONE ANSWER	cryo_combustionTapOff	0	0	first-s	BE-3PM BE3	476	RD-855
+12	first stage	ONE ANSWER	cryo_combustionTapOff	0	0	first-m	BE-3PM BE3	595	E-1-Upgrade2
+12	first stage	ONE ANSWER	cryo_combustionTapOff	0	0	first-l	BE-3PM BE3	654	E-1-Upgrade2
+12	first stage	ONE ANSWER	cryo_deepThrottleExpander	0	2	first-s	RL-10 CECE-Base	1956	RD-855
+12	first stage	ONE ANSWER	cryo_expanderBleedUpper	0	1	first-s	LE-5A	2068	RD-855
+12	first stage	ONE ANSWER	cryo_highThrustExpander	0	0	first-s	RL60	548	RD-855
+12	first stage	ONE ANSWER	cryo_highThrustExpander	0	0	first-m	RL60	981	E-1-Upgrade2
+12	first stage	ONE ANSWER	cryo_methaloxStagedCombustion	0	2	first-s	BE-4	243	RD-855
+12	first stage	ONE ANSWER	cryo_methaloxStagedCombustion	0	2	first-m	BE-4	72	E-1-Upgrade2
+12	first stage	ONE ANSWER	cryo_methaloxStagedCombustion	0	2	first-l	BE-4	53	E-1-Upgrade2
+12	first stage	ONE ANSWER	cryo_methaloxStagedCombustion	0	2	first-xl	STBE-3	62	F-1A
+12	first stage	ONE ANSWER	cryo_operationalFRSC	0	3	first-s	LE-7	669	RD-855
+12	first stage	ONE ANSWER	cryo_operationalFRSC	0	3	first-m	RD-0120	511	E-1-Upgrade2
+12	first stage	ONE ANSWER	cryo_operationalFRSC	0	3	first-l	RS-25A-50X	504	E-1-Upgrade2
+12	first stage	ONE ANSWER	cryo_operationalFRSC	0	3	first-xl	RS-25A-50X	611	F-1A
+12	first stage	ONE ANSWER	cryo_operationalHydroloxUpperII	0	0	first-s	RL10A-4-1-2	709	RD-855
+12	first stage	ONE ANSWER	cryo_seaLevelHydroloxNozzle	0	1	first-s	RL10A-5	574	RD-855
+12	first stage	ONE ANSWER	cryo_seaLevelHydroloxNozzle	0	1	first-m	HG-3-SL	542	E-1-Upgrade2
+12	first stage	ONE ANSWER	cryo_seaLevelHydroloxNozzle	0	1	first-l	M-1SL	312	E-1-Upgrade2
+12	first stage	ONE ANSWER	cryo_seaLevelHydroloxNozzle	0	1	first-xl	M-1SL	296	F-1A
+12	first stage	ONE ANSWER	cryo_smallScaleMethalox	0	0	first-s	M10	295	RD-855
+12	first stage	ONE ANSWER	cryo_tripropellant	0	0	first-s	SSBE	491	RD-855
+12	first stage	ONE ANSWER	cryo_tripropellant	0	0	first-m	SSBE	152	E-1-Upgrade2
+12	first stage	ONE ANSWER	cryo_tripropellant	0	0	first-l	SSBE	123	E-1-Upgrade2
+12	first stage	ONE ANSWER	cryo_tripropellant	0	0	first-xl	SSBE	170	F-1A
+12	first stage	ONE ANSWER	fd_reusableGasGenKerolox	0	4	first-s	Merlin1C	13	RD-855
+12	first stage	ONE ANSWER	fd_reusableGasGenKerolox	0	4	first-m	Merlin1C	96	E-1-Upgrade2
+12	first stage	ONE ANSWER	fd_reusableGasGenKerolox	0	4	first-l	Merlin1C	158	E-1-Upgrade2
+12	first stage	ONE ANSWER	gnc_deepThrottlingAbortLandingEngine	0	0	first-s	Twin SuperDraco	230	RD-855
+12	first stage	ONE ANSWER	nuc_flightDesignNTR	0	0	first-s	NERVA-II	9699	RD-855
+12	first stage	ONE ANSWER	nuc_flightDesignNTR	0	0	first-m	NERVA-II	11870	E-1-Upgrade2
+12	first stage	ONE ANSWER	nuc_methaneWorkingFluid	0	1	first-s	Peewee PEWEE100-Methane	6859	RD-855
+12	first stage	ONE ANSWER	nuc_particleBedNTR	0	4	first-s	SNTPPFE100-Ammonia	1463	RD-855
+12	first stage	ONE ANSWER	nuc_particleBedNTR	0	4	first-m	SNTPPFE100-Ammonia	2465	E-1-Upgrade2
+12	first stage	ONE ANSWER	nuc_particleBedNTR	0	4	first-l	SNTPPFE100-Ammonia	2346	E-1-Upgrade2
+12	first stage	ONE ANSWER	pc_americanORSCKerolox	0	0	first-s	NK-9-2009	23	RD-855
+12	first stage	ONE ANSWER	pc_americanORSCKerolox	0	0	first-m	NK-15V/43 AJ26-60	58	E-1-Upgrade2
+12	first stage	ONE ANSWER	pc_americanORSCKerolox	0	0	first-l	RS-84	24	E-1-Upgrade2
+12	first stage	ONE ANSWER	pc_americanORSCKerolox	0	0	first-xl	RS-84	38	F-1A
+12	first stage	ONE ANSWER	pc_modularORSC	1	1	first-s	RD-120K	80	RD-855
+12	first stage	ONE ANSWER	pc_modularORSC	1	1	first-m	NK-15/33 AJ26-62	38	E-1-Upgrade2
+12	first stage	ONE ANSWER	pc_modularORSC	1	1	first-l	RD-270 RD-116-8D420K	4	E-1-Upgrade2
+12	first stage	ONE ANSWER	pc_modularORSC	1	1	first-xl	RD-270 RD-116-8D420K	4	F-1A
+12	first stage	ONE ANSWER	pc_restartableClosedCycle	0	0	first-s	NK-9V/21/19/39/31 NK-31	161	RD-855
+12	first stage	ONE ANSWER	pc_restartableClosedCycle	0	0	first-m	NK-9V/21/19/39/31 NK-31	311	E-1-Upgrade2
+12	first stage	ONE ANSWER	pc_syntin	0	0	first-s	RD-107-11D512P	58	RD-855
+12	first stage	ONE ANSWER	pc_syntin	0	0	first-m	RD-107-11D512P	74	E-1-Upgrade2
+12	first stage	ONE ANSWER	pc_syntin	0	0	first-l	RD-107-11D512P	59	E-1-Upgrade2
+12	upper stage	CHOICE	cryo_combustionTapOff	0	0	up-s	BE-3PM BE3	151	XLR81 Model8096C
+12	upper stage	CHOICE	cryo_combustionTapOff	0	0	up-m	BE-3PM BE3	48	RL10A-4-1-2
+12	upper stage	CHOICE	cryo_combustionTapOff	0	0	up-l	BE-3PM BE3	74	RL60
+12	upper stage	CHOICE	cryo_deepThrottleExpander	0	2	up-s	RL-10 CECE-Base	98	XLR81 Model8096C
+12	upper stage	CHOICE	cryo_deepThrottleExpander	0	2	up-m	RL-10 CECE-Base	40	RL10A-4-1-2
+12	upper stage	CHOICE	cryo_deepThrottleExpander	0	2	up-l	RL-10 CECE-Base	39	RL60
+12	upper stage	CHOICE	cryo_expanderBleedUpper	1	1	up-s	LE-5A	72	XLR81 Model8096C
+12	upper stage	CHOICE	cryo_expanderBleedUpper	1	1	up-m	LE-5A	9	RL10A-4-1-2
+12	upper stage	CHOICE	cryo_expanderBleedUpper	1	1	up-l	LE-5A	30	RL60
+12	upper stage	CHOICE	cryo_extendedBellExpander	1	4	up-s	RL10C-1A	55	XLR81 Model8096C
+12	upper stage	CHOICE	cryo_extendedBellExpander	1	4	up-m	RL10C-1A	2	RL10A-4-1-2
+12	upper stage	CHOICE	cryo_extendedBellExpander	1	4	up-l	RL10C-1A	17	RL60
+12	upper stage	CHOICE	cryo_highThrustExpander	1	0	up-s	RL10A-4-1N	47	XLR81 Model8096C
+12	upper stage	CHOICE	cryo_highThrustExpander	1	0	up-m	RL10A-4-1N	1	RL10A-4-1-2
+12	upper stage	CHOICE	cryo_highThrustExpander	1	0	up-l	RL60	0	RL60
+12	upper stage	CHOICE	cryo_methaloxStagedCombustion	0	2	up-s	BE-4	326	XLR81 Model8096C
+12	upper stage	CHOICE	cryo_methaloxStagedCombustion	0	2	up-m	BE-4	77	RL10A-4-1-2
+12	upper stage	CHOICE	cryo_methaloxStagedCombustion	0	2	up-l	BE-4	28	RL60
+12	upper stage	CHOICE	cryo_operationalFRSC	0	3	up-s	LE-7	440	XLR81 Model8096C
+12	upper stage	CHOICE	cryo_operationalFRSC	0	3	up-m	LE-7	96	RL10A-4-1-2
+12	upper stage	CHOICE	cryo_operationalFRSC	0	3	up-l	LE-7	26	RL60
+12	upper stage	CHOICE	cryo_operationalHydroloxUpperII	1	0	up-s	RL10A-4-1-2	42	XLR81 Model8096C
+12	upper stage	CHOICE	cryo_operationalHydroloxUpperII	1	0	up-m	RL10A-4-1-2	0	RL10A-4-1-2
+12	upper stage	CHOICE	cryo_operationalHydroloxUpperII	1	0	up-l	RL10A-4-1-2	16	RL60
+12	upper stage	CHOICE	cryo_seaLevelHydroloxNozzle	0	1	up-s	RL10A-5	51	XLR81 Model8096C
+12	upper stage	CHOICE	cryo_seaLevelHydroloxNozzle	0	1	up-m	RL10A-5	37	RL10A-4-1-2
+12	upper stage	CHOICE	cryo_seaLevelHydroloxNozzle	0	1	up-l	HG-3-SL	24	RL60
+12	upper stage	CHOICE	cryo_smallScaleMethalox	0	0	up-s	M10	30	XLR81 Model8096C
+12	upper stage	CHOICE	cryo_smallScaleMethalox	0	0	up-m	M10	16	RL10A-4-1-2
+12	upper stage	CHOICE	cryo_smallScaleMethalox	0	0	up-l	M10	34	RL60
+12	upper stage	CHOICE	ep_electricPumpFeed	1	0	up-s	RutherfordVac	3	XLR81 Model8096C
+12	upper stage	CHOICE	fd_longLifeStorableUpper	1	0	up-s	XLR81 Agena-2000	4	XLR81 Model8096C
+12	upper stage	CHOICE	fd_longLifeStorableUpper	1	0	up-m	XLR81 Agena-2000	6	RL10A-4-1-2
+12	upper stage	CHOICE	fd_multiRestartStorableUpperII	0	1	up-s	AJ23 AJ10-156	11	XLR81 Model8096C
+12	upper stage	CHOICE	fd_multiRestartStorableUpperII	0	1	up-m	Aestus-II	22	RL10A-4-1-2
+12	upper stage	CHOICE	fd_reusableGasGenKerolox	0	4	up-s	Merlin1CVac	96	XLR81 Model8096C
+12	upper stage	CHOICE	fd_reusableGasGenKerolox	0	4	up-m	Merlin1CVac	24	RL10A-4-1-2
+12	upper stage	CHOICE	fd_reusableGasGenKerolox	0	4	up-l	Merlin1CVac	31	RL60
+12	upper stage	CHOICE	gnc_deepThrottlingAbortLandingEngine	0	0	up-s	SuperDraco	113	XLR81 Model8096C
+12	upper stage	CHOICE	gnc_deepThrottlingAbortLandingEngine	0	0	up-m	Twin SuperDraco	146	RL10A-4-1-2
+12	upper stage	CHOICE	nuc_flightDesignNTR	0	0	up-s	RD-0410MID-Ammonia	350	XLR81 Model8096C
+12	upper stage	CHOICE	nuc_flightDesignNTR	0	0	up-m	RD-0410MID-Ammonia	244	RL10A-4-1-2
+12	upper stage	CHOICE	nuc_flightDesignNTR	0	0	up-l	NERVA-II	114	RL60
+12	upper stage	CHOICE	nuc_methaneWorkingFluid	0	1	up-s	RD-0410MID-Methane	374	XLR81 Model8096C
+12	upper stage	CHOICE	nuc_methaneWorkingFluid	0	1	up-m	Peewee PEWEE100-Methane	104	RL10A-4-1-2
+12	upper stage	CHOICE	nuc_methaneWorkingFluid	0	1	up-l	NERVA-I-Methane	51	RL60
+12	upper stage	CHOICE	nuc_particleBedNTR	0	4	up-s	SNTPPFE100-Prototype	822	XLR81 Model8096C
+12	upper stage	CHOICE	nuc_particleBedNTR	0	4	up-m	SNTPPFE100-Prototype	175	RL10A-4-1-2
+12	upper stage	CHOICE	nuc_particleBedNTR	0	4	up-l	SNTPPFE100-Ammonia	25	RL60
+12	upper stage	CHOICE	pc_americanORSCKerolox	0	0	up-s	NK-9-2009	78	XLR81 Model8096C
+12	upper stage	CHOICE	pc_americanORSCKerolox	0	0	up-m	NK-9-2009	20	RL10A-4-1-2
+12	upper stage	CHOICE	pc_americanORSCKerolox	0	0	up-l	NK-15V/43 AJ26-60	17	RL60
+12	upper stage	CHOICE	pc_extendedNozzleUpper	0	0	up-s	RD-58M-CCN	31	XLR81 Model8096C
+12	upper stage	CHOICE	pc_extendedNozzleUpper	0	0	up-m	RD-58M-CCN	13	RL10A-4-1-2
+12	upper stage	CHOICE	pc_extendedNozzleUpper	0	0	up-l	RD-58M-CCN	23	RL60
+12	upper stage	CHOICE	pc_modularORSC	0	1	up-s	RD-120K	158	XLR81 Model8096C
+12	upper stage	CHOICE	pc_modularORSC	0	1	up-m	RD-120K	38	RL10A-4-1-2
+12	upper stage	CHOICE	pc_modularORSC	0	1	up-l	RD-191 RD-151	24	RL60
+12	upper stage	CHOICE	pc_restartableClosedCycle	0	0	up-s	NK-9V/21/19/39/31 NK-31	94	XLR81 Model8096C
+12	upper stage	CHOICE	pc_restartableClosedCycle	0	0	up-m	NK-9V/21/19/39/31 NK-31	17	RL10A-4-1-2
+12	upper stage	CHOICE	pc_restartableClosedCycle	0	0	up-l	NK-9V/21/19/39/31 NK-31	18	RL60
+12	upper stage	CHOICE	pc_syntin	1	0	up-s	S1.5400/RD-58 17D12	21	XLR81 Model8096C
+12	upper stage	CHOICE	pc_syntin	1	0	up-m	S1.5400/RD-58 17D12	8	RL10A-4-1-2
+12	upper stage	CHOICE	pc_syntin	1	0	up-l	S1.5400/RD-58 17D12	18	RL60
+12	leaving orbit	CHOICE	cryo_combustionTapOff	0	0	moon-s	BE-3PM BE3	345	R-42DM
+12	leaving orbit	CHOICE	cryo_combustionTapOff	0	0	moon-m	BE-3PM BE3	70	AJ23 AJ10-154
+12	leaving orbit	CHOICE	cryo_combustionTapOff	0	0	moon-l	BE-3PM BE3	46	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_combustionTapOff	0	0	moon-xl	BE-3PM BE3	67	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_deepThrottleExpander	0	2	moon-s	RL-10 CECE-Base	180	R-42DM
+12	leaving orbit	CHOICE	cryo_deepThrottleExpander	0	2	moon-m	RL-10 CECE-Base	25	AJ23 AJ10-154
+12	leaving orbit	CHOICE	cryo_deepThrottleExpander	0	2	moon-l	RL-10 CECE-Base	14	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_deepThrottleExpander	0	2	moon-xl	RL-10 CECE-Base	24	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_expanderBleedUpper	0	1	moon-s	LE-5A	162	R-42DM
+12	leaving orbit	CHOICE	cryo_expanderBleedUpper	0	1	moon-m	LE-5A	25	AJ23 AJ10-154
+12	leaving orbit	CHOICE	cryo_expanderBleedUpper	0	1	moon-l	LE-5A	24	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_expanderBleedUpper	0	1	moon-xl	LE-5A	44	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_extendedBellExpander	0	4	moon-s	RL10C-1A	125	R-42DM
+12	leaving orbit	CHOICE	cryo_extendedBellExpander	0	4	moon-m	RL10C-1A	18	AJ23 AJ10-154
+12	leaving orbit	CHOICE	cryo_extendedBellExpander	0	4	moon-l	RL10C-1A	12	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_extendedBellExpander	0	4	moon-xl	RL10C-1A	24	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_highThrustExpander	1	0	moon-s	RL10A-4-1N	108	R-42DM
+12	leaving orbit	CHOICE	cryo_highThrustExpander	1	0	moon-m	RL10A-4-1N	16	AJ23 AJ10-154
+12	leaving orbit	CHOICE	cryo_highThrustExpander	1	0	moon-l	CECE-High	10	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_highThrustExpander	1	0	moon-xl	CECE-High	21	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_methaloxStagedCombustion	0	2	moon-s	BE-4	1290	R-42DM
+12	leaving orbit	CHOICE	cryo_methaloxStagedCombustion	0	2	moon-m	BE-4	212	AJ23 AJ10-154
+12	leaving orbit	CHOICE	cryo_methaloxStagedCombustion	0	2	moon-l	BE-4	52	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_methaloxStagedCombustion	0	2	moon-xl	BE-4	58	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_operationalFRSC	0	3	moon-s	LE-7	1097	R-42DM
+12	leaving orbit	CHOICE	cryo_operationalFRSC	0	3	moon-m	LE-7	169	AJ23 AJ10-154
+12	leaving orbit	CHOICE	cryo_operationalFRSC	0	3	moon-l	RS-25A-50X	47	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_operationalFRSC	0	3	moon-xl	RS-25A-50X	41	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_operationalHydroloxUpperII	1	0	moon-s	AJ23 AJ10-154	36	R-42DM
+12	leaving orbit	CHOICE	cryo_operationalHydroloxUpperII	1	0	moon-m	AJ23 AJ10-154	0	AJ23 AJ10-154
+12	leaving orbit	CHOICE	cryo_operationalHydroloxUpperII	1	0	moon-l	RL10A-4-1-2	15	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_operationalHydroloxUpperII	1	0	moon-xl	RL10A-4-1-2	27	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_seaLevelHydroloxNozzle	0	1	moon-s	RL10A-5	99	R-42DM
+12	leaving orbit	CHOICE	cryo_seaLevelHydroloxNozzle	0	1	moon-m	RL10A-5	31	AJ23 AJ10-154
+12	leaving orbit	CHOICE	cryo_seaLevelHydroloxNozzle	0	1	moon-l	RL10A-5	45	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_seaLevelHydroloxNozzle	0	1	moon-xl	M-1SL	62	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_smallScaleMethalox	0	0	moon-s	M10	130	R-42DM
+12	leaving orbit	CHOICE	cryo_smallScaleMethalox	0	0	moon-m	M10	32	AJ23 AJ10-154
+12	leaving orbit	CHOICE	cryo_smallScaleMethalox	0	0	moon-l	RL-10 CECE-Methane	31	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	cryo_smallScaleMethalox	0	0	moon-xl	RL-10 CECE-Methane	44	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	ep_electricPumpFeed	1	0	moon-s	RutherfordVac	9	R-42DM
+12	leaving orbit	CHOICE	ep_electricPumpFeed	1	0	moon-m	RutherfordVac	22	AJ23 AJ10-154
+12	leaving orbit	CHOICE	fd_longLifeStorableUpper	0	0	moon-s	XLR81 Agena-2000	45	R-42DM
+12	leaving orbit	CHOICE	fd_longLifeStorableUpper	0	0	moon-m	XLR81 Agena-2000	25	AJ23 AJ10-154
+12	leaving orbit	CHOICE	fd_longLifeStorableUpper	0	0	moon-l	XLR81 Agena-2000	38	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	fd_longLifeStorableUpper	0	0	moon-xl	XLR81 Agena-2000	56	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	fd_multiRestartStorableUpperII	0	1	moon-s	AJ23 AJ10-156	12	R-42DM
+12	leaving orbit	CHOICE	fd_multiRestartStorableUpperII	0	1	moon-m	AJ23 AJ10-156	17	AJ23 AJ10-154
+12	leaving orbit	CHOICE	fd_multiRestartStorableUpperII	0	1	moon-l	Aestus-II	48	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	fd_multiRestartStorableUpperII	0	1	moon-xl	Aestus-II	88	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	fd_reusableGasGenKerolox	0	4	moon-s	Merlin1C	393	R-42DM
+12	leaving orbit	CHOICE	fd_reusableGasGenKerolox	0	4	moon-m	Merlin1CVac	86	AJ23 AJ10-154
+12	leaving orbit	CHOICE	fd_reusableGasGenKerolox	0	4	moon-l	Merlin1CVac	50	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	fd_reusableGasGenKerolox	0	4	moon-xl	Merlin1CVac	77	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	gnc_deepThrottlingAbortLandingEngine	0	0	moon-s	SuperDraco	80	R-42DM
+12	leaving orbit	CHOICE	gnc_deepThrottlingAbortLandingEngine	0	0	moon-m	SuperDraco	87	AJ23 AJ10-154
+12	leaving orbit	CHOICE	gnc_deepThrottlingAbortLandingEngine	0	0	moon-l	Twin SuperDraco	120	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	gnc_deepThrottlingAbortLandingEngine	0	0	moon-xl	Twin SuperDraco	154	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	gnc_dualModePropulsion	1	0	moon-s	R-42DM	0	R-42DM
+12	leaving orbit	CHOICE	nuc_flightDesignNTR	0	0	moon-s	RD-0410MID-Hydrogen	884	R-42DM
+12	leaving orbit	CHOICE	nuc_flightDesignNTR	0	0	moon-m	RD-0410MID-Hydrogen	113	AJ23 AJ10-154
+12	leaving orbit	CHOICE	nuc_flightDesignNTR	0	0	moon-l	RD-0410MID-Hydrogen	21	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	nuc_flightDesignNTR	0	0	moon-xl	RD-0410MID-Hydrogen	23	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	nuc_methaneWorkingFluid	0	1	moon-s	RD-0410MID-Methane	1110	R-42DM
+12	leaving orbit	CHOICE	nuc_methaneWorkingFluid	0	1	moon-m	RD-0410MID-Methane	167	AJ23 AJ10-154
+12	leaving orbit	CHOICE	nuc_methaneWorkingFluid	0	1	moon-l	Peewee PEWEE100-Methane	19	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	nuc_methaneWorkingFluid	0	1	moon-xl	Peewee PEWEE100-Methane	21	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	nuc_particleBedNTR	1	4	moon-s	SNTPPFE100-Prototype	1268	R-42DM
+12	leaving orbit	CHOICE	nuc_particleBedNTR	1	4	moon-m	SNTPPFE100-Prototype	170	AJ23 AJ10-154
+12	leaving orbit	CHOICE	nuc_particleBedNTR	1	4	moon-l	SNTPPFE100-Prototype	0	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	nuc_particleBedNTR	1	4	moon-xl	SNTPPFE100-Prototype	0	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	pc_americanORSCKerolox	0	0	moon-s	NK-9-2009	298	R-42DM
+12	leaving orbit	CHOICE	pc_americanORSCKerolox	0	0	moon-m	NK-9-2009	66	AJ23 AJ10-154
+12	leaving orbit	CHOICE	pc_extendedNozzleUpper	0	0	moon-s	RD-58M-CCN	139	R-42DM
+12	leaving orbit	CHOICE	pc_extendedNozzleUpper	0	0	moon-m	RD-58M-CCN	33	AJ23 AJ10-154
+12	leaving orbit	CHOICE	pc_extendedNozzleUpper	0	0	moon-l	RD-58M-CCN	32	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	pc_extendedNozzleUpper	0	0	moon-xl	RD-58M-CCN	46	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	pc_modularORSC	0	1	moon-s	RD-120K	633	R-42DM
+12	leaving orbit	CHOICE	pc_modularORSC	0	1	moon-m	RD-120K	116	AJ23 AJ10-154
+12	leaving orbit	CHOICE	pc_modularORSC	0	1	moon-l	YF-100K	49	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	pc_modularORSC	0	1	moon-xl	YF-100K	64	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	pc_restartableClosedCycle	0	0	moon-s	NK-9V/21/19/39/31 NK-31	400	R-42DM
+12	leaving orbit	CHOICE	pc_restartableClosedCycle	0	0	moon-m	NK-9V/21/19/39/31 NK-31	75	AJ23 AJ10-154
+12	leaving orbit	CHOICE	pc_restartableClosedCycle	0	0	moon-l	NK-9V/21/19/39/31 NK-31	38	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	pc_restartableClosedCycle	0	0	moon-xl	NK-9V/21/19/39/31 NK-31	51	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	pc_syntin	0	0	moon-s	S1.5400/RD-58 17D12	115	R-42DM
+12	leaving orbit	CHOICE	pc_syntin	0	0	moon-m	S1.5400/RD-58 17D12	28	AJ23 AJ10-154
+12	leaving orbit	CHOICE	pc_syntin	0	0	moon-l	S1.5400/RD-58 17D12	29	SNTPPFE100-Prototype
+12	leaving orbit	CHOICE	pc_syntin	0	0	moon-xl	S1.5400/RD-58 17D12	46	SNTPPFE100-Prototype
+12	probe	CHOICE	cryo_combustionTapOff	0	0	moon-orb	BE-3PM BE3	178	AJ23 AJ10-154
+12	probe	CHOICE	cryo_combustionTapOff	0	0	moon-land	BE-3PM BE3	168	AJ23 AJ10-156
+12	probe	CHOICE	cryo_combustionTapOff	0	0	soft	BE-3PM BE3	231	MR-80B
+12	probe	CHOICE	cryo_deepThrottleExpander	0	2	moon-orb	RL-10 CECE-Base	70	AJ23 AJ10-154
+12	probe	CHOICE	cryo_deepThrottleExpander	0	2	moon-land	RL-10 CECE-Base	84	AJ23 AJ10-156
+12	probe	CHOICE	cryo_deepThrottleExpander	0	2	soft	RL-10 CECE-Base	168	MR-80B
+12	probe	CHOICE	cryo_expanderBleedUpper	0	1	moon-orb	LE-5A	69	AJ23 AJ10-154
+12	probe	CHOICE	cryo_expanderBleedUpper	0	1	moon-land	LE-5A	77	AJ23 AJ10-156
+12	probe	CHOICE	cryo_expanderBleedUpper	0	1	soft	LE-5A	141	MR-80B
+12	probe	CHOICE	cryo_extendedBellExpander	0	4	moon-orb	RL10C-1A	48	AJ23 AJ10-154
+12	probe	CHOICE	cryo_extendedBellExpander	0	4	moon-land	RL10C-1A	55	AJ23 AJ10-156
+12	probe	CHOICE	cryo_highThrustExpander	0	0	moon-orb	RL10A-4-1N	41	AJ23 AJ10-154
+12	probe	CHOICE	cryo_highThrustExpander	0	0	moon-land	RL10A-4-1N	47	AJ23 AJ10-156
+12	probe	CHOICE	cryo_highThrustExpander	0	0	soft	RL10A-3-9	117	MR-80B
+12	probe	CHOICE	cryo_methaloxStagedCombustion	0	2	moon-orb	BE-4	673	AJ23 AJ10-154
+12	probe	CHOICE	cryo_methaloxStagedCombustion	0	2	moon-land	BE-4	619	AJ23 AJ10-156
+12	probe	CHOICE	cryo_methaloxStagedCombustion	0	2	soft	BE-4	715	MR-80B
+12	probe	CHOICE	cryo_operationalFRSC	0	3	moon-orb	RS-25A-50X	1235	AJ23 AJ10-154
+12	probe	CHOICE	cryo_operationalFRSC	0	3	moon-land	RS-25A-50X	1330	AJ23 AJ10-156
+12	probe	CHOICE	cryo_operationalHydroloxUpperII	1	0	moon-orb	AJ23 AJ10-154	0	AJ23 AJ10-154
+12	probe	CHOICE	cryo_operationalHydroloxUpperII	1	0	moon-land	AJ23 AJ10-154	8	AJ23 AJ10-156
+12	probe	CHOICE	cryo_operationalHydroloxUpperII	1	0	soft	LE-5B	149	MR-80B
+12	probe	CHOICE	cryo_seaLevelHydroloxNozzle	0	1	moon-orb	RL10A-5	55	AJ23 AJ10-154
+12	probe	CHOICE	cryo_seaLevelHydroloxNozzle	0	1	moon-land	RL10A-5	47	AJ23 AJ10-156
+12	probe	CHOICE	cryo_seaLevelHydroloxNozzle	0	1	soft	RL10A-5	75	MR-80B
+12	probe	CHOICE	cryo_smallScaleMethalox	0	0	moon-orb	RL-10 CECE-Methane	67	AJ23 AJ10-154
+12	probe	CHOICE	cryo_smallScaleMethalox	0	0	moon-land	M10	59	AJ23 AJ10-156
+12	probe	CHOICE	cryo_smallScaleMethalox	0	0	soft	RL-10 CECE-Methane	97	MR-80B
+12	probe	CHOICE	ep_electricPumpFeed	1	0	moon-orb	RutherfordVac	12	AJ23 AJ10-154
+12	probe	CHOICE	ep_electricPumpFeed	1	0	moon-land	RutherfordVac	1	AJ23 AJ10-156
+12	probe	CHOICE	fd_longLifeStorableUpper	1	0	moon-orb	XLR81 Agena-2000	29	AJ23 AJ10-154
+12	probe	CHOICE	fd_longLifeStorableUpper	1	0	moon-land	XLR81 Agena-2000	17	AJ23 AJ10-156
+12	probe	CHOICE	fd_longLifeStorableUpper	1	0	many	XLR81 Agena-2000	32	R-4D-15DM
+12	probe	CHOICE	fd_longLifeStorableUpper	1	0	planet-m	XLR81 Agena-2000	6	AJ23 AJ10-156
+12	probe	CHOICE	fd_multiRestartStorableUpperII	1	1	moon-orb	AJ23 AJ10-156	9	AJ23 AJ10-154
+12	probe	CHOICE	fd_multiRestartStorableUpperII	1	1	moon-land	AJ23 AJ10-156	0	AJ23 AJ10-156
+12	probe	CHOICE	fd_multiRestartStorableUpperII	1	1	many	AJ23 AJ10-156	12	R-4D-15DM
+12	probe	CHOICE	fd_multiRestartStorableUpperII	1	1	planet-m	AJ23 AJ10-156	0	AJ23 AJ10-156
+12	probe	CHOICE	fd_reusableGasGenKerolox	0	4	moon-orb	Merlin1CVac	242	AJ23 AJ10-154
+12	probe	CHOICE	fd_reusableGasGenKerolox	0	4	moon-land	Merlin1CVac	213	AJ23 AJ10-156
+12	probe	CHOICE	gnc_deepThrottlingAbortLandingEngine	0	0	moon-orb	SuperDraco	122	AJ23 AJ10-154
+12	probe	CHOICE	gnc_deepThrottlingAbortLandingEngine	0	0	moon-land	SuperDraco	47	AJ23 AJ10-156
+12	probe	CHOICE	gnc_deepThrottlingAbortLandingEngine	0	0	soft	SuperDraco	18	MR-80B
+12	probe	CHOICE	gnc_deepThrottlingAbortLandingEngine	0	0	many	SuperDraco	49	R-4D-15DM
+12	probe	CHOICE	gnc_deepThrottlingAbortLandingEngine	0	0	planet-m	SuperDraco	34	AJ23 AJ10-156
+12	probe	CHOICE	gnc_dualModePropulsion	1	0	moon-orb	R-42DM	26	AJ23 AJ10-154
+12	probe	CHOICE	gnc_dualModePropulsion	1	0	moon-land	R-42DM	5	AJ23 AJ10-156
+12	probe	CHOICE	gnc_dualModePropulsion	1	0	many	R-4D-15DM	0	R-4D-15DM
+12	probe	CHOICE	gnc_dualModePropulsion	1	0	planet-m	R-42DM	8	AJ23 AJ10-156
+12	probe	CHOICE	nuc_flightDesignNTR	0	0	moon-orb	RD-0410MID-Hydrogen	368	AJ23 AJ10-154
+12	probe	CHOICE	nuc_flightDesignNTR	0	0	moon-land	RD-0410MID-Hydrogen	439	AJ23 AJ10-156
+12	probe	CHOICE	nuc_flightDesignNTR	0	0	soft	RD-0410MID-Hydrogen	731	MR-80B
+12	probe	CHOICE	nuc_flightDesignNTR	0	0	many	RD-0410MID-Ammonia	665	R-4D-15DM
+12	probe	CHOICE	nuc_flightDesignNTR	0	0	planet-m	RD-0410MID-Ammonia	145	AJ23 AJ10-156
+12	probe	CHOICE	nuc_methaneWorkingFluid	0	1	moon-orb	RD-0410MID-Methane	519	AJ23 AJ10-154
+12	probe	CHOICE	nuc_methaneWorkingFluid	0	1	moon-land	RD-0410MID-Methane	544	AJ23 AJ10-156
+12	probe	CHOICE	nuc_methaneWorkingFluid	0	1	soft	RD-0410MID-Methane	768	MR-80B
+12	probe	CHOICE	nuc_particleBedNTR	0	4	moon-orb	SNTPPFE100-Prototype	509	AJ23 AJ10-154
+12	probe	CHOICE	nuc_particleBedNTR	0	4	moon-land	SNTPPFE100-Prototype	653	AJ23 AJ10-156
+12	probe	CHOICE	nuc_particleBedNTR	0	4	soft	SNTPPFE100-Prototype	1197	MR-80B
+12	probe	CHOICE	nuc_particleBedNTR	0	4	many	SNTPPFE100-Ammonia	1011	R-4D-15DM
+12	probe	CHOICE	nuc_particleBedNTR	0	4	planet-m	SNTPPFE100-Ammonia	222	AJ23 AJ10-156
+12	probe	CHOICE	pc_extendedNozzleUpper	0	0	moon-orb	RD-58M-CCN	71	AJ23 AJ10-154
+12	probe	CHOICE	pc_extendedNozzleUpper	0	0	moon-land	RD-58M-CCN	64	AJ23 AJ10-156
+12	probe	CHOICE	pc_modularORSC	0	1	moon-orb	YF-100K	571	AJ23 AJ10-154
+12	probe	CHOICE	pc_modularORSC	0	1	moon-land	YF-100K	526	AJ23 AJ10-156
+12	probe	CHOICE	pc_restartableClosedCycle	0	0	moon-orb	NK-9V/21/19/39/31 NK-31	212	AJ23 AJ10-154
+12	probe	CHOICE	pc_restartableClosedCycle	0	0	moon-land	NK-9V/21/19/39/31 NK-31	194	AJ23 AJ10-156
+12	probe	CHOICE	pc_syntin	0	0	moon-orb	S1.5400/RD-58 17D12	57	AJ23 AJ10-154
+12	probe	CHOICE	pc_syntin	0	0	moon-land	S1.5400/RD-58 17D12	49	AJ23 AJ10-156
+12	crew ship	CHOICE	cryo_combustionTapOff	1	0	land-crew	BE-3PM BE3	17	LE-5B-2
+12	crew ship	CHOICE	cryo_combustionTapOff	1	0	service	BE-3PM BE3	25	AJ23 AJ10-154
+12	crew ship	CHOICE	cryo_combustionTapOff	1	0	oms	BE-3PM BE3	7	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	cryo_deepThrottleExpander	1	2	land-crew	RL-10 CECE-Base	2	LE-5B-2
+12	crew ship	CHOICE	cryo_deepThrottleExpander	1	2	service	RL-10 CECE-Base	9	AJ23 AJ10-154
+12	crew ship	CHOICE	cryo_deepThrottleExpander	1	2	oms	RL-10 CECE-Base	2	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	cryo_expanderBleedUpper	1	1	land-crew	LE-5A	2	LE-5B-2
+12	crew ship	CHOICE	cryo_expanderBleedUpper	1	1	service	LE-5A	21	AJ23 AJ10-154
+12	crew ship	CHOICE	cryo_expanderBleedUpper	1	1	oms	LE-5A	17	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	cryo_extendedBellExpander	1	4	service	RL10C-1A	8	AJ23 AJ10-154
+12	crew ship	CHOICE	cryo_extendedBellExpander	1	4	oms	RL10C-1A	2	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	cryo_highThrustExpander	1	0	land-crew	RL10A-3-9	1	LE-5B-2
+12	crew ship	CHOICE	cryo_highThrustExpander	1	0	service	CECE-High	8	AJ23 AJ10-154
+12	crew ship	CHOICE	cryo_highThrustExpander	1	0	oms	RL10A-3-9	0	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	cryo_methaloxStagedCombustion	0	2	land-crew	BE-4	34	LE-5B-2
+12	crew ship	CHOICE	cryo_operationalHydroloxUpperII	1	0	land-crew	LE-5B-2	0	LE-5B-2
+12	crew ship	CHOICE	cryo_operationalHydroloxUpperII	1	0	service	AJ23 AJ10-154	0	AJ23 AJ10-154
+12	crew ship	CHOICE	cryo_operationalHydroloxUpperII	1	0	oms	AJ23 AJ10-154	0	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	cryo_seaLevelHydroloxNozzle	0	1	land-crew	RL10A-5	14	LE-5B-2
+12	crew ship	CHOICE	cryo_seaLevelHydroloxNozzle	0	1	service	RL10A-5	19	AJ23 AJ10-154
+12	crew ship	CHOICE	cryo_seaLevelHydroloxNozzle	0	1	oms	RL10A-5	12	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	cryo_smallScaleMethalox	1	0	land-crew	RL-10 CECE-Methane	11	LE-5B-2
+12	crew ship	CHOICE	cryo_smallScaleMethalox	1	0	service	RL-10 CECE-Methane	15	AJ23 AJ10-154
+12	crew ship	CHOICE	cryo_smallScaleMethalox	1	0	oms	RL-10 CECE-Methane	3	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	fd_longLifeStorableUpper	1	0	service	XLR81 Agena-2000	14	AJ23 AJ10-154
+12	crew ship	CHOICE	fd_longLifeStorableUpper	1	0	oms	XLR81 Agena-2000	2	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	fd_multiRestartStorableUpperII	1	1	service	AJ23 AJ10-156	10	AJ23 AJ10-154
+12	crew ship	CHOICE	fd_multiRestartStorableUpperII	1	1	oms	AJ23 AJ10-156	1	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	gnc_deepThrottlingAbortLandingEngine	1	0	land-crew	Twin SuperDraco	47	LE-5B-2
+12	crew ship	CHOICE	gnc_deepThrottlingAbortLandingEngine	1	0	service	SuperDraco	37	AJ23 AJ10-154
+12	crew ship	CHOICE	gnc_deepThrottlingAbortLandingEngine	1	0	oms	Twin SuperDraco	8	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	nuc_flightDesignNTR	1	0	land-crew	RD-0410MID-Hydrogen	37	LE-5B-2
+12	crew ship	CHOICE	nuc_flightDesignNTR	1	0	service	RD-0410MID-Hydrogen	15	AJ23 AJ10-154
+12	crew ship	CHOICE	nuc_flightDesignNTR	1	0	oms	RD-0410MID-Ammonia	5	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	nuc_methaneWorkingFluid	1	1	land-crew	Peewee PEWEE100-Methane	17	LE-5B-2
+12	crew ship	CHOICE	nuc_methaneWorkingFluid	1	1	service	RD-0410MID-Methane	30	AJ23 AJ10-154
+12	crew ship	CHOICE	nuc_methaneWorkingFluid	1	1	oms	RD-0410MID-Methane	5	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	nuc_particleBedNTR	1	4	land-crew	SNTPPFE100-Prototype	6	LE-5B-2
+12	crew ship	CHOICE	nuc_particleBedNTR	1	4	service	SNTPPFE100-Ammonia	42	AJ23 AJ10-154
+12	crew ship	CHOICE	nuc_particleBedNTR	1	4	oms	SNTPPFE100-Ammonia	7	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	pc_modularORSC	1	1	service	YF-100K	36	AJ23 AJ10-154
+12	crew ship	CHOICE	pc_modularORSC	1	1	oms	YF-100K	5	AJ23 AJ10-151-OMS
+12	crew ship	CHOICE	pc_syntin	1	0	service	S1.5400/RD-58 17D12	11	AJ23 AJ10-154
+12	crew ship	CHOICE	pc_syntin	1	0	oms	S1.5400/RD-58 17D12	1	AJ23 AJ10-151-OMS
+13	first stage	NOTHING NEW	comp_digitalEngineControl	0	0	first-s	HG-3A-SL	676	RD-855
+13	first stage	NOTHING NEW	comp_digitalEngineControl	0	0	first-m	HG-3A-SL	555	E-1-Upgrade2
+13	first stage	NOTHING NEW	comp_digitalEngineControl	0	0	first-l	HG-3A-SL	525	E-1-Upgrade2
+13	first stage	NOTHING NEW	comp_digitalEngineControl	0	0	first-xl	HG-3A-SL	1070	F-1A
+13	first stage	NOTHING NEW	cryo_boosterHydroloxCeiling	0	0	first-s	HG-3B-SL	761	RD-855
+13	first stage	NOTHING NEW	cryo_boosterHydroloxCeiling	0	0	first-m	RS-68 RS-800	465	E-1-Upgrade2
+13	first stage	NOTHING NEW	cryo_boosterHydroloxCeiling	0	0	first-l	RS-68 RS-800	250	E-1-Upgrade2
+13	first stage	NOTHING NEW	cryo_boosterHydroloxCeiling	0	0	first-xl	M-1U-SL	278	F-1A
+13	first stage	NOTHING NEW	cryo_expanderBoosterScale	0	0	first-s	LE-9	688	RD-855
+13	first stage	NOTHING NEW	cryo_expanderBoosterScale	0	0	first-m	LE-9	536	E-1-Upgrade2
+13	first stage	NOTHING NEW	cryo_expanderBoosterScale	0	0	first-l	LE-9	374	E-1-Upgrade2
+13	first stage	NOTHING NEW	cryo_expanderBoosterScale	0	0	first-xl	LE-9	440	F-1A
+13	first stage	NOTHING NEW	cryo_fullFlowMethalox	0	1	first-s	Raptor-2V	286	RD-855
+13	first stage	NOTHING NEW	cryo_fullFlowMethalox	0	1	first-m	Raptor-2V	57	E-1-Upgrade2
+13	first stage	NOTHING NEW	cryo_fullFlowMethalox	0	1	first-l	Raptor-2	39	E-1-Upgrade2
+13	first stage	NOTHING NEW	cryo_fullFlowMethalox	0	1	first-xl	Raptor-2V	67	F-1A
+13	first stage	NOTHING NEW	cryo_reusableEngineUprating	0	2	first-s	LRBE-BlockII	451	RD-855
+13	first stage	NOTHING NEW	cryo_reusableEngineUprating	0	2	first-m	LRBE-BlockII	131	E-1-Upgrade2
+13	first stage	NOTHING NEW	cryo_reusableEngineUprating	0	2	first-l	LRBE-BlockII	98	E-1-Upgrade2
+13	first stage	NOTHING NEW	cryo_reusableEngineUprating	0	2	first-xl	LRBE-BlockII	110	F-1A
+13	first stage	NOTHING NEW	fd_densifiedPropellantKerolox	0	2	first-s	Merlin1D	10	RD-855
+13	first stage	NOTHING NEW	fd_densifiedPropellantKerolox	0	2	first-m	Merlin1D	26	E-1-Upgrade2
+13	first stage	NOTHING NEW	fd_densifiedPropellantKerolox	0	2	first-l	LR87-AJ-11A-Kero	29	E-1-Upgrade2
+13	first stage	NOTHING NEW	fd_densifiedPropellantKerolox	0	2	first-xl	LR87-AJ-11A-Kero	61	F-1A
+13	first stage	NOTHING NEW	nuc_advancedCoreNTR	0	3	first-s	SNTPPFE100-Hydrogen	3435	RD-855
+13	first stage	NOTHING NEW	nuc_advancedCoreNTR	0	3	first-m	SNTPPFE100-Hydrogen	4540	E-1-Upgrade2
+13	first stage	NOTHING NEW	nuc_blendedWorkingFluid	0	0	first-s	SNTPPFE100-Methane	3048	RD-855
+13	first stage	NOTHING NEW	nuc_blendedWorkingFluid	0	0	first-m	SNTPPFE100-Methane	2957	E-1-Upgrade2
+13	first stage	NOTHING NEW	nuc_blendedWorkingFluid	0	0	first-l	SNTPPFE100-Methane	2553	E-1-Upgrade2
+13	first stage	NOTHING NEW	pc_modularORSCII	0	0	first-s	NK-15/33 AJ26-59	141	RD-855
+13	first stage	NOTHING NEW	pc_modularORSCII	0	0	first-m	RD-193	37	E-1-Upgrade2
+13	first stage	NOTHING NEW	pc_modularORSCII	0	0	first-l	RD-193	39	E-1-Upgrade2
+13	first stage	NOTHING NEW	pc_modularORSCII	0	0	first-xl	RD-172-173	28	F-1A
+13	upper stage	CHOICE	comp_digitalEngineControl	0	0	up-s	HG-3A-SL	433	XLR81 Model8096C
+13	upper stage	CHOICE	comp_digitalEngineControl	0	0	up-m	HG-3A-SL	94	RL10A-4-1-2
+13	upper stage	CHOICE	comp_digitalEngineControl	0	0	up-l	HG-3A-SL	24	RL60
+13	upper stage	CHOICE	cryo_boosterHydroloxCeiling	0	0	up-s	HG-3B-SL	476	XLR81 Model8096C
+13	upper stage	CHOICE	cryo_boosterHydroloxCeiling	0	0	up-m	HG-3B-SL	101	RL10A-4-1-2
+13	upper stage	CHOICE	cryo_boosterHydroloxCeiling	0	0	up-l	HG-3B-SL	22	RL60
+13	upper stage	CHOICE	cryo_expanderBoosterScale	0	0	up-s	LE-9	491	XLR81 Model8096C
+13	upper stage	CHOICE	cryo_expanderBoosterScale	0	0	up-m	LE-9	109	RL10A-4-1-2
+13	upper stage	CHOICE	cryo_expanderBoosterScale	0	0	up-l	LE-9	28	RL60
+13	upper stage	CHOICE	cryo_fullFlowMethalox	0	1	up-s	Raptor-2	299	XLR81 Model8096C
+13	upper stage	CHOICE	cryo_fullFlowMethalox	0	1	up-m	Raptor-2V	64	RL10A-4-1-2
+13	upper stage	CHOICE	cryo_fullFlowMethalox	0	1	up-l	Raptor-2V	13	RL60
+13	upper stage	CHOICE	cryo_highExpansionNozzle	1	3	up-s	RL10C-3	64	XLR81 Model8096C
+13	upper stage	CHOICE	cryo_highExpansionNozzle	1	3	up-m	RL10C-3	2	RL10A-4-1-2
+13	upper stage	CHOICE	cryo_highExpansionNozzle	1	3	up-l	RL10C-3	17	RL60
+13	upper stage	CHOICE	cryo_reusableEngineUprating	1	2	up-s	RL10A-4-2N	48	XLR81 Model8096C
+13	upper stage	CHOICE	cryo_reusableEngineUprating	1	2	up-m	RL10A-4-2N	1	RL10A-4-1-2
+13	upper stage	CHOICE	cryo_reusableEngineUprating	1	2	up-l	RL10A-4-2N	16	RL60
+13	upper stage	CHOICE	fd_densifiedPropellantKerolox	1	2	up-s	Merlin1DVac	65	XLR81 Model8096C
+13	upper stage	CHOICE	fd_densifiedPropellantKerolox	1	2	up-m	Merlin1DVac	12	RL10A-4-1-2
+13	upper stage	CHOICE	fd_densifiedPropellantKerolox	1	2	up-l	Merlin1DVac	10	RL60
+13	upper stage	CHOICE	nuc_advancedCoreNTR	0	3	up-s	Low-Pressure LPNTR-3200HP	259	XLR81 Model8096C
+13	upper stage	CHOICE	nuc_advancedCoreNTR	0	3	up-m	Low-Pressure LPNTR-3200HP	179	RL10A-4-1-2
+13	upper stage	CHOICE	nuc_advancedCoreNTR	0	3	up-l	SNTPPFE100-Hydrogen	83	RL60
+13	upper stage	CHOICE	nuc_blendedWorkingFluid	0	0	up-s	RD-0410MID-MethaneSpec	340	XLR81 Model8096C
+13	upper stage	CHOICE	nuc_blendedWorkingFluid	0	0	up-m	SNTPPFE100-Methane	179	RL10A-4-1-2
+13	upper stage	CHOICE	nuc_blendedWorkingFluid	0	0	up-l	SNTPPFE100-Methane	21	RL60
+13	upper stage	CHOICE	pc_modularORSCII	1	0	up-s	RD-58S	23	XLR81 Model8096C
+13	upper stage	CHOICE	pc_modularORSCII	1	0	up-m	RD-58S	10	RL10A-4-1-2
+13	upper stage	CHOICE	pc_modularORSCII	1	0	up-l	RD-58S	23	RL60
+13	leaving orbit	ONE ANSWER	comp_digitalEngineControl	0	0	moon-s	HG-3A-SL	1085	R-42DM
+13	leaving orbit	ONE ANSWER	comp_digitalEngineControl	0	0	moon-m	HG-3A-SL	167	AJ23 AJ10-154
+13	leaving orbit	ONE ANSWER	comp_digitalEngineControl	0	0	moon-l	HG-3A-SL	34	SNTPPFE100-Prototype
+13	leaving orbit	ONE ANSWER	comp_digitalEngineControl	0	0	moon-xl	HG-3A-SL	39	SNTPPFE100-Hydrogen
+13	leaving orbit	ONE ANSWER	cryo_boosterHydroloxCeiling	0	0	moon-s	HG-3B-SL	1117	R-42DM
+13	leaving orbit	ONE ANSWER	cryo_boosterHydroloxCeiling	0	0	moon-m	HG-3B-SL	169	AJ23 AJ10-154
+13	leaving orbit	ONE ANSWER	cryo_boosterHydroloxCeiling	0	0	moon-l	HG-3B-SL	27	SNTPPFE100-Prototype
+13	leaving orbit	ONE ANSWER	cryo_boosterHydroloxCeiling	0	0	moon-xl	HG-3B-SL	32	SNTPPFE100-Hydrogen
+13	leaving orbit	ONE ANSWER	cryo_expanderBoosterScale	0	0	moon-s	LE-9	1388	R-42DM
+13	leaving orbit	ONE ANSWER	cryo_expanderBoosterScale	0	0	moon-m	LE-9	213	AJ23 AJ10-154
+13	leaving orbit	ONE ANSWER	cryo_fullFlowMethalox	0	1	moon-s	Raptor-2	995	R-42DM
+13	leaving orbit	ONE ANSWER	cryo_fullFlowMethalox	0	1	moon-m	Raptor-2	166	AJ23 AJ10-154
+13	leaving orbit	ONE ANSWER	cryo_fullFlowMethalox	0	1	moon-l	Raptor-2V	39	SNTPPFE100-Prototype
+13	leaving orbit	ONE ANSWER	cryo_fullFlowMethalox	0	1	moon-xl	Raptor-2V	44	SNTPPFE100-Hydrogen
+13	leaving orbit	ONE ANSWER	cryo_highExpansionNozzle	0	3	moon-s	RL10C-3	145	R-42DM
+13	leaving orbit	ONE ANSWER	cryo_highExpansionNozzle	0	3	moon-m	RL10C-3	20	AJ23 AJ10-154
+13	leaving orbit	ONE ANSWER	cryo_highExpansionNozzle	0	3	moon-l	RL10C-3	11	SNTPPFE100-Prototype
+13	leaving orbit	ONE ANSWER	cryo_highExpansionNozzle	0	3	moon-xl	RL10C-3	23	SNTPPFE100-Hydrogen
+13	leaving orbit	ONE ANSWER	cryo_reusableEngineUprating	0	2	moon-s	RL10A-4-2N	109	R-42DM
+13	leaving orbit	ONE ANSWER	cryo_reusableEngineUprating	0	2	moon-m	RL10A-4-2N	16	AJ23 AJ10-154
+13	leaving orbit	ONE ANSWER	cryo_reusableEngineUprating	0	2	moon-l	LE-5B-3	14	SNTPPFE100-Prototype
+13	leaving orbit	ONE ANSWER	cryo_reusableEngineUprating	0	2	moon-xl	RL10A-4-2N	27	SNTPPFE100-Hydrogen
+13	leaving orbit	ONE ANSWER	fd_densifiedPropellantKerolox	0	2	moon-s	Merlin1DVac	275	R-42DM
+13	leaving orbit	ONE ANSWER	fd_densifiedPropellantKerolox	0	2	moon-m	Merlin1DVac	58	AJ23 AJ10-154
+13	leaving orbit	ONE ANSWER	fd_densifiedPropellantKerolox	0	2	moon-l	Merlin1DVac	37	SNTPPFE100-Prototype
+13	leaving orbit	ONE ANSWER	fd_densifiedPropellantKerolox	0	2	moon-xl	Merlin1DVac	50	SNTPPFE100-Hydrogen
+13	leaving orbit	ONE ANSWER	nuc_advancedCoreNTR	1	3	moon-s	Low-Pressure LPNTR-3200HP	805	R-42DM
+13	leaving orbit	ONE ANSWER	nuc_advancedCoreNTR	1	3	moon-m	Low-Pressure LPNTR-3200HP	97	AJ23 AJ10-154
+13	leaving orbit	ONE ANSWER	nuc_advancedCoreNTR	1	3	moon-l	SNTPPFE100-Hydrogen	1	SNTPPFE100-Prototype
+13	leaving orbit	ONE ANSWER	nuc_advancedCoreNTR	1	3	moon-xl	SNTPPFE100-Hydrogen	0	SNTPPFE100-Hydrogen
+13	leaving orbit	ONE ANSWER	nuc_blendedWorkingFluid	0	0	moon-s	RD-0410MID-MethaneSpec	1028	R-42DM
+13	leaving orbit	ONE ANSWER	nuc_blendedWorkingFluid	0	0	moon-m	RD-0410MID-MethaneSpec	148	AJ23 AJ10-154
+13	leaving orbit	ONE ANSWER	nuc_blendedWorkingFluid	0	0	moon-l	SNTPPFE100-Methane	18	SNTPPFE100-Prototype
+13	leaving orbit	ONE ANSWER	nuc_blendedWorkingFluid	0	0	moon-xl	SNTPPFE100-Methane	19	SNTPPFE100-Hydrogen
+13	leaving orbit	ONE ANSWER	pc_modularORSCII	0	0	moon-s	RD-58S	121	R-42DM
+13	leaving orbit	ONE ANSWER	pc_modularORSCII	0	0	moon-m	RD-58S	30	AJ23 AJ10-154
+13	leaving orbit	ONE ANSWER	pc_modularORSCII	0	0	moon-l	RD-58S	34	SNTPPFE100-Prototype
+13	leaving orbit	ONE ANSWER	pc_modularORSCII	0	0	moon-xl	RD-58S	56	SNTPPFE100-Hydrogen
+13	probe	NOTHING NEW	comp_digitalEngineControl	0	0	moon-orb	HG-3A-SL	523	AJ23 AJ10-154
+13	probe	NOTHING NEW	comp_digitalEngineControl	0	0	moon-land	HG-3A-SL	556	AJ23 AJ10-156
+13	probe	NOTHING NEW	cryo_boosterHydroloxCeiling	0	0	moon-orb	HG-3B-SL	517	AJ23 AJ10-154
+13	probe	NOTHING NEW	cryo_boosterHydroloxCeiling	0	0	moon-land	HG-3B-SL	561	AJ23 AJ10-156
+13	probe	NOTHING NEW	cryo_fullFlowMethalox	0	1	moon-orb	Raptor-2	509	AJ23 AJ10-154
+13	probe	NOTHING NEW	cryo_fullFlowMethalox	0	1	moon-land	Raptor-2	484	AJ23 AJ10-156
+13	probe	NOTHING NEW	cryo_fullFlowMethalox	0	1	soft	Raptor-2	605	MR-80B
+13	probe	NOTHING NEW	cryo_fullFlowMethalox	0	1	many	Raptor-2	606	R-4D-15DM
+13	probe	NOTHING NEW	cryo_fullFlowMethalox	0	1	planet-m	Raptor-2	140	AJ23 AJ10-156
+13	probe	NOTHING NEW	cryo_highExpansionNozzle	0	3	moon-orb	RL10C-3	56	AJ23 AJ10-154
+13	probe	NOTHING NEW	cryo_highExpansionNozzle	0	3	moon-land	RL10C-3	65	AJ23 AJ10-156
+13	probe	NOTHING NEW	cryo_reusableEngineUprating	0	2	moon-orb	RL10A-4-2N	41	AJ23 AJ10-154
+13	probe	NOTHING NEW	cryo_reusableEngineUprating	0	2	moon-land	RL10A-4-2N	47	AJ23 AJ10-156
+13	probe	NOTHING NEW	cryo_reusableEngineUprating	0	2	soft	LE-5B-3	159	MR-80B
+13	probe	NOTHING NEW	fd_densifiedPropellantKerolox	0	2	moon-orb	Merlin1DVac	147	AJ23 AJ10-154
+13	probe	NOTHING NEW	fd_densifiedPropellantKerolox	0	2	moon-land	Merlin1DVac	131	AJ23 AJ10-156
+13	probe	NOTHING NEW	fd_densifiedPropellantKerolox	0	2	soft	Merlin1D	155	MR-80B
+13	probe	NOTHING NEW	nuc_advancedCoreNTR	0	3	moon-orb	Low-Pressure LPNTR-3200HP	329	AJ23 AJ10-154
+13	probe	NOTHING NEW	nuc_advancedCoreNTR	0	3	moon-land	Low-Pressure LPNTR-3200HP	396	AJ23 AJ10-156
+13	probe	NOTHING NEW	nuc_advancedCoreNTR	0	3	soft	Low-Pressure LPNTR-3200HP	664	MR-80B
+13	probe	NOTHING NEW	nuc_blendedWorkingFluid	0	0	moon-orb	RD-0410MID-MethaneSpec	465	AJ23 AJ10-154
+13	probe	NOTHING NEW	nuc_blendedWorkingFluid	0	0	moon-land	RD-0410MID-MethaneSpec	506	AJ23 AJ10-156
+13	probe	NOTHING NEW	nuc_blendedWorkingFluid	0	0	soft	RD-0410MID-MethaneSpec	751	MR-80B
+13	probe	NOTHING NEW	pc_modularORSCII	0	0	moon-orb	RD-58S	64	AJ23 AJ10-154
+13	probe	NOTHING NEW	pc_modularORSCII	0	0	moon-land	RD-58S	56	AJ23 AJ10-156
+13	crew ship	CHOICE	cryo_fullFlowMethalox	0	1	land-crew	Raptor-2V	27	LE-5B-3
+13	crew ship	CHOICE	cryo_fullFlowMethalox	0	1	service	Raptor-2	42	AJ23 AJ10-154
+13	crew ship	CHOICE	cryo_fullFlowMethalox	0	1	oms	Raptor-2V	14	AJ23 AJ10-151-OMS
+13	crew ship	CHOICE	cryo_highExpansionNozzle	1	3	service	RL10C-3	8	AJ23 AJ10-154
+13	crew ship	CHOICE	cryo_highExpansionNozzle	1	3	oms	RL10C-3	2	AJ23 AJ10-151-OMS
+13	crew ship	CHOICE	cryo_reusableEngineUprating	1	2	land-crew	LE-5B-3	0	LE-5B-3
+13	crew ship	CHOICE	cryo_reusableEngineUprating	1	2	service	RL10A-4-2N	9	AJ23 AJ10-154
+13	crew ship	CHOICE	cryo_reusableEngineUprating	1	2	oms	RL10A-4-2N	3	AJ23 AJ10-151-OMS
+13	crew ship	CHOICE	fd_densifiedPropellantKerolox	0	2	land-crew	Merlin1DVac	14	LE-5B-3
+13	crew ship	CHOICE	nuc_advancedCoreNTR	1	3	land-crew	SNTPPFE100-Hydrogen	8	LE-5B-3
+13	crew ship	CHOICE	nuc_advancedCoreNTR	1	3	service	Low-Pressure LPNTR-3200HP	11	AJ23 AJ10-154
+13	crew ship	CHOICE	nuc_advancedCoreNTR	1	3	oms	Low-Pressure LPNTR-3200HP	5	AJ23 AJ10-151-OMS
+13	crew ship	CHOICE	nuc_blendedWorkingFluid	1	0	land-crew	SNTPPFE100-Methane	20	LE-5B-3
+13	crew ship	CHOICE	nuc_blendedWorkingFluid	1	0	service	RD-0410MID-MethaneSpec	25	AJ23 AJ10-154
+13	crew ship	CHOICE	nuc_blendedWorkingFluid	1	0	oms	RD-0410MID-MethaneSpec	4	AJ23 AJ10-151-OMS
+14	first stage	NOTHING NEW	cmp_compositeNozzleExtension	0	0	first-s	RD-120F	111	RD-855
+14	first stage	NOTHING NEW	cmp_compositeNozzleExtension	0	0	first-m	RD-120F	256	E-1-Upgrade2
+14	first stage	NOTHING NEW	cmp_compositeNozzleExtension	0	0	first-l	RS-68K	293	E-1-Upgrade2
+14	first stage	NOTHING NEW	cmp_compositeNozzleExtension	0	0	first-xl	RS-68K	292	F-1A
+14	first stage	NOTHING NEW	cryo_fullFlowMethaloxII	0	0	first-s	Raptor-3V	282	RD-855
+14	first stage	NOTHING NEW	cryo_fullFlowMethaloxII	0	0	first-m	Raptor-3V	54	E-1-Upgrade2
+14	first stage	NOTHING NEW	cryo_fullFlowMethaloxII	0	0	first-l	Raptor-3	18	E-1-Upgrade2
+14	first stage	NOTHING NEW	cryo_fullFlowMethaloxII	0	0	first-xl	Raptor-3V	24	F-1A
+14	first stage	NOTHING NEW	cryo_reusableTurbopumpUprating	0	1	first-s	LE-7A-2	687	RD-855
+14	first stage	NOTHING NEW	cryo_reusableTurbopumpUprating	0	1	first-m	RS-25C	512	E-1-Upgrade2
+14	first stage	NOTHING NEW	cryo_reusableTurbopumpUprating	0	1	first-l	RD-0122	430	E-1-Upgrade2
+14	first stage	NOTHING NEW	cryo_reusableTurbopumpUprating	0	1	first-xl	RD-0122	431	F-1A
+14	first stage	NOTHING NEW	fd_densifiedPropellantKeroloxII	0	1	first-s	Merlin1D+	12	RD-855
+14	first stage	NOTHING NEW	fd_densifiedPropellantKeroloxII	0	1	first-m	Merlin1D+	27	E-1-Upgrade2
+14	first stage	NOTHING NEW	fd_densifiedPropellantKeroloxII	0	1	first-l	Merlin1D+	16	E-1-Upgrade2
+14	upper stage	CHOICE	cmp_compositeNozzleExtension	0	0	up-s	RD-120F	160	XLR81 Model8096C
+14	upper stage	CHOICE	cmp_compositeNozzleExtension	0	0	up-m	RD-120F	33	RL10A-4-1-2
+14	upper stage	CHOICE	cmp_compositeNozzleExtension	0	0	up-l	RD-120F	14	RL60
+14	upper stage	CHOICE	cryo_extendibleNozzleDeployment	1	2	up-s	RL10E-1	67	XLR81 Model8096C
+14	upper stage	CHOICE	cryo_extendibleNozzleDeployment	1	2	up-m	RL10E-1	3	RL10A-4-1-2
+14	upper stage	CHOICE	cryo_extendibleNozzleDeployment	1	2	up-l	RL10E-1	18	RL60
+14	upper stage	CHOICE	cryo_fullFlowMethaloxII	0	0	up-s	Raptor-3	286	XLR81 Model8096C
+14	upper stage	CHOICE	cryo_fullFlowMethaloxII	0	0	up-m	Raptor-3V	60	RL10A-4-1-2
+14	upper stage	CHOICE	cryo_fullFlowMethaloxII	0	0	up-l	Raptor-3V	10	RL60
+14	upper stage	CHOICE	cryo_reusableTurbopumpUprating	1	1	up-s	RL10C-1-1	54	XLR81 Model8096C
+14	upper stage	CHOICE	cryo_reusableTurbopumpUprating	1	1	up-m	RL10C-1-1	1	RL10A-4-1-2
+14	upper stage	CHOICE	cryo_reusableTurbopumpUprating	1	1	up-l	RL10C-1-1	16	RL60
+14	upper stage	CHOICE	fd_densifiedPropellantKeroloxII	1	1	up-s	Merlin1DVac+	66	XLR81 Model8096C
+14	upper stage	CHOICE	fd_densifiedPropellantKeroloxII	1	1	up-m	Merlin1DVac+	10	RL10A-4-1-2
+14	upper stage	CHOICE	fd_densifiedPropellantKeroloxII	1	1	up-l	Merlin1DVac+	7	RL60
+14	upper stage	CHOICE	nuc_bimodalNTR	0	2	up-s	Low-Pressure LPNTR-3600HP	283	XLR81 Model8096C
+14	upper stage	CHOICE	nuc_bimodalNTR	0	2	up-m	Bimodal BNTR-Methane	108	RL10A-4-1-2
+14	upper stage	CHOICE	nuc_bimodalNTR	0	2	up-l	Bimodal BNTR-Methane	138	RL60
+14	leaving orbit	ONE ANSWER	cmp_compositeNozzleExtension	0	0	moon-s	RD-120F	636	R-42DM
+14	leaving orbit	ONE ANSWER	cmp_compositeNozzleExtension	0	0	moon-m	RD-120F	111	AJ23 AJ10-154
+14	leaving orbit	ONE ANSWER	cmp_compositeNozzleExtension	0	0	moon-l	RD-120F	44	Low-Pressure LPNTR-3600HP
+14	leaving orbit	ONE ANSWER	cmp_compositeNozzleExtension	0	0	moon-xl	RD-120F	52	SNTPPFE100-Hydrogen
+14	leaving orbit	ONE ANSWER	cryo_extendibleNozzleDeployment	0	2	moon-s	RL10E-1	150	R-42DM
+14	leaving orbit	ONE ANSWER	cryo_extendibleNozzleDeployment	0	2	moon-m	RL10E-1	21	AJ23 AJ10-154
+14	leaving orbit	ONE ANSWER	cryo_extendibleNozzleDeployment	0	2	moon-l	RL10E-1	13	Low-Pressure LPNTR-3600HP
+14	leaving orbit	ONE ANSWER	cryo_extendibleNozzleDeployment	0	2	moon-xl	RL10E-1	23	SNTPPFE100-Hydrogen
+14	leaving orbit	ONE ANSWER	cryo_fullFlowMethaloxII	0	0	moon-s	Raptor-3	935	R-42DM
+14	leaving orbit	ONE ANSWER	cryo_fullFlowMethaloxII	0	0	moon-m	Raptor-3	156	AJ23 AJ10-154
+14	leaving orbit	ONE ANSWER	cryo_fullFlowMethaloxII	0	0	moon-l	Raptor-3V	39	Low-Pressure LPNTR-3600HP
+14	leaving orbit	ONE ANSWER	cryo_fullFlowMethaloxII	0	0	moon-xl	Raptor-3V	41	SNTPPFE100-Hydrogen
+14	leaving orbit	ONE ANSWER	cryo_reusableTurbopumpUprating	0	1	moon-s	RL10C-1-1	123	R-42DM
+14	leaving orbit	ONE ANSWER	cryo_reusableTurbopumpUprating	0	1	moon-m	RL10C-1-1	18	AJ23 AJ10-154
+14	leaving orbit	ONE ANSWER	cryo_reusableTurbopumpUprating	0	1	moon-l	RL10C-1-1	14	Low-Pressure LPNTR-3600HP
+14	leaving orbit	ONE ANSWER	cryo_reusableTurbopumpUprating	0	1	moon-xl	RL10C-1-1	24	SNTPPFE100-Hydrogen
+14	leaving orbit	ONE ANSWER	fd_densifiedPropellantKeroloxII	0	1	moon-s	Merlin1DVac+	274	R-42DM
+14	leaving orbit	ONE ANSWER	fd_densifiedPropellantKeroloxII	0	1	moon-m	Merlin1DVac+	56	AJ23 AJ10-154
+14	leaving orbit	ONE ANSWER	fd_densifiedPropellantKeroloxII	0	1	moon-l	Merlin1DVac+	37	Low-Pressure LPNTR-3600HP
+14	leaving orbit	ONE ANSWER	fd_densifiedPropellantKeroloxII	0	1	moon-xl	Merlin1DVac+	46	SNTPPFE100-Hydrogen
+14	leaving orbit	ONE ANSWER	nuc_bimodalNTR	1	2	moon-s	Low-Pressure LPNTR-3600HP	816	R-42DM
+14	leaving orbit	ONE ANSWER	nuc_bimodalNTR	1	2	moon-m	Low-Pressure LPNTR-3600HP	96	AJ23 AJ10-154
+14	leaving orbit	ONE ANSWER	nuc_bimodalNTR	1	2	moon-l	Low-Pressure LPNTR-3600HP	0	Low-Pressure LPNTR-3600HP
+14	leaving orbit	ONE ANSWER	nuc_bimodalNTR	1	2	moon-xl	Low-Pressure LPNTR-3600HP	5	SNTPPFE100-Hydrogen
+14	probe	NOTHING NEW	cmp_compositeNozzleExtension	0	0	moon-orb	RD-120F	330	AJ23 AJ10-154
+14	probe	NOTHING NEW	cmp_compositeNozzleExtension	0	0	moon-land	RD-120F	307	AJ23 AJ10-156
+14	probe	NOTHING NEW	cryo_extendibleNozzleDeployment	0	2	moon-orb	RL10E-1	59	AJ23 AJ10-154
+14	probe	NOTHING NEW	cryo_extendibleNozzleDeployment	0	2	moon-land	RL10E-1	68	AJ23 AJ10-156
+14	probe	NOTHING NEW	cryo_fullFlowMethaloxII	0	0	moon-orb	Raptor-3	471	AJ23 AJ10-154
+14	probe	NOTHING NEW	cryo_fullFlowMethaloxII	0	0	moon-land	Raptor-3	452	AJ23 AJ10-156
+14	probe	NOTHING NEW	cryo_fullFlowMethaloxII	0	0	soft	Raptor-3	572	MR-80B
+14	probe	NOTHING NEW	cryo_fullFlowMethaloxII	0	0	many	Raptor-3	553	R-4D-15DM
+14	probe	NOTHING NEW	cryo_fullFlowMethaloxII	0	0	planet-m	Raptor-3	129	AJ23 AJ10-156
+14	probe	NOTHING NEW	cryo_reusableTurbopumpUprating	0	1	moon-orb	RL10C-1-1	47	AJ23 AJ10-154
+14	probe	NOTHING NEW	cryo_reusableTurbopumpUprating	0	1	moon-land	RL10C-1-1	54	AJ23 AJ10-156
+14	probe	NOTHING NEW	fd_densifiedPropellantKeroloxII	0	1	moon-orb	Merlin1DVac+	144	AJ23 AJ10-154
+14	probe	NOTHING NEW	fd_densifiedPropellantKeroloxII	0	1	moon-land	Merlin1DVac+	129	AJ23 AJ10-156
+14	probe	NOTHING NEW	fd_densifiedPropellantKeroloxII	0	1	soft	Merlin1D+	155	MR-80B
+14	probe	NOTHING NEW	fd_densifiedPropellantKeroloxII	0	1	planet-m	Merlin1DVac+	37	AJ23 AJ10-156
+14	probe	NOTHING NEW	nuc_bimodalNTR	0	2	moon-orb	Low-Pressure LPNTR-3600HP	325	AJ23 AJ10-154
+14	probe	NOTHING NEW	nuc_bimodalNTR	0	2	moon-land	Low-Pressure LPNTR-3600HP	405	AJ23 AJ10-156
+14	probe	NOTHING NEW	nuc_bimodalNTR	0	2	soft	Low-Pressure LPNTR-3600HP	710	MR-80B
+14	probe	NOTHING NEW	nuc_bimodalNTR	0	2	many	Bimodal BNTR-Ammonia	892	R-4D-15DM
+14	probe	NOTHING NEW	nuc_bimodalNTR	0	2	planet-m	Bimodal BNTR-Ammonia	197	AJ23 AJ10-156
+14	crew ship	CHOICE	cmp_compositeNozzleExtension	0	0	service	RD-120F	34	AJ23 AJ10-154
+14	crew ship	CHOICE	cmp_compositeNozzleExtension	0	0	oms	RD-120F	13	AJ23 AJ10-151-OMS
+14	crew ship	CHOICE	cryo_extendibleNozzleDeployment	1	2	service	RL10E-1	8	AJ23 AJ10-154
+14	crew ship	CHOICE	cryo_extendibleNozzleDeployment	1	2	oms	RL10E-1	2	AJ23 AJ10-151-OMS
+14	crew ship	CHOICE	cryo_fullFlowMethaloxII	1	0	land-crew	Raptor-3V	24	LE-5B-3
+14	crew ship	CHOICE	cryo_fullFlowMethaloxII	1	0	service	Raptor-3	34	AJ23 AJ10-154
+14	crew ship	CHOICE	cryo_fullFlowMethaloxII	1	0	oms	Raptor-3V	7	AJ23 AJ10-151-OMS
+14	crew ship	CHOICE	cryo_reusableTurbopumpUprating	1	1	service	RL10C-1-1	8	AJ23 AJ10-154
+14	crew ship	CHOICE	cryo_reusableTurbopumpUprating	1	1	oms	RL10C-1-1	2	AJ23 AJ10-151-OMS
+14	crew ship	CHOICE	fd_densifiedPropellantKeroloxII	0	1	land-crew	Merlin1DVac+	12	LE-5B-3
+14	crew ship	CHOICE	nuc_bimodalNTR	1	2	land-crew	Low-Pressure LPNTR-3600HP	9	LE-5B-3
+14	crew ship	CHOICE	nuc_bimodalNTR	1	2	service	Low-Pressure LPNTR-3600HP	9	AJ23 AJ10-154
+14	crew ship	CHOICE	nuc_bimodalNTR	1	2	oms	Bimodal BNTR	4	AJ23 AJ10-151-OMS
+15	first stage	ONE ANSWER	cryo_reusableChamberPressureCeiling	0	0	first-s	RS-25D-E	1347	RD-855
+15	first stage	ONE ANSWER	cryo_reusableChamberPressureCeiling	0	0	first-m	RS-25D-E	517	E-1-Upgrade2
+15	first stage	ONE ANSWER	cryo_reusableChamberPressureCeiling	0	0	first-l	RS-25D-E	428	E-1-Upgrade2
+15	first stage	ONE ANSWER	cryo_reusableChamberPressureCeiling	0	0	first-xl	RS-25D-E	455	F-1A
+15	first stage	ONE ANSWER	fd_rapidReuseKerolox	1	0	first-s	Merlin1D++	12	RD-855
+15	first stage	ONE ANSWER	fd_rapidReuseKerolox	1	0	first-m	Merlin1D++	26	E-1-Upgrade2
+15	first stage	ONE ANSWER	fd_rapidReuseKerolox	1	0	first-l	Merlin1D++	7	E-1-Upgrade2
+15	upper stage	ONE ANSWER	cryo_longLifeRestartExpander	1	1	up-s	RL10E-3EL	86	XLR81 Model8096C
+15	upper stage	ONE ANSWER	cryo_longLifeRestartExpander	1	1	up-m	RL10E-3EL	8	RL10A-4-1-2
+15	upper stage	ONE ANSWER	cryo_longLifeRestartExpander	1	1	up-l	RL10E-3EL	24	RL60
+15	upper stage	ONE ANSWER	fd_rapidReuseKerolox	0	0	up-s	Merlin1D++	78	XLR81 Model8096C
+15	upper stage	ONE ANSWER	fd_rapidReuseKerolox	0	0	up-m	Merlin1D++	26	RL10A-4-1-2
+15	upper stage	ONE ANSWER	fd_rapidReuseKerolox	0	0	up-l	Merlin1D++	30	RL60
+15	leaving orbit	NOTHING NEW	cryo_longLifeRestartExpander	0	1	moon-s	RL10E-3EL	184	R-42DM
+15	leaving orbit	NOTHING NEW	cryo_longLifeRestartExpander	0	1	moon-m	RL10E-3EL	25	AJ23 AJ10-154
+15	leaving orbit	NOTHING NEW	cryo_longLifeRestartExpander	0	1	moon-l	RL10E-3EL	13	Low-Pressure LPNTR-3600HP
+15	leaving orbit	NOTHING NEW	cryo_longLifeRestartExpander	0	1	moon-xl	RL10E-3EL	22	SNTPPFE100-Hydrogen
+15	leaving orbit	NOTHING NEW	fd_rapidReuseKerolox	0	0	moon-s	Merlin1D++	294	R-42DM
+15	leaving orbit	NOTHING NEW	fd_rapidReuseKerolox	0	0	moon-m	Merlin1D++	71	AJ23 AJ10-154
+15	leaving orbit	NOTHING NEW	fd_rapidReuseKerolox	0	0	moon-l	Merlin1D++	53	Low-Pressure LPNTR-3600HP
+15	leaving orbit	NOTHING NEW	fd_rapidReuseKerolox	0	0	moon-xl	Merlin1D++	65	SNTPPFE100-Hydrogen
+15	probe	NOTHING NEW	cryo_longLifeRestartExpander	0	1	moon-orb	RL10E-3EL	73	AJ23 AJ10-154
+15	probe	NOTHING NEW	cryo_longLifeRestartExpander	0	1	moon-land	RL10E-3EL	85	AJ23 AJ10-156
+15	probe	NOTHING NEW	fd_rapidReuseKerolox	0	0	moon-orb	Merlin1D++	169	AJ23 AJ10-154
+15	probe	NOTHING NEW	fd_rapidReuseKerolox	0	0	moon-land	Merlin1D++	140	AJ23 AJ10-156
+15	probe	NOTHING NEW	fd_rapidReuseKerolox	0	0	soft	Merlin1D++	155	MR-80B
+15	probe	NOTHING NEW	fd_rapidReuseKerolox	0	0	planet-m	Merlin1D++	45	AJ23 AJ10-156
+15	crew ship	ONE ANSWER	cryo_longLifeRestartExpander	1	1	service	RL10E-3EL	9	AJ23 AJ10-154
+15	crew ship	ONE ANSWER	cryo_longLifeRestartExpander	1	1	oms	RL10E-3EL	2	AJ23 AJ10-151-OMS
+15	crew ship	ONE ANSWER	fd_rapidReuseKerolox	0	0	land-crew	Merlin1D++	21	LE-5B-3
+16	upper stage	NOTHING NEW	cryo_extremeRestartExpander	0	0	up-s	RL10E-3ELL	132	XLR81 Model8096C
+16	upper stage	NOTHING NEW	cryo_extremeRestartExpander	0	0	up-m	RL10E-3ELL	20	RL10A-4-1-2
+16	upper stage	NOTHING NEW	cryo_extremeRestartExpander	0	0	up-l	RL10E-3ELL	37	RL60
+16	leaving orbit	NOTHING NEW	cryo_extremeRestartExpander	0	0	moon-s	RL10E-3ELL	243	R-42DM
+16	leaving orbit	NOTHING NEW	cryo_extremeRestartExpander	0	0	moon-m	RL10E-3ELL	35	AJ23 AJ10-154
+16	leaving orbit	NOTHING NEW	cryo_extremeRestartExpander	0	0	moon-l	RL10E-3ELL	15	Low-Pressure LPNTR-3600HP
+16	leaving orbit	NOTHING NEW	cryo_extremeRestartExpander	0	0	moon-xl	RL10E-3ELL	24	SNTPPFE100-Hydrogen
+16	probe	NOTHING NEW	cryo_extremeRestartExpander	0	0	moon-orb	RL10E-3ELL	98	AJ23 AJ10-154
+16	probe	NOTHING NEW	cryo_extremeRestartExpander	0	0	moon-land	RL10E-3ELL	116	AJ23 AJ10-156
+16	probe	NOTHING NEW	cryo_extremeRestartExpander	0	0	soft	RL10E-3ELL	217	MR-80B
+16	crew ship	UPGRADE	cryo_extremeRestartExpander	1	0	land-crew	RL10E-3ELL	0	RL10E-3ELL
+16	crew ship	UPGRADE	cryo_extremeRestartExpander	1	0	service	RL10E-3ELL	11	AJ23 AJ10-154
+16	crew ship	UPGRADE	cryo_extremeRestartExpander	1	0	oms	RL10E-3ELL	3	AJ23 AJ10-151-OMS

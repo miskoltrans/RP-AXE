@@ -1,7 +1,7 @@
 # Plan: 0.9.10
 
 **You are here: 0.9.10 is released (2026-12-23). Still open: a launch flown by hand (step 6), the open decisions below, and
-the Inbox. New work gets a new plan.**
+the Inbox. New work gets a new plan: `PLAN-CHOICES.md`.**
 
 Source: one player's feedback on 0.9.8, plus our decision to refresh from RP-1. 0.9.9 is released
 (2026-12-23); everything below comes after it.
