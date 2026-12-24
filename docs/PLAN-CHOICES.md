@@ -162,28 +162,39 @@ price in funds (all these engines cost 1,080 to unlock today; one flight with th
 Also considered: swapping the KTDU with the S5.19 (KTDU at T5). It becomes a plain upgrade on a path you want anyway.
 Side cost of the design: Agena and KTDU together cost 58 instead of 29.
 
-## The other engine dead ends: solids, jets, electric engines, thruster fuels (PROPOSED 2026-12-24)
+## The other engine dead ends: solids, jets, electric engines, thruster fuels (BUILT 2026-12-24, except 4 and 11)
 
 `tools/dead_ends.py` cannot judge 31 dead ends, because it only compares liquid engines. `python tools/other_engines.py`
-(a few seconds, no KSP; `--all` for every node) judges each kind against its own kind. Drafted and built in a scratch copy,
-NOT in the tree: the user picks. The page "Tree before and after" shows the roads and the new node texts.
+(a few seconds, no KSP; `--all` for every node) judges each kind against its own kind. The user's answers: 4 no, 11 open (wants
+to look into it), the rest built. Not released, not booted in KSP.
 
 | # | Suggestion | Why |
 |---|---|---|
 | 1 | Castor 120 moves T10 -> T11 to `pc_gemStrapOnCatalog`, which opens from `pc_scoutMarkIII`, `pc_allSolidStaging` or `pc_filamentWoundSolid` | the GEMs never win, not even at half price; the Castor 120 leads by 50% as a strap-on under 250 to 600 t |
 | 2 | `pc_fiveSegmentSolidScaleUp` folds: RSRMV to `pc_filamentWoundSolid` T10 | loses every job, by 38% or more |
 | 3 | `pc_apogeeKickCatalogIII` also opens from `pc_solidUpperStage` | the IUS leads to the Castor 30 |
-| 4 | `pc_pioneerVernierTrim` folds into `pc_scoutSolids` T4 | one motor under a kilogram |
+| 4 | `pc_pioneerVernierTrim` folds into `pc_scoutSolids` T4 | NO (user): the node stays |
 | 5 | XLR99-RM-3 to `aero_hotStructure` T6; RM-5 from the F-1 node T8 to `fd_ammoniaCombustionRefinement` T7, which follows aero_hotStructure | one road for the X-15 |
 | 6 | `fd_regenCooling` also opens from `pc_rp1` | the RP-1 text already explains it |
 | 7 | `av_refinedTurboprop` folds into `av_highTempTurbojet` T5, which also opens `av_mach2Turbojet`; `av_turboprop` also opens `av_highBypassTurbofan` | R-11 to R-13; a propeller to a big fan |
 | 8 | `av_advancedFighterTurbojets` folds into `av_advancedHighSpeedTurbojets` T8, which also opens `av_secondGenAfterburner`, which also opens `av_fourthGenFighterTurbofan` | a turbojet road to the AL-31 |
-| 9 | F135 moves T10 -> `av_fifthGenFighterTurbofan` T12, which also opens from `av_vtolVectoredTurbofan` | DECISION: 1,440 science instead of 720 |
+| 9 | F135 moves T10 -> `av_fifthGenFighterTurbofan` T12, which also opens from `av_vtolVectoredTurbofan` | performance: the F135 pulls 17% harder for its weight than the next fighter engine; 1,440 science instead of 720 |
 | 10 | `av_combinedCycleSSTO` follows `av_ramjetAdvanced` instead of the fourth-generation fighter node | RAPIER road about 1,600 science cheaper |
-| 11 | `ep_pulsedInductive` also opens `ep_fiftyKilowattPPU`; `ep_nasaHighPowerHall` and `ep_nextGenGriddedIon` also open `ep_hundredKilowattPPU`, which no longer needs gallium-arsenide cells | DECISION: 100 kW road 11,400 -> 6,400 science |
+| 11 | Big electric engines open the power supplies that hold their upgrades | OPEN, see below |
 | 12 | Cavea-B folds into `pc_storableRcsPropellants` T8, ASCENT into `gnc_longLifeRCS` T11, which also opens from `pc_cryogenicRcsFeed` | Cavea-B ties the best storables; ASCENT is 7% better than hydrazine |
 
-Six nodes go (3,867 science), no engine or upgrade is lost, the choice walk keeps its 44 choices.
+Five nodes go (3,838 science), no engine or upgrade is lost, the choice walk keeps its 44 choices.
+
+**11, still open.** The PIT, the X3/HERMeS and the ion engines are dead ends, while their upgrades sit on the power supply road,
+which starts at the kilowatt supply and also asks for ten nodes of solar cells.
+- **A (suggested):** `ep_fiftyKilowattPPU` T13 opens from `ep_multiKilowattPPU`, `ep_pulsedInductive` or `ep_nextGenGriddedIon`
+  (`same_tier: true`); `ep_hundredKilowattPPU` T14 opens from `ep_fiftyKilowattPPU` or `ep_nasaHighPowerHall`, no gallium-arsenide
+  cells. X3 plus its 200 kW version 15,788 -> 8,159 science; PIT plus its 200 kW version 12,836 -> 7,115; ion plus upgrades
+  9,419 -> 6,215; cheapest road to 100 kW 11,396 -> 7,115. Skipping cells punishes itself: 200 kW of panels weigh 40 t on the
+  first cells, 3.4 t on thin silicon, 1.6 t on gallium arsenide.
+- **B:** only the 50 kW half. The Hall node stays a dead end, 100 kW costs 10,352.
+- **C:** leave it. The PIT (heavy cargo) and HERMeS (small fast probes) are worth buying as dead ends, the ion node is not.
+- The first draft let the ion engines open the 100 kW supply. That was wrong: it holds nothing for them.
 
 Stay dead ends, each with something of its own: `av_hydrogenJet`, `fd_ammoniaCombustionRefinement` (5), `nuc_nuclearRamjet`,
 `pc_apogeeKickCatalogIII`, `pc_gemStrapOnCatalog` (1), `gnc_longLifeRCS`, `av_fifthGenFighterTurbofan` (9), `av_combinedCycleSSTO`.
