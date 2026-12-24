@@ -98,12 +98,16 @@ namespace RPAxe.AutoTest
         private static ConfiguredContract Take(string name)
         {
             ConfiguredContract c = Offer(name);
-            if (c == null) return null;
+            if (c != null) Accept(c);
+            return c;
+        }
+
+        private static void Accept(ConfiguredContract c)
+        {
             ((List<ConfiguredContract>)typeof(ContractPreLoader).GetField("contracts", Any).GetValue(ContractPreLoader.Instance)).Remove(c);
             if (!ContractSystem.Instance.Contracts.Contains(c)) ContractSystem.Instance.Contracts.Add(c);
-            Debug.Log(Tag + "taking " + name);
+            Debug.Log(Tag + "taking " + c.contractType?.name);
             c.Accept();
-            return c;
         }
 
         private static IEnumerable<ContractParameter> Walk(IContractParameterHost host)
@@ -192,13 +196,17 @@ namespace RPAxe.AutoTest
             }
             ConfiguredContract hold = Take(Hold);
             hold?.Complete();
-            Check(Take(Burn) != null, "RP-1's attitude + burn contract is offered after the attitude one");
-            // A second copy of the attitude contract, to fly it for real.
+            // A second copy of the attitude contract, to fly it for real. The two contracts exclude each other
+            // while on offer, so make both before accepting either.
             ContractType holdType = ContractType.GetContractType(Hold);
             int max = holdType.maxCompletions;
             holdType.maxCompletions = 0;
-            ConfiguredContract fly = Take(Hold);
+            ConfiguredContract fly = Offer(Hold);
             holdType.maxCompletions = max;
+            ConfiguredContract burn = Offer(Burn);
+            Check(burn != null, "RP-1's attitude + burn contract is offered after the attitude one");
+            if (burn != null) Accept(burn);
+            if (fly != null) Accept(fly);
             Check(fly != null && fly.ContractState == Contract.State.Active, "the attitude contract is active");
             Debug.Log(Tag + "text: " + fly?.Description);
             foreach (string n in new[] { "first_FirstFlight", "DownrangeEarly" })
