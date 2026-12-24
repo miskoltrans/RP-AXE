@@ -8,6 +8,7 @@ much over the best a player can have WITHOUT this node?
   THIN       the best, or within 10% of it, but by less than 15%
   POINTLESS  never within 10% of the best
   NOT JUDGED solids, jets, electric and nuclear engines, and engines without reliability data: no fair number for them here
+             (tools/other_engines.py judges solids, jets, electric engines and thruster fuels against their own kind)
 Tiers 14 and up are the end of the tree: something has to be last there, so those are listed but not counted.
 
 `python tools/dead_ends.py` (15 s, no KSP). Needs a merged ModuleManager.ConfigCache.
