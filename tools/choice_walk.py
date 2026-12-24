@@ -12,6 +12,7 @@ The walk has one STOP for every tier and role (first stage, upper stage, leaving
 engines arrive. A node is USEFUL there if it comes within 10% of the best a player can have at that tier.
   CHOICE       two or more new nodes are useful
   ONE ANSWER   several new nodes compete, only one is useful
+  TRADE        the only useful node is a dead end, and a rival within 50% leads on: the best now, or the road ahead
   UPGRADE      only one new node, and it is useful
   NOTHING NEW  none is useful: something the player already has does it better
 A node useful at no stop, from its own tier to two tiers later, has NO JOB. If other nodes hang behind it, it is a TOLL; if not, a TRAP.
@@ -166,7 +167,10 @@ def engines(cache, tree):
                     skipped["does another job"] += 1; continue
                 if not isp or not thrust or not mass:
                     skipped["no Isp, thrust or mass"] += 1; continue
-                tech = c.get("techRequired") or home
+                # nodes.yaml first, so a draft counts before KSP has merged it; a version that came with its part follows it
+                tech = tree.upg_node.get(f"RFUpgrade_{cname}") or c.get("techRequired") or home
+                if tech == p.get("TechRequired"):
+                    tech = home
                 if tech != "start" and tech not in tree.nodes:
                     skipped["version not in our tree"] += 1; continue
                 f = flight.get(cname, {})
@@ -315,6 +319,9 @@ class Walk:
                 useful = [n for n, v in new.items() if min(g for g, _, _ in v.values()) <= CLOSE - 1]
                 verdict = ("CHOICE" if len(useful) > 1 else "NOTHING NEW" if not useful else
                            "ONE ANSWER" if len(new) > 1 else "UPGRADE")
+                if verdict == "ONE ANSWER" and not self.tree.after(useful[0]) and any(
+                        self.tree.after(n) and min(g for g, _, _ in v.values()) <= .5 for n, v in new.items() if n != useful[0]):
+                    verdict = "TRADE"
                 out.append((t, role, verdict, new, useful, best))
         return out
 

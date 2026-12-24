@@ -1,82 +1,84 @@
 tier	role	verdict	node	useful	leads_to	job	engine	gap_pct	best_engine
-2	first stage	ONE ANSWER	fd_turbopumpFeed	0	72	first-s	Model A-9	80	NAA-75-110 A-6
+2	first stage	ONE ANSWER	fd_turbopumpFeed	0	70	first-s	Model A-9	80	NAA-75-110 A-6
 2	first stage	ONE ANSWER	met_stainlessSteel	1	69	first-s	NAA-75-110 A-6	0	NAA-75-110 A-6
-2	first stage	ONE ANSWER	pc_ethanol90	0	2	first-s	RD-101	100	NAA-75-110 A-6
-2	first stage	ONE ANSWER	pc_htp	0	9	first-s	Gamma-201	35	NAA-75-110 A-6
-2	first stage	ONE ANSWER	pc_hypergolics	0	47	first-s	Model39cI	101	NAA-75-110 A-6
-2	upper stage	ONE ANSWER	fd_turbopumpFeed	0	72	up-s	Model A-9	20	Gamma-201
-2	upper stage	ONE ANSWER	pc_htp	1	9	up-s	Gamma-201	0	Gamma-201
-2	upper stage	ONE ANSWER	pc_hypergolics	0	47	up-s	Model39cI	99	Gamma-201
-3	first stage	CHOICE	fd_singleChamber	1	41	first-s	NAA-75-110 A-7	0	NAA-75-110 A-7
-3	first stage	CHOICE	fd_singleChamber	1	41	first-m	NAA-75-110 A-7	24	NAA-75-110 A-6H
+2	first stage	ONE ANSWER	pc_ethanol90	0	1	first-s	RD-101	100	NAA-75-110 A-6
+2	first stage	ONE ANSWER	pc_htp	0	8	first-s	Gamma-201	35	NAA-75-110 A-6
+2	first stage	ONE ANSWER	pc_hypergolics	0	45	first-s	Model39cI	101	NAA-75-110 A-6
+2	upper stage	ONE ANSWER	fd_turbopumpFeed	0	70	up-s	Model A-9	20	Gamma-201
+2	upper stage	ONE ANSWER	pc_htp	1	8	up-s	Gamma-201	0	Gamma-201
+2	upper stage	ONE ANSWER	pc_hypergolics	0	45	up-s	Model39cI	99	Gamma-201
+3	first stage	CHOICE	fd_singleChamber	1	40	first-s	NAA-75-110 A-7	0	NAA-75-110 A-7
+3	first stage	CHOICE	fd_singleChamber	1	40	first-m	NAA-75-110 A-7	24	NAA-75-110 A-6H
 3	first stage	CHOICE	met_nimonic	0	30	first-s	S3.42T	381	NAA-75-110 A-7
-3	first stage	CHOICE	pc_hydyne	1	1	first-s	NAA-75-110 A-6H	5	NAA-75-110 A-7
-3	first stage	CHOICE	pc_hydyne	1	1	first-m	NAA-75-110 A-6H	0	NAA-75-110 A-6H
-3	upper stage	CHOICE	cryo_hydroloxPrototype	1	33	up-s	RZ20-Mk1	0	X-405H
-3	upper stage	CHOICE	fd_singleChamber	1	41	up-s	X-405H	0	X-405H
-3	upper stage	CHOICE	met_nimonic	0	30	up-s	S3.42T	129	X-405H
+3	first stage	CHOICE	pc_hydyne	1	0	first-s	NAA-75-110 A-6H	5	NAA-75-110 A-7
+3	first stage	CHOICE	pc_hydyne	1	0	first-m	NAA-75-110 A-6H	0	NAA-75-110 A-6H
+3	upper stage	ONE ANSWER	cryo_hydroloxPrototype	1	33	up-s	RZ20-Mk1	0	RZ20-Mk1
+3	upper stage	ONE ANSWER	met_nimonic	0	30	up-s	S3.42T	128	RZ20-Mk1
 3	leaving orbit	ONE ANSWER	cryo_hydroloxPrototype	1	33	moon-s	RZ20-Mk1	0	RZ20-Mk1
-3	leaving orbit	ONE ANSWER	fd_singleChamber	0	41	moon-s	X-405H	32	RZ20-Mk1
 3	leaving orbit	ONE ANSWER	met_nimonic	0	30	moon-s	S3.42T	44	RZ20-Mk1
-4	first stage	CHOICE	fd_blowdownRestart	0	0	first-s	Juno45k-BI	677	RD-214U-8D59U
+4	first stage	CHOICE	fd_blowdownRestart	0	11	first-s	Juno45k-BI	677	RD-214U-8D59U
 4	first stage	CHOICE	fd_largeChamber	1	38	first-s	LR89-NA-3	9	RD-214U-8D59U
 4	first stage	CHOICE	fd_largeChamber	1	38	first-m	LR89-NA-3	38	LR89-NA-5
-4	first stage	CHOICE	fd_orbitalMultiChamber	0	13	first-s	RD-213-8D13	19	RD-214U-8D59U
-4	first stage	CHOICE	fd_orbitalMultiChamber	0	13	first-m	RD-211-8D57	151	LR89-NA-5
+4	first stage	CHOICE	fd_orbitalMultiChamber	0	12	first-s	RD-213-8D13	19	RD-214U-8D59U
+4	first stage	CHOICE	fd_orbitalMultiChamber	0	12	first-m	RD-211-8D57	151	LR89-NA-5
 4	first stage	CHOICE	fd_orbitalSoviet	0	39	first-s	RD-107-8D728	43	RD-214U-8D59U
 4	first stage	CHOICE	fd_orbitalSoviet	0	39	first-m	RD-107-11D512	12	LR89-NA-5
 4	first stage	CHOICE	fd_regenCooling	1	27	first-s	LR89-NA-6	6	RD-214U-8D59U
 4	first stage	CHOICE	fd_regenCooling	1	27	first-m	LR89-NA-5	0	LR89-NA-5
 4	first stage	CHOICE	fd_restartableUpper	0	11	first-s	S5.23	155	RD-214U-8D59U
-4	first stage	CHOICE	fd_storableSustainer	0	1	first-s	Viking-2	33	RD-214U-8D59U
-4	first stage	CHOICE	fd_storableSustainer	0	1	first-m	Viking-5	40	LR89-NA-5
+4	first stage	CHOICE	fd_storableSustainer	0	0	first-s	Viking-2	33	RD-214U-8D59U
+4	first stage	CHOICE	fd_storableSustainer	0	0	first-m	Viking-2	69	LR89-NA-5
 4	first stage	CHOICE	pc_akOxidiser	1	0	first-s	RD-214U-8D59U	0	RD-214U-8D59U
 4	first stage	CHOICE	pc_akOxidiser	1	0	first-m	RD-214U-8D59U	16	LR89-NA-5
-4	first stage	CHOICE	pc_htpSustainer	0	1	first-s	Gamma-8	71	RD-214U-8D59U
-4	first stage	CHOICE	pc_htpSustainer	0	1	first-m	Gamma-8	132	LR89-NA-5
-4	first stage	CHOICE	pc_ntoHypergolics	0	33	first-s	YF-3A	61	RD-214U-8D59U
-4	first stage	CHOICE	pc_ntoHypergolics	0	33	first-m	YF-2 YF-1B	91	LR89-NA-5
+4	first stage	CHOICE	pc_htpSustainer	0	0	first-s	Gamma-8	71	RD-214U-8D59U
+4	first stage	CHOICE	pc_htpSustainer	0	0	first-m	Gamma-8	132	LR89-NA-5
+4	first stage	CHOICE	pc_ntoHypergolics	0	32	first-s	YF-3A	61	RD-214U-8D59U
+4	first stage	CHOICE	pc_ntoHypergolics	0	32	first-m	YF-2 YF-1B	91	LR89-NA-5
 4	upper stage	CHOICE	cryo_expanderCycle	1	32	up-s	RL10A-1	0	RL10A-1
 4	upper stage	CHOICE	cryo_expanderCycle	1	32	up-m	RL10A-1	6	S5.23
-4	upper stage	CHOICE	fd_blowdownRestart	0	0	up-s	AJ10-138	41	RL10A-1
-4	upper stage	CHOICE	fd_blowdownRestart	0	0	up-m	Juno45k-BI	112	S5.23
-4	upper stage	CHOICE	fd_orbitalMultiChamber	0	13	up-s	YF-2 YF-1	254	RL10A-1
-4	upper stage	CHOICE	fd_orbitalMultiChamber	0	13	up-m	YF-2 YF-1	124	S5.23
+4	upper stage	CHOICE	fd_blowdownRestart	0	11	up-s	AJ10-138	41	RL10A-1
+4	upper stage	CHOICE	fd_blowdownRestart	0	11	up-m	Juno45k-BI	112	S5.23
+4	upper stage	CHOICE	fd_orbitalMultiChamber	0	12	up-s	YF-2 YF-1	254	RL10A-1
+4	upper stage	CHOICE	fd_orbitalMultiChamber	0	12	up-m	YF-2 YF-1	124	S5.23
+4	upper stage	CHOICE	fd_regenCooling	0	27	up-s	Viking-4	83	RL10A-1
+4	upper stage	CHOICE	fd_regenCooling	0	27	up-m	Viking-4	27	S5.23
 4	upper stage	CHOICE	fd_restartableUpper	1	11	up-s	S5.23	6	RL10A-1
 4	upper stage	CHOICE	fd_restartableUpper	1	11	up-m	S5.23	0	S5.23
-4	upper stage	CHOICE	fd_storableSustainer	0	1	up-s	YF-3	35	RL10A-1
-4	upper stage	CHOICE	fd_storableSustainer	0	1	up-m	Viking-4	27	S5.23
+4	upper stage	CHOICE	fd_storableSustainer	0	0	up-s	YF-3	35	RL10A-1
+4	upper stage	CHOICE	fd_storableSustainer	0	0	up-m	YF-3	33	S5.23
 4	upper stage	CHOICE	pc_akOxidiser	1	0	up-s	XLR81-BA-7	5	RL10A-1
 4	upper stage	CHOICE	pc_akOxidiser	1	0	up-m	XLR81-BA-7	33	S5.23
-4	upper stage	CHOICE	pc_htpSustainer	0	1	up-s	Gamma-2	48	RL10A-1
-4	upper stage	CHOICE	pc_htpSustainer	0	1	up-m	Gamma-8	75	S5.23
-4	upper stage	CHOICE	pc_ntoHypergolics	0	33	up-s	YF-3A	30	RL10A-1
-4	upper stage	CHOICE	pc_ntoHypergolics	0	33	up-m	YF-3A	28	S5.23
-4	leaving orbit	CHOICE	cryo_expanderCycle	1	32	moon-s	RL10A-1	32	KTDU-5A
+4	upper stage	CHOICE	pc_htpSustainer	0	0	up-s	Gamma-2	48	RL10A-1
+4	upper stage	CHOICE	pc_htpSustainer	0	0	up-m	Gamma-8	75	S5.23
+4	upper stage	CHOICE	pc_ntoHypergolics	0	32	up-s	YF-3A	30	RL10A-1
+4	upper stage	CHOICE	pc_ntoHypergolics	0	32	up-m	YF-3A	28	S5.23
+4	leaving orbit	CHOICE	cryo_expanderCycle	1	32	moon-s	RL10A-1	5	AstrisII
 4	leaving orbit	CHOICE	cryo_expanderCycle	1	32	moon-m	RL10A-1	0	RL10A-1
-4	leaving orbit	CHOICE	fd_blowdownRestart	0	0	moon-s	AstrisII	26	KTDU-5A
-4	leaving orbit	CHOICE	fd_blowdownRestart	0	0	moon-m	AJ10-138	39	RL10A-1
-4	leaving orbit	CHOICE	fd_orbitalMultiChamber	0	13	moon-s	YF-2 YF-1	854	KTDU-5A
-4	leaving orbit	CHOICE	fd_orbitalMultiChamber	0	13	moon-m	YF-2 YF-1	202	RL10A-1
-4	leaving orbit	CHOICE	fd_restartableUpper	1	11	moon-s	KTDU-5A	0	KTDU-5A
-4	leaving orbit	CHOICE	fd_restartableUpper	1	11	moon-m	S5.23	24	RL10A-1
-4	leaving orbit	CHOICE	fd_storableSustainer	0	1	moon-s	XLR81-BA-3	56	KTDU-5A
-4	leaving orbit	CHOICE	fd_storableSustainer	0	1	moon-m	YF-3	50	RL10A-1
-4	leaving orbit	CHOICE	pc_akOxidiser	0	0	moon-s	XLR81-BA-7	49	KTDU-5A
+4	leaving orbit	CHOICE	fd_blowdownRestart	1	11	moon-s	AstrisII	0	AstrisII
+4	leaving orbit	CHOICE	fd_blowdownRestart	1	11	moon-m	AJ10-138	39	RL10A-1
+4	leaving orbit	CHOICE	fd_orbitalMultiChamber	0	12	moon-s	YF-2 YF-1	658	AstrisII
+4	leaving orbit	CHOICE	fd_orbitalMultiChamber	0	12	moon-m	YF-2 YF-1	202	RL10A-1
+4	leaving orbit	CHOICE	fd_regenCooling	0	27	moon-s	Viking-4	292	AstrisII
+4	leaving orbit	CHOICE	fd_regenCooling	0	27	moon-m	Viking-4	84	RL10A-1
+4	leaving orbit	CHOICE	fd_restartableUpper	0	11	moon-s	XLR81-BA-5	19	AstrisII
+4	leaving orbit	CHOICE	fd_restartableUpper	0	11	moon-m	S5.23	24	RL10A-1
+4	leaving orbit	CHOICE	fd_storableSustainer	0	0	moon-s	XLR81-BA-3	24	AstrisII
+4	leaving orbit	CHOICE	fd_storableSustainer	0	0	moon-m	YF-3	50	RL10A-1
+4	leaving orbit	CHOICE	pc_akOxidiser	0	0	moon-s	XLR81-BA-7	18	AstrisII
 4	leaving orbit	CHOICE	pc_akOxidiser	0	0	moon-m	XLR81-BA-7	31	RL10A-1
-4	leaving orbit	CHOICE	pc_htpSustainer	0	1	moon-s	Gamma-2	79	KTDU-5A
-4	leaving orbit	CHOICE	pc_htpSustainer	0	1	moon-m	Gamma-2	61	RL10A-1
-4	leaving orbit	CHOICE	pc_ntoHypergolics	0	33	moon-s	YF-3A	159	KTDU-5A
-4	leaving orbit	CHOICE	pc_ntoHypergolics	0	33	moon-m	YF-3A	46	RL10A-1
-4	probe	ONE ANSWER	fd_blowdownRestart	0	0	moon-orb	AJ10-138	41	KTDU-5A
-4	probe	ONE ANSWER	fd_blowdownRestart	0	0	moon-land	Juno6k-BI	24	KTDU-5A
-4	probe	ONE ANSWER	fd_restartableUpper	1	11	moon-orb	KTDU-5A	0	KTDU-5A
-4	probe	ONE ANSWER	fd_restartableUpper	1	11	moon-land	KTDU-5A	0	KTDU-5A
-4	probe	ONE ANSWER	pc_akOxidiser	0	0	moon-orb	XLR81-BA-7	27	KTDU-5A
-4	probe	ONE ANSWER	pc_akOxidiser	0	0	moon-land	XLR81-BA-7	27	KTDU-5A
-5	first stage	ONE ANSWER	fd_longMarchStorable	0	3	first-s	YF-22	28	RD-855
-5	first stage	ONE ANSWER	fd_longMarchStorable	0	3	first-m	YF-20	26	LR89-NA-5
-5	first stage	ONE ANSWER	fd_longMarchStorable	0	3	first-l	YF-20	28	RD-215 RD-250PM
+4	leaving orbit	CHOICE	pc_htpSustainer	0	0	moon-s	Gamma-2	42	AstrisII
+4	leaving orbit	CHOICE	pc_htpSustainer	0	0	moon-m	Gamma-2	61	RL10A-1
+4	leaving orbit	CHOICE	pc_ntoHypergolics	0	32	moon-s	YF-3A	105	AstrisII
+4	leaving orbit	CHOICE	pc_ntoHypergolics	0	32	moon-m	YF-3A	46	RL10A-1
+4	probe	CHOICE	fd_blowdownRestart	1	11	moon-orb	AJ10-138	11	S5.23
+4	probe	CHOICE	fd_blowdownRestart	1	11	moon-land	Juno6k-BI	0	Juno6k-BI
+4	probe	CHOICE	fd_restartableUpper	1	11	moon-orb	S5.23	0	S5.23
+4	probe	CHOICE	fd_restartableUpper	1	11	moon-land	S5.23	8	Juno6k-BI
+4	probe	CHOICE	pc_akOxidiser	1	0	moon-orb	XLR81-BA-7	0	S5.23
+4	probe	CHOICE	pc_akOxidiser	1	0	moon-land	XLR81-BA-7	2	Juno6k-BI
+5	first stage	ONE ANSWER	fd_longMarchStorable	0	2	first-s	YF-22	28	RD-855
+5	first stage	ONE ANSWER	fd_longMarchStorable	0	2	first-m	YF-20	26	LR89-NA-5
+5	first stage	ONE ANSWER	fd_longMarchStorable	0	2	first-l	YF-20	28	RD-215 RD-250PM
 5	first stage	ONE ANSWER	fd_matureOrbital	0	1	first-s	RD-0108	134	RD-855
 5	first stage	ONE ANSWER	fd_matureOrbital	0	1	first-m	RD-0108	133	LR89-NA-5
 5	first stage	ONE ANSWER	fd_sovietStorable	1	8	first-s	RD-855	0	RD-855
@@ -86,8 +88,10 @@ tier	role	verdict	node	useful	leads_to	job	engine	gap_pct	best_engine
 5	first stage	ONE ANSWER	fd_titanTandem	0	1	first-s	LR87-AJ-3	20	RD-855
 5	first stage	ONE ANSWER	fd_titanTandem	0	1	first-m	LR87-AJ-3	19	LR89-NA-5
 5	first stage	ONE ANSWER	fd_titanTandem	0	1	first-l	LR87-AJ-3	85	RD-215 RD-250PM
-5	upper stage	ONE ANSWER	fd_longMarchStorable	0	3	up-s	YF-23	10	RD-0105
-5	upper stage	ONE ANSWER	fd_longMarchStorable	0	3	up-m	YF-20	29	RD-0108
+5	first stage	ONE ANSWER	pc_hydrazineMonoprop	0	5	first-s	Gamma Larch-8	78	RD-855
+5	first stage	ONE ANSWER	pc_hydrazineMonoprop	0	5	first-m	Gamma Larch-8	94	LR89-NA-5
+5	upper stage	ONE ANSWER	fd_longMarchStorable	0	2	up-s	YF-23	10	RD-0105
+5	upper stage	ONE ANSWER	fd_longMarchStorable	0	2	up-m	YF-20	29	RD-0108
 5	upper stage	ONE ANSWER	fd_matureOrbital	1	1	up-s	RD-0105	0	RD-0105
 5	upper stage	ONE ANSWER	fd_matureOrbital	1	1	up-m	RD-0108	0	RD-0108
 5	upper stage	ONE ANSWER	fd_sovietStorable	0	8	up-s	RD-855	13	RD-0105
@@ -96,8 +100,10 @@ tier	role	verdict	node	useful	leads_to	job	engine	gap_pct	best_engine
 5	upper stage	ONE ANSWER	fd_spacecraftPropulsion	0	5	up-m	XLR81-BA-1	35	RD-0108
 5	upper stage	ONE ANSWER	fd_titanTandem	0	1	up-s	LR91-AJ-3	57	RD-0105
 5	upper stage	ONE ANSWER	fd_titanTandem	0	1	up-m	LR91-AJ-3	32	RD-0108
-5	leaving orbit	CHOICE	fd_longMarchStorable	1	3	moon-s	YF-23	0	YF-23
-5	leaving orbit	CHOICE	fd_longMarchStorable	1	3	moon-m	YF-23	25	RL10A-1
+5	upper stage	ONE ANSWER	pc_hydrazineMonoprop	0	5	up-s	Gamma Larch-2	50	RD-0105
+5	upper stage	ONE ANSWER	pc_hydrazineMonoprop	0	5	up-m	Gamma Larch-8	46	RD-0108
+5	leaving orbit	CHOICE	fd_longMarchStorable	1	2	moon-s	YF-23	0	YF-23
+5	leaving orbit	CHOICE	fd_longMarchStorable	1	2	moon-m	YF-23	25	RL10A-1
 5	leaving orbit	CHOICE	fd_matureOrbital	0	1	moon-s	RD-0105	52	YF-23
 5	leaving orbit	CHOICE	fd_matureOrbital	0	1	moon-m	RD-0105	17	RL10A-1
 5	leaving orbit	CHOICE	fd_sovietStorable	1	8	moon-s	RD-856	4	YF-23
@@ -106,34 +112,25 @@ tier	role	verdict	node	useful	leads_to	job	engine	gap_pct	best_engine
 5	leaving orbit	CHOICE	fd_spacecraftPropulsion	1	5	moon-m	XLR81-BA-1	35	RL10A-1
 5	leaving orbit	CHOICE	fd_titanTandem	0	1	moon-s	LR91-AJ-3	304	YF-23
 5	leaving orbit	CHOICE	fd_titanTandem	0	1	moon-m	LR91-AJ-3	52	RL10A-1
-5	probe	UPGRADE	fd_spacecraftPropulsion	1	5	moon-orb	KTDU-35 S5_60	48	KTDU-5A
-5	probe	UPGRADE	fd_spacecraftPropulsion	1	5	moon-land	KTDU-35 S5_60	47	KTDU-5A
+5	leaving orbit	CHOICE	pc_hydrazineMonoprop	0	5	moon-s	Gamma Larch-2	91	YF-23
+5	leaving orbit	CHOICE	pc_hydrazineMonoprop	0	5	moon-m	Gamma Larch-2	35	RL10A-1
+5	probe	UPGRADE	fd_spacecraftPropulsion	1	5	moon-orb	KTDU-5A	0	KTDU-5A
+5	probe	UPGRADE	fd_spacecraftPropulsion	1	5	moon-land	KTDU-5A	0	KTDU-5A
 5	probe	UPGRADE	fd_spacecraftPropulsion	1	5	soft	Agena-D Model8250	0	Agena-D Model8250
 5	probe	UPGRADE	fd_spacecraftPropulsion	1	5	many	C-1	0	C-1
 5	probe	UPGRADE	fd_spacecraftPropulsion	1	5	planet-m	KTDU-35 S5_60	7	AJ10-138
 6	first stage	CHOICE	fd_engineMaturation	1	0	first-s	LR87-AJ-9-Kero	16	RD-855
 6	first stage	CHOICE	fd_engineMaturation	1	0	first-m	LR87-AJ-9-Kero	0	LR87-AJ-9-Kero
 6	first stage	CHOICE	fd_engineMaturation	1	0	first-l	LR87-AJ-7-Kero	14	E-1
-6	first stage	CHOICE	fd_longMarchBoattail	0	0	first-s	YF-21 YF-20	315	RD-855
-6	first stage	CHOICE	fd_longMarchBoattail	0	0	first-m	YF-21 YF-20	41	LR87-AJ-9-Kero
-6	first stage	CHOICE	fd_longMarchBoattail	0	0	first-l	YF-21 YF-20	66	E-1
 6	first stage	CHOICE	fd_saturnKerolox	1	35	first-s	H-1C H-1-165K	21	RD-855
 6	first stage	CHOICE	fd_saturnKerolox	1	35	first-m	E-1	7	LR87-AJ-9-Kero
 6	first stage	CHOICE	fd_saturnKerolox	1	35	first-l	E-1	0	E-1
 6	first stage	CHOICE	fd_vacuumExpansion	1	0	first-s	LR89-NA-7.1	20	RD-855
 6	first stage	CHOICE	fd_vacuumExpansion	1	0	first-m	LR89-NA-7.1	2	LR87-AJ-9-Kero
 6	first stage	CHOICE	fd_vacuumExpansion	1	0	first-l	LR89-NA-7.1	21	E-1
-6	first stage	CHOICE	pc_larchPeroxide	0	0	first-s	Gamma Larch-8	78	RD-855
-6	first stage	CHOICE	pc_larchPeroxide	0	0	first-m	Gamma Larch-8	115	LR87-AJ-9-Kero
-6	first stage	CHOICE	pc_udmhBoosterFuel	0	0	first-s	LR79 S-3FH	42	RD-855
-6	first stage	CHOICE	pc_udmhBoosterFuel	0	0	first-m	LR79 S-3FH	30	LR87-AJ-9-Kero
-6	first stage	CHOICE	pc_udmhBoosterFuel	0	0	first-l	LR79 S-3FH	91	E-1
 6	upper stage	CHOICE	fd_engineMaturation	1	0	up-s	G-1A	16	YF-23B
 6	upper stage	CHOICE	fd_engineMaturation	1	0	up-m	RD-0110	8	RD-109/119 RD-119-8D710
 6	upper stage	CHOICE	fd_engineMaturation	1	0	up-l	RD-0110	0	RD-0110
-6	upper stage	CHOICE	fd_longMarchBoattail	0	0	up-s	YF-21 YF-20	519	YF-23B
-6	upper stage	CHOICE	fd_longMarchBoattail	0	0	up-m	YF-21 YF-20	143	RD-109/119 RD-119-8D710
-6	upper stage	CHOICE	fd_longMarchBoattail	0	0	up-l	YF-21 YF-20	33	RD-0110
 6	upper stage	CHOICE	fd_saturnKerolox	0	35	up-s	H-1C H-1-165K	111	YF-23B
 6	upper stage	CHOICE	fd_saturnKerolox	0	35	up-m	H-1C H-1-165K	39	RD-109/119 RD-119-8D710
 6	upper stage	CHOICE	fd_saturnKerolox	0	35	up-l	E-1	18	RD-0110
@@ -142,48 +139,39 @@ tier	role	verdict	node	useful	leads_to	job	engine	gap_pct	best_engine
 6	upper stage	CHOICE	fd_vacuumExpansion	1	0	up-l	RL10A-3-1	10	RD-0110
 6	upper stage	CHOICE	pc_fluorine	1	1	up-s	XLR81-LF2-SPS	10	YF-23B
 6	upper stage	CHOICE	pc_fluorine	1	1	up-m	XLR81-LF2-SPS	12	RD-109/119 RD-119-8D710
-6	upper stage	CHOICE	pc_larchPeroxide	0	0	up-s	Gamma Larch-2	57	YF-23B
-6	upper stage	CHOICE	pc_larchPeroxide	0	0	up-m	Gamma Larch-8	58	RD-109/119 RD-119-8D710
 6	leaving orbit	CHOICE	fd_engineMaturation	0	0	moon-s	AJ10-118E	88	YF-23B
 6	leaving orbit	CHOICE	fd_engineMaturation	0	0	moon-m	G-1A	25	XLR81-LF2-SPS
-6	leaving orbit	CHOICE	fd_longMarchBoattail	0	0	moon-s	YF-21 YF-20	2375	YF-23B
-6	leaving orbit	CHOICE	fd_longMarchBoattail	0	0	moon-m	YF-21 YF-20	370	XLR81-LF2-SPS
 6	leaving orbit	CHOICE	fd_saturnKerolox	0	35	moon-s	H-1C H-1-165K	535	YF-23B
 6	leaving orbit	CHOICE	fd_saturnKerolox	0	35	moon-m	H-1C H-1-165K	101	XLR81-LF2-SPS
 6	leaving orbit	CHOICE	fd_vacuumExpansion	1	0	moon-s	YF-23B	0	YF-23B
 6	leaving orbit	CHOICE	fd_vacuumExpansion	1	0	moon-m	RL10A-3-1	6	XLR81-LF2-SPS
 6	leaving orbit	CHOICE	pc_fluorine	1	1	moon-s	XLR81-LF2-SPS	65	YF-23B
 6	leaving orbit	CHOICE	pc_fluorine	1	1	moon-m	XLR81-LF2-SPS	0	XLR81-LF2-SPS
-6	leaving orbit	CHOICE	pc_larchPeroxide	0	0	moon-s	Gamma Larch-2	104	YF-23B
-6	leaving orbit	CHOICE	pc_larchPeroxide	0	0	moon-m	Gamma Larch-2	47	XLR81-LF2-SPS
 6	probe	ONE ANSWER	fd_engineMaturation	1	0	moon-orb	AJ10-118E	63	KTDU-5A
 6	probe	ONE ANSWER	fd_engineMaturation	1	0	moon-land	AJ10-118E	32	KTDU-5A
 6	probe	ONE ANSWER	fd_engineMaturation	1	0	many	AJ10-118E	49	C-1
 6	probe	ONE ANSWER	fd_engineMaturation	1	0	planet-m	AJ10-118E	7	AJ10-138
 6	probe	ONE ANSWER	fd_vacuumExpansion	0	0	moon-orb	XLR81-BA-11	15	KTDU-5A
 6	probe	ONE ANSWER	fd_vacuumExpansion	0	0	moon-land	XLR81-BA-11	17	KTDU-5A
-7	first stage	ONE ANSWER	cryo_refinedExpander	0	9	first-s	RL10A-3-3	1228	RD-855
-7	first stage	ONE ANSWER	fd_blendedStorableFuel	0	0	first-s	Viking-4C	39	RD-855
-7	first stage	ONE ANSWER	fd_blendedStorableFuel	0	0	first-m	Viking-5B	44	LR87-AJ-9-Kero
-7	first stage	ONE ANSWER	fd_blendedStorableFuel	0	0	first-l	Viking-5B	56	E-1
-7	first stage	ONE ANSWER	fd_clusteredThrustGrowth	1	0	first-s	YF-20 YF-25K	33	RD-855
-7	first stage	ONE ANSWER	fd_clusteredThrustGrowth	1	0	first-m	YF-20C	18	LR87-AJ-9-Kero
-7	first stage	ONE ANSWER	fd_clusteredThrustGrowth	1	0	first-l	YF-20C	24	E-1
-7	first stage	ONE ANSWER	fd_clusteredThrustGrowth	1	0	first-xl	YF-21 YF-20C	7	E-1
-7	first stage	ONE ANSWER	fd_titanStorableConversion	0	0	first-s	LR87-AJ-9	26	RD-855
-7	first stage	ONE ANSWER	fd_titanStorableConversion	0	0	first-m	LR87-AJ-9	12	LR87-AJ-9-Kero
-7	first stage	ONE ANSWER	fd_titanStorableConversion	0	0	first-l	LR87-AJ-9	17	E-1
-7	first stage	ONE ANSWER	fd_titanStorableConversion	0	0	first-xl	LR87-AJ-9	30	E-1
-7	first stage	ONE ANSWER	pc_juno_ClF3	0	0	first-s	Juno45k-BII	423	RD-855
-7	first stage	ONE ANSWER	pc_storableVernierFamily	0	6	first-s	RD-0203	18	RD-855
-7	first stage	ONE ANSWER	pc_storableVernierFamily	0	6	first-m	RD-0203	43	LR87-AJ-9-Kero
-7	first stage	ONE ANSWER	pc_storableVernierFamily	0	6	first-l	RD-0206	141	E-1
+7	first stage	TRADE	cryo_refinedExpander	0	9	first-s	RL10A-3-3	1228	RD-855
+7	first stage	TRADE	fd_clusteredThrustGrowth	1	0	first-s	YF-20 YF-25K	33	RD-855
+7	first stage	TRADE	fd_clusteredThrustGrowth	1	0	first-m	YF-20C	18	LR87-AJ-9-Kero
+7	first stage	TRADE	fd_clusteredThrustGrowth	1	0	first-l	YF-20C	24	E-1
+7	first stage	TRADE	fd_clusteredThrustGrowth	1	0	first-xl	YF-21 YF-20C	7	E-1
+7	first stage	TRADE	fd_titanStorableConversion	0	0	first-s	LR87-AJ-9	26	RD-855
+7	first stage	TRADE	fd_titanStorableConversion	0	0	first-m	LR87-AJ-9	12	LR87-AJ-9-Kero
+7	first stage	TRADE	fd_titanStorableConversion	0	0	first-l	LR87-AJ-9	17	E-1
+7	first stage	TRADE	fd_titanStorableConversion	0	0	first-xl	LR87-AJ-9	30	E-1
+7	first stage	TRADE	pc_hdaOxidiser	0	3	first-s	Viking-4C	39	RD-855
+7	first stage	TRADE	pc_hdaOxidiser	0	3	first-m	Viking-5B	44	LR87-AJ-9-Kero
+7	first stage	TRADE	pc_hdaOxidiser	0	3	first-l	Viking-5B	56	E-1
+7	first stage	TRADE	pc_juno_ClF3	0	0	first-s	Juno45k-BII	423	RD-855
+7	first stage	TRADE	pc_storableVernierFamily	0	6	first-s	RD-0203	18	RD-855
+7	first stage	TRADE	pc_storableVernierFamily	0	6	first-m	RD-0203	43	LR87-AJ-9-Kero
+7	first stage	TRADE	pc_storableVernierFamily	0	6	first-l	RD-0206	141	E-1
 7	upper stage	CHOICE	cryo_refinedExpander	1	9	up-s	RL10A-3-3	17	YF-23B
 7	upper stage	CHOICE	cryo_refinedExpander	1	9	up-m	RL10A-3-3	5	RD-109/119 RD-119-8D710
 7	upper stage	CHOICE	cryo_refinedExpander	1	9	up-l	RL10A-3-3	0	RL10A-3-3
-7	upper stage	CHOICE	fd_blendedStorableFuel	0	0	up-s	Viking-4C	110	YF-23B
-7	upper stage	CHOICE	fd_blendedStorableFuel	0	0	up-m	Viking-4C	40	RD-109/119 RD-119-8D710
-7	upper stage	CHOICE	fd_blendedStorableFuel	0	0	up-l	Viking-4C	34	RL10A-3-3
 7	upper stage	CHOICE	fd_clusteredThrustGrowth	0	0	up-s	X-405H-3	12	YF-23B
 7	upper stage	CHOICE	fd_clusteredThrustGrowth	0	0	up-m	X-405H-3	10	RD-109/119 RD-119-8D710
 7	upper stage	CHOICE	fd_clusteredThrustGrowth	0	0	up-l	X-405H-3	10	RL10A-3-3
@@ -192,6 +180,7 @@ tier	role	verdict	node	useful	leads_to	job	engine	gap_pct	best_engine
 7	upper stage	CHOICE	fd_titanStorableConversion	0	0	up-l	LR91-AJ-7	18	RL10A-3-3
 7	upper stage	CHOICE	pc_hdaOxidiser	1	3	up-s	XLR81 Model8096-HDA	10	YF-23B
 7	upper stage	CHOICE	pc_hdaOxidiser	1	3	up-m	XLR81 Model8096-HDA	31	RD-109/119 RD-119-8D710
+7	upper stage	CHOICE	pc_hdaOxidiser	1	3	up-l	Viking-4C	34	RL10A-3-3
 7	upper stage	CHOICE	pc_juno_ClF3	0	0	up-s	Juno6k-BII	48	YF-23B
 7	upper stage	CHOICE	pc_juno_ClF3	0	0	up-m	Juno6k-BII	76	RD-109/119 RD-119-8D710
 7	upper stage	CHOICE	pc_storableVernierFamily	0	6	up-s	RD-0203	54	YF-23B
@@ -200,8 +189,6 @@ tier	role	verdict	node	useful	leads_to	job	engine	gap_pct	best_engine
 7	leaving orbit	CHOICE	cryo_refinedExpander	1	9	moon-s	RL10A-3-3	69	YF-23B
 7	leaving orbit	CHOICE	cryo_refinedExpander	1	9	moon-m	RL10A-3-3	3	XLR81-LF2-SPS
 7	leaving orbit	CHOICE	cryo_refinedExpander	1	9	moon-l	RL10A-3-3	0	RL10A-3-3
-7	leaving orbit	CHOICE	fd_blendedStorableFuel	0	0	moon-s	Viking-4C	527	YF-23B
-7	leaving orbit	CHOICE	fd_blendedStorableFuel	0	0	moon-m	Viking-4C	100	XLR81-LF2-SPS
 7	leaving orbit	CHOICE	fd_clusteredThrustGrowth	0	0	moon-s	X-405H-3	118	YF-23B
 7	leaving orbit	CHOICE	fd_clusteredThrustGrowth	0	0	moon-m	X-405H-3	28	XLR81-LF2-SPS
 7	leaving orbit	CHOICE	fd_clusteredThrustGrowth	0	0	moon-l	X-405H-3	22	RL10A-3-3
@@ -598,45 +585,45 @@ tier	role	verdict	node	useful	leads_to	job	engine	gap_pct	best_engine
 10	crew ship	CHOICE	pc_zenitKerolox	0	9	land-crew	NK-15V/43 NK-43-Original-NoGimbal	24	XLR81-LF2-SPS
 10	crew ship	CHOICE	pc_zenitKerolox	0	9	service	RD-120	22	RL10A-3-3
 10	crew ship	CHOICE	pc_zenitKerolox	0	9	oms	RD-120	12	AJ10-190-OMS
-11	first stage	ONE ANSWER	cryo_boosterGasGenHydrolox	0	2	first-s	YF-77	410	RD-855
-11	first stage	ONE ANSWER	cryo_boosterGasGenHydrolox	0	2	first-m	Space STME	467	E-1-Upgrade2
-11	first stage	ONE ANSWER	cryo_boosterGasGenHydrolox	0	2	first-l	M-1U	316	E-1-Upgrade2
-11	first stage	ONE ANSWER	cryo_boosterGasGenHydrolox	0	2	first-xl	M-1U	297	F-1A
-11	first stage	ONE ANSWER	cryo_deployableNozzleExpander	0	7	first-s	RL10A-4N	1011	RD-855
-11	first stage	ONE ANSWER	cryo_operationalHydroloxUpper	0	3	first-s	AJ23-65 LR87-LH2-VacuumUpgrade	356	RD-855
-11	first stage	ONE ANSWER	cryo_operationalHydroloxUpper	0	3	first-m	AJ23-65 LR87-LH2-VacuumUpgrade	456	E-1-Upgrade2
-11	first stage	ONE ANSWER	cryo_operationalHydroloxUpper	0	3	first-l	AJ23-65 LR87-LH2-VacuumUpgrade	480	E-1-Upgrade2
-11	first stage	ONE ANSWER	cryo_ssme	0	7	first-s	HG-3A	598	RD-855
-11	first stage	ONE ANSWER	cryo_ssme	0	7	first-m	LR129-P-2	392	E-1-Upgrade2
-11	first stage	ONE ANSWER	cryo_ssme	0	7	first-l	LR129-P-2	419	E-1-Upgrade2
-11	first stage	ONE ANSWER	cryo_ssme	0	7	first-xl	RS-25	573	F-1A
-11	first stage	ONE ANSWER	fd_advancedGasGenKerolox	0	0	first-s	STBE-1A	195	RD-855
-11	first stage	ONE ANSWER	fd_advancedGasGenKerolox	0	0	first-m	STBE-1A	34	E-1-Upgrade2
-11	first stage	ONE ANSWER	fd_advancedGasGenKerolox	0	0	first-l	STBE-1A	15	E-1-Upgrade2
-11	first stage	ONE ANSWER	fd_advancedGasGenKerolox	0	0	first-xl	STBE-1A	19	F-1A
-11	first stage	ONE ANSWER	fd_keroloxClusterApex	1	0	first-s	H-1C H-2-300K	26	RD-855
-11	first stage	ONE ANSWER	fd_keroloxClusterApex	1	0	first-m	E-1-Upgrade2	0	E-1-Upgrade2
-11	first stage	ONE ANSWER	fd_keroloxClusterApex	1	0	first-l	E-1-Upgrade2	0	E-1-Upgrade2
-11	first stage	ONE ANSWER	fd_keroloxClusterApex	1	0	first-xl	E-1-Upgrade2	7	F-1A
-11	first stage	ONE ANSWER	fd_terminalGasGenKerolox	0	5	first-s	LR87-AJ-11A	30	RD-855
-11	first stage	ONE ANSWER	fd_terminalGasGenKerolox	0	5	first-m	E-1A_KS	13	E-1-Upgrade2
-11	first stage	ONE ANSWER	fd_terminalGasGenKerolox	0	5	first-l	E-1A_KS	11	E-1-Upgrade2
-11	first stage	ONE ANSWER	fd_terminalGasGenKerolox	0	5	first-xl	E-1A_KS	16	F-1A
-11	first stage	ONE ANSWER	nuc_ammoniaWorkingFluid	0	2	first-s	Peewee PEWEE100-Ammonia	8562	RD-855
-11	first stage	ONE ANSWER	pc_multiChamberORSC	0	3	first-s	YF-100	200	RD-855
-11	first stage	ONE ANSWER	pc_multiChamberORSC	0	3	first-m	YF-100	123	E-1-Upgrade2
-11	first stage	ONE ANSWER	pc_multiChamberORSC	0	3	first-l	RD-170	22	E-1-Upgrade2
-11	first stage	ONE ANSWER	pc_multiChamberORSC	0	3	first-xl	RD-170	19	F-1A
-11	first stage	ONE ANSWER	pc_operationalStorableORSC	0	0	first-s	RD-0213-Mk3	32	RD-855
-11	first stage	ONE ANSWER	pc_operationalStorableORSC	0	0	first-m	RD-275M	65	E-1-Upgrade2
-11	first stage	ONE ANSWER	pc_operationalStorableORSC	0	0	first-l	RD-275M	31	E-1-Upgrade2
-11	first stage	ONE ANSWER	pc_operationalStorableORSC	0	0	first-xl	RD-275M	44	F-1A
-11	first stage	ONE ANSWER	pc_rd270Variants	0	0	first-s	RD-270M-8D420M	818	RD-855
-11	first stage	ONE ANSWER	pc_rd270Variants	0	0	first-m	RD-270M-8D420M	455	E-1-Upgrade2
-11	first stage	ONE ANSWER	pc_rd270Variants	0	0	first-l	RD-270M-8D420M	309	E-1-Upgrade2
-11	first stage	ONE ANSWER	pc_rd270Variants	0	0	first-xl	RD-270M-8D420M	319	F-1A
-11	first stage	ONE ANSWER	pc_refinedMixtureClosedCycle	0	1	first-s	NK-9V/21/19/39/31 NK-39	135	RD-855
-11	first stage	ONE ANSWER	pc_refinedMixtureClosedCycle	0	1	first-m	NK-9V/21/19/39/31 NK-39	256	E-1-Upgrade2
+11	first stage	TRADE	cryo_boosterGasGenHydrolox	0	2	first-s	YF-77	410	RD-855
+11	first stage	TRADE	cryo_boosterGasGenHydrolox	0	2	first-m	Space STME	467	E-1-Upgrade2
+11	first stage	TRADE	cryo_boosterGasGenHydrolox	0	2	first-l	M-1U	316	E-1-Upgrade2
+11	first stage	TRADE	cryo_boosterGasGenHydrolox	0	2	first-xl	M-1U	297	F-1A
+11	first stage	TRADE	cryo_deployableNozzleExpander	0	7	first-s	RL10A-4N	1011	RD-855
+11	first stage	TRADE	cryo_operationalHydroloxUpper	0	3	first-s	AJ23-65 LR87-LH2-VacuumUpgrade	356	RD-855
+11	first stage	TRADE	cryo_operationalHydroloxUpper	0	3	first-m	AJ23-65 LR87-LH2-VacuumUpgrade	456	E-1-Upgrade2
+11	first stage	TRADE	cryo_operationalHydroloxUpper	0	3	first-l	AJ23-65 LR87-LH2-VacuumUpgrade	480	E-1-Upgrade2
+11	first stage	TRADE	cryo_ssme	0	7	first-s	HG-3A	598	RD-855
+11	first stage	TRADE	cryo_ssme	0	7	first-m	LR129-P-2	392	E-1-Upgrade2
+11	first stage	TRADE	cryo_ssme	0	7	first-l	LR129-P-2	419	E-1-Upgrade2
+11	first stage	TRADE	cryo_ssme	0	7	first-xl	RS-25	573	F-1A
+11	first stage	TRADE	fd_advancedGasGenKerolox	0	0	first-s	STBE-1A	195	RD-855
+11	first stage	TRADE	fd_advancedGasGenKerolox	0	0	first-m	STBE-1A	34	E-1-Upgrade2
+11	first stage	TRADE	fd_advancedGasGenKerolox	0	0	first-l	STBE-1A	15	E-1-Upgrade2
+11	first stage	TRADE	fd_advancedGasGenKerolox	0	0	first-xl	STBE-1A	19	F-1A
+11	first stage	TRADE	fd_keroloxClusterApex	1	0	first-s	H-1C H-2-300K	26	RD-855
+11	first stage	TRADE	fd_keroloxClusterApex	1	0	first-m	E-1-Upgrade2	0	E-1-Upgrade2
+11	first stage	TRADE	fd_keroloxClusterApex	1	0	first-l	E-1-Upgrade2	0	E-1-Upgrade2
+11	first stage	TRADE	fd_keroloxClusterApex	1	0	first-xl	E-1-Upgrade2	7	F-1A
+11	first stage	TRADE	fd_terminalGasGenKerolox	0	5	first-s	LR87-AJ-11A	30	RD-855
+11	first stage	TRADE	fd_terminalGasGenKerolox	0	5	first-m	E-1A_KS	13	E-1-Upgrade2
+11	first stage	TRADE	fd_terminalGasGenKerolox	0	5	first-l	E-1A_KS	11	E-1-Upgrade2
+11	first stage	TRADE	fd_terminalGasGenKerolox	0	5	first-xl	E-1A_KS	16	F-1A
+11	first stage	TRADE	nuc_ammoniaWorkingFluid	0	2	first-s	Peewee PEWEE100-Ammonia	8562	RD-855
+11	first stage	TRADE	pc_multiChamberORSC	0	3	first-s	YF-100	200	RD-855
+11	first stage	TRADE	pc_multiChamberORSC	0	3	first-m	YF-100	123	E-1-Upgrade2
+11	first stage	TRADE	pc_multiChamberORSC	0	3	first-l	RD-170	22	E-1-Upgrade2
+11	first stage	TRADE	pc_multiChamberORSC	0	3	first-xl	RD-170	19	F-1A
+11	first stage	TRADE	pc_operationalStorableORSC	0	0	first-s	RD-0213-Mk3	32	RD-855
+11	first stage	TRADE	pc_operationalStorableORSC	0	0	first-m	RD-275M	65	E-1-Upgrade2
+11	first stage	TRADE	pc_operationalStorableORSC	0	0	first-l	RD-275M	31	E-1-Upgrade2
+11	first stage	TRADE	pc_operationalStorableORSC	0	0	first-xl	RD-275M	44	F-1A
+11	first stage	TRADE	pc_rd270Variants	0	0	first-s	RD-270M-8D420M	818	RD-855
+11	first stage	TRADE	pc_rd270Variants	0	0	first-m	RD-270M-8D420M	455	E-1-Upgrade2
+11	first stage	TRADE	pc_rd270Variants	0	0	first-l	RD-270M-8D420M	309	E-1-Upgrade2
+11	first stage	TRADE	pc_rd270Variants	0	0	first-xl	RD-270M-8D420M	319	F-1A
+11	first stage	TRADE	pc_refinedMixtureClosedCycle	0	1	first-s	NK-9V/21/19/39/31 NK-39	135	RD-855
+11	first stage	TRADE	pc_refinedMixtureClosedCycle	0	1	first-m	NK-9V/21/19/39/31 NK-39	256	E-1-Upgrade2
 11	upper stage	CHOICE	cryo_boosterGasGenHydrolox	1	2	up-s	YF-77	249	XLR81 Model8096C
 11	upper stage	CHOICE	cryo_boosterGasGenHydrolox	1	2	up-m	YF-77	50	RL10C-1
 11	upper stage	CHOICE	cryo_boosterGasGenHydrolox	1	2	up-l	YF-77	4	AJ23-65 LR87-LH2-VacuumUpgrade
@@ -650,8 +637,8 @@ tier	role	verdict	node	useful	leads_to	job	engine	gap_pct	best_engine
 11	upper stage	CHOICE	cryo_ssme	1	7	up-m	HG-3A	80	RL10C-1
 11	upper stage	CHOICE	cryo_ssme	1	7	up-l	HG-3A	7	AJ23-65 LR87-LH2-VacuumUpgrade
 11	upper stage	CHOICE	fd_advancedGasGenKerolox	0	0	up-s	STBE-1A	401	XLR81 Model8096C
-11	upper stage	CHOICE	fd_advancedGasGenKerolox	0	0	up-m	STBE-3	95	RL10C-1
-11	upper stage	CHOICE	fd_advancedGasGenKerolox	0	0	up-l	STBE-3	18	AJ23-65 LR87-LH2-VacuumUpgrade
+11	upper stage	CHOICE	fd_advancedGasGenKerolox	0	0	up-m	STBE-1A	97	RL10C-1
+11	upper stage	CHOICE	fd_advancedGasGenKerolox	0	0	up-l	STBE-1B	24	AJ23-65 LR87-LH2-VacuumUpgrade
 11	upper stage	CHOICE	fd_keroloxClusterApex	0	0	up-s	H-1C H-2-300K	138	XLR81 Model8096C
 11	upper stage	CHOICE	fd_keroloxClusterApex	0	0	up-m	H-1C H-2-300K	45	RL10C-1
 11	upper stage	CHOICE	fd_keroloxClusterApex	0	0	up-l	E-1-Upgrade2	26	AJ23-65 LR87-LH2-VacuumUpgrade
@@ -697,10 +684,10 @@ tier	role	verdict	node	useful	leads_to	job	engine	gap_pct	best_engine
 11	leaving orbit	CHOICE	cryo_ssme	0	7	moon-m	HG-3A	143	AJ10-133-Hylas
 11	leaving orbit	CHOICE	cryo_ssme	0	7	moon-l	HG-3A	31	Peewee PEWEE100-Hydrogen
 11	leaving orbit	CHOICE	cryo_ssme	0	7	moon-xl	HG-3A	25	Peewee PEWEE100-Hydrogen
-11	leaving orbit	CHOICE	fd_advancedGasGenKerolox	0	0	moon-s	STBE-3	1645	R-4D-11
-11	leaving orbit	CHOICE	fd_advancedGasGenKerolox	0	0	moon-m	STBE-3	250	AJ10-133-Hylas
-11	leaving orbit	CHOICE	fd_advancedGasGenKerolox	0	0	moon-l	STBE-3	55	Peewee PEWEE100-Hydrogen
-11	leaving orbit	CHOICE	fd_advancedGasGenKerolox	0	0	moon-xl	STBE-3	45	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	fd_advancedGasGenKerolox	0	0	moon-s	STBE-1A	1727	R-4D-11
+11	leaving orbit	CHOICE	fd_advancedGasGenKerolox	0	0	moon-m	STBE-1B	268	AJ10-133-Hylas
+11	leaving orbit	CHOICE	fd_advancedGasGenKerolox	0	0	moon-l	STBE-1B	65	Peewee PEWEE100-Hydrogen
+11	leaving orbit	CHOICE	fd_advancedGasGenKerolox	0	0	moon-xl	STBE-1B	54	Peewee PEWEE100-Hydrogen
 11	leaving orbit	CHOICE	fd_keroloxClusterApex	0	0	moon-s	H-1C H-2-300K	550	R-4D-11
 11	leaving orbit	CHOICE	fd_keroloxClusterApex	0	0	moon-m	H-1C H-2-300K	105	AJ10-133-Hylas
 11	leaving orbit	CHOICE	fd_multiRestartStorableUpper	0	2	moon-s	AJ23 AJ10-153	15	R-4D-11
@@ -741,8 +728,8 @@ tier	role	verdict	node	useful	leads_to	job	engine	gap_pct	best_engine
 11	probe	CHOICE	cryo_operationalHydroloxUpper	0	3	moon-land	RL10A-4	34	AJ23 AJ10-153
 11	probe	CHOICE	cryo_ssme	0	7	moon-orb	HG-3A	460	AJ10-133-Hylas
 11	probe	CHOICE	cryo_ssme	0	7	moon-land	HG-3A	509	AJ23 AJ10-153
-11	probe	CHOICE	fd_advancedGasGenKerolox	0	0	moon-orb	STBE-3	806	AJ10-133-Hylas
-11	probe	CHOICE	fd_advancedGasGenKerolox	0	0	moon-land	STBE-3	772	AJ23 AJ10-153
+11	probe	CHOICE	fd_advancedGasGenKerolox	0	0	moon-orb	STBE-1B	873	AJ10-133-Hylas
+11	probe	CHOICE	fd_advancedGasGenKerolox	0	0	moon-land	STBE-1A	801	AJ23 AJ10-153
 11	probe	CHOICE	fd_advancedGasGenKerolox	0	0	soft	STBE-1A	892	MR-80B
 11	probe	CHOICE	fd_multiRestartStorableUpper	1	2	moon-orb	AJ23 AJ10-153	8	AJ10-133-Hylas
 11	probe	CHOICE	fd_multiRestartStorableUpper	1	2	moon-land	AJ23 AJ10-153	0	AJ23 AJ10-153
@@ -774,7 +761,7 @@ tier	role	verdict	node	useful	leads_to	job	engine	gap_pct	best_engine
 11	crew ship	CHOICE	cryo_deployableNozzleExpander	1	7	oms	RL10C-1	2	AJ23 AJ10-151-OMS
 11	crew ship	CHOICE	cryo_operationalHydroloxUpper	1	3	service	RL10A-4	0	RL10A-4
 11	crew ship	CHOICE	cryo_operationalHydroloxUpper	1	3	oms	RL10A-4	3	AJ23 AJ10-151-OMS
-11	crew ship	CHOICE	fd_advancedGasGenKerolox	0	0	land-crew	STBE-3	40	XLR81-LF2-SPS
+11	crew ship	CHOICE	fd_advancedGasGenKerolox	0	0	land-crew	STBE-1B	46	XLR81-LF2-SPS
 11	crew ship	CHOICE	fd_multiRestartStorableUpper	1	2	service	AJ23 AJ10-151-OMS	4	RL10A-4
 11	crew ship	CHOICE	fd_multiRestartStorableUpper	1	2	oms	AJ23 AJ10-151-OMS	0	AJ23 AJ10-151-OMS
 11	crew ship	CHOICE	fd_terminalGasGenKerolox	1	5	service	XLR81 Model8096C	5	RL10A-4

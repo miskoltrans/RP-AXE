@@ -165,6 +165,9 @@ Integration lane) → naming passes (`72cbd2a`, `e0a73d4`, `67eee0f`) → `62a40
 `e462e17` (engine capability spread), `ad13be5` (solar spread). **All committed — nothing lost on a context reset.**
 
 ## 7. SETTLED DECISIONS (do not re-litigate)
+- **Meaningful choices come first (user, 2026-12-24).** A dead-end node is only fine as a big trade-off: clearly the best at
+  something now, in return for leading nowhere. Otherwise lead on from it or fold it into a node players want. Checks:
+  `tools/choice_walk.py` and `tools/dead_ends.py`; plan and findings in [`PLAN-CHOICES.md`](PLAN-CHOICES.md).
 20 disciplines (+Integration) · scatter-by-difficulty · research-paper names (breakthrough not artifact) ·
 convergence parents = limiting only · compile-from-YAML pipeline · delta/bands layout · HTML-render editor + in-game render port · cost = a locked
 per-tier table, total emergent from node count, scalar-tuned at P3 · experimental off-tree catch-all · fuel-as-usability-gate parked · engines spread by
