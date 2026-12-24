@@ -64,7 +64,7 @@ namespace RPAxe.AutoTest
         public const string CareerFlag = "-axe-autotest-career=";
         // Opt-in: scroll the R&D view onto this tech id before its screenshot, so a change far from the
         // start node can be eyeballed (the default view only shows the start area). Command line only:
-        // -axe-rndfocus=<techId>. Empty = leave the stock scroll alone.
+        // -axe-rndfocus=<techId>[,<techId>...]. Empty = leave the stock scroll alone.
         public static string RndFocus = "";
         public const string RndFocusFlag = "-axe-rndfocus=";
 
@@ -627,8 +627,16 @@ AXE_AUTOTEST
             AutoTestUtil.DismissPopups();
             if (s.NeedsRnD && AutoTestConfig.RndFocus.Length > 0)
             {
-                FocusRnd(AutoTestConfig.RndFocus);
-                yield return AutoTestUtil.Dwell(1f);   // let the scroll + any re-clamp settle before the frame
+                // One picture per node of a comma-separated list; the last one is the screen's own picture.
+                string[] ids = AutoTestConfig.RndFocus.Split(',').Select(x => x.Trim()).Where(x => x.Length > 0).ToArray();
+                for (int i = 0; i < ids.Length; i++)
+                {
+                    FocusRnd(ids[i]);
+                    yield return AutoTestUtil.Dwell(1f);   // let the scroll + any re-clamp settle before the frame
+                    if (i == ids.Length - 1) break;
+                    CaptureShot(s.Key + ids[i]);
+                    yield return AutoTestUtil.Dwell(1f);
+                }
             }
             if (s.NeedsRnD && AutoTestConfig.GameplayTest) AxeGameplayTest.CheckTreeColours();
             CaptureShot(s.Key);

@@ -83,6 +83,17 @@ namespace RPAxe.AutoTest
             // --- pads: every started program brought its own, nothing else opened by itself
             var started = new HashSet<string>(programs.GetValues("activeProgram").Concat(programs.GetValues("concludedProgram")));
             var due = new HashSet<string>();
+
+            // Parts bought before they moved to another node: still bought, and the new node came with them.
+            foreach (ConfigNode move in GameDatabase.Instance.GetConfigNodes("AXE_MOVED_PARTS").SelectMany(r => r.GetNodes("MOVE")))
+            {
+                string part = move.GetValue("part").Replace('_', '.'), to = move.GetValue("to");
+                if (!before.TryGetValue(move.GetValue("from"), out HashSet<string> had) || !had.Any(p => p.Replace('_', '.') == part)) continue;
+                AvailablePart ap = PartLoader.getPartInfoByName(part);
+                Check(ap != null && ap.TechRequired == to && ResearchAndDevelopment.GetTechnologyState(to) == RDTech.State.Available
+                      && ResearchAndDevelopment.PartModelPurchased(ap), "moved part kept: " + part + " on " + to);
+                due.Add(to);
+            }
             foreach (KeyValuePair<string, string[]> pad in AxeProgramPads.Pads())
             {
                 bool has = ResearchAndDevelopment.GetTechnologyState(pad.Key) == RDTech.State.Available;

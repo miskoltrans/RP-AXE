@@ -3,6 +3,25 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
+## 0.9.12 — more real choices in the tech tree, fewer dead ends
+
+- **16 nodes that were rarely worth buying are gone** (10,836 science in all). Everything on them moved to a node you
+  would want anyway. No engine and no upgrade is lost.
+- **Existing careers continue.** You keep every engine you bought, and if it moved, its new node is yours for free. An
+  engine version you bought stays yours too; one you researched but never bought needs its new node. **Science spent on
+  a removed node is not refunded.**
+- **Early lunar engines are a choice again.** The KTDU-5A moved from tier 4 to tier 5 (58 science), so it no longer beats
+  the AJ10 at the same price. The AJ10 now leads on to the later spacecraft engines, as the Agena does.
+- **First stages:** three roads lead to the F-1 (American kerosene, Titan or Soviet boosters), and the node texts say what
+  each type of engine is good for. The F-1A moved to tier 11, behind the F-1B. The Gamma 2 and 8 come at tier 3.
+- **Solids:** the Castor 120 joins the GEM boosters, the five-segment Shuttle booster comes one tier earlier, and the
+  IUS motors lead to the Castor 30.
+- **Jets and rocket planes:** one road for the X-15, with its best engine at the end. Turbojets lead to the AL-31.
+  Turboprop upgrades come with hotter turbines. The F135 moved from tier 10 to tier 12, because it was too strong.
+- **Electric engines:** the ion engines, the PIT and the X3 each open the power supply that holds their upgrades.
+  Gallium-arsenide solar cells open the first ion engine.
+- **Thruster fuels:** Cavea-B and ASCENT come with nodes you would buy anyway.
+
 ## 0.9.11 — RCS thrusters no longer get stuck at tech level 1
 
 - **Researching an RCS tech level now also gives you every level below it.** RealFuels raises a thruster one level at a
