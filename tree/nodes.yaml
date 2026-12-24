@@ -424,12 +424,12 @@ nodes:
     parts: [ROE-Gamma301]
     upgrades: [RFUpgrade_HTP]
   - id: pc_stentor
-    title: "Deep-Throttling Peroxide Combustion"
+    title: Multi-Chamber Peroxide Combustion
     discipline: PropellantChemistry
     tier: 3
     parents: [pc_htp]
-    flavor: "A two-chamber peroxide engine whose small cruise chamber throttles deeply while a fixed chamber boosts — variable thrust from a storable propellant, built for a missile that had to coast and correct. (Britain's Stentor.)"
-    parts: [ROE-Stentor]
+    flavor: "Bank small peroxide and kerosene chambers into one engine: a clean burn, a sure start, and propellant that waits in the tank. The Gamma-8 lines up eight of them, a strong first stage for a small rocket this early. Stentor pairs one big chamber with a small one that throttles deeply. The stronger Larch versions arrive with Catalytic Hydrazine Decomposition."
+    parts: [ROE-Stentor, ROE-Gamma2, ROE-Gamma8]
 
   # ============ BAND 1 * UPGRADE ENABLERS (prototype: uprates home NON-LINEARLY at what enabled them) ============
   # A thrust-uprate homes at the ALLOY that let the engine run harder (Metallurgy); an Isp gain at the INJECTOR.
@@ -1574,13 +1574,6 @@ nodes:
     # researching it is again what unlocks their NTO versions (UPGRADE-LADDERS 8d).
     # 2026-12-23: RD-214-8D59, RD-214U-8D59U and S5.2 moved to pc_akOxidiser. They burn kerosene and AK27
     # (nitric acid), and the 2026-07-27 pass that split the acid configs out had missed them.
-  - id: pc_htpSustainer
-    title: "Multi-Chamber Peroxide Combustion"
-    discipline: PropellantChemistry
-    tier: 4
-    parents: [pc_stentor]
-    flavor: "Bank many small peroxide-kerosene chambers into one engine and you get a clean burn, dependable starts and propellant that waits in the tank. Britain's Gamma engines come with two or eight chambers. They are heavier for the job than their rivals, and the stronger Larch versions arrive with Catalytic Hydrazine Decomposition."
-    parts: [ROE-Gamma2, ROE-Gamma8]
   - id: pc_fluorine
     title: "Liquid-Fluorine Oxidiser"
     discipline: PropellantChemistry
@@ -1730,7 +1723,7 @@ nodes:
     title: "Storable Chamber Clustering"
     discipline: FluidDynamics
     tier: 5
-    parents: [fd_orbitalMultiChamber, pc_ntoHypergolics]
+    parents: [fd_storableSustainer, pc_ntoHypergolics]
     flavor: "Bolt four storable chambers to a common frame and fire them as one — three thousand kilonewtons of hypergolic thrust off the pad with no cryogenic plumbing to chill down or top off. The clustered first stage that lets a storable rocket match a kerolox booster for liftoff, ready to go at a moment's notice. The four-engine cluster also comes ready-made inside the Long March boattail."
     parts: [YF20_Engine, YF21_Engine, YF22_Engine, YF23_Engine, YF25K_Engine, YF21_with_shell_CZ-2, YF21_with_shell_CZ-2C, YF21_with_shell_CZ-2D]
     # 2026-12-24 (docs/PLAN-CHOICES.md 5): the three YF21_with_shell parts came in from fd_longMarchBoattail (T6, 115 science,
@@ -2169,8 +2162,9 @@ nodes:
     title: "Gas-Generator Thrust Ceiling"
     discipline: FluidDynamics
     tier: 8
-    parents: [fd_saturnKerolox]
-    flavor: "Push the simple gas-generator cycle as far as it goes — bigger turbopumps, higher flow, more thrust from the same open-cycle plumbing. The last uprate before the cycle itself runs out of room to grow."
+    parents: [fd_saturnKerolox, fd_engineMaturation, fd_titanStorableConversion]
+    flavor: "The cheapest way to lift something heavy. Push any simple gas-generator engine as far as it goes and you end up with something like the F-1, whether you grew up on American kerosene, Titan's storable fuel or Soviet boosters. The Titan III engines come with it. All of them burn a lot of fuel for what they carry, so your launch pad fills up sooner than with staged combustion or hydrogen."
+    anyToUnlock: true
     parts: [ROE-F1]
     upgrades: [RFUpgrade_H-1-188K, RFUpgrade_E-1-468k, RFUpgrade_E-1-Upgrade, RFUpgrade_RD-111-8D716A, RFUpgrade_LR87-AJ-11, RFUpgrade_LR91-AJ-11, RFUpgrade_LR79-NA-13, RFUpgrade_LR105-NA-7.1, RFUpgrade_LR105-NA-7.2, RFUpgrade_X-405H-4, RFUpgrade_XLR99-RM-5]
     # H-2-250K added 2026-07 (tail): the next H-1 gas-generator uprate mark.
@@ -3124,9 +3118,9 @@ nodes:
     discipline: FluidDynamics
     tier: 9
     parents: [fd_gasGeneratorCeiling]
-    flavor: "One more percent of thrust from a cycle with nothing left to give. The mightiest engine ever built is also the end of its line — spend a whole tier here and you have bought a rounding error while staged combustion and hydrolox walk past you."
+    flavor: "The F-1B is the cheapest thrust there is for the very largest rockets. The cycle itself has little left to give, so it won't carry more from the same pad. For that, look at staged combustion or hydrogen."
     parts: [ROE-F1B]
-    upgrades: [RFUpgrade_F-1-1.52M, RFUpgrade_LR87-AJ-11-Kero, RFUpgrade_LR91-AJ-11-Kero, RFUpgrade_RS-27, RFUpgrade_E-1-500k, RFUpgrade_Viking-5C]
+    upgrades: [RFUpgrade_F-1-1.52M, RFUpgrade_LR87-AJ-11-Kero, RFUpgrade_LR91-AJ-11-Kero, RFUpgrade_RS-27, RFUpgrade_Viking-5C]
     # ROE-F1B (2026-07, band-5 gap sweep): the modern simplified F-1 remake (SLS advanced-booster study) -
     # same trap, one generation later: still lost to solids on cost despite the simpler injector.
     # RFUpgrade_F-1A added (2026-07, shuttle/station batch): F-1's own next uprate mark after F-1-1.52M -
@@ -3144,8 +3138,8 @@ nodes:
     discipline: FluidDynamics
     tier: 9
     parents: [fd_saturnKerolox]
-    flavor: "Refine the whole family of clustered gas-generator kerolox boosters mark by mark — more thrust, longer service life, no change to the chemistry. The same diminishing-return story as F-1's own trap, one tier over, for its smaller siblings."
-    upgrades: [RFUpgrade_H-1-205K, RFUpgrade_H-1-200K]
+    flavor: "The best kerosene engines for a mid-size rocket. Refine the clustered engines mark by mark, with more thrust and a longer life. The E-1-500k lifts a 170 tonne rocket on a single engine, and the H-1 grows stronger too. For the very largest rockets, take the F-1B instead."
+    upgrades: [RFUpgrade_H-1-205K, RFUpgrade_H-1-200K, RFUpgrade_E-1-500k]
     # Bases (ROE-E1/ROE-H1C/ROE-H1D/ROE-RS27) live in fd_saturnKerolox (T6), so doctrine-4 is clean.
     # Split out from fd_gasGeneratorApex (2026-07) once upgrades started counting 0.8-parts toward the cap.
 
@@ -3175,7 +3169,7 @@ nodes:
     discipline: Cryogenics
     tier: 9
     parents: [cryo_gasGeneratorHydrolox]
-    flavor: "Scale the gas-generator hydrolox engine until it rivals a kerolox booster — a hydrogen engine of five thousand kilonewtons. The hydrolox twin of the F-1 ceiling: colossal, thirsty, never flown, and the end of its own line."
+    flavor: "The most a launch pad can lift, at several times the price. The M-1 is a hydrogen engine as strong as the big kerosene ones. Worth it when the next launch pad costs more than the rocket."
     parts: [ROE-M1, ROE-J2X]
     upgrades: [RFUpgrade_J-2-225K, RFUpgrade_J-2-230K, RFUpgrade_LR87-LH2-Vacuum, RFUpgrade_RL10A-3-3B]
     # ROE-J2X (2026-07, band-5 gap sweep): the Constellation-era uprated J-2 (Ares I upper stage) - same
@@ -3196,27 +3190,13 @@ nodes:
     # twin RL10A-4-1-2; LE-5A -> cryo_expanderBleedUpper T12 after the LE-5 (T11).
 
   # ---- Lane 4: kerolox ORSC (N1) ----
-  - id: pc_throttledClosedCycle
-    title: "Derated Closed-Cycle Sustainer"
-    discipline: PropellantChemistry
-    tier: 10
-    parents: [pc_n1ClosedCycle]
-    flavor: "Take the booster's closed-cycle engine and deliberately run it below what it can do. Chamber pressure comes down, the turbine stops living on the edge, and the engine that was a reliability problem at full throttle becomes one you can stack thirty of and still expect to reach orbit."
-    upgrades: [RFUpgrade_NK-21]
-  - id: pc_refinedMixtureClosedCycle
-    title: "Trimmed Closed-Cycle Mixture Ratio"
-    discipline: PropellantChemistry
-    tier: 11
-    parents: [pc_throttledClosedCycle]
-    flavor: "Re-trim the oxidiser-to-fuel ratio and the preburner split until the cycle gives up another twelve seconds without touching the hardware — the cheapest specific impulse in rocketry, and the hardest to find, because everything upstream of the injector has to be measured before it can be moved."
-    upgrades: [RFUpgrade_NK-39]
   - id: pc_restartableClosedCycle
-    title: "Restartable Oxidiser-Rich Closed Cycle"
+    title: Closed-Cycle Engine Revival
     discipline: PropellantChemistry
     tier: 12
-    parents: [pc_refinedMixtureClosedCycle]
-    flavor: "Relight a staged-combustion engine in vacuum, which means restarting an oxidiser-rich preburner that will happily burn its own turbine if the start sequence slips. Two ignitions instead of one, and the upper stage can finally choose when to fall."
-    upgrades: [RFUpgrade_NK-31]
+    parents: [pc_zenitKerolox]
+    flavor: "The Moon rocket is gone, but its engines are too good to scrap. The NK-31 can finally start twice, so its upper stage gets to choose when to burn. In America the leftover NK-33 and NK-43 become the AJ26, reworked for a rocket meant to fly again and again."
+    upgrades: [RFUpgrade_NK-31, RFUpgrade_AJ26-58, RFUpgrade_AJ26-60, RFUpgrade_NK-9-2009]
   - id: pc_closedCycleUpper
     title: "Closed-Cycle Upper-Stage Combustion"
     discipline: PropellantChemistry
@@ -3232,22 +3212,15 @@ nodes:
     discipline: PropellantChemistry
     tier: 10
     parents: [pc_closedCycleUpper]
-    flavor: "Distil the kerosene to a narrower, denser, more thermally stable cut than anything an aircraft would burn — more mass of fuel in the same tank, and it stops coking the regenerative passages when the chamber runs hot. The fuel stops being a commodity and becomes part of the engine's design."
-    upgrades: [RFUpgrade_RD-58, RFUpgrade_NK-9-1972]
+    flavor: "Distil the kerosene to a narrower, denser, more thermally stable cut than anything an aircraft would burn. The same tank holds more of it, and it stops coking the cooling passages when the chamber runs hot. The RD-58 and the small NK engines are tuned for it here, so the fuel becomes part of the engine's design."
+    upgrades: [RFUpgrade_RD-58, RFUpgrade_NK-9-1972, RFUpgrade_NK-21]
   - id: pc_rg1Uprating
     title: "Oxidiser-Rich Preburner Uprating"
     discipline: PropellantChemistry
     tier: 11
     parents: [pc_rg1]
-    flavor: "Drive the preburner harder and re-trim the mixture until the closed cycle gives up another seven seconds — the last easy specific impulse in a design that is already recycling everything it burns."
-    upgrades: [RFUpgrade_RD-58M]
-  - id: pc_extendedNozzleUpper
-    title: "Extended-Nozzle Upper Stage"
-    discipline: PropellantChemistry
-    tier: 12
-    parents: [pc_rg1Uprating]
-    flavor: "Hang a far larger bell on an upper-stage engine that will never see air: sea-level performance collapses and nobody cares, because every second of it is spent in vacuum. The nozzle stops being a compromise between two regimes and is cut for the only one that matters."
-    upgrades: [RFUpgrade_RD-58M-CCN]
+    flavor: "Drive the preburner harder and re-trim the mixture, and a closed-cycle upper stage gets more out of every tonne of fuel with the same hardware. The RD-58M gains seven seconds of specific impulse. The NK-39 gains twelve over the NK-21."
+    upgrades: [RFUpgrade_RD-58M, RFUpgrade_NK-39]
   - id: pc_syntin
     title: "Strained-Ring Synthetic Fuel"
     discipline: PropellantChemistry
@@ -3278,7 +3251,7 @@ nodes:
     discipline: PropellantChemistry
     tier: 8
     parents: [fd_regenCooling, fd_sovietStorable, pc_ntoHypergolics]
-    flavor: "Bring staged combustion to the storables: route the preburner exhaust back through the chamber on nitrogen tetroxide and hydrazine, and the workhorse hypergolic booster gets its efficiency jump without ever needing a cryogen. The engine that is still flying."
+    flavor: "Carry more from the same launch pad. Staged combustion sends the turbine's exhaust through the main chamber instead of dumping it overboard. On a full pad Proton's RD-253 lifts about 15% more than the F-1, and it costs more. Its propellants wait in the tank for as long as you like."
     parts: [ROE-RD275, ROE-RD254, ROE-RD0210]
     # King RD-253/275. Parallel storable ORSC debut, sharing the regen-cooling root with the kerolox debut
     # (pc_orscDebut) in a different propellant branch. Lower Isp than kerolox ORSC -> a tier below N1.
@@ -3953,8 +3926,9 @@ nodes:
     title: "Deep-Throttle Restartable Hydrolox Combustion"
     discipline: Cryogenics
     tier: 9
-    parents: [cryo_gasGeneratorHydrolox]
+    parents: [cryo_gasGeneratorHydrolox, cryo_extendedBurnExpander]
     flavor: "Redesign the hydrolox engine to restart on command and throttle across a wide range instead of firing once at full bore — the deliberate first step toward an engine built to fly again, not just fly. LR129 was drawn for exactly that job; RD-57 and KVD-1 are the Soviet answer, chasing the same restartable, reusable goal from the other side of the Iron Curtain."
+    anyToUnlock: true
     parts: [ROE-LR129, ROE-RD57, RO_KVD1]
     upgrades: [RFUpgrade_H2+O2, RFUpgrade_AJ10-133-Hylas]
     # LADDER PASS (2026-07-27): hydrolox RCS (Isp 1.33, the strongest in the whole RCS menu) gates on
@@ -3988,9 +3962,10 @@ nodes:
     title: "Mature Gas-Generator Hydrolox Uprating"
     discipline: Cryogenics
     tier: 10
-    parents: [cryo_largeHydrolox]
-    flavor: "The first generation of hydrogen engines gets a second wind while everyone watches the reusable engine take shape. More thrust from hardware you already fly, and more starts for two of them: the J-2S lights three times instead of once, the YF-75D eight times instead of twice."
-    upgrades: [RFUpgrade_HM-7B, RFUpgrade_J-2S, RFUpgrade_YF-75D, RFUpgrade_M-1]  # HM-7B+ added 2026-07 (gap-fill; sits between HM-7B and HM-7B++ siblings here)
+    parents: [cryo_largeHydrolox, cryo_toroidalAerospikeNozzle]
+    flavor: "The first generation of hydrogen engines gets a second wind while everyone watches the reusable engine take shape. More thrust from hardware you already fly, and more starts for two of them: the J-2S lights three times instead of once, the YF-75D eight times instead of twice. The J-2T aerospike gets its strongest version here as well."
+    anyToUnlock: true
+    upgrades: [RFUpgrade_HM-7B, RFUpgrade_J-2S, RFUpgrade_YF-75D, RFUpgrade_M-1, RFUpgrade_J-2T-250K]
     # RFUpgrade_Vulcain-2 dropped (2026-12-17): it is the BASE config of cryoengine-vesuvius-1
     # (cryo_boosterGasGenHydrolox T11) and arrives with that part; the card here was a tier early.
     # Bases (J-2/HM-7/YF-75/M-1) already king cryo_gasGeneratorHydrolox/cryo_largeHydrolox. Split out from
@@ -4015,7 +3990,7 @@ nodes:
     discipline: PropellantChemistry
     tier: 10
     parents: [pc_refinedStorableORSC]
-    flavor: "Push oxidiser-rich staged combustion on storable hypergolics as far as raw chemistry allows — the largest hypergolic engine ever built, drawn for a booster that never flew. A record nobody has beaten since, and nobody needed to."
+    flavor: "The largest storable engine ever built. From a full launch pad the RD-270 lifts about 15% more than the F-1, for a little more money, and its propellants wait in the tank. It was drawn for a Moon rocket that never flew."
     parts: [ROE-RD270]
     upgrades: [RFUpgrade_RD-277M-14D16M]
     # Only ROE-RD254's top mark hangs here. The 2026-07-29 tier-balance swap (docs/TIER-BALANCE.md E)
@@ -4028,15 +4003,6 @@ nodes:
     # King RD-270 (6713 kN vacuum - the real UR-700 engine, still the largest hypergolic ever tested).
     # Sibling of fd_gasGeneratorApex/cryo_largeHydrolox: every propellant family gets its own "pushed past
     # sane thrust for one more chemistry-ceiling record" dead-end. Same "drawn but never poured" flavor as AJ-260.
-  - id: pc_rd270Variants
-    title: "Re-Fuelled Ceiling Variants"
-    discipline: PropellantChemistry
-    tier: 11
-    parents: [pc_stagedCombustionCeiling]
-    flavor: "The same enormous chamber, tried on two propellant combinations nobody ultimately chose — an exotic boron-fuel blend, and a plain kerolox re-fuelling of hardware built for hypergolics. Neither changed the verdict; the ceiling stands where it stood."
-    upgrades: [RFUpgrade_RD-270M-8D420M]
-    # Thin, upgrades-only: doctrine-4 forces RD-270's own later configs off its own node. Both are what-if
-    # re-fuellings of the same hardware, not separate engines.
 
   # ---- Lane 3: kerolox ORSC matures (Zenit) ----
   - id: pc_zenitKerolox
@@ -4044,7 +4010,7 @@ nodes:
     discipline: PropellantChemistry
     tier: 10
     parents: [pc_n1ClosedCycle]
-    flavor: "Where the N1's oxidiser-rich engines never got to prove themselves in flight, the same staged-combustion chemistry finally does — a kerolox engine that reaches orbit for real, with steering verniers built in rather than bolted on."
+    flavor: "Kerosene engines that waste nothing, ready for everyday flights. On a full launch pad the NK-33 lifts about 15% more than the F-1, for only a little more money. The RD-120 and RD-0124 bring the same idea to upper stages."
     parts: [ROE-RD120, ROE-RD8, ROE-RD0124, ROE-RD0110R]
     upgrades: [RFUpgrade_NK-33, RFUpgrade_NK-43, RFUpgrade_4x_NK-39, RFUpgrade_NK-33-Original-NoGimbal, RFUpgrade_NK-43-Original-NoGimbal]
     # King RD-120 (the real Zenit second-stage engine). RD-8 = its steering-vernier sibling, same engine
@@ -4350,8 +4316,8 @@ nodes:
     discipline: CompositeMaterials
     tier: 14
     parents: [cmp_advancedCompositeFairings]
-    flavor: "Weave carbon fibre in a carbon matrix and it gets stronger as it gets hotter, right up past the point where any alloy has gone soft. Bolt a skirt of it below the metal chamber and the nozzle grows without the mass a cooled metal extension would have cost — expansion ratio for free, paid for in a two-year layup and cure."
-    upgrades: [RFUpgrade_RS-68K, RFUpgrade_RD-120F]
+    flavor: "Weave carbon fibre in a carbon matrix and it gets stronger as it gets hotter, right up past the point where any alloy has gone soft. Bolt a skirt of it below the metal chamber and the nozzle grows without the mass of a cooled metal extension. The RD-58M gains five seconds from it, and the RS-68 and RD-120 get one too."
+    upgrades: [RFUpgrade_RS-68K, RFUpgrade_RD-120F, RFUpgrade_RD-58M-CCN]
     # LADDER PASS (2026-07-27): RS-68K is +6 s ispVac and +11 s ispSL over RS-68B at near-identical
     # thrust -- an expansion-ratio gain, i.e. a NOZZLE MATERIALS story, not a combustion one.
   - id: cmp_monocoqueFairings
@@ -4912,8 +4878,8 @@ nodes:
     discipline: PropellantChemistry
     tier: 12
     parents: [pc_multiChamberORSC]
-    flavor: "The record engine gets cut into pieces you can sell. Halve the RD-170's four chambers and you have the RD-180 for Atlas; quarter it and you have the single-chamber Angara engine. Same core hardware, packaged into a modular family for the export and commercial market."
-    parts: [ROE-RD180, ROE-RD191]
+    flavor: "The record engine gets cut into pieces you can sell. Halve the RD-170's four chambers and you have the RD-180 for Atlas; quarter it and you have the single-chamber Angara engine. America's own answers come with them: the AR-1, drawn to replace the RD-180, and the reusable RS-84. Neither ever flew."
+    parts: [ROE-RD180, ROE-RD191, nflv-engine-ar1-1, nflv-engine-ar1c-1, nflv-engine-rs84-1]
     upgrades: [RFUpgrade_RD-171, RFUpgrade_RD-120K, RFUpgrade_RD-191, RFUpgrade_YF-100K, RFUpgrade_RD-171M, RFUpgrade_RD-116-8D420K, RFUpgrade_AJ26-62]
     # doctrine-4 fix (2026-07): RD-171M/YF-100K moved down from pc_multiChamberORSC (own base parts there).
     # RD-181/RD-193 (this node's OWN base part ROE-RD191's later marks) moved further down to
@@ -4922,20 +4888,22 @@ nodes:
     # already narrated ("quarter it and you have the single-chamber Angara engine") - its base part was
     # simply never added. Same real RD-170-derived hardware family as RD-180.
   - id: pc_modularORSCII
-    title: "Modular Kerolox Re-Sizing"
+    title: Drop-In Kerolox Engines
     discipline: PropellantChemistry
     tier: 13
-    parents: [pc_modularORSC]
-    flavor: "Cut the same modular RD-170 hardware into two more shapes — a lighter single-chamber mark for a smaller booster, and an export version re-plumbed for someone else's pad."
+    parents: [pc_modularORSC, pc_restartableClosedCycle]
+    flavor: "New engines for rockets that already fly. The RD-193 was made to take over from the NK-33, and the RD-181 replaced the AJ26. Both are versions of the RD-191, so you need Modular Oxidiser-Rich Kerolox to use them. The AJ26-59 gets a second start, and the RD-58S burns synthetic fuel for the last few seconds of specific impulse."
+    anyToUnlock: true
     upgrades: [RFUpgrade_RD-181, RFUpgrade_RD-193, RFUpgrade_AJ26-59, RFUpgrade_RD-172-173, RFUpgrade_RD-58S]
     # doctrine-4 catch: RD-181/RD-193's own base part (ROE-RD191) lives in pc_modularORSC.
   - id: pc_operationalStorableORSC
     title: "Operational Storable Staged Combustion"
     discipline: PropellantChemistry
     tier: 11
-    parents: [pc_refinedStorableORSCII]
-    flavor: "The storable staged-combustion engines of Proton and its kin reach their final operational marks — the RD-275M first stage, the Kosberg upper stages — the last refinements of a hypergolic booster line that has been flying since the sixties."
-    upgrades: [RFUpgrade_RD-275M, RFUpgrade_RD-254-11D44-Mk4, RFUpgrade_RD-277-14D16, RFUpgrade_RD-0210-Mk3, RFUpgrade_RD-0212-Mk3, RFUpgrade_RD-0213-Mk3, RFUpgrade_RD-254-11D44-Mk3]  # RD-254-11D44-Mk3 added 2026-07 (gap-fill; Mk4 sibling here)
+    parents: [pc_refinedStorableORSCII, pc_stagedCombustionCeiling]
+    flavor: "The storable staged-combustion engines reach their last marks: the RD-275M of the last Proton rockets, and the upper stages above it. The RD-270 gets its final version too. It burns a poisonous boron fuel with peroxide, and from a full launch pad it lifts nearly a fifth more, at three to four times the price."
+    anyToUnlock: true
+    upgrades: [RFUpgrade_RD-275M, RFUpgrade_RD-254-11D44-Mk4, RFUpgrade_RD-277-14D16, RFUpgrade_RD-0210-Mk3, RFUpgrade_RD-0212-Mk3, RFUpgrade_RD-0213-Mk3, RFUpgrade_RD-254-11D44-Mk3, RFUpgrade_RD-270M-8D420M]
     # RD-253-Mk3/Mk4 moved down to pc_refinedStorableORSCII (T10) 2026-07-30 to rejoin their class-mate
     # RD-275; RD-275M is the ROE-RD275 family's only config left here, which is what the flavor claims.
 
@@ -4967,7 +4935,7 @@ nodes:
     tier: 10
     parents: [fd_matureKeroloxClusterUprating]
     flavor: "Keep pushing the same gas-generator chamber past where its designers stopped. Injector face, throat erosion and the gas generator's own turbine all start arguing at once, and each further ten percent costs a qualification programme of its own."
-    upgrades: [RFUpgrade_H-2-250K, RFUpgrade_H-1-250K, RFUpgrade_E-1-575k, RFUpgrade_F-1A]
+    upgrades: [RFUpgrade_H-2-250K, RFUpgrade_H-1-250K, RFUpgrade_E-1-575k]
   - id: fd_keroloxClusterApex
     title: "Kerolox Cluster Apex"
     discipline: FluidDynamics
@@ -4994,7 +4962,8 @@ nodes:
     discipline: FluidDynamics
     tier: 11
     parents: [fd_gasGeneratorApex]
-    flavor: "America's answer to the imported RD-180 that never got built. The STBE was a big, simple gas-generator kerolox booster engine drawn for the next launcher — the domestic alternative to buying Russian staged combustion, shelved when the RD-180 won on price."
+    flavor: "The most thrust for the least money, one more time. The F-1A pushes the F-1 past even the F-1B, and the STBE is a new engine built just as simply, drawn for a launcher that never came. Both prove the plain cycle still has a future if someone makes it cheap enough."
+    upgrades: [RFUpgrade_F-1A]
     parts: [nflv-engine-stbe-kero-1, cryoengine-allosaur-1, rmm_turiasaurus]
 
   # ---- PropellantChemistry: filament-wound composite solids ----
@@ -5808,21 +5777,13 @@ nodes:
     # its own node rather than folding into cryo_largeHydrolox.
     # doctrine-4 fix (2026-07): J-2T-250K is this node's own base part's (ROE-J2T) later mark - moved down
     # to cryo_toroidalAerospikeNozzleII (new node, no existing child here).
-  - id: cryo_toroidalAerospikeNozzleII
-    title: "Uprated Toroidal Aerospike Nozzle"
-    discipline: Cryogenics
-    tier: 10
-    parents: [cryo_toroidalAerospikeNozzle]
-    flavor: "The same annular aerospike, pushed to a longer burn and higher chamber pressure — the J-2T's own final study mark before the program quietly ended."
-    upgrades: [RFUpgrade_J-2T-250K]
-    # doctrine-4 catch: J-2T-250K's own base part (ROE-J2T) lives in cryo_toroidalAerospikeNozzle.
 
   - id: pc_fluorineOxidizerChemistry
-    title: "Fluorine Oxidizer Chemistry"
+    title: Pump-Fed Fluorine Combustion
     discipline: PropellantChemistry
     tier: 10
-    parents: [pc_refinedStorableORSC]
-    flavor: "Trade nitrogen tetroxide for liquid fluorine and gain the highest specific impulse any storable propellant will ever deliver — at the cost of an oxidiser that ignites concrete and dissolves glass. Fired on a test stand exactly as many times as good sense allowed, then never again."
+    parents: [pc_juno_ClF3]
+    flavor: "Four hundred seconds of specific impulse without hydrogen's huge tanks, and an engine that starts seven times. The RD-301 pumps liquid fluorine into ammonia. If chlorine trifluoride taught you to respect an oxidiser that burns glass, this one is worse. It was fired on the test stand and never trusted with a flight."
     parts: [ROE-RD301]
     # King RD-301 - real Soviet 1970s exotic-oxidiser program (LqdFluorine+LqdAmmonia, Isp 400s vacuum -
     # beats RD-270's NTO chemistry outright). The second stray from the same sweep: its RP-1 config
@@ -6292,8 +6253,9 @@ nodes:
     title: "Reusable Gas-Generator Kerolox"
     discipline: FluidDynamics
     tier: 12
-    parents: [fd_terminalGasGenKerolox]
+    parents: [fd_terminalGasGenKerolox, fd_advancedGasGenKerolox]
     flavor: "After a whole tree of gas-generator kerolox engines chasing diminishing returns while staged combustion walked past, one company bets the other way: keep the simple open cycle, keep it deliberately unglamorous, and win on cost and reusability instead of chasing one more second of Isp."
+    anyToUnlock: true
     parts: [ROE-Merlin1A, ROE-Merlin1C, ROE-Merlin1CV]
     upgrades: [RFUpgrade_Merlin1C, RFUpgrade_Merlin1CVac, RFUpgrade_RP-1+O2, RFUpgrade_Syntin+O2]
     # King Merlin 1A/1C. Merlin 1C Vacuum rides along as a nozzle variant, not a new generation.
@@ -6338,16 +6300,6 @@ nodes:
     # ladder ascends 1D T13 -> 1D+ T14 -> 1D++ T15 with every card after its part.
 
   # ---- PropellantChemistry: American ORSC studies + solid boosters ----
-  - id: pc_americanORSCKerolox
-    title: "American ORSC Kerolox Studies"
-    discipline: PropellantChemistry
-    tier: 12
-    parents: [pc_multiChamberORSC]
-    flavor: "Two separately-funded American answers to the imported RD-180 — oxidiser-rich staged combustion on kerosene, drawn to compete on the same contract the Russians won on price. Real hardware, real test stands, and no flight between them."
-    parts: [nflv-engine-ar1-1, nflv-engine-ar1c-1, nflv-engine-rs84-1]
-    upgrades: [RFUpgrade_AJ26-58, RFUpgrade_AJ26-60, RFUpgrade_NK-9-2009]
-    # King AR-1 (+ the larger AR1C mark). RS-84 rides along - a separate, parallel Rocketdyne ORSC kerolox
-    # study from the same era and the same "lost on price, not physics" story as RD-270/AJ-260/STBE.
   - id: pc_fiveSegmentSolidScaleUp
     title: "Five-Segment Solid Booster Scale-Up"
     discipline: PropellantChemistry

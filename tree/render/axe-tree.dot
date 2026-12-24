@@ -38,7 +38,7 @@ digraph AXE {
   "pc_rp1" [label="Narrow-Cut Refined Kerosene\nPropellantChemistry T3 · 11",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_hydyne" [label="Amine-Blend Booster Fuel\nPropellantChemistry T3 · 11",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_htp" [label="High-Test Peroxide Combustion\nPropellantChemistry T2 · 3",fillcolor="#e5533b",fontcolor="#111111"];
-  "pc_stentor" [label="Deep-Throttling Peroxide Combustion\nPropellantChemistry T3 · 11",fillcolor="#e5533b",fontcolor="#111111"];
+  "pc_stentor" [label="Multi-Chamber Peroxide Combustion\nPropellantChemistry T3 · 11",fillcolor="#e5533b",fontcolor="#111111"];
   "met_stainlessSteel" [label="Austenitic Stainless Steel\nMetallurgy T2 · 3",fillcolor="#8dadcc",fontcolor="#111111"];
   "fd_injectors" [label="Impinging-Jet Injectors\nFluidDynamics T1 · 1",fillcolor="#23b9a0",fontcolor="#111111"];
   "met_nimonic" [label="Nimonic Turbine Alloys\nMetallurgy T3 · 11",fillcolor="#8dadcc",fontcolor="#111111"];
@@ -142,7 +142,6 @@ digraph AXE {
   "str_largeServiceCore" [label="Large-Diameter Service Core\nStructuresMechanisms T8 · 324",fillcolor="#bfb08d",fontcolor="#111111"];
   "pc_akOxidiser" [label="Inhibited Nitric-Acid Oxidiser\nPropellantChemistry T4 · 29",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_ntoHypergolics" [label="Dinitrogen-Tetroxide Oxidiser\nPropellantChemistry T4 · 29",fillcolor="#e5533b",fontcolor="#111111"];
-  "pc_htpSustainer" [label="Multi-Chamber Peroxide Combustion\nPropellantChemistry T4 · 29",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_fluorine" [label="Liquid-Fluorine Oxidiser\nPropellantChemistry T6 · 115",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_scoutSolids" [label="Vacuum Solid Stages\nPropellantChemistry T4 · 29",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_strapOnSolids" [label="Strap-On Thrust Augmentation\nPropellantChemistry T4 · 29",fillcolor="#e5533b",fontcolor="#111111"];
@@ -257,13 +256,10 @@ digraph AXE {
   "cryo_gasGeneratorHydrolox" [label="Gas-Generator Hydrolox Combustion\nCryogenics T8 · 324",fillcolor="#37c6e8",fontcolor="#111111"];
   "cryo_largeHydrolox" [label="Hydrolox Thrust Ceiling\nCryogenics T9 · 504",fillcolor="#37c6e8",fontcolor="#111111"];
   "cryo_refinedExpander" [label="Refined Expander-Cycle Combustion\nCryogenics T7 · 216",fillcolor="#37c6e8",fontcolor="#111111"];
-  "pc_throttledClosedCycle" [label="Derated Closed-Cycle Sustainer\nPropellantChemistry T10 · 720",fillcolor="#e5533b",fontcolor="#111111"];
-  "pc_refinedMixtureClosedCycle" [label="Trimmed Closed-Cycle Mixture Ratio\nPropellantChemistry T11 · 1044",fillcolor="#e5533b",fontcolor="#111111"];
-  "pc_restartableClosedCycle" [label="Restartable Oxidiser-Rich Closed Cycle\nPropellantChemistry T12 · 1440",fillcolor="#e5533b",fontcolor="#111111"];
+  "pc_restartableClosedCycle" [label="Closed-Cycle Engine Revival\nPropellantChemistry T12 · 1440",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_closedCycleUpper" [label="Closed-Cycle Upper-Stage Combustion\nPropellantChemistry T9 · 504",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_rg1" [label="High-Density Kerosene Cut\nPropellantChemistry T10 · 720",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_rg1Uprating" [label="Oxidiser-Rich Preburner Uprating\nPropellantChemistry T11 · 1044",fillcolor="#e5533b",fontcolor="#111111"];
-  "pc_extendedNozzleUpper" [label="Extended-Nozzle Upper Stage\nPropellantChemistry T12 · 1440",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_syntin" [label="Strained-Ring Synthetic Fuel\nPropellantChemistry T12 · 1440",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_n1ClosedCycle" [label="Subcooled-Propellant Staged Combustion\nPropellantChemistry T9 · 504",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_protonStagedCombustion" [label="Storable Staged Combustion\nPropellantChemistry T8 · 324",fillcolor="#e5533b",fontcolor="#111111"];
@@ -324,7 +320,6 @@ digraph AXE {
   "cryo_matureGasGeneratorHydrolox" [label="Mature Gas-Generator Hydrolox Uprating\nCryogenics T10 · 720",fillcolor="#37c6e8",fontcolor="#111111"];
   "cryo_ssme" [label="Reusable Staged-Combustion Hydrolox\nCryogenics T11 · 1044",fillcolor="#37c6e8",fontcolor="#111111"];
   "pc_stagedCombustionCeiling" [label="Storable Staged-Combustion Thrust Ceiling\nPropellantChemistry T10 · 720",fillcolor="#e5533b",fontcolor="#111111"];
-  "pc_rd270Variants" [label="Re-Fuelled Ceiling Variants\nPropellantChemistry T11 · 1044",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_zenitKerolox" [label="Operational Oxidiser-Rich Kerolox\nPropellantChemistry T10 · 720",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_refinedStorableORSCII" [label="Further-Refined Storable Staged Combustion\nPropellantChemistry T10 · 720",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_scoutMarkIII" [label="Third-Generation Booster Solid\nPropellantChemistry T8 · 324",fillcolor="#e5533b",fontcolor="#111111"];
@@ -398,7 +393,7 @@ digraph AXE {
   "cryo_methaloxStagedCombustion" [label="Methalox Staged Combustion\nCryogenics T12 · 1440",fillcolor="#37c6e8",fontcolor="#111111"];
   "pc_multiChamberORSC" [label="High-Thrust Multi-Chamber ORSC\nPropellantChemistry T11 · 1044",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_modularORSC" [label="Modular Oxidiser-Rich Kerolox\nPropellantChemistry T12 · 1440",fillcolor="#e5533b",fontcolor="#111111"];
-  "pc_modularORSCII" [label="Modular Kerolox Re-Sizing\nPropellantChemistry T13 · 1908",fillcolor="#e5533b",fontcolor="#111111"];
+  "pc_modularORSCII" [label="Drop-In Kerolox Engines\nPropellantChemistry T13 · 1908",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_operationalStorableORSC" [label="Operational Storable Staged Combustion\nPropellantChemistry T11 · 1044",fillcolor="#e5533b",fontcolor="#111111"];
   "fd_multiRestartStorableUpper" [label="Multi-Restart Storable Upper Stage\nFluidDynamics T11 · 1044",fillcolor="#23b9a0",fontcolor="#111111"];
   "fd_multiRestartStorableUpperII" [label="Further-Refined Multi-Restart Storable Upper Stage\nFluidDynamics T12 · 1440",fillcolor="#23b9a0",fontcolor="#111111"];
@@ -468,8 +463,7 @@ digraph AXE {
   "opt_digitalImaging" [label="Solid-State Digital Imaging\nOpticsPhotonics T9 · 504",fillcolor="#7c8cff",fontcolor="#111111"];
   "fd_reusableOMSEngine" [label="Reusable Orbital-Maneuvering Combustion\nFluidDynamics T9 · 504",fillcolor="#23b9a0",fontcolor="#111111"];
   "cryo_toroidalAerospikeNozzle" [label="Toroidal Aerospike Nozzle\nCryogenics T9 · 504",fillcolor="#37c6e8",fontcolor="#111111"];
-  "cryo_toroidalAerospikeNozzleII" [label="Uprated Toroidal Aerospike Nozzle\nCryogenics T10 · 720",fillcolor="#37c6e8",fontcolor="#111111"];
-  "pc_fluorineOxidizerChemistry" [label="Fluorine Oxidizer Chemistry\nPropellantChemistry T10 · 720",fillcolor="#e5533b",fontcolor="#111111"];
+  "pc_fluorineOxidizerChemistry" [label="Pump-Fed Fluorine Combustion\nPropellantChemistry T10 · 720",fillcolor="#e5533b",fontcolor="#111111"];
   "life_modularHabitat" [label="Modular Station Habitat\nLifeSupport T10 · 720",fillcolor="#f0508a",fontcolor="#111111"];
   "life_largeScaleHabitat" [label="Large-Diameter Habitat Modules\nLifeSupport T12 · 1440",fillcolor="#f0508a",fontcolor="#111111"];
   "life_artificialGravityCentrifuge" [label="Artificial-Gravity Centrifuge Habitat\nLifeSupport T12 · 1440",fillcolor="#f0508a",fontcolor="#111111"];
@@ -521,7 +515,6 @@ digraph AXE {
   "fd_densifiedPropellantKerolox" [label="High-Thrust Reusable Kerolox\nFluidDynamics T13 · 1908",fillcolor="#23b9a0",fontcolor="#111111"];
   "fd_densifiedPropellantKeroloxII" [label="Densified-Propellant Kerolox\nFluidDynamics T14 · 2088",fillcolor="#23b9a0",fontcolor="#111111"];
   "fd_rapidReuseKerolox" [label="Rapid-Reuse Kerolox Booster Engine\nFluidDynamics T15 · 2304",fillcolor="#23b9a0",fontcolor="#111111"];
-  "pc_americanORSCKerolox" [label="American ORSC Kerolox Studies\nPropellantChemistry T12 · 1440",fillcolor="#e5533b",fontcolor="#111111"];
   "pc_fiveSegmentSolidScaleUp" [label="Five-Segment Solid Booster Scale-Up\nPropellantChemistry T11 · 1044",fillcolor="#e5533b",fontcolor="#111111"];
   "gnc_deepThrottlingAbortLandingEngine" [label="Deep-Throttling Pressure-Fed Abort/Landing Engine\nGuidanceControl T12 · 1440",fillcolor="#8a5cd6",fontcolor="#111111"];
   "ep_electricPumpFeed" [label="Electric-Pump-Fed Kerolox\nElectricalPower T12 · 1440",fillcolor="#ffd23f",fontcolor="#111111"];
@@ -537,15 +530,15 @@ digraph AXE {
   { rank=same; "hire_JPL" "hire_OKB" "pc_storables" "cryo_hydrogen" "pc_doubleBaseSolid" "fd_injectors" "met_weldedTank" "tel_telemetry" "opt_filmReturn" "nuc_geiger" "bio_cultures" "mic_atmoSounding" "aero_subsonicWing" "str_structuralHardware" "gnc_postWarAvionics" "prop_recipEngine" "gs_soundingStands" }
   { rank=same; "fd_turbopumpFeed" "pc_doubleBaseBooster" "pc_hypergolics" "pc_ethanol90" "pc_htp" "met_stainlessSteel" "met_isogrid" "str_staging" "tel_onboardRecording" "elec_semiconductorDiode" "gnc_rcs" "aero_recovery" "opt_fineGrainEmulsion" "str_landingGear" "av_centrifugalJet" "fd_rocketplaneRocket" "str_rigidBracing" "gnc_avionicsPrototypes" "aero_boattail" "str_diameterAdapters" "life_pilotedCockpits" "gs_launchClamps" "gs_launchBases" }
   { rank=same; "fd_singleChamber" "fd_verniers" "cryo_hydroloxPrototype" "pc_compositeSolid" "pc_rp1" "pc_hydyne" "pc_stentor" "met_nimonic" "met_stringerTankage" "str_balloonTank" "aero_fairings" "th_hermeticBus" "elec_transistor" "elec_silverZinc" "elec_siliconPV" "str_adjustableGear" "av_axialJet" "aero_supersonicWing" "fd_throttleableRocketplane" "gnc_standardRCS" "aero_stampedWings" "str_prefabAdapters" "life_highAltCompartment" "str_radialDecouplers" "tel_appSatellites" "gs_radialClamps" "gs_serviceTowers" "nuc_cosmicRay" "opt_recon" "tel_minitrackInterferometry" }
-  { rank=same; "jpl_firstSats" "okb_firstSputniks" "fd_largeChamber" "fd_orbitalSoviet" "fd_orbitalMultiChamber" "cryo_expanderCycle" "rob_rotorActuation" "opt_vidicon" "mic_massSpec" "mic_magnetometer" "str_sprungLanderLegs" "av_afterburner" "av_variableStator" "gnc_earlyAvionics" "str_serviceModuleTank" "met_stiffenedFairings" "elec_arCoatings" "str_standardDecouplers" "gs_holdDownArms" "gs_dedicatedComplexes" "aero_prefabNoseCones" "opt_largeApertureOptics" "shd_prototypeBus" "tel_dopplerRanging" "pc_akOxidiser" "pc_ntoHypergolics" "pc_htpSustainer" "pc_scoutSolids" "pc_strapOnSolids" "pc_retroKick" "fd_regenCooling" "fd_restartableUpper" "fd_blowdownRestart" "fd_storableSustainer" "met_cooledTurbine" "av_turboprop" "av_hydrogenJet" "aero_variableIntake" "str_heavyGear" "cmp_heatSinkTPS" "life_openLoopECLSS" "pc_pioneerVernierTrim" }
+  { rank=same; "jpl_firstSats" "okb_firstSputniks" "fd_largeChamber" "fd_orbitalSoviet" "fd_orbitalMultiChamber" "cryo_expanderCycle" "rob_rotorActuation" "opt_vidicon" "mic_massSpec" "mic_magnetometer" "str_sprungLanderLegs" "av_afterburner" "av_variableStator" "gnc_earlyAvionics" "str_serviceModuleTank" "met_stiffenedFairings" "elec_arCoatings" "str_standardDecouplers" "gs_holdDownArms" "gs_dedicatedComplexes" "aero_prefabNoseCones" "opt_largeApertureOptics" "shd_prototypeBus" "tel_dopplerRanging" "pc_akOxidiser" "pc_ntoHypergolics" "pc_scoutSolids" "pc_strapOnSolids" "pc_retroKick" "fd_regenCooling" "fd_restartableUpper" "fd_blowdownRestart" "fd_storableSustainer" "met_cooledTurbine" "av_turboprop" "av_hydrogenJet" "aero_variableIntake" "str_heavyGear" "cmp_heatSinkTPS" "life_openLoopECLSS" "pc_pioneerVernierTrim" }
   { rank=same; "jpl_appSats" "okb_firstLuna" "fd_matureOrbital" "av_ramjet" "fd_throttlingRocket" "elec_griddedContacts" "opt_tvRecon" "opt_remoteSensing" "mic_boomMagnetometry" "elec_deployableArrays" "gnc_basicAvionics" "shd_basicAvionics" "str_equipmentBays" "fd_spacecraftPropulsion" "fd_titanTandem" "fd_longMarchStorable" "fd_sovietStorable" "av_highTempTurbojet" "cmp_ablativeTPS" "gnc_spacecraftRCS" "life_pressurisedCabin" "int_launchEscape" "int_mercuryCapsule" "int_vostokCapsule" "int_zenitRecon" "av_refinedTurboprop" "pc_hydrazineMonoprop" }
   { rank=same; "jpl_firstMariner" "okb_earlyPlanetaryComsats" "aero_hotStructure" "met_magnesiumAlloy" "gs_crewGantries" "nuc_gammaRaySpectrometry" "opt_irRadiometry" "opt_twoChannelIR" "opt_uvSpectrometry" "opt_refinedTV" "tel_pcmTelemetry" "str_wedgeRack" "pc_fluorine" "fd_vacuumExpansion" "int_dongFangHong1" "fd_saturnKerolox" "av_ramjetAdvanced" "cmp_ablativeRefinement" "edl_crewedRecovery" "int_crewedRetroPack" "opt_orbitalMapping" "pc_scoutMarkII" "opt_infraredInterferometry" "mic_ionMassSpec" "nuc_isotopePower" "th_activeLouvers" "fd_engineMaturation" "aero_spaceplaneWing" "life_spaceplaneCockpit" "str_aircraftAirframe" "elec_secondaryBatteries" "elec_nOnPCell" }
   { rank=same; "jpl_lunarPlanetaryRecon" "okb_lunaLanders" "met_aluminiumCopperTankage" "str_fixedLanderLegs" "str_tankedServiceCore" "life_crewedExperimentBay" "fd_clusteredThrustGrowth" "fd_ammoniaCombustionRefinement" "fd_titanStorableConversion" "pc_hdaOxidiser" "pc_juno_ClF3" "int_geminiCapsule" "int_voskhodCabin" "gnc_smallRcsCatalog" "fd_continuousThrottleDescent" "cmp_airbagTouchdown" "gnc_threeAxisStabilizedBus" "fd_propellantUllage" "pc_strapOnMarkII" "pc_allSolidStaging" "pc_segmentedCasting" "pc_apogeeKickStage" "pc_storableVernierFamily" "tel_deployableHighGainDish" "tel_antennaCatalog" "elec_deployablePanelII" "elec_fuelCellPower" "opt_radarAltimetry" "mic_quadrupoleMassSpec" "opt_multiSpectralImaging" "rob_heavyRotorActuation" "rob_hingeActuation" "rob_linearActuation" "rob_precisionRotationServo" "rob_sequencedControl" "rob_surfaceMobility" "rob_trackDrive" "rob_screwDrive" "str_fuelCrossfeed" "tel_realAntennaTelemetry" "av_mach2Turbojet" "av_dedicatedLiftJet" "int_compactCrewPod" "cryo_refinedExpander" "gnc_interplanetaryAvionics" "elec_integratedCircuit" "av_highBypassTurbofan" "av_lowBypassTurbofan" "int_heavyLaunchEscape" "aero_liftingReentry" "th_netSpacedFilm" "elec_dopedCoverglass" }
   { rank=same; "jpl_outerPlanetPrecursors" "elec_violetCell" "gs_saturnPad" "nuc_xrayFluorescence" "str_largeServiceCore" "fd_gasGeneratorCeiling" "pc_orscDebut" "str_evaAccessLadder" "str_deployableAccessLadder" "gnc_rendezvousDocking" "gnc_fixedRcsCatalog" "fd_pressureFedRestart" "pc_apogeeKickCatalog" "int_surveyorLanderBus" "mic_soilAnalysis" "int_surveyorOrbiter" "tel_compactHighGainAntenna" "tel_phasedArrayRelay" "elec_refinedSolarSimulation" "mic_boomMagnetometryII" "gnc_orbitalGravimetry" "rob_heavyWheelDrive" "rob_heavyTrackDrive" "cmp_lunarReturnAblator" "nuc_isotopePowerII" "gnc_reactionWheelAttitude" "cryo_extendedBurnExpander" "cryo_gasGeneratorHydrolox" "pc_protonStagedCombustion" "shd_interplanetaryAvionics" "comp_digitalGuidanceComputer" "av_advancedJetEngines" "av_advancedFighterTurbojets" "av_advancedHighSpeedTurbojets" "pc_largeSegmentedBooster" "pc_storableRcsPropellants" "fd_advancedSpacecraftPropulsion" "nuc_fissionReactor" "int_apolloCSM" "int_d2LunarCraft" "life_stationHabitation" "str_stationStructures" "mic_plasmaWave" "pc_scoutMarkIII" "elec_busArrayCatalog" "str_heavyTransportAirframe" }
   { rank=same; "jpl_grandTour" "pc_mmh" "rob_foldingRoverChassis" "cmp_lunarLandingAblator" "int_lk700Lander" "fd_deepThrottleLanding" "fd_gasGeneratorApex" "fd_matureKeroloxClusterUprating" "cryo_largeHydrolox" "pc_closedCycleUpper" "pc_n1ClosedCycle" "pc_refinedStorableORSC" "nuc_nuclearThermalRocket" "nuc_nuclearRamjet" "shd_digitalGuidanceComputer" "comp_realTimeFlightComputer" "pc_caveaB" "int_tksFerry" "int_orbitalLab" "mic_solarWindSpectrometry" "cryo_deepThrottleHydrolox" "pc_shuttleSRB" "pc_apogeeKickCatalogII" "pc_solidUpperStage" "fd_restartableUpperMaturation" "str_pusherPlate" "ep_hallEffectThruster" "gnc_bipropAttitudeThrust" "av_secondGenTurbofan" "av_secondGenAfterburner" "th_extendedMLIWrapping" "th_pumpedLoopRadiators" "met_aluminiumCopperBalloonTank" "elec_thinSeparatorCells" "cmp_compositeFairingShells" "life_convertedStageStation" "life_habitatModuleCatalog" "str_externalTrussStructure" "gnc_stationBerthing" "gnc_largeReactionWheels" "rob_grappleEndEffector" "int_apolloBlockIII" "int_bigGeminiLogistics" "int_shuttleOrbiter" "cmp_venusEntryAeroshell" "res_regolithExtraction" "gnc_sovietProbeBusFamily" "gnc_usProbeBusFamily" "elec_stationClassSolarArrays" "elec_probeBusSolarWings" "elec_backSurfaceField" "elec_multiHundredWattRTG" "tel_blockCoding" "tel_deepSpaceProbeAntennas" "tel_largeApertureReflectors" "mic_gasChromatographMassSpec" "opt_digitalImaging" "fd_reusableOMSEngine" "cryo_toroidalAerospikeNozzle" "nuc_thermionicReactor" "opt_syntheticApertureRadar" }
-  { rank=same; "jpl_shuttleFlagships" "okb_modernComsats" "gs_shuttlePad" "nuc_neutronSpectrometry" "pc_mon" "fd_lunarSurfaceMobility" "pc_throttledClosedCycle" "pc_rg1" "shd_realTimeFlightComputer" "comp_networkedAvionics" "pc_cryogenicRcsFeed" "mic_dipoleWaveSpectrometry" "cryo_uprateRestartableHydrolox" "cryo_matureGasGeneratorHydrolox" "pc_stagedCombustionCeiling" "pc_zenitKerolox" "pc_refinedStorableORSCII" "pc_apogeeKickCatalogIII" "nuc_fullScaleNTRTesting" "nuc_pulsePropulsion" "ep_higherPowerHallThruster" "met_isogridShells" "life_mirCore" "str_soforaTruss" "int_apolloBlockIV" "fd_keroloxClusterCeiling" "pc_filamentWoundSolid" "av_vtolVectoredTurbofan" "av_fourthGenFighterTurbofan" "cmp_extremeAtmosphericEntry" "res_oreStorageTankage" "res_largeRegolithExtraction" "elec_matureSolarArrays" "elec_thinSiliconCell" "elec_gphsRTGGeneration" "tel_convolutionalCoding" "cryo_toroidalAerospikeNozzleII" "pc_fluorineOxidizerChemistry" "life_modularHabitat" "life_pressurizedCrewTubes" "life_stationLogistics" "life_observationCupola" "life_stationAirlock" "life_isru" "str_modularTrussSystem" "str_spinalTruss" "str_stationHubs" "str_stationMountingBases" "gnc_androgynousDocking" "gnc_flagshipProbeBus" "gnc_commercialComsatBus" "opt_hyperspectralImaging" "opt_thermalMappingSpectrometry" "opt_highResolutionImager" "opt_orbitalResourceScanning" "tel_deepSpaceParabolic" "int_atmosphericEntryProbe" }
-  { rank=same; "jpl_discoveryEra" "gs_modernComplexes" "pc_refinedMixtureClosedCycle" "pc_rg1Uprating" "shd_networkedAvionics" "comp_multiplyRedundantFlightComputer" "cryo_ssme" "pc_rd270Variants" "nuc_flightRatedNTR" "met_aluminiumLithiumTankage" "cmp_monocoqueFairings" "th_advancedMLI" "gnc_longLifeRCS" "int_kvant1Module" "int_kvant2Module" "int_kristallModule" "int_spektrModule" "int_prirodaModule" "gnc_kilowattCMG" "cryo_deployableNozzleExpander" "cryo_operationalHydroloxUpper" "cryo_boosterGasGenHydrolox" "pc_multiChamberORSC" "pc_operationalStorableORSC" "fd_multiRestartStorableUpper" "fd_keroloxClusterApex" "fd_terminalGasGenKerolox" "fd_advancedGasGenKerolox" "pc_gemStrapOnCatalog" "ep_operationalHall" "ep_kilowattPPU" "nuc_ammoniaWorkingFluid" "gnc_deepSpaceApogeeEngine" "cmp_extremeEntryParachutes" "elec_galliumArsenideCell" "tel_xBandDownlink" "life_externalStowage" "life_bioregenerativeECLSS" "life_largeObservationDome" "life_inflatableHabitat" "life_largeStationModule" "str_annularTruss" "str_strongbackTruss" "str_reusableLandingLeg" "gnc_nasaDockingSystem" "int_commercialCrewCapsule" "cmp_inflatableDecelerator" "nuc_modernFissionReactor" "pc_fiveSegmentSolidScaleUp" }
-  { rank=same; "jpl_modernRobotic" "fd_longLifeStorableUpper" "pc_restartableClosedCycle" "pc_extendedNozzleUpper" "pc_syntin" "shd_multiplyRedundantFlightComputer" "comp_distributedAvionicsBus" "cmp_advancedCompositeFairings" "cryo_deepThrottleExpander" "cryo_extendedBellExpander" "cryo_operationalHydroloxUpperII" "cryo_expanderBleedUpper" "cryo_operationalFRSC" "cryo_seaLevelHydroloxNozzle" "cryo_tripropellant" "cryo_methaloxStagedCombustion" "pc_modularORSC" "fd_multiRestartStorableUpperII" "ep_highPowerHall" "ep_griddedIon" "ep_pulsedInductive" "ep_multiKilowattPPU" "nuc_methaneWorkingFluid" "nuc_flightDesignNTR" "nuc_particleBedNTR" "av_fifthGenFighterTurbofan" "gnc_dualModePropulsion" "elec_tripleJunctionCell" "tel_antennaArraying" "life_largeScaleHabitat" "life_artificialGravityCentrifuge" "life_largeGreenhouseDome" "life_centrifugeHabitat" "life_aquacultureModule" "nuc_fissilePropellantMagazine" "cryo_combustionTapOff" "cryo_highThrustExpander" "cryo_smallScaleMethalox" "fd_reusableGasGenKerolox" "pc_americanORSCKerolox" "gnc_deepThrottlingAbortLandingEngine" "ep_electricPumpFeed" }
+  { rank=same; "jpl_shuttleFlagships" "okb_modernComsats" "gs_shuttlePad" "nuc_neutronSpectrometry" "pc_mon" "fd_lunarSurfaceMobility" "pc_rg1" "shd_realTimeFlightComputer" "comp_networkedAvionics" "pc_cryogenicRcsFeed" "mic_dipoleWaveSpectrometry" "cryo_uprateRestartableHydrolox" "cryo_matureGasGeneratorHydrolox" "pc_stagedCombustionCeiling" "pc_zenitKerolox" "pc_refinedStorableORSCII" "pc_apogeeKickCatalogIII" "nuc_fullScaleNTRTesting" "nuc_pulsePropulsion" "ep_higherPowerHallThruster" "met_isogridShells" "life_mirCore" "str_soforaTruss" "int_apolloBlockIV" "fd_keroloxClusterCeiling" "pc_filamentWoundSolid" "av_vtolVectoredTurbofan" "av_fourthGenFighterTurbofan" "cmp_extremeAtmosphericEntry" "res_oreStorageTankage" "res_largeRegolithExtraction" "elec_matureSolarArrays" "elec_thinSiliconCell" "elec_gphsRTGGeneration" "tel_convolutionalCoding" "pc_fluorineOxidizerChemistry" "life_modularHabitat" "life_pressurizedCrewTubes" "life_stationLogistics" "life_observationCupola" "life_stationAirlock" "life_isru" "str_modularTrussSystem" "str_spinalTruss" "str_stationHubs" "str_stationMountingBases" "gnc_androgynousDocking" "gnc_flagshipProbeBus" "gnc_commercialComsatBus" "opt_hyperspectralImaging" "opt_thermalMappingSpectrometry" "opt_highResolutionImager" "opt_orbitalResourceScanning" "tel_deepSpaceParabolic" "int_atmosphericEntryProbe" }
+  { rank=same; "jpl_discoveryEra" "gs_modernComplexes" "pc_rg1Uprating" "shd_networkedAvionics" "comp_multiplyRedundantFlightComputer" "cryo_ssme" "nuc_flightRatedNTR" "met_aluminiumLithiumTankage" "cmp_monocoqueFairings" "th_advancedMLI" "gnc_longLifeRCS" "int_kvant1Module" "int_kvant2Module" "int_kristallModule" "int_spektrModule" "int_prirodaModule" "gnc_kilowattCMG" "cryo_deployableNozzleExpander" "cryo_operationalHydroloxUpper" "cryo_boosterGasGenHydrolox" "pc_multiChamberORSC" "pc_operationalStorableORSC" "fd_multiRestartStorableUpper" "fd_keroloxClusterApex" "fd_terminalGasGenKerolox" "fd_advancedGasGenKerolox" "pc_gemStrapOnCatalog" "ep_operationalHall" "ep_kilowattPPU" "nuc_ammoniaWorkingFluid" "gnc_deepSpaceApogeeEngine" "cmp_extremeEntryParachutes" "elec_galliumArsenideCell" "tel_xBandDownlink" "life_externalStowage" "life_bioregenerativeECLSS" "life_largeObservationDome" "life_inflatableHabitat" "life_largeStationModule" "str_annularTruss" "str_strongbackTruss" "str_reusableLandingLeg" "gnc_nasaDockingSystem" "int_commercialCrewCapsule" "cmp_inflatableDecelerator" "nuc_modernFissionReactor" "pc_fiveSegmentSolidScaleUp" }
+  { rank=same; "jpl_modernRobotic" "fd_longLifeStorableUpper" "pc_restartableClosedCycle" "pc_syntin" "shd_multiplyRedundantFlightComputer" "comp_distributedAvionicsBus" "cmp_advancedCompositeFairings" "cryo_deepThrottleExpander" "cryo_extendedBellExpander" "cryo_operationalHydroloxUpperII" "cryo_expanderBleedUpper" "cryo_operationalFRSC" "cryo_seaLevelHydroloxNozzle" "cryo_tripropellant" "cryo_methaloxStagedCombustion" "pc_modularORSC" "fd_multiRestartStorableUpperII" "ep_highPowerHall" "ep_griddedIon" "ep_pulsedInductive" "ep_multiKilowattPPU" "nuc_methaneWorkingFluid" "nuc_flightDesignNTR" "nuc_particleBedNTR" "av_fifthGenFighterTurbofan" "gnc_dualModePropulsion" "elec_tripleJunctionCell" "tel_antennaArraying" "life_largeScaleHabitat" "life_artificialGravityCentrifuge" "life_largeGreenhouseDome" "life_centrifugeHabitat" "life_aquacultureModule" "nuc_fissilePropellantMagazine" "cryo_combustionTapOff" "cryo_highThrustExpander" "cryo_smallScaleMethalox" "fd_reusableGasGenKerolox" "gnc_deepThrottlingAbortLandingEngine" "ep_electricPumpFeed" }
   { rank=same; "shd_distributedAvionicsBus" "comp_digitalEngineControl" "comp_softwareDefinedFlightControl" "pc_ascent" "met_stirWeldedTankage" "th_bondedBlanketAttachment" "cryo_highExpansionNozzle" "cryo_boosterHydroloxCeiling" "cryo_reusableEngineUprating" "pc_modularORSCII" "ep_kryptonFeed" "ep_fiftyKilowattPPU" "nuc_blendedWorkingFluid" "nuc_advancedCoreNTR" "av_combinedCycleSSTO" "elec_deployableBlanketArray" "elec_concentratingPhotovoltaic" "elec_advancedRigidArray" "elec_curvedExpandingArray" "elec_metamorphicMultijunction" "tel_kaBandDownlink" "life_permanentHabitation" "cryo_expanderBoosterScale" "cryo_fullFlowMethalox" "fd_densifiedPropellantKerolox" "ep_nextGenGriddedIon" "ep_nasaHighPowerHall" "ep_magnetoplasmadynamic" }
   { rank=same; "shd_softwareDefinedFlightControl" "comp_interoperableAvionicsStandard" "cmp_compositeNozzleExtension" "cryo_extendibleNozzleDeployment" "cryo_reusableTurbopumpUprating" "ep_hundredKilowattPPU" "tel_opticalDownlink" "cryo_fullFlowMethaloxII" "fd_densifiedPropellantKeroloxII" "ep_variableSpecificImpulsePlasma" "nuc_bimodalNTR" }
   { rank=same; "shd_interoperableAvionicsStandard" "comp_commercialOffTheShelfAvionics" "met_stainlessSteelTankage" "cryo_longLifeRestartExpander" "cryo_reusableChamberPressureCeiling" "ep_megawattPPU" "ep_kryptonHighPower" "fd_rapidReuseKerolox" "nuc_fissionFragmentRocket" }
@@ -698,7 +691,6 @@ digraph AXE {
   "pc_storables" -> "pc_akOxidiser" [style=solid];
   "pc_hypergolics" -> "pc_akOxidiser" [style=solid];
   "pc_hypergolics" -> "pc_ntoHypergolics" [style=solid];
-  "pc_stentor" -> "pc_htpSustainer" [style=solid];
   "pc_ntoHypergolics" -> "pc_fluorine" [style=solid];
   "pc_compositeSolid" -> "pc_scoutSolids" [style=solid];
   "pc_compositeSolid" -> "pc_strapOnSolids" [style=solid];
@@ -711,7 +703,7 @@ digraph AXE {
   "fd_blowdownRestart" -> "fd_spacecraftPropulsion" [style=dashed,color="#f4d35e"];
   "fd_singleChamber" -> "fd_storableSustainer" [style=solid];
   "fd_largeChamber" -> "fd_titanTandem" [style=solid];
-  "fd_orbitalMultiChamber" -> "fd_longMarchStorable" [style=solid];
+  "fd_storableSustainer" -> "fd_longMarchStorable" [style=solid];
   "pc_ntoHypergolics" -> "fd_longMarchStorable" [style=solid];
   "fd_longMarchStorable" -> "int_dongFangHong1" [style=solid];
   "fd_orbitalMultiChamber" -> "fd_sovietStorable" [style=solid];
@@ -755,7 +747,9 @@ digraph AXE {
   "pc_mon" -> "fd_longLifeStorableUpper" [style=solid];
   "pc_fluorine" -> "pc_juno_ClF3" [style=solid];
   "pc_compositeSolid" -> "pc_pioneerVernierTrim" [style=solid];
-  "fd_saturnKerolox" -> "fd_gasGeneratorCeiling" [style=solid];
+  "fd_saturnKerolox" -> "fd_gasGeneratorCeiling" [style=dashed,color="#f4d35e"];
+  "fd_engineMaturation" -> "fd_gasGeneratorCeiling" [style=dashed,color="#f4d35e"];
+  "fd_titanStorableConversion" -> "fd_gasGeneratorCeiling" [style=dashed,color="#f4d35e"];
   "fd_regenCooling" -> "pc_orscDebut" [style=solid];
   "int_mercuryCapsule" -> "int_geminiCapsule" [style=solid];
   "int_vostokCapsule" -> "int_voskhodCabin" [style=solid];
@@ -834,13 +828,10 @@ digraph AXE {
   "fd_saturnKerolox" -> "cryo_gasGeneratorHydrolox" [style=solid];
   "cryo_gasGeneratorHydrolox" -> "cryo_largeHydrolox" [style=solid];
   "cryo_expanderCycle" -> "cryo_refinedExpander" [style=solid];
-  "pc_n1ClosedCycle" -> "pc_throttledClosedCycle" [style=solid];
-  "pc_throttledClosedCycle" -> "pc_refinedMixtureClosedCycle" [style=solid];
-  "pc_refinedMixtureClosedCycle" -> "pc_restartableClosedCycle" [style=solid];
+  "pc_zenitKerolox" -> "pc_restartableClosedCycle" [style=solid];
   "pc_orscDebut" -> "pc_closedCycleUpper" [style=solid];
   "pc_closedCycleUpper" -> "pc_rg1" [style=solid];
   "pc_rg1" -> "pc_rg1Uprating" [style=solid];
-  "pc_rg1Uprating" -> "pc_extendedNozzleUpper" [style=solid];
   "pc_rg1Uprating" -> "pc_syntin" [style=solid];
   "pc_orscDebut" -> "pc_n1ClosedCycle" [style=solid];
   "fd_regenCooling" -> "pc_protonStagedCombustion" [style=solid];
@@ -922,12 +913,13 @@ digraph AXE {
   "life_pressurisedCabin" -> "life_spaceplaneCockpit" [style=solid];
   "str_diameterAdapters" -> "str_aircraftAirframe" [style=solid];
   "aero_supersonicWing" -> "str_aircraftAirframe" [style=solid];
-  "cryo_gasGeneratorHydrolox" -> "cryo_deepThrottleHydrolox" [style=solid];
+  "cryo_gasGeneratorHydrolox" -> "cryo_deepThrottleHydrolox" [style=dashed,color="#f4d35e"];
+  "cryo_extendedBurnExpander" -> "cryo_deepThrottleHydrolox" [style=dashed,color="#f4d35e"];
   "cryo_deepThrottleHydrolox" -> "cryo_uprateRestartableHydrolox" [style=solid];
-  "cryo_largeHydrolox" -> "cryo_matureGasGeneratorHydrolox" [style=solid];
+  "cryo_largeHydrolox" -> "cryo_matureGasGeneratorHydrolox" [style=dashed,color="#f4d35e"];
+  "cryo_toroidalAerospikeNozzle" -> "cryo_matureGasGeneratorHydrolox" [style=dashed,color="#f4d35e"];
   "cryo_uprateRestartableHydrolox" -> "cryo_ssme" [style=solid];
   "pc_refinedStorableORSC" -> "pc_stagedCombustionCeiling" [style=solid];
-  "pc_stagedCombustionCeiling" -> "pc_rd270Variants" [style=solid];
   "pc_n1ClosedCycle" -> "pc_zenitKerolox" [style=solid];
   "pc_refinedStorableORSC" -> "pc_refinedStorableORSCII" [style=solid];
   "pc_strapOnMarkII" -> "pc_scoutMarkIII" [style=solid];
@@ -1013,8 +1005,10 @@ digraph AXE {
   "pc_zenitKerolox" -> "cryo_methaloxStagedCombustion" [style=solid];
   "pc_zenitKerolox" -> "pc_multiChamberORSC" [style=solid];
   "pc_multiChamberORSC" -> "pc_modularORSC" [style=solid];
-  "pc_modularORSC" -> "pc_modularORSCII" [style=solid];
-  "pc_refinedStorableORSCII" -> "pc_operationalStorableORSC" [style=solid];
+  "pc_modularORSC" -> "pc_modularORSCII" [style=dashed,color="#f4d35e"];
+  "pc_restartableClosedCycle" -> "pc_modularORSCII" [style=dashed,color="#f4d35e"];
+  "pc_refinedStorableORSCII" -> "pc_operationalStorableORSC" [style=dashed,color="#f4d35e"];
+  "pc_stagedCombustionCeiling" -> "pc_operationalStorableORSC" [style=dashed,color="#f4d35e"];
   "fd_restartableUpperMaturation" -> "fd_multiRestartStorableUpper" [style=solid];
   "fd_multiRestartStorableUpper" -> "fd_multiRestartStorableUpperII" [style=solid];
   "fd_matureKeroloxClusterUprating" -> "fd_keroloxClusterCeiling" [style=solid];
@@ -1094,8 +1088,7 @@ digraph AXE {
   "opt_refinedTV" -> "opt_digitalImaging" [style=solid];
   "fd_pressureFedRestart" -> "fd_reusableOMSEngine" [style=solid];
   "cryo_gasGeneratorHydrolox" -> "cryo_toroidalAerospikeNozzle" [style=solid];
-  "cryo_toroidalAerospikeNozzle" -> "cryo_toroidalAerospikeNozzleII" [style=solid];
-  "pc_refinedStorableORSC" -> "pc_fluorineOxidizerChemistry" [style=solid];
+  "pc_juno_ClF3" -> "pc_fluorineOxidizerChemistry" [style=solid];
   "life_habitatModuleCatalog" -> "life_modularHabitat" [style=solid];
   "life_modularHabitat" -> "life_largeScaleHabitat" [style=solid];
   "life_modularHabitat" -> "life_artificialGravityCentrifuge" [style=solid];
@@ -1145,11 +1138,11 @@ digraph AXE {
   "cryo_fullFlowMethalox" -> "cryo_fullFlowMethaloxII" [style=solid];
   "cryo_expanderBleedUpper" -> "cryo_expanderBoosterScale" [style=solid];
   "cryo_methaloxStagedCombustion" -> "cryo_fullFlowMethalox" [style=solid];
-  "fd_terminalGasGenKerolox" -> "fd_reusableGasGenKerolox" [style=solid];
+  "fd_terminalGasGenKerolox" -> "fd_reusableGasGenKerolox" [style=dashed,color="#f4d35e"];
+  "fd_advancedGasGenKerolox" -> "fd_reusableGasGenKerolox" [style=dashed,color="#f4d35e"];
   "fd_reusableGasGenKerolox" -> "fd_densifiedPropellantKerolox" [style=solid];
   "fd_densifiedPropellantKerolox" -> "fd_densifiedPropellantKeroloxII" [style=solid];
   "fd_densifiedPropellantKeroloxII" -> "fd_rapidReuseKerolox" [style=solid];
-  "pc_multiChamberORSC" -> "pc_americanORSCKerolox" [style=solid];
   "pc_shuttleSRB" -> "pc_fiveSegmentSolidScaleUp" [style=solid];
   "gnc_deepSpaceApogeeEngine" -> "gnc_deepThrottlingAbortLandingEngine" [style=solid];
   "fd_gasGeneratorApex" -> "ep_electricPumpFeed" [style=solid];
