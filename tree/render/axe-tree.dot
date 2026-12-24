@@ -1021,9 +1021,11 @@ digraph AXE {
   "ep_highPowerHall" -> "ep_kryptonFeed" [style=solid];
   "ep_higherPowerHallThruster" -> "ep_kilowattPPU" [style=solid];
   "ep_kilowattPPU" -> "ep_multiKilowattPPU" [style=solid];
-  "ep_multiKilowattPPU" -> "ep_fiftyKilowattPPU" [style=solid];
-  "ep_fiftyKilowattPPU" -> "ep_hundredKilowattPPU" [style=solid];
-  "elec_galliumArsenideCell" -> "ep_hundredKilowattPPU" [style=solid];
+  "ep_multiKilowattPPU" -> "ep_fiftyKilowattPPU" [style=dashed,color="#f4d35e"];
+  "ep_pulsedInductive" -> "ep_fiftyKilowattPPU" [style=dashed,color="#f4d35e"];
+  "ep_nextGenGriddedIon" -> "ep_fiftyKilowattPPU" [style=dashed,color="#f4d35e"];
+  "ep_fiftyKilowattPPU" -> "ep_hundredKilowattPPU" [style=dashed,color="#f4d35e"];
+  "ep_nasaHighPowerHall" -> "ep_hundredKilowattPPU" [style=dashed,color="#f4d35e"];
   "ep_hundredKilowattPPU" -> "ep_megawattPPU" [style=solid];
   "nuc_modernFissionReactor" -> "ep_megawattPPU" [style=solid];
   "ep_kryptonFeed" -> "ep_kryptonHighPower" [style=solid];

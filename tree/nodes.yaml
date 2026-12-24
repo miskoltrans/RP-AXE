@@ -5053,15 +5053,22 @@ nodes:
     title: "Fifty-Kilowatt Power Conditioning"
     discipline: ElectricalPower
     tier: 13
-    parents: [ep_multiKilowattPPU]
-    flavor: "Past twenty kilowatts the power chain stops resembling spacecraft electronics and starts resembling a substation: high-voltage switching, deliberate thermal paths, and an array whose area is now the vehicle's defining feature. Every experimental thruster of the era waits on this box."
+    same_tier: true
+    parents: [ep_multiKilowattPPU, ep_pulsedInductive, ep_nextGenGriddedIon]
+    anyToUnlock: true
+    # ANY-OF 2026-12-24 (user): the engine and its power supply are still two breakthroughs, but the engine now
+    # leads to the supply built for it. docs/PLAN-CHOICES.md, 11.
+    flavor: "New versions of the PIT, the DS4G ion engine and the 457M Hall thruster. In the lab these engines ran off the wall. This is the first power supply of that size that can fly, and past twenty kilowatts it stops looking like spacecraft electronics and starts looking like a substation."
     upgrades: [RFUpgrade_PITV-Hydrazine-40, RFUpgrade_DS4G-25-mid, RFUpgrade_DS4G-25-hi, RFUpgrade_457M-V2, RFUpgrade_DS4G-50-low, RFUpgrade_DS4G-50-hi]
   - id: ep_hundredKilowattPPU
     title: "Hundred-Kilowatt Power Conditioning"
     discipline: ElectricalPower
     tier: 14
-    parents: [ep_fiftyKilowattPPU, elec_galliumArsenideCell]
-    flavor: "A hundred kilowatts is where solar-electric propulsion stops being a probe technology. The array is measured in hundreds of square metres, the radiators rival it in area, and the conditioning stage is a larger engineering problem than the thruster it feeds."
+    parents: [ep_fiftyKilowattPPU, ep_nasaHighPowerHall]
+    anyToUnlock: true
+    # Gallium-arsenide cells are no longer required (2026-12-24, user): 200 kW of panels weigh 40 t on the first
+    # cells and 1.6 t on gallium arsenide, so the weight asks for them and a reactor is a real alternative.
+    flavor: "The X3 Hall thruster was designed for 200 kilowatts, and this supply gets it there: almost half as much thrust again, and a third less fuel for the same push. The big NuPIT gets more efficient too. Bring your best solar cells or a reactor. On your first solar panels, 200 kilowatts is 40 tonnes of array."
     upgrades: [RFUpgrade_X3-HV, RFUpgrade_NuPIT-7000]
   - id: ep_megawattPPU
     title: "Megawatt Power Conditioning"
@@ -5078,8 +5085,8 @@ nodes:
     # CROSSOVER — nuc_modernFissionReactor (NuclearEngineering T11). This node inherited a SOLAR parent
     # (elec_metamorphicMultijunction) from ep_kilowattClassPPU, which it replaces, and that contradicted its
     # own flavor: a megawatt off the best modern cell at 301 W/m² is ~3,300 m² of array, which is why real
-    # megawatt-class electric propulsion is nuclear-electric and nothing else. Swapped, not added — the
-    # solar dependency stays where it is still true, on ep_hundredKilowattPPU (elec_galliumArsenideCell).
+    # megawatt-class electric propulsion is nuclear-electric and nothing else. Swapped, not added.
+    # The solar dependency on ep_hundredKilowattPPU went on 2026-12-24: panel weight does that job.
     # The lane now says the thing it means: solar carries you to a hundred kilowatts, fission takes you to
     # a megawatt.
   - id: ep_kryptonHighPower
