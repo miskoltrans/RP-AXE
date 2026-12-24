@@ -926,7 +926,8 @@ nodes:
     discipline: Aerodynamics
     tier: 6
     parents: [fd_throttlingRocket]
-    flavor: "Build the airframe itself to run hot — an Inconel-X skin that carries flight loads while glowing, shrugging off the friction heat that would soften aluminium, so drop tanks and an ablative overspray can push the same aircraft past Mach 6. The X-15A-2: the fastest a piloted aeroplane has ever flown."
+    flavor: "Build the airframe to run hot: an Inconel-X skin that carries flight loads while it glows, so drop tanks and a spray-on heat shield can push the same aircraft past Mach 6. That's the X-15A-2, the fastest piloted aeroplane ever flown. Its XLR99 is retuned to match, with more thrust and better efficiency up high."
+    upgrades: [RFUpgrade_XLR99-RM-3]
     # Capability node, no new part: the Mk1 hypersonic fuselage/cockpit parts RP-1 hung on its
     # hypersonicFlightRP0 already live in life_pressurisedCabin. This node homes the airlaunch Level-4
     # envelope (25 t) — the airlaunchTL4 PARTUPGRADE attaches here via techRequired in
@@ -1625,7 +1626,8 @@ nodes:
     title: "Regenerative Chamber Cooling"
     discipline: FluidDynamics
     tier: 4
-    parents: [met_nimonic]
+    parents: [met_nimonic, pc_rp1]
+    anyToUnlock: true
     flavor: "Route the fuel through milled channels in the chamber wall before it burns, carrying the heat back into the cycle instead of letting it melt the throat — so the same engine holds a higher chamber pressure without burning through. The quiet enabler behind every thrust uprate of the era: Atlas, Thor and Blue Streak all grow harder on the same hardware."
     upgrades: [RFUpgrade_LR105-NA-3, RFUpgrade_LR89-NA-5, RFUpgrade_LR79-NA-9, RFUpgrade_S-3D, RFUpgrade_RZ.2-Mk3, RFUpgrade_RD-108-8D77, RFUpgrade_Viking-4, RFUpgrade_Viking-5, RFUpgrade_LR87-AJ-3, RFUpgrade_LR91-AJ-3, RFUpgrade_XLR11-RM-13-8K, RFUpgrade_LR89-NA-6]
   - id: fd_vacuumExpansion
@@ -1806,13 +1808,14 @@ nodes:
     flavor: "Feed the jet liquid hydrogen instead of kerosene — a fuel so energetic it promises altitude and range no kerosene burner can reach, at the price of a vacuum-jacketed fuel system feeding a red-hot engine. The Model 304 of the CL-400 Suntan spyplane: a gamble that flew on the coldest fuel there is, then stayed on the bench."
     parts: [RO-model304]
   - id: av_highTempTurbojet
-    title: "High-Temperature Turbojet"
+    title: "High-Temperature Turbines"
     discipline: AirBreathing
     tier: 5
+    catalog: true
     parents: [av_variableStator, met_cooledTurbine]
-    flavor: "With a cooled turbine able to take the heat, run the combustor hotter and lighter for the thrust-to-weight a supersonic fighter lives on — a compact afterburning turbojet that holds Mach 2 on internal fuel. The R-11 of the MiG-21, the Atar 09 of the Mirage."
+    flavor: "Let the turbine run hotter and everything it drives gets stronger. The R-11 and the Atar 09 are compact afterburning engines for a Mach 2 fighter, the little J85 pulls harder for its weight than any jet before it, and your turboprops gain power too. From here you can go straight on to engines that cruise at Mach 2."
     parts: [aje_atar, RO-R11F, miniJetEngine]
-    upgrades: [RFUpgrade_J79-GE-2A]
+    upgrades: [RFUpgrade_J79-GE-2A, RFUpgrade_PT6A-11AG, RFUpgrade_PT6A-15AG, RFUpgrade_PT6A-20A, RFUpgrade_PT6A-34, RFUpgrade_PT6A-42, RFUpgrade_PT6A-135, RFUpgrade_PT6A-21, RFUpgrade_PT6A-34AG, RFUpgrade_PT6A-27, RFUpgrade_PT6A-28, RFUpgrade_NK-12MV, RFUpgrade_NK-12MA]
   - id: av_ramjetAdvanced
     title: "Refined Ramjet Compression"
     discipline: AirBreathing
@@ -2089,9 +2092,9 @@ nodes:
     title: "Stabilized Ammonia Combustion"
     discipline: FluidDynamics
     tier: 7
-    parents: [fd_throttlingRocket]
-    flavor: "Retune the X-15's ammonia-lox chamber for a cleaner burn at higher pressure, wringing a real jump in specific impulse from the same volatile propellant. The rocket-plane's engine, refined rather than replaced."
-    upgrades: [RFUpgrade_XLR99-RM-3]
+    parents: [aero_hotStructure]
+    flavor: "The best engine a rocket plane can have. Retune the X-15's ammonia chamber for a cleaner burn at higher pressure, and it pushes over 40% harder than the XLR99 you started with. It still throttles and still restarts. This is where the rocket-plane road ends, with the highest and fastest flights of all."
+    upgrades: [RFUpgrade_XLR99-RM-5]
   - id: fd_titanStorableConversion
     title: "Storable-Propellant Booster Conversion"
     discipline: FluidDynamics
@@ -2166,7 +2169,7 @@ nodes:
     flavor: "The cheapest way to lift something heavy. Push any simple gas-generator engine as far as it goes and you end up with something like the F-1, whether you grew up on American kerosene, Titan's storable fuel or Soviet boosters. The Titan III engines come with it. All of them burn a lot of fuel for what they carry, so your launch pad fills up sooner than with staged combustion or hydrogen."
     anyToUnlock: true
     parts: [ROE-F1]
-    upgrades: [RFUpgrade_H-1-188K, RFUpgrade_E-1-468k, RFUpgrade_E-1-Upgrade, RFUpgrade_RD-111-8D716A, RFUpgrade_LR87-AJ-11, RFUpgrade_LR91-AJ-11, RFUpgrade_LR79-NA-13, RFUpgrade_LR105-NA-7.1, RFUpgrade_LR105-NA-7.2, RFUpgrade_X-405H-4, RFUpgrade_XLR99-RM-5]
+    upgrades: [RFUpgrade_H-1-188K, RFUpgrade_E-1-468k, RFUpgrade_E-1-Upgrade, RFUpgrade_RD-111-8D716A, RFUpgrade_LR87-AJ-11, RFUpgrade_LR91-AJ-11, RFUpgrade_LR79-NA-13, RFUpgrade_LR105-NA-7.1, RFUpgrade_LR105-NA-7.2, RFUpgrade_X-405H-4]
     # H-2-250K added 2026-07 (tail): the next H-1 gas-generator uprate mark.
     # F-1 (2026-07, band-3 lunar batch): the king this node was named for - the largest gas-generator
     # engine ever built. Its own uprate (F-1-1.52M) is barred from here by doctrine-4 -> fd_gasGeneratorApex.
@@ -2975,8 +2978,9 @@ nodes:
     title: "Sustained-Cruise Afterburning Turbojet"
     discipline: AirBreathing
     tier: 7
-    parents: [av_afterburner, av_variableStator]
-    flavor: "Push the afterburning and variable-stator tricks together into one engine built for sustained Mach 2 cruise, not just a burst through the transonic wall — Concorde's Olympus, the MiG-21's R-13, the MiG-25's R-15."
+    parents: [av_afterburner, av_highTempTurbojet]
+    anyToUnlock: true
+    flavor: "Engines built to hold Mach 2, not just to dash through it. Come here from your first afterburners or from hotter turbines, whichever you have. Concorde's Olympus, the R-13 and R-25 of the MiG-21, and the R-15 of the MiG-25."
     parts: [RO-Olympus593, nfa-turbofan-25-2, RO-R13, RO-R15BD, nfa-turbojet-25-1, RO-R25F]
     upgrades: [RFUpgrade_AL-7F-2, RFUpgrade_WP-7A, RFUpgrade_Avon302, RFUpgrade_J79-GE-8, RFUpgrade_R-11F2S-300, RFUpgrade_WP-7B, RFUpgrade_WP-7BM, RFUpgrade_Atar09K-50]
     # RFUpgrade_Atar09K-50 (2026-12-23) in from met_cooledTurbine: the Mirage F1's sustained-Mach-2 mark.
@@ -3546,7 +3550,8 @@ nodes:
     title: "High-Bypass Turbofan"
     discipline: AirBreathing
     tier: 7
-    parents: [av_variableStator]
+    parents: [av_variableStator, av_turboprop]
+    anyToUnlock: true
     flavor: "Wrap the core in a huge ducted fan and let most of the air bypass the burner entirely — the quiet, thrifty engine that made long-haul jets economical, trading raw exhaust speed for fuel it never has to carry."
     parts: [turboFanSize2, JetEngine, SXTMiniJet]
     # upgrades: [] — emptied by retarget_upgrades
@@ -3580,18 +3585,11 @@ nodes:
     # 6-part cap. Split by lineage into three: this node keeps the bypass-turbofan marks; the
     # variable-stator fighter-turbojet marks and the Mach-2/lift-jet marks move to the two new sibling
     # nodes below. Parent list left as-is (pre-existing, not touched).
-  - id: av_advancedFighterTurbojets
-    title: "Variable-Stator Fighter Turbojet Uprating"
-    discipline: AirBreathing
-    tier: 8
-    parents: [av_variableStator]
-    flavor: "The mature marks of the variable-stator fighter turbojets — J79, J85 and their Chinese WP derivatives, refined engine by engine for a few more percent of thrust."
-    upgrades: [RFUpgrade_J85-GE-21, RFUpgrade_WP-6Z, RFUpgrade_J79-MTU-J1K, RFUpgrade_WP-13, RFUpgrade_R-11F2-300]
-    # Split out of av_advancedJetEngines (2026-07). Bases (aje_j79/RO-J85GE5) live in av_variableStator (T4).
   - id: av_advancedHighSpeedTurbojets
-    title: "High-Speed Turbojet Uprating"
+    title: "Mature Turbojet Uprating"
     discipline: AirBreathing
     tier: 8
+    catalog: true
     parents: [av_mach2Turbojet, av_dedicatedLiftJet]
     anyToUnlock: true
     # FALSE-FORK FIX (2026-07-28, docs/TREE.md §10): the flavour below declares these two parents "two
@@ -3599,26 +3597,10 @@ nodes:
     # separate lineages' marks, so either base lineage should open it. Now multi-entry.
     # (Deeper decomposition — splitting the lift-jet marks back out to their own node — is the cleaner
     # doctrinal answer but needs a legal doctrine-4 home for RFUpgrade_RB162-81; left as a follow-up.)
-    flavor: "The mature marks of the sustained-Mach-2 cruise engines (the MiG-21's R-13, the MiG-25's R-15) and the dedicated hover lift-jets — two unrelated missions, both refined mark by mark past their first cut."
-    upgrades: [RFUpgrade_R-13F-300, RFUpgrade_R-15BF2-300, RFUpgrade_RB162-81, RFUpgrade_J75-P-5A, RFUpgrade_J79-GE-10, RFUpgrade_J79-GE-17]
+    flavor: "More from the jets you already fly. Upgrades for the J75, J79, J85, R-11, R-13, R-15 and the hover jets, most of them worth a few percent. It's also the turbojet pilot's way to the AL-31."
+    upgrades: [RFUpgrade_R-13F-300, RFUpgrade_R-15BF2-300, RFUpgrade_RB162-81, RFUpgrade_J75-P-5A, RFUpgrade_J79-GE-10, RFUpgrade_J79-GE-17, RFUpgrade_J85-GE-21, RFUpgrade_WP-6Z, RFUpgrade_J79-MTU-J1K, RFUpgrade_WP-13, RFUpgrade_R-11F2-300]
     # Split out of av_advancedJetEngines (2026-07). Bases live in av_mach2Turbojet (T7, R-13/R-15 kings)
     # and av_dedicatedLiftJet (T7, RB162 king).
-  - id: av_refinedTurboprop
-    title: "Refined Free-Turbine Turboprop"
-    discipline: AirBreathing
-    tier: 5
-    parents: [av_turboprop]
-    catalog: true
-    flavor: "Squeeze more shaft power out of the free-turbine turboprop — the small, efficient propjet, refined mark by mark."
-    upgrades: [RFUpgrade_PT6A-11AG, RFUpgrade_PT6A-15AG, RFUpgrade_PT6A-20A, RFUpgrade_PT6A-34, RFUpgrade_PT6A-42, RFUpgrade_PT6A-135, RFUpgrade_PT6A-21, RFUpgrade_PT6A-34AG, RFUpgrade_PT6A-27, RFUpgrade_PT6A-28, RFUpgrade_NK-12MV, RFUpgrade_NK-12MA]
-    # LADDER PASS (2026-07-27): flagged `catalog: true` (R1 exemption, docs/UPGRADE-LADDERS.md). The PT6
-    # is a genuine fixed CATALOG, not a ladder — eleven marks whose thrust wanders 8.4-13.0 kN with no
-    # ordering, six distinct performance classes and not six decisions anywhere among them. PT6A-27/-28
-    # joined from met_cooledTurbine, where they were the last two jets left on the alloy bucket.
-    # PT6A refinements; base SXTPWPT6 lives in av_turboprop, so doctrine-4 keeps them here.
-    # RFUpgrade_PT6A-21 added (2026-07, shuttle/station batch): same PT6 lineage, just a mark RP-1 slotted
-    # at a later calendar year - no real generation gap from the other five marks here.
-
   # ---- Lane 8: solids continuation ----
   - id: pc_largeSegmentedBooster
     title: "Large-Segment Solid Casting"
@@ -3639,9 +3621,10 @@ nodes:
     title: "Storable RCS Propellant Selection"
     discipline: PropellantChemistry
     tier: 8
+    catalog: true
     parents: [pc_ntoHypergolics, gnc_smallRcsCatalog]
-    flavor: "The same reaction-control block, filled with whatever storable hypergolic blend the mission calls for — five real combinations flown across five different programs, none of them meaningfully better than the others. A menu, not a ladder."
-    upgrades: [RFUpgrade_MMH+NTO, RFUpgrade_MMH+MON3, RFUpgrade_MMH+MON10, RFUpgrade_UDMH+NTO, RFUpgrade_Aerozine50+NTO, RFUpgrade_ISPS, RFUpgrade_ISPS-HDA, RFTech-rcs-tltech4]
+    flavor: "Storable fuel pairs for your attitude thrusters. You need about a quarter less fuel than with hydrazine, and it's ready to fire after years in space. The five that flew are nearly the same, so pick the one your main engine burns. Cavea-B never flew, but it's just as good, needs one tank instead of two and takes up less room."
+    upgrades: [RFUpgrade_MMH+NTO, RFUpgrade_MMH+MON3, RFUpgrade_MMH+MON10, RFUpgrade_UDMH+NTO, RFUpgrade_Aerozine50+NTO, RFUpgrade_ISPS, RFUpgrade_ISPS-HDA, RFTech-rcs-tltech4, RFUpgrade_Cavea-B]
     # 2026-07 (tail): ISPS/ISPS-HDA extend the storable-RCS propellant menu; rcs-tltech3 continues
     # the RCS tech-level ladder (bases in gnc_rcs, doctrine-4 clean).
     # Confirmed via the live RealismOverhaul config (thrusterPower 0.442-0.455, ALL specLevel=operational):
@@ -3651,7 +3634,7 @@ nodes:
     # MMH+NTO, MMH+MON3, MMH+MON10, UDMH+NTO, Aerozine50+NTO), so they are one decision presented as five
     # flavors, which is what "a menu, not a ladder" always meant. What left were seven OTHER chemistries
     # added later as gap-fill, each a genuinely different performance point that was never storable at all:
-    #   Hydrazine -> pc_hydrazineMonoprop | ASCENT -> pc_ascent | Ethanol+O2 -> pc_cryogenicRcsFeed
+    #   Hydrazine -> pc_hydrazineMonoprop | ASCENT -> gnc_longLifeRCS | Ethanol+O2 -> pc_cryogenicRcsFeed
     #   RP-1+O2, Syntin+O2 -> fd_reusableGasGenKerolox | H2+O2 -> cryo_deepThrottleHydrolox
     #   CH4+O2 -> cryo_smallScaleMethalox
     # (HTP was already correctly homed at pc_htp and NitrousOxide never carried a token — it comes free
@@ -3688,26 +3671,6 @@ nodes:
     parents: [pc_storableRcsPropellants, cryo_deepThrottleHydrolox]
     flavor: "Stop carrying a second propellant just to turn: tap the main tanks and feed the attitude thrusters the same cryogens the engine burns, through lines that must not boil, freeze or gulp vapour when the vehicle is coasting and cold. Dead mass disappears, and every drop left in the tank is usable either way."
     upgrades: [RFUpgrade_Ethanol+O2, RFTech-AddOxygenGas, RFTech-rcs-tltech6]
-  - id: pc_ascent
-    title: "Ionic-Liquid Monopropellant"
-    discipline: PropellantChemistry
-    tier: 13
-    parents: [pc_hydrazineMonoprop, gnc_longLifeRCS]
-    flavor: "A hydroxylammonium-nitrate salt that is denser and hotter than hydrazine and barely toxic enough to need a respirator — fuel the spacecraft in shirtsleeves instead of a hazmat suit. It needs a preheated catalyst bed to light, which is the whole reason it took forty years to replace the thing it beats."
-    upgrades: [RFUpgrade_ASCENT]
-  - id: pc_caveaB
-    title: "Cavea-B Oxidiser"
-    discipline: PropellantChemistry
-    tier: 9
-    parents: [pc_storableRcsPropellants]
-    flavor: "A storable blend studied but never flown — a paper concept, the one entry in this family that never left the bench. Worse thrust and worse Isp than every operational choice beside it; nobody flew it because it never won the argument, but a completionist can still burn it."
-    upgrades: [RFUpgrade_Cavea-B]
-    # REVIEW FIX (2026-07, band-3 review #high): flavor claimed "a small edge over
-    # the operational choices" — ground truth (RCS_Config.cfg/engine-stats.tsv) says the opposite:
-    # thrusterPower=0.425 and IspV=0.939 are BELOW all five operational alternatives in this same node
-    # (weakest of those, UDMH+NTO, is still IspV=0.943). Corrected to the true story: a bench-only loser,
-    # not a hidden edge.
-
   # ================================================================================================
   # ============ BAND 3 * CREWED-LUNAR-LANDING TAIL (abort / service / maturation, 2026-07) =========
   # ================================================================================================
@@ -4077,7 +4040,8 @@ nodes:
     title: "Extended-Range Solid Kick Motors III"
     discipline: PropellantChemistry
     tier: 10
-    parents: [pc_apogeeKickCatalogII]
+    parents: [pc_apogeeKickCatalogII, pc_solidUpperStage]
+    anyToUnlock: true
     flavor: "Kick motors grown into whole stages. The Castor 30 is an entire second stage in one vacuum motor, and the STAR 37FM gains a steerable nozzle for a burn it can guide itself."
     parts: [ROE-Castor30, ROE-Castor30XL]
     upgrades: [RFUpgrade_STAR-37FMV]
@@ -4224,8 +4188,9 @@ nodes:
     title: "Second-Generation Afterburning Turbofans"
     discipline: AirBreathing
     tier: 9
-    parents: [av_advancedJetEngines]
-    flavor: "The afterburning low-bypass/variable-stator turbojet families, matured a generation past their first marks — hotter cores, a real production fighter engine instead of a prototype on a test stand."
+    parents: [av_advancedJetEngines, av_advancedHighSpeedTurbojets]
+    anyToUnlock: true
+    flavor: "The AL-31 of the Su-27 pulls as hard for its weight as the best turbojet, but it's a bigger engine and burns about a fifth less fuel. The older J79, GE4 and R-13 families get one more upgrade as well. From here the fourth generation of fighter engines is open to you."
     parts: [aje_al31]
     upgrades: [RFUpgrade_GE4-J6H, RFUpgrade_J79-IAI-J1E, RFUpgrade_J79-GE-119, RFUpgrade_R-79V-300, RFUpgrade_R-13F2-300]
     # King AL-31F (aje_al31) - genuine next-generation base-part king past the F100/variable-stator family
@@ -4374,9 +4339,10 @@ nodes:
     title: "Long-Life Reaction-Control Thrusters"
     discipline: GuidanceControl
     tier: 11
-    parents: [gnc_bipropAttitudeThrust]
-    flavor: "Build the reaction-control thruster to fire tens of thousands of times without eroding its throat or coking its injector — the durability a space station holds attitude with for decades, and a reusable stage relights on descent after descent. The RCS that stops being a consumable."
-    upgrades: [RFTech-rcs-tltech7]
+    parents: [gnc_bipropAttitudeThrust, pc_cryogenicRcsFeed]
+    anyToUnlock: true
+    flavor: "The best attitude thrusters you can get, built to fire tens of thousands of times without wearing out the throat or clogging the injector. That's what holds a space station steady for decades and lands a reusable stage again and again. ASCENT comes with them: a one-tank fuel that goes a little further than hydrazine and takes a third less room."
+    upgrades: [RFTech-rcs-tltech7, RFUpgrade_ASCENT]
     # RealFuels RCS tech level 7, the top of the ladder.
     #
     # 2026-07-29: this node used to hold tltech4, 5 AND 7 while tltech6 sat a tier below on
@@ -4972,22 +4938,22 @@ nodes:
     discipline: PropellantChemistry
     tier: 10
     parents: [pc_shuttleSRB]
-    flavor: "The same heavy lift for less dead weight. Wind the motor case from graphite and epoxy instead of forging it from steel, and every kilogram of case saved is payload. The Titan IVB's SRMU, and the Castor 120 that flies alone as Athena's first stage."
-    parts: [ROE-SRMU, ROE-Castor120, ROE-UA1208, ROE-1208sepMotor]
-    upgrades: [RFUpgrade_FWC-SRM, RFUpgrade_RSRM-1986, RFUpgrade_Castor-120/Saddle]
+    flavor: "Heavy boosters for rockets that need a hard push off the pad. The Titan IVB's SRMU winds its case from graphite and epoxy instead of steel, so every kilogram of case saved is payload. The UA1208 and the five-segment Shuttle booster keep the steel and simply stack on more fuel."
+    parts: [ROE-SRMU, ROE-UA1208, ROE-1208sepMotor, MassiveBooster]
+    upgrades: [RFUpgrade_FWC-SRM, RFUpgrade_RSRM-1986]
     # Solids role rework (2026-12-16): RFTech-solids-tltech6 removed (it leveled only the hidden procedural
     # SRB); Castor 30/30XL moved to pc_apogeeKickCatalogIII (vacuum upper-stage motors, not boosters).
     # RFUpgrade_Castor-120/Saddle moved in beside Castor 120: a same-year (1986) thrust-curve variant, like
     # its token-less sibling Castor-120/Regressive.
   - id: pc_gemStrapOnCatalog
-    title: "Graphite-Epoxy Strap-On Catalog"
+    title: "Graphite-Epoxy Boosters"
     discipline: PropellantChemistry
     tier: 11
-    parents: [pc_strapOnMarkII, pc_filamentWoundSolid]
+    parents: [pc_scoutMarkIII, pc_filamentWoundSolid, pc_allSolidStaging]
     anyToUnlock: true
-    flavor: "Strap-ons off the shelf, in whatever number the payload asks. Wind the case from graphite-epoxy instead of steel and a booster sheds weight it never needed. The GEM family in four sizes and Atlas's AJ-60: a fixed catalogue, bought by the pair or by the half-dozen."
-    parts: [ROE-GEM60, ROE-GEM40, ROE-GEM46, ROE-AJ60, ROE-GEM63]
-    upgrades: [RFUpgrade_GEM-46/Fixed-Ground]
+    flavor: "Boosters with a case wound from graphite and epoxy instead of steel, so less of their weight is dead weight. The Castor 120 is the one to get: cheap for its size, strong enough to start a small rocket on its own, and just as good as a strap-on under a heavy one. The GEM family and Atlas's AJ-60 cover the sizes below it."
+    parts: [ROE-GEM60, ROE-GEM40, ROE-GEM46, ROE-AJ60, ROE-GEM63, ROE-Castor120]
+    upgrades: [RFUpgrade_GEM-46/Fixed-Ground, RFUpgrade_Castor-120/Saddle]
     # RFUpgrade_GEM-46/Fixed-Ground (2026-12-16) rides with its motor: RP-1 dates it 1998 like the GEM 46
     # itself, and it trades the gimbal for ~12% less weight at the same Isp -- a variant, not a rung (the
     # ladder gate's same-year exemption). Was on pc_largeSegmentedBooster, three tiers before the motor.
@@ -5196,24 +5162,27 @@ nodes:
     title: "Fourth-Generation Fighter Turbofan"
     discipline: AirBreathing
     tier: 10
-    parents: [av_secondGenTurbofan]
-    flavor: "The fourth-generation fighter engine: high bypass for a combat turbofan, high pressure ratio, high turbine temperature. The F135 that powers the F-35 is the most powerful fighter engine ever built; the WS-10 is its Chinese contemporary. The long tail of teen-series and Flanker engine marks matures here."
-    parts: [SXTVTOLturboFan, RO-WS10]
+    parents: [av_secondGenTurbofan, av_secondGenAfterburner]
+    anyToUnlock: true
+    flavor: "The engines of the modern jet fighter: high pressure, a hot turbine, and enough bypass to cruise on less fuel. China's WS-10 is new here. The F100, F404 and AL-31 all get stronger, and the J58 reaches its top speed."
+    parts: [RO-WS10]
     upgrades: [RFUpgrade_CF34-3B, RFUpgrade_F100-PW-229, RFUpgrade_F100-PW-229PYBBN, RFUpgrade_F404-GE-402, RFUpgrade_J58-P-4A, RFUpgrade_J58-P-4B, RFUpgrade_RM12, RFUpgrade_AL-31FM, RFUpgrade_R-79M-300, RFUpgrade_WP-13A-II, RFUpgrade_WP-13F]  # F100-PW-229EEP added 2026-07 (gap-fill; F100-PW-229 sibling here). WS-10B-III (own base part RO-WS10 here) moved down to av_combinedCycleSSTO, doctrine-4 fix 2026-07
 
   - id: av_fifthGenFighterTurbofan
     title: "Fifth-Generation Fighter Turbofan"
     discipline: AirBreathing
     tier: 12
-    parents: [av_fourthGenFighterTurbofan]
-    flavor: "Single-crystal blades, a full-authority digital controller and a core hot enough that the metal is running above its own melting point behind a film of cooling air. Supercruise without afterburner, and a service life measured against the airframe's rather than the season's."
+    parents: [av_fourthGenFighterTurbofan, av_vtolVectoredTurbofan]
+    anyToUnlock: true
+    flavor: "The F135 of the F-35, the strongest fighter engine ever built. No other one pulls as hard for its weight. Single-crystal blades and a digital controller let the core run hotter than the metal could stand without its film of cooling air. The F100, AL-31, WS-10 and WP-13 get stronger too."
+    parts: [SXTVTOLturboFan]
     upgrades: [RFUpgrade_AL-41F-1S, RFUpgrade_F100-PW-229EEP, RFUpgrade_WP-13FI, RFUpgrade_WS-10B]
   - id: av_combinedCycleSSTO
     title: "Combined-Cycle Air-Breathing Rocket"
     discipline: AirBreathing
     tier: 13
-    parents: [av_fourthGenFighterTurbofan, fd_reusableGasGenKerolox]
-    flavor: "One engine, two regimes: breathe air like a turbojet up through the atmosphere, then seal the intakes and burn stored oxidiser like a rocket the rest of the way to orbit — the single-stage-to-orbit dream in one nacelle, real turbojet and real rocket hardware, never quite proven at full scale."
+    parents: [av_ramjetAdvanced, fd_reusableGasGenKerolox]
+    flavor: "One engine, two regimes. It breathes air on the way up, then shuts its intakes and burns stored oxidiser like a rocket the rest of the way to orbit. Your ramjets flew on speed and air alone, and this adds the rocket that takes over when the air runs out. The single-stage spaceplane in one nacelle, never quite proven at full scale."
     parts: [RAPIER]
     upgrades: [RFUpgrade_WS-10B-III]  # moved down from av_fourthGenFighterTurbofan (own base part RO-WS10 there), doctrine-4 fix 2026-07
     # 2026-07 (full-manifest re-audit, corrected a real mistake): RAPIER was wrongly parked earlier this
@@ -6300,17 +6269,6 @@ nodes:
     # ladder ascends 1D T13 -> 1D+ T14 -> 1D++ T15 with every card after its part.
 
   # ---- PropellantChemistry: American ORSC studies + solid boosters ----
-  - id: pc_fiveSegmentSolidScaleUp
-    title: "Five-Segment Solid Booster Scale-Up"
-    discipline: PropellantChemistry
-    tier: 11
-    parents: [pc_shuttleSRB]
-    flavor: "The biggest single push in the solid catalogue. Add a fifth segment to the Shuttle's steel-cased booster and it becomes the largest solid rocket motor ever flown: the same segmented casting, scaled up once more for a heavier successor vehicle."
-    parts: [MassiveBooster]
-    # RFTech-solids-tltech7 removed 2026-12-16 (it leveled only the hidden procedural SRB).
-    # King RSRMV (SLS). Parent = pc_shuttleSRB (2026-12-16, was pc_filamentWoundSolid): the RSRMV is a stretched
-    # steel-case RSRM, not a wound case, and the role line should not force Filament-Wound on a big-booster player.
-
   # ---- GuidanceControl: commercial-crew abort engines learn to also land ----
   - id: gnc_deepThrottlingAbortLandingEngine
     title: "Deep-Throttling Pressure-Fed Abort/Landing Engine"
