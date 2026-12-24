@@ -8,6 +8,8 @@ of that tier (clusters allowed; enough starts, inside the rated burn, enough thr
 SUCCESSFUL FLIGHT: engines + tanks + the launch that lifts the stage, divided by the chance that it all works after
 full flight data, as AXE always gives it. On long coasts, propellants that boil off are ruled out.
 
+A first stage has a second question: how much does it carry when the launch pad is full? (jobs "pad-...", score 1 / tonnes)
+
 The walk has one STOP for every tier and role (first stage, upper stage, leaving orbit, probe, crew ship) where new
 engines arrive. A node is USEFUL there if it comes within 10% of the best a player can have at that tier.
   CHOICE       two or more new nodes are useful
@@ -46,6 +48,11 @@ JOBS = [
     Job("first-m",   "first stage", "under 40 t",                        40000, 3600, 1, 1.25, 20, 0, 3, 1),
     Job("first-l",   "first stage", "under 200 t",                      200000, 3600, 1, 1.25, 30, 0, 5, 1),
     Job("first-xl",  "first stage", "under 700 t",                      700000, 3600, 1, 1.25, 33, 0, 7, 1),
+    # A full launch pad (AxeFacilities.cfg). Here money is not the question: payload = the pad's limit in kg, and the
+    # score is how much rocket the stage carries on top of it. The next pad costs 900,000 to 1,800,000 funds.
+    Job("pad-500",   "first stage", "a full 500 t pad",                500000, 3600, 1, 1.25,  9, 0, 5, 1),
+    Job("pad-1200",  "first stage", "a full 1,200 t pad",             1200000, 3600, 1, 1.25, 12, 0, 7, 1),
+    Job("pad-3000",  "first stage", "a full 3,000 t pad",             3000000, 3600, 1, 1.25, 14, 0, 9, 1),
     Job("up-s",      "upper stage", "1 t to orbit",                       1000, 4500, 1, .60, 4, 0, 2, 1),
     Job("up-m",      "upper stage", "5 t to orbit",                       5000, 4500, 1, .60, 6, 0, 4, 1),
     Job("up-l",      "upper stage", "25 t to orbit",                     25000, 4500, 1, .60, 8, 0, 6, 1),
@@ -265,6 +272,19 @@ def build(e, job, tier, shop):
     return best
 
 
+def fill_pad(e, job, tier, shop):
+    """The most this first stage carries when the whole rocket weighs what the pad allows. Score: 1 / tonnes carried."""
+    lo, hi, best = 0.0, float(job.payload), None
+    for _ in range(12):
+        mid = (lo + hi) / 2
+        b = build(e, job._replace(payload=mid), tier, shop)
+        if b and b.kg <= job.payload:
+            lo, best = mid, b
+        else:
+            hi = mid
+    return best and best._replace(score=1000 / lo)
+
+
 def label(e):
     """Short name a player recognises: the version, with the engine's name in front when the version alone is cryptic."""
     t = re.sub(r"\s*\(.*?\)|[ -]*(Series|Vacuum Engine|Engine|Atomic Rocket Motor)\b.*", "", e.title).split(" ")[0]
@@ -286,7 +306,7 @@ class Walk:
     def score(self, e, job, tier):
         key = (e.part, e.config, job.key, tier)
         if key not in self.memo:
-            self.memo[key] = build(e, job, tier, self.shop)
+            self.memo[key] = (fill_pad if job.key.startswith("pad") else build)(e, job, tier, self.shop)
         return self.memo[key]
 
     def leaders(self, job, tier):

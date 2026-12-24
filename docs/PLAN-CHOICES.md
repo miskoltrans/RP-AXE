@@ -1,18 +1,35 @@
 # Plan: meaningful choices in the tree
 
-**You are here (2026-12-24): findings 1, 2, 3, 5 and 6 are done in the tree, committed locally, not released. The
-dead-end check for engines is done, see "Engine dead ends"; you pick which fixes to build. Findings 4, 7 and 8 are open.**
+**You are here (2026-12-24): findings 1, 2, 3, 5 and 6 are done in the tree, committed locally, not released. Next: you pick
+from the suggested changes C1-C4 (choices) and D1-D11 (dead ends), all on the review page and below.**
 
 ## The rule (user, 2026-12-24)
 
 **Meaningful choices are the most important thing in the tree.** A dead end is only fine when it is a big trade-off: clearly
 the best at something, right now, in return for leading nowhere. Most dead ends are not, so they go.
 
-## Engine dead ends (2026-12-24, proposals, nothing built)
+## Suggested choices, C1 to C4 (2026-12-24, proposals, nothing built)
 
-`python tools/dead_ends.py` lists every engine node that leads nowhere: 79, of which 38 below T14 can be judged. 12 are
-pointless, 25 thin, 1 earns its place (`pc_hydyne`). The fixes below were built together in a scratch copy: build and all
-gates clean, 524 nodes, 4 pointless left, the same choice verdict at every stop of `choice_walk.py --sure`.
+Finding 7 was wrong: `choice_walk.py` only counted money. It now also asks what a first stage carries when the launch pad is
+full (500, 1,200 and 3,000 t, `AxeFacilities.cfg`), and every first-stage stop from T7 up is a CHOICE. 44 of 66 stops are.
+
+| | Change | Result |
+|---|---|---|
+| C1 | Text only, six nodes: say what staged combustion and hydrogen are for. On a full 1,200 t pad at T10: F-1 283 t for 13,300 funds, RD-270 322 t for 15,600, NK-33 329 t for 14,800, M-1 395 t for 67,900 | the trade exists, the game never says so |
+| C2 | `fd_blowdownRestart` T4 -> T3 with only the AJ10-104 and AJ10-138; Astris and both Juno engines to `pc_ntoHypergolics` T4 | T3 leaving orbit becomes CHOICE (RZ.20 or AJ10). Catch: the AJ10-138 burns NTO, one node early |
+| C3 | E-1-500k from `fd_gasGeneratorApex` to `fd_matureKeroloxClusterUprating`, both T9 | the toll node becomes the mid-size answer, the apex node keeps the F-1B |
+| C4 | `fd_gasGeneratorCeiling` T8 opens with ANY of `fd_saturnKerolox`, `fd_engineMaturation`, `fd_titanStorableConversion` | Titan II and the production uprates lead on (483 / 602 / 674 science) |
+
+Tried and dropped: folding `fd_matureKeroloxClusterUprating` into the apex node (two H-1 versions on one node, the build refuses),
+and moving only the AJ10-104 to T3 (17% behind the RZ.20). C1-C4 and D1-D11 build together in a scratch copy: all gates clean,
+524 nodes, 45 of 66 stops a CHOICE. Draft texts for C1-C3 are on the review page.
+
+## Engine dead ends, D1 to D11 (2026-12-24, proposals, nothing built)
+
+`python tools/dead_ends.py` lists every engine node that leads nowhere: 79, of which 38 below T14 can be judged. With
+launch pads counted, 8 are pointless, 29 thin, 1 earns its place (`pc_hydyne`). The fixes below were built together in a scratch copy: build and all
+gates clean, 524 nodes, 2 pointless left (`cryo_tripropellant`, `comp_digitalEngineControl`), no stop loses its choice. The RD-270M is
+better than first thought: from a full pad it lifts 17-19% more than the RD-270, at three to four times the price.
 
 **Give it a road** (`ANY` = `anyToUnlock`):
 
@@ -55,7 +72,7 @@ the AJ10.
 ## How the walk works
 
 `python tools/choice_walk.py --sure` (20 seconds, no KSP). It stops at every tier, once per role: first stage, upper
-stage, leaving orbit, probe, crew ship. At each stop it builds the best stage every engine can make for 19 set missions
+stage, leaving orbit, probe, crew ship. At each stop it builds the best stage every engine can make for 22 set missions
 and compares funds per successful flight. A node counts as useful if it is within 10% of the best the player can have.
 `--sure` repeats it with launches at half and double price, plain tanks only, and 15% instead of 10%; SURE means the
 finding held every time. `--node ID` and `--job KEY` explain one node or mission. All results: `manifest/choice-walk.tsv`.
@@ -75,7 +92,7 @@ Of 29 nodes (29 science or more) whose engines are never useful, 15 are in tiers
 | 4 | T5 -> T7 Titan (`fd_titanTandem`, `fd_titanStorableConversion`) | 58 + 216 science, only 12-19% worse, then a dead end | give it a future; it is close enough that this alone makes it a choice | no |
 | 5 | T6 `fd_longMarchBoattail`, `pc_udmhBoosterFuel` | 115 science each, 30-33% worse, dead ends | DONE: both gone. The boattail comes with the YF-21 (`fd_longMarchStorable`), S-3FH moves to `fd_titanStorableConversion` T7 | yes |
 | 6 | T3 RZ.20 (`cryo_hydroloxPrototype`) | the only answer for leaving orbit (next is +32%), and it leads to 33 nodes. Its text says kerolox still wins | DONE: text corrected. The shortcut itself was kept on purpose (ECONOMY.md 10) | yes |
-| 7 | T7 to T12 first stages | one answer at every tier; the big gas-generator kerolox engines win T8 to T11 in a row, so staged combustion never pays off in a first stage | discuss: what should staged combustion be for? | T8, T9 |
+| 7 | T7 to T12 first stages | looked like one answer at every tier, because only money was counted. On a full launch pad staged combustion carries 15% more and hydrogen 30-40% more | text only, see C1 | corrected |
 | 8 | T9 `fd_matureKeroloxClusterUprating`, T11 `fd_advancedGasGenKerolox`, `pc_rd270Variants` | 504 and 1,044 science each for engines that are never the answer | fold into neighbours | yes |
 
 T4 `fd_orbitalMultiChamber` and `pc_ntoHypergolics` are also never the answer, but they lead to 13 and 33 nodes, so buying
