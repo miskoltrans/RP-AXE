@@ -1,7 +1,20 @@
 # Plan: meaningful choices in the tree
 
-**You are here (2026-12-24): findings 1, 2, 3, 5 and 6 are done in the tree, committed locally, not released. Next: you pick
-from the suggested changes C1-C4 (choices) and D1-D11 (dead ends), all on the review page and below.**
+**You are here (2026-12-24): C1, C3, C4 and D1-D11 are approved provisionally. C2 (AJ10 to T3) was not picked, so it stays
+out. The story check is done and the user is looking at the before and after trees. Nothing is in the tree yet: the draft,
+with all texts, is `tree/nodes.yaml` on the local branch `draft/tree-choices`.**
+
+## Story check (2026-12-24)
+
+- **Open, user decides:** C4, the `fd_engineMaturation` road (10 of the 11 upgrades on the F-1 node are for engines that road
+  does not include, the F-1 itself works). D7, the NK road (3 of 5 upgrades there need the RD-191).
+- **Changed from the approved list:** D9, NK-21 goes to `pc_rg1` (it burns RG-1) instead of `pc_zenitKerolox`. Same tier and price.
+- **New titles:** `pc_stentor` *Multi-Chamber Peroxide Combustion*, `pc_fluorineOxidizerChemistry` *Pump-Fed Fluorine
+  Combustion*, `pc_restartableClosedCycle` *Closed-Cycle Engine Revival*, `pc_modularORSCII` *Drop-In Kerolox Engines*.
+- **Found, not in the draft:** F-1A sits on `fd_keroloxClusterCeiling`, the mid-size road, where the F-1 is not. Proposal: move it
+  to `fd_advancedGasGenKerolox` T11, behind the F-1B.
+- **When it is built:** `AxeMovedParts.cfg` lines for ROE-Gamma2, ROE-Gamma8 and the three AR-1/RS-84 parts, then every check and
+  the offline test.
 
 ## The rule (user, 2026-12-24)
 
