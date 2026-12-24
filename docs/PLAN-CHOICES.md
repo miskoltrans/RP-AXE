@@ -1,27 +1,27 @@
 # Plan: meaningful choices in the tree
 
-**You are here (2026-12-24): C1, C3, C4 and D1-D11 are approved provisionally. C2 (AJ10 to T3) was not picked, so it stays
-out. The story check is done and the user is looking at the before and after trees. Nothing is in the tree yet: the draft,
-with all texts, is `tree/nodes.yaml` on the local branch `draft/tree-choices`.**
+**You are here (2026-12-24): C1, C3, C4 and D1-D11 are built, committed locally, not released. C2 (AJ10 to T3) was not
+picked. All offline checks pass, KSP has not been started with it. Next: a look in the game, then the 31 dead ends the tool
+cannot judge (solids, jets, electric, nuclear, thrusters).**
 
 ## Story check (2026-12-24)
 
-- **Open, user decides:** C4, the `fd_engineMaturation` road (10 of the 11 upgrades on the F-1 node are for engines that road
-  does not include, the F-1 itself works). D7, the NK road (3 of 5 upgrades there need the RD-191).
+- **Decided by the user:** C4 keeps all three roads, because the F-1 must not feel like you have to follow history to get it;
+  its text says so. On the `fd_engineMaturation` road 10 of the 11 upgrades there are for engines it does not include, which
+  is accepted. D7 stays, although 3 of the 5 upgrades need the RD-191; the text tells players.
 - **Changed from the approved list:** D9, NK-21 goes to `pc_rg1` (it burns RG-1) instead of `pc_zenitKerolox`. Same tier and price.
 - **New titles:** `pc_stentor` *Multi-Chamber Peroxide Combustion*, `pc_fluorineOxidizerChemistry` *Pump-Fed Fluorine
   Combustion*, `pc_restartableClosedCycle` *Closed-Cycle Engine Revival*, `pc_modularORSCII` *Drop-In Kerolox Engines*.
-- **Found, not in the draft:** F-1A sits on `fd_keroloxClusterCeiling`, the mid-size road, where the F-1 is not. Proposal: move it
-  to `fd_advancedGasGenKerolox` T11, behind the F-1B.
-- **When it is built:** `AxeMovedParts.cfg` lines for ROE-Gamma2, ROE-Gamma8 and the three AR-1/RS-84 parts, then every check and
-  the offline test.
+- **Found and fixed:** F-1A sat on `fd_keroloxClusterCeiling`, the mid-size road, where the F-1 is not. It is now on
+  `fd_advancedGasGenKerolox` T11, behind the F-1B.
+- **Old careers:** `AxeMovedParts.cfg` keeps the Gamma-2, Gamma-8, AR-1 and RS-84. Science spent on a removed node is lost.
 
 ## The rule (user, 2026-12-24)
 
 **Meaningful choices are the most important thing in the tree.** A dead end is only fine when it is a big trade-off: clearly
 the best at something, right now, in return for leading nowhere. Most dead ends are not, so they go.
 
-## Suggested choices, C1 to C4 (2026-12-24, proposals, nothing built)
+## Suggested choices, C1 to C4 (2026-12-24, built except C2)
 
 Finding 7 was wrong: `choice_walk.py` only counted money. It now also asks what a first stage carries when the launch pad is
 full (500, 1,200 and 3,000 t, `AxeFacilities.cfg`), and every first-stage stop from T7 up is a CHOICE. 44 of 66 stops are.
@@ -37,7 +37,7 @@ Tried and dropped: folding `fd_matureKeroloxClusterUprating` into the apex node 
 and moving only the AJ10-104 to T3 (17% behind the RZ.20). C1-C4 and D1-D11 build together in a scratch copy: all gates clean,
 524 nodes, 45 of 66 stops a CHOICE. Draft texts for C1-C3 are on the review page.
 
-## Engine dead ends, D1 to D11 (2026-12-24, proposals, nothing built)
+## Engine dead ends, D1 to D11 (2026-12-24, built)
 
 `python tools/dead_ends.py` lists every engine node that leads nowhere: 79, of which 38 below T14 can be judged. With
 launch pads counted, 8 are pointless, 29 thin, 1 earns its place (`pc_hydyne`). The fixes below were built together in a scratch copy: build and all
