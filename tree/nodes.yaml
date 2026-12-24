@@ -329,7 +329,7 @@ nodes:
     # prerequisite, not a crossover for its own sake. RZ.20 path 4 -> 17 science (first kerolox: 16);
     # cryo_hydrogen stays the empty 1-science commitment, so fuel cells / NTR / H2 jet are untouched.
     # Held in reserve if hydrolox still dominates: a science price on cryo_hydrogen (docs/ECONOMY.md 10).
-    flavor: "The first hydrolox engine that runs at all — low thrust, finicky, expensive, its great specific impulse not yet worth the trouble. Kerolox still wins the early climb; this is the down payment on a better long game."
+    flavor: "Your first engine on liquid hydrogen, and the most efficient one you can have this early. The RZ.20 is excellent for a light upper stage or for sending a probe to the Moon in a single burn. The price: it lights only once, hydrogen boils away within days, and it needs big tanks. It also opens the road to the RL10."
     parts: [ROE-RZ20]
   - id: cryo_expanderCycle
     title: "Expander-Cycle Combustion"
@@ -413,24 +413,6 @@ nodes:
     upgrades: [RFUpgrade_A-6H]
     # LADDER PASS (2026-07-27): A-6H is Hydyne+LqdOxygen against the Redstone A-7's Ethanol75 - a pure
     # propellant fork (+17 s ispVac for +7% thrust), and the Juno I booster that launched Explorer 1.
-  - id: pc_udmhBoosterFuel
-    title: "Neat Hydrazine-Derivative Fuel"
-    discipline: PropellantChemistry
-    tier: 6
-    parents: [pc_hydyne, pc_rp1]
-    anyToUnlock: true
-    # FALSE-FORK FIX (2026-07-28, docs/TREE.md §10): pc_hydyne (blend an amine to beat alcohol — Juno I) and
-    # pc_rp1 (refine the kerosene properly — Atlas) are the two competing mid-1950s answers to "what do we pour
-    # in the booster", and requiring BOTH to reach neat UDMH made the choice a purchase order. Now multi-entry:
-    # either booster-fuel school leads you to try the neat hydrazine derivative.
-    # Both parents KEPT (the first read of this edge, that pc_rp1 was spurious, was WRONG — checked against
-    # manifest/engine-stats.tsv): RFUpgrade_S-3FH's host part is ROE-LR79, and its predecessor config S-3D burns
-    # RP-1+LqdOxygen (766 kN, ispVac 288) against S-3FH's UDMH+LqdOxygen (850 kN, ispVac 305.5). The flavour's
-    # "twenty seconds over kerosene IN THE SAME CHAMBER" is literal — this really is the kerosene booster getting
-    # a fuel swap, so the kerosene lane is a real road in, not a decorative one. Forking rather than cutting also
-    # keeps pc_rp1 from becoming a childless leaf (it is pc_rp1's only dependent).
-    flavor: "Drop the diluent and feed the booster unsymmetrical dimethylhydrazine straight. It buys nearly twenty seconds over kerosene in the same chamber and costs you a fuel that burns on contact with almost anything, eats seals, and will kill a pad crew that gets careless with a coupling."
-    upgrades: [RFUpgrade_S-3FH]
     # LADDER PASS (2026-07-27): S-3FH is UDMH+LqdOxygen on an otherwise RP-1 Thor - a fuel fork worth
     # +17 s ispVac and +18 s ispSL, not the vacuum-nozzle step its old node (fd_vacuumExpansion) implied.
   - id: pc_htp
@@ -1597,15 +1579,8 @@ nodes:
     discipline: PropellantChemistry
     tier: 4
     parents: [pc_stentor]
-    flavor: "Bank many small peroxide-kerosene chambers into one sustainer, decomposing high-test peroxide over a silver catalyst for a clean, throttle-friendly burn with no cryogen. Britain's Gamma engines — eight chambers under the Black Arrow — carry a satellite to orbit on propellant that waits in the tank."
+    flavor: "Bank many small peroxide-kerosene chambers into one engine and you get a clean burn, dependable starts and propellant that waits in the tank. Britain's Gamma engines come with two or eight chambers. They are heavier for the job than their rivals, and the stronger Larch versions arrive with Catalytic Hydrazine Decomposition."
     parts: [ROE-Gamma2, ROE-Gamma8]
-  - id: pc_larchPeroxide
-    title: "Refined Peroxide Combustion"
-    discipline: PropellantChemistry
-    tier: 6
-    parents: [pc_htpSustainer]
-    flavor: "Push the peroxide sustainer harder — a hotter catalyst pack and a higher chamber pressure wring more thrust and a dozen seconds of specific impulse from the same hydrogen peroxide. The Larch uprates that turned the Gamma engines into an orbital launcher's powerplant, a decade after the chemistry was written off."
-    upgrades: [RFUpgrade_Gamma-301, RFUpgrade_Larch-2, RFUpgrade_Larch-8]
   - id: pc_fluorine
     title: "Liquid-Fluorine Oxidiser"
     discipline: PropellantChemistry
@@ -1680,8 +1655,8 @@ nodes:
     discipline: FluidDynamics
     tier: 4
     parents: [pc_hypergolics]
-    flavor: "Relight a pump-fed engine after a long coast in orbit, and one upper stage can circularise, change plane or line up a rendezvous. The trick is spinning the turbopump back up on propellant that has drifted away from the tank outlet. The Soviet KTDU-5A and S5.23 light twice. The Agena starts out as a single burn and gains its restart with the XLR81-BA-7, on Inhibited Nitric-Acid Oxidiser."
-    parts: [ROE-Agena, RO-KTDU5A, ROE-S523]
+    flavor: "Relight a pump-fed engine after a long coast in orbit, and one upper stage can circularise, change plane or line up a rendezvous. The trick is spinning the turbopump back up on propellant that has drifted away from the tank outlet. The S5.23 lights twice and carries the heavier loads. The Agena starts out as a single burn and gains its restart with the XLR81-BA-7, on Inhibited Nitric-Acid Oxidiser."
+    parts: [ROE-Agena, ROE-S523]
     # SPLIT 2026-07-29 (tier-balance audit, docs/TIER-BALANCE.md 3d). This node held 9 engines spanning
     # 4-200 kN -- the only FluidDynamics node in its lane over 5 parts -- and its own name did not hold:
     # the king's base config (Model117) has ignitions=1, so "Restartable Vacuum Ignition" shipped an
@@ -1703,7 +1678,7 @@ nodes:
     discipline: FluidDynamics
     tier: 4
     parents: [pc_hypergolics]
-    flavor: "No pump to restart, so nothing to spin back up: hold the tanks under gas pressure and the engine relights as often as the valves will cycle. It buys the manoeuvring stage cheaply, and pays for it in tank walls heavy enough to hold that pressure all the way up."
+    flavor: "No pump to restart, so nothing to spin back up: the tanks' own pressure feeds the engine, and it relights as often as you like once its fuel has settled. One AJ10 can leave Earth, correct its course, brake at the Moon and adjust the orbit. The price is tank walls heavy enough to hold that pressure."
     parts: [ROE-AJ10Mid, ROE-AJ10Adv, LargeOMS, ROE-Juno6K, ROE-Juno45K]
     # NEW 2026-07-29 -- the pressure-fed half of the fd_restartableUpper split; see the note there.
     # Every part here reads pressureFed=True in manifest/engine-stats.tsv.
@@ -1722,9 +1697,13 @@ nodes:
     title: "Restartable Deep-Throttling"
     discipline: FluidDynamics
     tier: 5
-    parents: [fd_restartableUpper]
-    flavor: "Shrink the restartable engine to a spacecraft's own propulsion: a small, deeply-throttleable, many-times-restartable motor for the midcourse nudge and the retro burn a probe or capsule steers itself home with. Agena's secondary fires twenty times; a lunar probe lives or dies on one clean correction."
-    parts: [ROE-AgenaSPS, RO-KDU414, ROE-RangerRetro, ROE-C1, ROC-VostokService, ROE-KTDU35]
+    parents: [fd_restartableUpper, fd_blowdownRestart]
+    anyToUnlock: true
+    # 2026-12-24 (docs/PLAN-CHOICES.md, user's pick): the KTDU-5A moved here from fd_restartableUpper T4. There it was the only
+    # answer for a Moon probe; without it S5.23, Agena and AJ10 are within 12% of each other. And either way of
+    # restarting (pump or tank pressure) now opens this node, so the AJ10's node is no dead end any more.
+    flavor: "Shrink the restartable engine to a spacecraft's own propulsion, for the midcourse nudge and the retro burn a probe or capsule steers itself home with. The KTDU-5A is the light way to the Moon: one start to leave, one to brake, and no settling burn first. The small ones, C-1 and the Agena's secondary, light many times over."
+    parts: [ROE-AgenaSPS, RO-KDU414, ROE-C1, ROC-VostokService, ROE-KTDU35, RO-KTDU5A]
     # +ROE-KTDU35 2026-07-29 from fd_restartableUpper (tier-balance audit). Soyuz's service propulsion:
     # 4.09 kN, 25 ignitions, 1020 s rated burn -- this node's own description ("small, deeply-throttleable,
     # many-times-restartable") with the numbers to match, against its former node's 4-200 kN spread.
@@ -1737,7 +1716,7 @@ nodes:
     discipline: FluidDynamics
     tier: 4
     parents: [fd_singleChamber]
-    flavor: "A single-chamber sustainer on the new storable hypergolics — all the convenience of a propellant that waits in the tank, now at the thrust a first stage needs. Vanguard's Viking and China's YF-3 lift off on oxidiser that never has to be loaded at the last minute."
+    flavor: "One big chamber on propellant that waits in the tank and lights on contact, with enough thrust for a first stage. Ariane's Viking is the booster of the pair and China's YF-3 the upper-stage engine. Viking grows stronger later, with High-Density Storable Propellants."
     parts: [ROE-Viking2, ROE-Viking4, ROE-Viking5, YF3_Engine, YF3_with_shell]
     upgrades: [RFUpgrade_U-2000, RFUpgrade_XLR81-BA-3]
   - id: fd_titanTandem
@@ -1752,20 +1731,10 @@ nodes:
     discipline: FluidDynamics
     tier: 5
     parents: [fd_orbitalMultiChamber, pc_ntoHypergolics]
-    flavor: "Bolt four storable chambers to a common frame and fire them as one — three thousand kilonewtons of hypergolic thrust off the pad with no cryogenic plumbing to chill down or top off. The clustered first stage that lets a storable rocket match a kerolox booster for liftoff, ready to go at a moment's notice."
-    parts: [YF20_Engine, YF21_Engine, YF22_Engine, YF23_Engine, YF25K_Engine]
-  - id: fd_longMarchBoattail
-    title: "Integrated Booster Boattail"
-    discipline: FluidDynamics
-    tier: 6
-    parents: [fd_longMarchStorable]
-    flavor: "Wrap the clustered first stage in its aerodynamic boattail and it stops being a bare cluster of chambers and becomes a complete, flight-configured stage — the CZ-2, CZ-2C and CZ-2D as they actually stacked. Same four storable chambers as the clustered first stage it branches from; procedural structure builds the same fairing for nothing, so this is off-the-shelf convenience, not a new engine."
-    parts: [YF21_with_shell_CZ-2, YF21_with_shell_CZ-2C, YF21_with_shell_CZ-2D]
-    # 2026-07 (parking cleanup): fixed-catalog opt-in dead-end off fd_longMarchStorable, same pattern as the
-    # RCS catalogs. These 3 are the YF-21 cluster (identical 3358 kN hypergolic engine, shared YF-20B/25K/20C
-    # upgrade configs already unlocked via the base YF21_Engine in the parent) wearing the CZ-2/2C/2D boattail
-    # aeroshell. Cosmetic/aero shells, not a breakthrough, so they don't belong in the king node (and would
-    # push it to 8 parts over the 6-cap); the +1 tier is the standard "dig one deeper for the fixed catalog" tax.
+    flavor: "Bolt four storable chambers to a common frame and fire them as one — three thousand kilonewtons of hypergolic thrust off the pad with no cryogenic plumbing to chill down or top off. The clustered first stage that lets a storable rocket match a kerolox booster for liftoff, ready to go at a moment's notice. The four-engine cluster also comes ready-made inside the Long March boattail."
+    parts: [YF20_Engine, YF21_Engine, YF22_Engine, YF23_Engine, YF25K_Engine, YF21_with_shell_CZ-2, YF21_with_shell_CZ-2C, YF21_with_shell_CZ-2D]
+    # 2026-12-24 (docs/PLAN-CHOICES.md 5): the three YF21_with_shell parts came in from fd_longMarchBoattail (T6, 115 science,
+    # now gone). Same engine as YF21 with a fairing around it, so still five families.
   - id: int_dongFangHong1
     title: "China's First Satellite"
     discipline: SystemsIntegration
@@ -2123,17 +2092,6 @@ nodes:
     flavor: "Squeeze more thrust from the same four-chamber cluster without touching the chemistry — the storable engines already flying, simply pushed harder."
     upgrades: [RFUpgrade_YF-20B, RFUpgrade_YF-25K, RFUpgrade_YF-20C, RFUpgrade_YF-22E, RFUpgrade_X-405H-3, RFUpgrade_Larch-4]
     # YF-20C/22E added 2026-07 (tail): next Long March YF-20/22 marks, continuing YF-20B.
-  - id: fd_blendedStorableFuel
-    title: "Blended Storable Fuel"
-    discipline: FluidDynamics
-    tier: 7
-    parents: [fd_storableSustainer]
-    flavor: "Cut the UDMH with hydrazine and the same engine burns denser — real thrust for free, Isp along for the ride either way. Viking's own uprate, not a new engine."
-    upgrades: [RFUpgrade_Viking-4B, RFUpgrade_Viking-5B, RFUpgrade_Viking-4C]
-    # Viking-4C/5C/6 added 2026-07 (tail): next Ariane Viking marks, continuing 4B/5B.
-    # Re-scoped (2026-07): previously recommended skipping this as "~flat" — wrong. Real numbers: Viking-4B
-    # +8.8% thrust, Viking-5B +8.0% thrust, Isp a wash either direction. A genuine uprate, doctrine-4 forces
-    # it off fd_storableSustainer's own base parts (Viking 2/4/5), same pattern as fd_clusteredThrustGrowth.
   - id: fd_ammoniaCombustionRefinement
     title: "Stabilized Ammonia Combustion"
     discipline: FluidDynamics
@@ -2146,18 +2104,23 @@ nodes:
     discipline: FluidDynamics
     tier: 7
     parents: [fd_titanTandem, pc_ntoHypergolics]
-    flavor: "Trade kerosene for a hypergolic that ignites on contact and sits fuelled in a silo for years — some engines keep the old chemistry and simply grow, others convert outright. A missile built to launch now, not after a fuelling countdown."
-    upgrades: [RFUpgrade_LR87-AJ-5, RFUpgrade_LR87-AJ-7, RFUpgrade_LR91-AJ-5, RFUpgrade_LR91-AJ-7, RFUpgrade_LR87-AJ-9, RFUpgrade_LR91-AJ-9]
+    flavor: "Take a proven kerosene booster and change what it burns. Titan's engines convert outright to propellants that light on contact and wait in the tank for years. Thor's LR79 swaps only its kerosene for UDMH and gains nearly twenty seconds of efficiency."
+    upgrades: [RFUpgrade_LR87-AJ-5, RFUpgrade_LR87-AJ-7, RFUpgrade_LR91-AJ-5, RFUpgrade_LR91-AJ-7, RFUpgrade_LR87-AJ-9, RFUpgrade_LR91-AJ-9, RFUpgrade_S-3FH]
+    # S-3FH (the LR79 on UDMH) came in 2026-12-24 from pc_udmhBoosterFuel (T6, 115 science for this one card, now gone;
+    # docs/PLAN-CHOICES.md 5). Not beside LR79-NA-11 on fd_engineMaturation (two LR79 marks on one node, R1), and not
+    # on pc_hydyne or pc_rp1 (T3, before the LR79 itself).
     # AJ-9/AJ-11 marks added 2026-07 (tail): next Titan LR87/LR91 production marks, continuing AJ-5/AJ-7.
   # 2026-07-07 story review: re-homed fd_restartableUpper -> pc_fluorine. ClF3 is an aggressive
   # fluorine-bearing OXIDISER; its precursor is the fluorine-oxidiser gamble, not a restart cycle.
   - id: pc_hdaOxidiser
-    title: "High-Density Acid Oxidiser"
+    title: "High-Density Storable Propellants"
     discipline: PropellantChemistry
     tier: 7
     parents: [pc_ntoHypergolics]
-    flavor: "Push more nitrogen dioxide into the nitric acid than it comfortably holds. The oxidiser gets denser, so the same tank carries more of it, and the inhibitor that stops it dissolving the tank has to work harder for it. A better propellant bought entirely in materials-compatibility problems."
-    upgrades: [RFUpgrade_Model8096-HDA]
+    flavor: "Make the propellant denser and the same tank carries more of it. Push more nitrogen dioxide into nitric acid and the Agena gets a better oxidiser; cut the UDMH with hydrazine and Ariane's Viking gains real thrust without a new engine. The price is paid in tanks and seals that have to survive the stuff."
+    upgrades: [RFUpgrade_Model8096-HDA, RFUpgrade_Viking-4B, RFUpgrade_Viking-5B, RFUpgrade_Viking-4C]
+    # 2026-12-24 (docs/PLAN-CHOICES.md 3): retitled from "High-Density Acid Oxidiser"; the UH25 Viking marks came in from
+    # fd_blendedStorableFuel (T7, 216 science, now gone). Same tier, same idea: a denser storable propellant.
   - id: pc_mmh
     title: "Monomethylhydrazine Fuel"
     discipline: PropellantChemistry
@@ -2418,7 +2381,8 @@ nodes:
     title: "Propellant Ullage Settling"
     discipline: FluidDynamics
     tier: 7
-    parents: [fd_restartableUpper]
+    parents: [fd_restartableUpper, fd_blowdownRestart]
+    anyToUnlock: true   # 2026-12-24: the AJ10 needs settled fuel just as much as the Agena
     flavor: "Fire a small motor for a few seconds first, just to press the propellant to the aft end of a weightless tank — so the main engine's feed line draws liquid, not the vapour that floats free after a long coast. The unglamorous fix for the one failure mode that kills a perfect restart."
     parts: [ROE-TX280]
     # NEW (2026-07, user call — "make an ullage node specifically for ullage"): pulled ROE-TX280 out of
@@ -3727,8 +3691,13 @@ nodes:
     discipline: PropellantChemistry
     tier: 5
     parents: [pc_hypergolics, pc_htp]
-    flavor: "Run hydrazine over an iridium catalyst bed and it tears itself apart into hot gas with no oxidiser and no ignition — one tank, one valve, a thruster that fires ten thousand times and never needs a spark. The attitude control of nearly every satellite ever flown, and the reason a spacecraft can still point itself after a decade in the dark."
-    upgrades: [RFUpgrade_Hydrazine]
+    flavor: "Run hydrazine over an iridium catalyst bed and it tears itself apart into hot gas with no oxidiser and no ignition — one tank, one valve, a thruster that fires ten thousand times and never needs a spark. The attitude control of nearly every satellite ever flown, and the reason a spacecraft can still point itself after a decade in the dark. Ranger's midcourse motor runs on it, and the same work on catalysts gives Britain's peroxide engines their stronger Larch versions."
+    parts: [ROE-RangerRetro]
+    upgrades: [RFUpgrade_Hydrazine, RFUpgrade_Gamma-301, RFUpgrade_Larch-2, RFUpgrade_Larch-8]
+    # ROE-RangerRetro (MC-4-610, Ranger's midcourse motor) came in 2026-12-24 from fd_spacecraftPropulsion: it burns hydrazine
+    # alone, 0.255 kN, two starts. Same tier and price; that node was one family over the limit with the KTDU-5A.
+    # 2026-12-24 (docs/PLAN-CHOICES.md 2): the peroxide engines' better marks came in from pc_larchPeroxide (T6, 115 science,
+    # now gone): a hotter catalyst pack, on the node about catalysts. Parallel and explained (UPGRADE-LADDERS 8d).
     # RFUpgrade_PITV-Hydrazine-1200 moved OUT 2026-07-28 -> ep_pulsedInductiveII (T13). It was homed here by
     # PROPELLANT, but the propellant fork had already happened: PITV-Hydrazine-40 ("this thruster can burn
     # hydrazine") sits on ep_highPowerHall T12, so the -1200 is a POWER uprate inside an already-unlocked

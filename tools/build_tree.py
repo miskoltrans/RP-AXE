@@ -1321,6 +1321,17 @@ def merge_placement(nodes, by):
         if node in by: by[node]["upgrades"].append(up)
     return p2n, u2n
 
+def check_moved_parts(p2n):
+    """design/Tree/AxeMovedParts.cfg (hand-written) lets a career keep a part it bought before the part moved. A line
+    whose `to` is not where the part sits now would do nothing in game, so it fails the build."""
+    text = re.sub(r"//.*", "", open(os.path.join(OUTD, "AxeMovedParts.cfg"), encoding="utf-8").read())
+    moves = [dict(re.findall(r"(\w+) = (\S+)", b)) for b in re.findall(r"MOVE\s*\{([^}]*)\}", text)]
+    bad = [m for m in moves if p2n.get(m.get("part")) != m.get("to") or m.get("from") == m.get("to")]
+    if bad:
+        die("AxeMovedParts.cfg does not match the tree: " + "; ".join(
+            f"{m.get('part')} sits on {p2n.get(m.get('part'))}, not {m.get('to')}" for m in bad))
+    print(f"moved parts: {len(moves)} kept for careers that bought them, all on their new node")
+
 def emit_placement_patch(p2n, u2n, grant2n=None, parking="parking"):
     """@PART/@PARTUPGRADE TechRequired assignment. First PARK every part/upgrade on the parking node,
     then override the explicitly-placed ones onto their tree nodes. Same :FOR[RP-AXE] pass, applied in
@@ -2687,6 +2698,7 @@ def main():
     emit_standalone()                              # re-bundle axe-tree-standalone.html so it never lags tree-data.js
     grant2n = {g: n["id"] for n in nodes for g in (n.get("grants") or [])}
     emit_placement_patch(p2n, u2n, grant2n)
+    check_moved_parts(p2n)
     print(f"placement: {len(p2n)} parts + {len(u2n)} upgrades + {len(grant2n)} grant tokens homed onto "
           f"{len(set(p2n.values())|set(u2n.values())|set(grant2n.values()))} nodes -> AxePartPlacement.cfg")
     check_unplaced_upgrades(u2n, grant2n)   # inventory: which upgrades fell through to `parking`
