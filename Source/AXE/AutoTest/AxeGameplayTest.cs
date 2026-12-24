@@ -85,6 +85,10 @@ namespace RPAxe.AutoTest
         {
             ContractType ct = ContractType.GetContractType(name);
             if (ct == null || ContractPreLoader.Instance == null) return null;
+            // CC may have put it on offer by itself already, and it refuses a second copy: use that one.
+            ConfiguredContract ready = ConfiguredContract.CurrentContracts.FirstOrDefault(
+                c => c?.contractType?.name == name && c.ContractState == Contract.State.Offered);
+            if (ready != null) return ready;
             MethodInfo gen = typeof(ContractPreLoader).GetMethod("GenerateContract", Any);
             foreach (ConfiguredContract c in (IEnumerable<ConfiguredContract>)gen.Invoke(ContractPreLoader.Instance, new object[] { ct }))
                 if (c != null) return c;
@@ -95,7 +99,9 @@ namespace RPAxe.AutoTest
         {
             ConfiguredContract c = Offer(name);
             if (c == null) return null;
-            ContractSystem.Instance.Contracts.Add(c);
+            ((List<ConfiguredContract>)typeof(ContractPreLoader).GetField("contracts", Any).GetValue(ContractPreLoader.Instance)).Remove(c);
+            if (!ContractSystem.Instance.Contracts.Contains(c)) ContractSystem.Instance.Contracts.Add(c);
+            Debug.Log(Tag + "taking " + name);
             c.Accept();
             return c;
         }
