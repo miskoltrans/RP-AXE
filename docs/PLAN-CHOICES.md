@@ -197,9 +197,9 @@ which starts at the kilowatt supply and also asked for ten nodes of solar cells.
 - Story: the engine and its supply are still two breakthroughs, and the 1, 10, 50, 100 kW chain is unchanged. The engine now leads
   to the supply built for it, as the X3 did in real life. A quirk that was there before: the NuPIT already draws 205 kW at T12,
   before any supply, so no text may say that a supply is what makes these engines run.
-- **OPEN, solar back into the story:** the user liked solar leading to ion engines, and option A dropped that link. Idea: `ep_griddedIon`
-  T12 opens from `ep_hallEffectThruster` or `elec_galliumArsenideCell` T11. Deep Space 1 ran NSTAR on cells made with gallium
-  arsenide. Builds clean in a copy, nothing gets more expensive.
+- **Solar back into the story (built):** option A dropped the link from solar cells to the 100 kW supply, and the user missed solar
+  leading to ion engines. So `ep_griddedIon` T12 opens from `ep_hallEffectThruster` or `elec_galliumArsenideCell` T11: Deep Space 1
+  ran NSTAR on cells made with gallium arsenide. Nothing gets more expensive.
 - The first draft let the ion engines open the 100 kW supply. That was wrong: it holds nothing for them.
 
 Stay dead ends, each with something of its own: `av_hydrogenJet`, `fd_ammoniaCombustionRefinement` (5), `nuc_nuclearRamjet`,
