@@ -168,7 +168,7 @@ ModuleManager and KSP code in a small stand-in world, in about 20 seconds. All g
 spin contract at 15 rpm, the horizontal landing check, pads for all ten programs, the bus, the changed texts, and all 405
 contracts (each completes when every step is done, also across a save and load, and stays open when any one step is
 missing). Put back, the old code fails in exactly the cases above. It cannot see physics, orbits or how hard a mission
-is. The matching two-rocket flight in the KSP gameplay test is written but has not been run.
+is. The matching flights in the KSP gameplay test passed on 2026-12-24, before 0.9.12.
 
 How to run both tests again: `Source/AXE/AutoTest/README.md`.
 

@@ -6,7 +6,17 @@ place the version number lives**), `GameData/RP-AXE/RP-AXE-Changelog.cfg` + `CHA
 
 ## Resume here (state as of 2026-12-24)
 
-**0.9.11 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.11 (pre-release, tag `v0.9.11` =
+**0.9.12 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.12 (pre-release, tag `v0.9.12` =
+`6759afb`, eight assets; zip sha256 `3ad968dd…5c3f`, 55.5 MB, a copy in `dist/` for SpaceDock). Tree release: real choices
+instead of dead ends (docs/PLAN-CHOICES.md). 16 nodes folded into others (10,836 science, not refunded), 13 parts moved.
+`AxeMovedParts` gives a career the new node of a part it already bought. **Proven in KSP** on the dev instance before
+tagging: a copy of an older career (267 nodes, the 13 moved parts bought before the move) loads 30/30, and a new career runs
+the `-axe-autotest-gameplay` test 83/83. That test now launches three times: it was the first real KSP flight of the
+attitude-contract fix (0.9.10) and of the 15 rpm spin mark. It does not cover an ascent: the craft is put at altitude.
+`tools/offline_test.py` green on the release build; tech references, contracts, engine gates and liveness OK on the cache KSP
+wrote. The launch kit's "Update to 0.9.12" section covers 0.9.9 to 0.9.12 for the forum (last forum post: 0.9.8).
+
+Before that: **0.9.11** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.11 (pre-release, tag `v0.9.11` =
 `df85728`, eight assets; zip sha256 `f4a72523…4d41`, 55.5 MB, a copy in `dist/` for SpaceDock). One fix on top of 0.9.10:
 a researched RCS tech level also gives every level below it (`Source/AXE/PartModules/AxeTechLevelLadder.cs`, a Harmony
 postfix on RealFuels' `TechLevel.CanTL`); levels 2 and 6 sit on nodes a player can skip. No tree change. Proven with
