@@ -521,7 +521,7 @@ beside RealFuels' own. **Open:** what picking it does in the editor is not check
 
 ---
 
-## Finding (2026-12-27) — two solar panels with the wrong size, ten cards with the wrong promise · C and B · **low** · ✅ FIXED, one open
+## Finding (2026-12-27) — two solar panels with the wrong size, 27 cards with the wrong promise · C and B · **low** · ✅ FIXED
 
 **Size.** Realism Overhaul gives every Near Future panel an area by hand, and its solar pass turns that into mass and power.
 Added up over the unfolded models, five of the six arrays in the tree are within about 20% of that. Two panels are not:
@@ -529,8 +529,12 @@ Added up over the unfolded models, five of the six arrays in the tree are within
 | Part | Area in the config | Unfolded mesh | Slip |
 |---|---|---|---|
 | `nfs-panel-deploying-blanket-orion-1` (sandbox only) | 378 m² | 1.34 m² | measured without the model's scale. **Fixed**, stanza 11 |
-| `nfs-panel-deploying-blanket-starship-1` (in the tree) | 3.91 m² | 15.5 m² | "3.9 m, 115 deg" needs the radius squared: 15.3 m². **Open:** its power per kg is right, but it makes 1.5 kW where its size suggests 5.8 |
+| `nfs-panel-deploying-blanket-starship-1` (in the tree) | 3.91 m² | 15.5 m² | "3.9 m, 115 deg" needs the radius squared: 15.3 m². **Fixed**, stanza 12: 5.8 kW and 11 kg, not 1.5 and 2.8 |
 
 **Promise.** The ten Deep Space Network cards said "applied automatically when this node is researched", copied from the
 avionics cards where it is true. `AxeTrackingStationGate` only opens the level. They also promised a number of tracked craft:
 KSP shows `trackedObjectLimit` in the building's menu, and neither KSP nor any mod in the stack enforces it.
+
+The other way round, 17 upgrade texts of ROSolar and RealFuels said "you must purchase this upgrade here", copied along from RP-1.
+AXE grants every upgrade with its node. `design/Tree/AxeUpgradeTexts.cfg` replaces that sentence, and `-axe-autotest-late` fails
+if any upgrade in the game still says "purchase".

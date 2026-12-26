@@ -2,7 +2,7 @@
 
 **You are here (2026-12-27): step 1 is built on the branch `late-lines` and passes every offline check. Its first part was seen
 in KSP on 2026-12-26; the two solar nodes and the new texts came after that. It is not merged and not released. Next: one more
-look in KSP, then the release, each with the user's go. Then the design of step 2.**
+look in KSP when the user says so, then the release, each with the user's go. Then the design of step 2.**
 
 One step at a time: agree, build on a branch, test offline, look in KSP, release, next step. No step starts without a go.
 
@@ -38,6 +38,8 @@ One step at a time: agree, build on a branch, test offline, look in KSP, release
 | High-Resolution Orbital Imager, T10, and Optical Deep-Space Downlink, T14 | text only: the camera's images are too big until comms level 8; two to four times the data, not twice | `tree/nodes.yaml` |
 | Ten Deep Space Network cards | say that research opens the level and you buy it; no more promise about tracked craft, which KSP never enforces | `tools/build_tree.py` |
 | Round blanket panel, sandbox only | 0.4 kW, not 114 | `design/Parts/AxeUpstreamPartFixes.cfg` stanza 11 |
+| Smallest roll-out blanket, OKEB-25R 'Starship' | has the size of its model now: 5.8 kW and 11 kg, not 1.5 and 2.8 | same file, stanza 12 |
+| 17 upgrades (solar cells, tank insulation) | no longer say that you have to purchase them, AXE grants them with their node | `design/Tree/AxeUpgradeTexts.cfg` |
 
 **Why two solar nodes and not five:** at tier 13 a panel you size yourself gives 358 W/kg, in any shape, and tracking and folding
 cost it nothing. The rigid, concentrating and curved arrays give 376, so their nodes sold almost nothing new for 1,908 science
@@ -65,21 +67,17 @@ Not seen in KSP:
 - The two solar nodes, the comms texts and the station cards. The test checks them, but this version has not run yet.
 - The texts in the side panel of R&D, and the whole step on the Sol install.
 
-Found on the way, not changed:
-
-- The smallest roll-out blanket (`nfs-panel-deploying-blanket-starship-1`) makes about a quarter of the power its size suggests,
-  see `BUG-CLASSES.md`.
-- 17 upgrades (`solarTL0` to `10`, the `MLI` ones) say that you have to purchase them. AXE grants every upgrade with its node.
-
 ## Draft for the changelog
 
-- **Late solar panels no longer make too much power.** The big Near Future arrays of tier 13 made 3 to 21 times what they
+- **Late solar panels no longer make too much power.** The big Near Future arrays of tier 13 made up to 11 times what they
   should. **A ship or station that runs on them has less power after this update, so check it before you update.**
 - **Two solar nodes at tier 13 instead of five.** Roll-out blankets give the most power for their weight, but stay out once
   unrolled. The large rigid array, the concentrator and the curved array now come with the best solar cells, because a panel
   you size yourself is nearly as good. The rigid one folds back in, and the concentrator keeps 95% of its power for ten
   years. If you bought one of the three, you keep it and get the cells for free.
 - **Every comms level says what it is good for:** which camera you can send home from where, and how long it takes.
+- **The smallest roll-out array fits its size now:** the OKEB-25R 'Starship' weighs 11 kg, not 2.8.
+- **Solar cell and insulation upgrades** no longer say that you have to buy them. They were free with their node all along.
 - **Corrected the Deep Space Network cards.** Research opens a level of the tracking station, and you buy it in the Space
   Center. The old cards said it comes by itself.
 - **New at tier 15: Deep-Space Laser Network.** The same dish sends ten times as much data as with Ka band, once your
