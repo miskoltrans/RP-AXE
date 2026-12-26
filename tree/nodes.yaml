@@ -1465,7 +1465,9 @@ nodes:
     discipline: Telecommunications
     tier: 4
     parents: [tel_minitrackInterferometry]
-    flavor: "Lock a ground receiver to the exact frequency of a spacecraft's carrier and read the Doppler shift as it climbs away — velocity to a fraction of a metre per second, and range from the round-trip time of a coded tone. The two-way link that tracks a probe out past the Moon."
+    flavor: "The first words from the Moon. Temperature and radiation readings come in live, but one blurry picture (Video Imaging) takes an hour and a half. A simple antenna sends 4 bit/s from the Moon and 32 bit/s near Earth. For that, your tracking station needs level 2. The ground locks on to the probe's own signal, and reads from it how fast the probe flies and how far away it is."
+    # THE TEXTS OF THE ELEVEN COMMS NODES (2026-12-27) say what each level can send home, because players read the node first.
+    # The numbers are those of the upgrades in design/Tree/AxeCommsTexts.cfg: change both together.
     grants: [RP0Level2TrackingStation]
     upgrades: [commsTL1]
   - id: tel_pcmTelemetry
@@ -1473,7 +1475,7 @@ nodes:
     discipline: Telecommunications
     tier: 6
     parents: [tel_dopplerRanging]
-    flavor: "Sample each reading, digitise it, and interleave the bits into one clocked stream — telemetry that arrives exact instead of drifting, and packs a dozen instruments down a single carrier, picked up on a helical antenna that does not care how the craft is tumbling. Pulse-code modulation: the beginning of digital spaceflight."
+    flavor: "Real pictures from the Moon. The TV camera (Video Imaging 2) sends its low-res shots as fast as it takes them, but live TV has to wait. A simple antenna sends 31 kbit/s from the Moon, and a small probe dish 250 bit/s from Venus at its closest. For that, your tracking station needs level 3. Readings now travel as numbers, so they arrive exact, and the new helical antenna doesn't care how the craft tumbles."
     parts: [antenna_cone_toggle]
     grants: [RP0Level3TrackingStation]
     upgrades: [commsTL2]
@@ -2540,7 +2542,7 @@ nodes:
     discipline: Telecommunications
     tier: 7
     parents: [tel_pcmTelemetry]
-    flavor: "Fold a dish bigger than the launch shroud allows, then open it once clear — the gain a distant probe needs to be heard at all, in a package that first has to fit under a nose cone."
+    flavor: "Live TV from the Moon. When your crew lands, the whole world can watch (Lunar Landing Television Broadcast). Mars answers while it is close: a set of low-res pictures (Video Imaging 2) takes 17 minutes, sharp ones (Video Imaging 3) take 8 days. A 2 m dish sends 330 kbit/s from the Moon and 5 kbit/s from Mars at its closest. For that, your tracking station needs level 4. The new dishes launch folded, so a big one still fits under a small nose cone."
     parts: [HighGainAntenna, HighGainAntenna5_v2, dish_deploy_S, dish_deploy_S2, vela_high_gain_antenna_srf_1]
     # vela_high_gain_antenna_srf_1 (2026-07, Tantares placement pass): LK-700's own deployable dish.
     upgrades: [commsTL3]
@@ -2584,7 +2586,7 @@ nodes:
     discipline: Telecommunications
     tier: 8
     parents: [tel_deployableHighGainDish]
-    flavor: "Steer the beam electronically across an array of fixed elements instead of physically pointing a dish — no motor, no gimbal, nothing to jam, and it can track two things at once."
+    flavor: "Jupiter answers for the first time, and Mars no longer goes quiet when it is far away. A set of low-res pictures (Video Imaging 2) takes 18 hours from Jupiter. Sharp ones would take over a year. A 2 m dish sends 80 bit/s from Jupiter and 165 kbit/s near Earth. For that, your tracking station needs level 5. The new relay antennas steer their beam without moving, so there is no motor that can jam."
     parts: [nfex-antenna-phased-array-1, nfex-antenna-phased-array-2, nfex-antenna-phased-array-3, nfex-antenna-phased-single-3, nfex-antenna-relay-tdrs-1, nfex-antenna-relay-tdrs-2]
     grants: [RP0Level5TrackingStation]
     upgrades: [commsTL4]
@@ -5550,7 +5552,7 @@ nodes:
     discipline: Telecommunications
     tier: 9
     parents: [tel_phasedArrayRelay]
-    flavor: "Stop spending every decibel on brute transmitter power and start spending some on arithmetic: group the bits into blocks carrying enough redundancy that the receiver can spot its own errors and repair them, while a cooled front end at the ground station drops the hiss they have to be found in. The same dish, the same watts, and a link that suddenly holds together further out."
+    flavor: "Saturn answers. A set of low-res pictures of its rings (Video Imaging 2) takes 21 hours. From Mars, sharp ones (Video Imaging 3) take one day while the planet is close. A 2 m dish sends 70 bit/s from Saturn and 290 kbit/s near Earth. For that, your tracking station needs level 6. The data travels in blocks with a few spare bits, so the receiver finds its own errors and repairs them. Same dish, same watts, and the link holds much farther out."
     grants: [RP0Level6TrackingStation]
     upgrades: [commsTL5]
     # RENAMED 2026-08-11 from `tel_xBandDownlink` / "X-Band Deep-Space Downlink" — it grants commsTL5 and
@@ -5567,7 +5569,7 @@ nodes:
     discipline: Telecommunications
     tier: 10
     parents: [tel_blockCoding]
-    flavor: "Abandon the block boundary entirely and encode the stream as one continuous convolution, every output bit carrying a memory of the ones before it — then let the decoder walk every path the transmitter could have taken and keep the likeliest. Coding gain worth more than doubling the dish, bought with nothing but computation on the ground."
+    flavor: "The whole solar system is in range. Low-res pictures (Video Imaging 2) take a day and a half from Uranus and 6 days from Neptune. The new HD camera (Video Imaging 5) is still too much for this link. A 2 m dish sends 10 bit/s from Neptune and 290 kbit/s near Earth. For that, your tracking station needs level 7. Every bit now carries a memory of the ones before it, and a computer on the ground works out the likeliest message."
     grants: [RP0Level7TrackingStation]
     upgrades: [commsTL6]
     # RENAMED 2026-08-11 from `tel_kaBandDownlink` / "Ka-Band High-Rate Downlink" — it grants commsTL6 and
@@ -5584,7 +5586,7 @@ nodes:
     discipline: Telecommunications
     tier: 11
     parents: [tel_convolutionalCoding]
-    flavor: "Move the deep-space link up from S-band to X-band — roughly four times the frequency, and with it the beam narrows and the data rate climbs, wringing a usable stream out of a signal smeared across the outer Solar System. It takes both ends at once: an onboard transponder that transmits on the new band, and a DSN dish upgraded to hear it. Voyager flew its whole grand tour home on X-band, its telemetry wrapped in a Reed-Solomon shell around the convolutional code beneath."
+    flavor: "Sharp pictures from the outer planets. A set from Jupiter (Video Imaging 3) takes 9 days instead of four months, and the digital camera (Video Imaging 4) runs live from the Moon. A 2 m dish sends 4.6 kbit/s from Jupiter and 1.2 Mbit/s near Earth. For that, your tracking station needs level 8. X band has about four times the frequency of S band, so the beam is narrower and more of it arrives. Voyager flew its whole grand tour home on it."
     grants: [RP0Level8TrackingStation]
     upgrades: [commsTL7]
     # RENAMED 2026-08-11 from `tel_concatenatedCoding` / "Concatenated Channel Coding". THIS is the rung that
@@ -5598,7 +5600,7 @@ nodes:
     discipline: Telecommunications
     tier: 12
     parents: [tel_xBandDownlink]
-    flavor: "Phase a whole field of ground dishes together and they act as one impossible aperture — a 70-metre giant and a cluster of 34-metre beam-waveguide antennas combined to hear a probe going quiet at the edge of the Solar System. When Voyager reached Neptune, it took the whole array to keep the pictures coming."
+    flavor: "HD video, live from the Moon. On the new Ku band, your best camera (Video Imaging 5) sends as fast as it films. The outer planets stay on X band, and sharp pictures from Jupiter (Video Imaging 3) take 4 days. A 2 m dish sends 20 Mbit/s from the Moon and 330 bit/s from Neptune. For that, your tracking station needs level 9. Many ground dishes now listen together as one giant. When Voyager reached Neptune, it took the whole array to keep the pictures coming."
     grants: [RP0Level9TrackingStation]
     upgrades: [commsTL8]
     # Name UNCHANGED and deliberately not a band name. commsTL8 does clear BandInfo[Ku].TechLevel = 8, but Ku
@@ -5610,7 +5612,7 @@ nodes:
     discipline: Telecommunications
     tier: 13
     parents: [tel_antennaArraying]
-    flavor: "Climb the band again, from X to Ka — near four times the frequency once more, the beam tightening to a needle and the data rate leaping with it. The band a modern flagship saves for its high-rate science: the step from an X-band trickle to a torrent, on a carrier so narrow the dish must be aimed to a hair, packed by shaped suppressed-carrier modulation that pushes the link toward its theoretical limit."
+    flavor: "HD video from Mars, live while the planet is close (Video Imaging 5). Sharp pictures (Video Imaging 3) take half a day from Jupiter and 17 days from Neptune. A 2 m dish sends 10 Mbit/s from Mars at its closest and 2.4 kbit/s from Neptune. For that, your tracking station needs level 10. Ka band has nearly four times the frequency of X band, so the beam is thin as a needle and the dish has to be aimed to a hair."
     grants: [RP0Level10TrackingStation]
     upgrades: [commsTL9]
     # RENAMED 2026-08-11 from `tel_bandwidthEfficientModulation` / "Bandwidth-Efficient Modulation". THIS is
@@ -5623,7 +5625,7 @@ nodes:
     discipline: Telecommunications
     tier: 14
     parents: [tel_kaBandDownlink]
-    flavor: "Two to four times the data from far away, once your tracking station has its last upgrade. The first laser from deep space flies along as a test, but it still needs a clear sky and a very steady hand. When the ground learns to catch its light, radio will look slow."
+    flavor: "Jupiter in sharp pictures, live (Video Imaging 3). From Mars, the digital camera (Video Imaging 4) stays live wherever the planet is. A 2 m dish sends 156 kbit/s from Jupiter and 10 kbit/s from Neptune. For that, your tracking station needs its last upgrade. The first laser from deep space flies along as a test, but it still needs a clear sky and a very steady hand. When the ground learns to catch its light, radio will look slow."
     grants: [RP0Level11TrackingStation]
     upgrades: [commsTL10]
     # TEXT 2026-12-26: commsTL10 opens no new band, so the text no longer promises a laser link. That is the
@@ -5633,7 +5635,7 @@ nodes:
     discipline: Telecommunications
     tier: 15
     parents: [tel_opticalDownlink]
-    flavor: "Send your data home as light. A laser beam spreads far less than a radio beam, so the same dish sends ten times as much. Telescopes at your three big ground stations catch it, once the tracking station has its last upgrade."
+    flavor: "Send your data home as light. HD video from Mars comes in live, wherever the planet is (Video Imaging 5), and so does the digital camera from Jupiter (Video Imaging 4). A 2 m dish sends 1.6 Mbit/s from Jupiter and 98 kbit/s from Neptune. For that, your tracking station needs its last upgrade. A laser beam spreads far less than a radio beam, so the same dish sends ten times as much. Telescopes at your three big ground stations catch it."
     upgrades: [commsTL11]
     # ADDED 2026-12-26 (tree review, user's pick): gives the comms ladder an end worth reaching. commsTL11 is
     # AXE's own upgrade and opens AXE's own band: BandInfo[Laser].TechLevel = 11, design/Tree/AxeLaserComms.cfg,
