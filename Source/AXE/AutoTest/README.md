@@ -54,8 +54,8 @@ and ends with `RESULT`. It builds its own small craft and *places* it in orbit, 
 covered. New or changed contracts need KSP started twice before the result counts.
 
 **Late lines test (`-axe-autotest-late`).** The tier 13 solar arrays and the laser band of tier 15, from the Space Center
-through the VAB into orbits around the Sun: every array makes the power its config says, only the large rigid one folds
-back in, and a dish on the laser band sends ten times what the same dish sends on Ka. Same lines and same `RESULT` as the
+through the VAB into orbits around the Sun: every array is rated at the power its config says and makes at least
+half of it in the sun, only the large rigid one folds back in, and a dish on the laser band sends ten times what the same dish sends on Ka. Same lines and same `RESULT` as the
 gameplay test. Run one of the two at a time. Pictures of the open arrays land in `<KSP>/axe_autotest/`.
 
 **Career load test (`-axe-autotest-career=<folder>`).** Loads an existing save instead of a new game and compares it with

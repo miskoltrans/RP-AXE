@@ -116,6 +116,15 @@ namespace RPAxe.AutoTest
         private static List<PartModule> Dishes(IEnumerable<Part> parts) =>
             parts.Where(p => p.partInfo.name == Dish).SelectMany(p => p.Modules.Cast<PartModule>()).Where(m => m.moduleName == "ModuleRealAntenna").ToList();
 
+        /// <summary>What an open array makes right now: never more than its config says, and noted in lit from half of it on.</summary>
+        private static void CheckLight(Part p, HashSet<string> lit)
+        {
+            SolarPanelFixer fix = p.FindModuleImplementing<SolarPanelFixer>();
+            double now = fix.currentOutput, most = Promised(p);
+            Check(now < 1.05 * most, p.partInfo.name + " makes " + now.ToString("0.###") + " kW of " + most.ToString("0.###") + " (" + Get(fix, "exposureState") + " " + Get(fix, "mainOccludingPart") + ")");
+            if (now > 0.5 * most) lit.Add(p.partInfo.name);
+        }
+
         /// <summary>The power the part's own config promises, in kW.</summary>
         private static double Promised(Part p)
         {
@@ -188,15 +197,10 @@ namespace RPAxe.AutoTest
             while (flat.Any(p => p.deployState != ModuleDeployablePart.DeployState.EXTENDED) && Time.realtimeSinceStartup < deadline) yield return null;
             Check(flat.Count == 5 && flat.All(p => p.deployState == ModuleDeployablePart.DeployState.EXTENDED), "all " + flat.Count + " flat panels open");
             yield return Ticks(8f);
-            double made = 0.0;
-            foreach (Part p in flat.Select(m => m.part))
-            {
-                SolarPanelFixer fix = p.FindModuleImplementing<SolarPanelFixer>();
-                double now = fix.currentOutput, most = Promised(p);
-                Check(now < 1.05 * most, p.partInfo.name + " makes " + now.ToString("0.###") + " kW of " + most.ToString("0.###") + " (" + fix.panelStatus + ")");
-                made += now;
-            }
-            Check(made > 0.0, "the Sun reaches the arrays: " + made.ToString("0.0") + " kW together");
+            // The small concentrator sits in the shade of the large rigid array on this craft, so it is asked again
+            // once that one is folded. No array may be left without light in both looks.
+            var lit = new HashSet<string>();
+            foreach (Part p in flat.Select(m => m.part)) CheckLight(p, lit);
             Picture("open");
             yield return AutoTestUtil.Dwell(1f);
             foreach (ModuleDeployableSolarPanel p in flat)
@@ -207,7 +211,9 @@ namespace RPAxe.AutoTest
             while (hub.deployState != ModuleDeployablePart.DeployState.RETRACTED && Time.realtimeSinceStartup < deadline) yield return null;
             Check(hub.deployState == ModuleDeployablePart.DeployState.RETRACTED, "the large rigid array folds back in (" + hub.deployState + ")");
             Picture("folded");
-            yield return AutoTestUtil.Dwell(1f);
+            yield return Ticks(8f);
+            foreach (Part p in flat.Select(m => m.part)) if (p.partInfo.name != Rigid) CheckLight(p, lit);
+            foreach (Part p in flat.Select(m => m.part)) Check(lit.Contains(p.partInfo.name), p.partInfo.name + " makes at least half its power in the sun");
 
             // --- the laser, ten times as far out
             yield return SunOrbit(v, 10.0);
