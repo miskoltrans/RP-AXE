@@ -1,7 +1,7 @@
 # Plan: late lines that lead somewhere
 
-**You are here (2026-12-26): step 1 is built on the branch `late-lines` and passes every offline check. It is not merged,
-not released and not yet seen in KSP. Next: one look in the game, then the design of step 2.**
+**You are here (2026-12-26): step 1 is built on the branch `late-lines` and passes every offline check and its test in KSP.
+It is not merged and not released. Next: the user's go for that, then the design of step 2.**
 
 One step at a time: agree, build on a branch, test offline, look in KSP, release, next step. No step starts without a go.
 
@@ -17,7 +17,7 @@ One step at a time: agree, build on a branch, test offline, look in KSP, release
 
 | Step | What | State |
 |---|---|---|
-| 1 | Three late lines: Mini-Mag Orion, four solar arrays, laser network | built, needs a look in KSP |
+| 1 | Three late lines: Mini-Mag Orion, four solar arrays, laser network | built and tested in KSP |
 | 2 | Space stations, built around their science | design first |
 | 3 | Test electric engines that burn in time warp | needs a test plugin and KSP |
 | 4 | Release them, with 100 times the thrust as a difficulty switch, off by default | after step 3 |
@@ -40,13 +40,21 @@ Checked offline: the tree build and all its gates, the offline tests, and a full
 ModuleManager on both installs (RSS and Sol). The laser link and the panels also ran through the real code of
 RealAntennas and B9PartSwitch.
 
-**To see in KSP** (`-axe-autotest-late` checks the first two by itself, add
-`-axe-rndfocus=tel_deepSpaceLaserNetwork,nuc_magneticFusionPulsePropulsion,elec_deployableBlanketArray` for pictures of the third):
+**Seen in KSP** (2026-12-26, RSS install, new career; `-axe-autotest-late` checks the first two by itself, 55 of 55, and
+`-axe-rndfocus=tel_deepSpaceLaserNetwork,nuc_magneticFusionPulsePropulsion,elec_deployableBlanketArray` takes the pictures of the third):
 
-- The four arrays make the power their config says, in the editor and in flight. The rigid array folds back in, the
+- The four arrays are rated at the power their config says, in the editor and in flight. The rigid array folds back in, the
   blankets have no button for it.
-- An antenna at tech level 11 offers the laser band, and a probe far from Earth connects with it.
-- The new node, the new texts and the two lines into Mini-Mag Orion look right in R&D.
+- An antenna at tech level 11 offers the laser band. From ten times Earth's distance from the Sun a 3 m dish with 10 W sends
+  1,562.5 kbit/s by laser and 156.3 kbit/s on Ka.
+- The new node and the two lines into Mini-Mag Orion look right in R&D.
+
+Not seen in KSP:
+
+- The concentrator in full sun. On the test craft it stood in the shade of the rigid array and made nothing. The craft rebuilt
+  from the part models says the same: shaded for every likely direction of the Sun, free once that array is folded. The test now
+  asks it again with that array folded, and fails if an array never gets half its power. That version has not run yet.
+- The texts in the side panel of R&D, and the whole step on the Sol install.
 
 ## Draft for the changelog
 

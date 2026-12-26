@@ -482,7 +482,7 @@ the gate on the way in.
 
 ---
 
-## Finding (2026-12-26) — late solar panels make 3 to 21 times the power their config says · C · **high** · ✅ FIXED, not yet seen in KSP
+## Finding (2026-12-26) — late solar panels make 3 to 21 times the power their config says · C · **high** · ✅ FIXED, seen in KSP
 
 Found while giving each of the four T13 arrays its own job: the numbers in the merged config are not the ones the
 game uses.
@@ -502,7 +502,8 @@ choice onto it, and Kerbalism takes the result.
 
 **Proof.** The real KSP panel module and the real B9PartSwitch code, run on the merged config outside the game: all 27
 panels with this switch come out wrong before the fix (one parked panel makes less, 4 kW instead of 114), and all 27 match
-after it. Not yet seen in KSP.
+after it. In KSP (2026-12-26, RSS) the five panels above and a curved one are rated at their config's power and weight in the
+editor and in flight (`-axe-autotest-late`).
 
 **Fix.** `design/Parts/AxeUpstreamPartFixes.cfg` stanza 10 copies the finished rate into the switch and zeroes its added
 mass and cost. A craft that already flies with these panels drops to the intended power.
