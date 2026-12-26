@@ -1871,9 +1871,8 @@ def emit_impl_backlog(nodes):
     print(f"implementation backlog: {nunwired} grants awaiting wiring ({nwired} wired) + {len(todo)} "
           f"impl notes -> docs/IMPL-TODO.md")
 
-# DSN tracking-station per-level data (levels 1..11 -> index 0..10). Mirrors design/Settings/
-# AxeTrackingStation.cfg @TRACKING (@DSNRange / @trackedObjectLimit). Used for the DSN display-token text.
-DSN_TRACK = [0, 1, 2, 3, 4, 5, 6, 8, 10, -1, -1]
+# Tracking-station levels as KSP shows them, 1 to 11 (design/Settings/AxeTrackingStation.cfg @TRACKING @levels).
+DSN_LEVELS = 11
 
 def _num(x):
     """Format a float without a trailing .0 (4.0 -> '4', 0.15 -> '0.15')."""
@@ -1940,16 +1939,14 @@ def _avionics_shd_desc(rp1, node_title):
             f"<color=#7fd3ff>Applied automatically when this node is researched.</color>")
 
 def _dsn_desc(level):
-    """(title, description) for a Deep Space Network tracking-station level token."""
-    idx = level - 1
-    track = DSN_TRACK[idx] if 0 <= idx < len(DSN_TRACK) else None
-    clause = ("" if track in (None, 0)
-              else " and removes the tracked-craft limit" if track < 0
-              else f" and up to {track} simultaneously-tracked craft")
+    """(title, description) for a Deep Space Network tracking-station level token.
+    The node only OPENS the level (AxeTrackingStationGate), the player buys it in the Space Center. Until 2026-12-27 the
+    card said "applied automatically". It also promised a number of tracked craft: KSP shows trackedObjectLimit in the
+    building's menu and enforces it nowhere. RealAntennas counts the ground from 0, so station level n = comms level n-1."""
     title = f"Deep Space Network — Level {level}"
-    desc = (f"<b>Deep Space Network — Level {level} of 11</b> Upgrades the tracking station to level "
-            f"{level}: greater ground-station downlink range for deep-space communications{clause}. "
-            f"<color=#7fd3ff>Applied automatically when this node is researched.</color>")
+    desc = (f"<b>Deep Space Network — Level {level} of {DSN_LEVELS}</b> Your tracking station can now go up to level {level}. "
+            f"Its antennas then match Comms Tech Level {level - 1} on your craft, so more data comes home from farther away. "
+            f"<color=#7fd3ff>Buy the upgrade at the Tracking Station in the Space Center.</color>")
     return title, desc
 
 def emit_grant_upgrades(nodes):
