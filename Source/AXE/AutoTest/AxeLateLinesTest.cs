@@ -16,7 +16,8 @@ namespace RPAxe.AutoTest
     /// <summary>
     /// AutoTest phase for the late lines of the tree (docs/PLAN-LATE-GAME.md, step 1), through the game's own paths:
     ///   Space Center: the nodes are researched and the tracking station gets its last upgrade.
-    ///   VAB:          the six tier 13 panels make the power their config says, and a dish at level 11 offers the laser.
+    ///   VAB:          the six tier 13 panels make the power their config says and sit on two nodes, a dish at level 11
+    ///                 offers the laser, and the comms upgrades and station cards carry their texts.
     ///   Flight:       at Earth's distance from the Sun the panels open, make no more than they should, and only the large
     ///                 rigid array folds back in. At ten times that distance two equal dishes call home, laser against Ka.
     /// The craft is put into its orbits, it does not fly there.
@@ -29,6 +30,7 @@ namespace RPAxe.AutoTest
         internal static bool LateRequested, LateEditorDone, LateLaunched, LateFlightDone;
 
         private const string Rigid = "nfs-panel-deploying-advanced-2x20-hub-1", Dish = "RelayAntenna3m";
+        private const string Cells = "elec_metamorphicMultijunction", Blankets = "elec_deployableBlanketArray";
         private static readonly string[] Panels =
         {
             "nfs-panel-deploying-blanket-starship-1", "nfs-panel-deploying-blanket-dsg-1", "nfs-panel-deploying-blanket-arm-1",
@@ -74,6 +76,17 @@ namespace RPAxe.AutoTest
             }
             yield return AutoTestUtil.Dwell(3f);
             Check(PartUpgradeManager.Handler.IsUnlocked("commsTL11"), "researching the laser node unlocks its upgrade");
+            foreach (string p in Panels)
+            {
+                string node = PartLoader.getPartInfoByName(p)?.TechRequired;
+                Check(node == (p.Contains("blanket") ? Blankets : Cells), p + " sits on " + node);
+            }
+            for (int level = 1; level <= 11; level++)
+            {
+                string[] text = Words("commsTL" + level).Split(new[] { "\n\n" }, StringSplitOptions.None);
+                Check(text.Length == 3 && text[1].Contains("bit/s"), "comms level " + level + " says what it is good for, in " + text.Length + " paragraphs: " + text[0]);
+                if (level > 1) Check(Words("RP0Level" + level + "TrackingStation").Contains("Buy the upgrade"), "the card of station level " + level + " says that you buy it");
+            }
 
             string raw = CraftPath("AxeLateRaw.craft"), built = CraftPath("AxeLate.craft");
             File.WriteAllText(raw, LateCraftText());
@@ -103,6 +116,9 @@ namespace RPAxe.AutoTest
             LateLaunched = true;
             FlightDriver.StartWithNewLaunch(built, "Squad/Flags/default", "LaunchPad", VesselCrewManifest.FromConfigNode(ConfigNode.Load(built)));
         }
+
+        /// <summary>The text of an upgrade as the player reads it.</summary>
+        private static string Words(string upgrade) => PartUpgradeManager.Handler.GetUpgrade(upgrade)?.description ?? "";
 
         /// <summary>Sets a field the way its slider or button does.</summary>
         private static void Choose(PartModule m, string field, object value)
