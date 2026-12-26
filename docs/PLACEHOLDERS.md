@@ -122,6 +122,11 @@ the two band rungs land where they do: `RP0Level8` puts the ground at TL7, which
 DSN its X-band dish, and `commsTL7` on the same node clears `BandInfo[X].TechLevel = 7` onboard —
 both ends of the link open together. `RP0Level10` + `commsTL9` do the same for Ka.
 
+**The laser (`tel_deepSpaceLaserNetwork`, T15) has no level of its own.** Its telescopes at Goldstone, Canberra and
+Madrid come with the last level (`TechLevel = 10`), and AXE's own `commsTL11` opens the band on the craft
+(`design/Tree/AxeLaserComms.cfg`). A 12th level would change what every level below it is worth, because the
+ground level is worked out from the number of levels.
+
 ## Agent checklist (per milestone)
 1. Read the milestone partlist; collect `KEEP-avionics` / `KEEP-dsn` items whose tier lands here.
 2. For each, author a **capability node** (no `parts:`), naming the enabling breakthrough (naming gate).

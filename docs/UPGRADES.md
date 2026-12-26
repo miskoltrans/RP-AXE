@@ -233,6 +233,7 @@ RP-1 patch targets (`RFTech-Tank-Iso-Al`, `RFTech-Tank-Balloon-SteelAl`, and RP-
 afterwards, so the `KEEP-techlevel-TODO` placeholder in the `extract_*_partlist.py` scripts no longer
 describes the tree:
 - **`commsTL1-10` — ✅ fully placed** (10 of 10, hand-homed on the `tel_*` ladder). Not a gap.
+  `commsTL11` (2026-12-26) is AXE's own and opens the laser band on `tel_deepSpaceLaserNetwork`.
 - **`solarTL*` — ⚠️ 7 of 11 placed. `solarTL5`, `solarTL8`, `solarTL9`, `solarTL10` sit on `parking`.**
   *(Corrected 2026-07-28 — the first write-up of this said they keep bare RP-1 node IDs (`lunarRatedPower`,
   `largeScaleSolarArrays`, `advancedPower`, `modernPower`) and can never be researched. Ground-truthed

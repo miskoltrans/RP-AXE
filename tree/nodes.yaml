@@ -5570,12 +5570,13 @@ nodes:
     flavor: "Standardise the RTG into modular General-Purpose Heat Source bricks, stack as many as the mission needs, and the same design flies Galileo, Ulysses, Cassini and every deep-space mission after them for the next forty years."
     parts: [SXTDepolyRTGI, SXTDepolyRTGII, ca_mer_rtg, nfe-rtg-gphs-1, RO-MMRTG, nfe-rtg-mmrtg-1, nfe-rtg-asrg-1, USRTGWedgeMM]
 
-  # ---- Lane 6b: deep-space link capability (the advanced-comms ladder, commsTL5-10 / DSN L6-11) ----
+  # ---- Lane 6b: deep-space link capability (the advanced-comms ladder, commsTL5-11 / DSN L6-11) ----
   #
   # NAMING INVARIANT (fixed 2026-08-11): a node may only be named after a radio band if researching it
   # ACTUALLY OPENS that band. The band a node opens is decided entirely by the `upgrades: [commsTLn]`
   # it grants, checked against BandInfo.TechLevel in the LIVE merged config — not by the era the node
   # evokes. Under RealismOverhaul's band table the thresholds are: S = TL3, X = TL7, Ku = TL8, Ka = TL9.
+  # Laser = TL11 is AXE's own band (design/Tree/AxeLaserComms.cfg).
   # (Skopos appends three more: "L (Wideband)" and "C (Wideband)" at TL3, "Ku (Wideband)" at TL6. Those
   # are commercial-comsat bands carried only by the Intelsat-era earth stations, never by the DSN, so no
   # deep-space node is named for them.) Before renaming anything here, re-read the merged
@@ -5664,9 +5665,23 @@ nodes:
     discipline: Telecommunications
     tier: 14
     parents: [tel_kaBandDownlink]
-    flavor: "Leave radio behind and modulate a laser: an optical carrier tens of thousands of times higher in frequency than X-band, packing orders of magnitude more data onto a beam so tight it must be pointed to the arc-second across light-minutes of empty space. The downlink of the present frontier — flown from lunar orbit, and now from the asteroid belt."
+    flavor: "Twice the data from far away, once your tracking station has its last upgrade. The first laser from deep space flies along as a test, but it still needs a clear sky and a very steady hand. When the ground learns to catch its light, radio will look slow."
     grants: [RP0Level11TrackingStation]
     upgrades: [commsTL10]
+    # TEXT 2026-12-26: commsTL10 opens no new band, so the text no longer promises a laser link. That is the
+    # next rung, tel_deepSpaceLaserNetwork.
+  - id: tel_deepSpaceLaserNetwork
+    title: "Deep-Space Laser Network"
+    discipline: Telecommunications
+    tier: 15
+    parents: [tel_opticalDownlink]
+    flavor: "Send your data home as light. A laser beam spreads far less than a radio beam, so the same dish sends ten times as much. Telescopes at your three big ground stations catch it, once the tracking station has its last upgrade."
+    upgrades: [commsTL11]
+    # ADDED 2026-12-26 (tree review, user's pick): gives the comms ladder an end worth reaching. commsTL11 is
+    # AXE's own upgrade and opens AXE's own band: BandInfo[Laser].TechLevel = 11, design/Tree/AxeLaserComms.cfg,
+    # which also puts the telescopes at Goldstone, Canberra and Madrid. No 12th tracking-station level on
+    # purpose: RealAntennas derives the ground level from the number of levels, so one more would shift every
+    # running career.
 
   # ---- Lane 7: antennas (probe-specific parabolic dishes + generic giant reflectors, split by mechanism) ----
   - id: tel_deepSpaceProbeAntennas

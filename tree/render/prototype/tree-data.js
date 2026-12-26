@@ -2,8 +2,8 @@
 window.TREE = {
  "meta": {
   "generated": "2026-12-26 21:34",
-  "commit": "2cff2f1",
-  "nodes": 519,
+  "commit": "af5a355",
+  "nodes": 520,
   "parts": 1800,
   "grants": 34,
   "experiments": 171
@@ -37536,7 +37536,7 @@ window.TREE = {
    "tier": 14,
    "cost": 2088,
    "anyToUnlock": false,
-   "flavor": "Leave radio behind and modulate a laser: an optical carrier tens of thousands of times higher in frequency than X-band, packing orders of magnitude more data onto a beam so tight it must be pointed to the arc-second across light-minutes of empty space. The downlink of the present frontier — flown from lunar orbit, and now from the asteroid belt.",
+   "flavor": "Twice the data from far away, once your tracking station has its last upgrade. The first laser from deep space flies along as a test, but it still needs a clear sky and a very steady hand. When the ground learns to catch its light, radio will look slow.",
    "parts": [],
    "upgrades": [
     "commsTL10"
@@ -37547,6 +37547,25 @@ window.TREE = {
    "experiments": [],
    "pos": [
     -1008,
+    10659
+   ]
+  },
+  {
+   "id": "tel_deepSpaceLaserNetwork",
+   "title": "Deep-Space Laser Network",
+   "discipline": "Telecommunications",
+   "tier": 15,
+   "cost": 2304,
+   "anyToUnlock": false,
+   "flavor": "Send your data home as light. A laser beam spreads far less than a radio beam, so the same dish sends ten times as much. Telescopes at your three big ground stations catch it, once the tracking station has its last upgrade.",
+   "parts": [],
+   "upgrades": [
+    "commsTL11"
+   ],
+   "grants": [],
+   "experiments": [],
+   "pos": [
+    -704,
     10659
    ]
   },
@@ -51182,6 +51201,21 @@ window.TREE = {
     ],
     [
      -1008,
+     10659
+    ]
+   ]
+  },
+  {
+   "from": "tel_opticalDownlink",
+   "to": "tel_deepSpaceLaserNetwork",
+   "anyToUnlock": false,
+   "waypoints": [
+    [
+     -1008,
+     10659
+    ],
+    [
+     -704,
      10659
     ]
    ]

@@ -453,6 +453,7 @@ digraph AXE {
   "tel_antennaArraying" [label="Ground-Station Antenna Arraying\nTelecommunications T12 · 1440",fillcolor="#3f7bf5",fontcolor="#111111"];
   "tel_kaBandDownlink" [label="Ka-Band High-Rate Downlink\nTelecommunications T13 · 1908",fillcolor="#3f7bf5",fontcolor="#111111"];
   "tel_opticalDownlink" [label="Optical Deep-Space Downlink\nTelecommunications T14 · 2088",fillcolor="#3f7bf5",fontcolor="#111111"];
+  "tel_deepSpaceLaserNetwork" [label="Deep-Space Laser Network\nTelecommunications T15 · 2304",fillcolor="#3f7bf5",fontcolor="#111111"];
   "tel_deepSpaceProbeAntennas" [label="Deep-Space Probe Antennas\nTelecommunications T9 · 504",fillcolor="#3f7bf5",fontcolor="#111111"];
   "tel_largeApertureReflectors" [label="Large-Aperture Reflector Antennas\nTelecommunications T9 · 504",fillcolor="#3f7bf5",fontcolor="#111111"];
   "mic_gasChromatographMassSpec" [label="Gas Chromatograph-Mass Spectrometry\nMicroelectronics T9 · 504",fillcolor="#c2a0e0",fontcolor="#111111"];
@@ -536,7 +537,7 @@ digraph AXE {
   { rank=same; "jpl_modernRobotic" "fd_longLifeStorableUpper" "pc_restartableClosedCycle" "pc_syntin" "shd_multiplyRedundantFlightComputer" "comp_distributedAvionicsBus" "cmp_advancedCompositeFairings" "cryo_deepThrottleExpander" "cryo_extendedBellExpander" "cryo_operationalHydroloxUpperII" "cryo_expanderBleedUpper" "cryo_operationalFRSC" "cryo_seaLevelHydroloxNozzle" "cryo_tripropellant" "cryo_methaloxStagedCombustion" "pc_modularORSC" "fd_multiRestartStorableUpperII" "ep_highPowerHall" "ep_griddedIon" "ep_pulsedInductive" "ep_multiKilowattPPU" "nuc_methaneWorkingFluid" "nuc_flightDesignNTR" "nuc_particleBedNTR" "av_fifthGenFighterTurbofan" "gnc_dualModePropulsion" "elec_tripleJunctionCell" "tel_antennaArraying" "life_largeScaleHabitat" "life_artificialGravityCentrifuge" "life_largeGreenhouseDome" "life_centrifugeHabitat" "life_aquacultureModule" "nuc_fissilePropellantMagazine" "cryo_combustionTapOff" "cryo_highThrustExpander" "cryo_smallScaleMethalox" "fd_reusableGasGenKerolox" "gnc_deepThrottlingAbortLandingEngine" "ep_electricPumpFeed" }
   { rank=same; "shd_distributedAvionicsBus" "comp_digitalEngineControl" "comp_softwareDefinedFlightControl" "met_stirWeldedTankage" "th_bondedBlanketAttachment" "cryo_highExpansionNozzle" "cryo_boosterHydroloxCeiling" "cryo_reusableEngineUprating" "pc_modularORSCII" "ep_kryptonFeed" "ep_fiftyKilowattPPU" "nuc_blendedWorkingFluid" "nuc_advancedCoreNTR" "av_combinedCycleSSTO" "elec_deployableBlanketArray" "elec_concentratingPhotovoltaic" "elec_advancedRigidArray" "elec_curvedExpandingArray" "elec_metamorphicMultijunction" "tel_kaBandDownlink" "life_permanentHabitation" "cryo_expanderBoosterScale" "cryo_fullFlowMethalox" "fd_densifiedPropellantKerolox" "ep_nextGenGriddedIon" "ep_nasaHighPowerHall" "ep_magnetoplasmadynamic" }
   { rank=same; "shd_softwareDefinedFlightControl" "comp_interoperableAvionicsStandard" "cmp_compositeNozzleExtension" "cryo_extendibleNozzleDeployment" "cryo_reusableTurbopumpUprating" "ep_hundredKilowattPPU" "tel_opticalDownlink" "cryo_fullFlowMethaloxII" "fd_densifiedPropellantKeroloxII" "ep_variableSpecificImpulsePlasma" "nuc_bimodalNTR" }
-  { rank=same; "shd_interoperableAvionicsStandard" "comp_commercialOffTheShelfAvionics" "met_stainlessSteelTankage" "cryo_longLifeRestartExpander" "cryo_reusableChamberPressureCeiling" "ep_megawattPPU" "ep_kryptonHighPower" "fd_rapidReuseKerolox" "nuc_fissionFragmentRocket" }
+  { rank=same; "shd_interoperableAvionicsStandard" "comp_commercialOffTheShelfAvionics" "met_stainlessSteelTankage" "cryo_longLifeRestartExpander" "cryo_reusableChamberPressureCeiling" "ep_megawattPPU" "ep_kryptonHighPower" "tel_deepSpaceLaserNetwork" "fd_rapidReuseKerolox" "nuc_fissionFragmentRocket" }
   { rank=same; "shd_commercialOffTheShelfAvionics" "cryo_extremeRestartExpander" "nuc_magneticFusionPulsePropulsion" "nuc_nuclearSaltWaterRocket" }
   "hire_JPL" -> "jpl_firstSats" [style=solid];
   "jpl_firstSats" -> "jpl_appSats" [style=solid];
@@ -1083,6 +1084,7 @@ digraph AXE {
   "tel_xBandDownlink" -> "tel_antennaArraying" [style=solid];
   "tel_antennaArraying" -> "tel_kaBandDownlink" [style=solid];
   "tel_kaBandDownlink" -> "tel_opticalDownlink" [style=solid];
+  "tel_opticalDownlink" -> "tel_deepSpaceLaserNetwork" [style=solid];
   "tel_antennaCatalog" -> "tel_deepSpaceProbeAntennas" [style=solid];
   "tel_antennaCatalog" -> "tel_largeApertureReflectors" [style=solid];
   "mic_quadrupoleMassSpec" -> "mic_gasChromatographMassSpec" [style=solid];
