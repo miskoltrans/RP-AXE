@@ -5623,7 +5623,7 @@ nodes:
     discipline: Telecommunications
     tier: 14
     parents: [tel_kaBandDownlink]
-    flavor: "Twice the data from far away, once your tracking station has its last upgrade. The first laser from deep space flies along as a test, but it still needs a clear sky and a very steady hand. When the ground learns to catch its light, radio will look slow."
+    flavor: "Two to four times the data from far away, once your tracking station has its last upgrade. The first laser from deep space flies along as a test, but it still needs a clear sky and a very steady hand. When the ground learns to catch its light, radio will look slow."
     grants: [RP0Level11TrackingStation]
     upgrades: [commsTL10]
     # TEXT 2026-12-26: commsTL10 opens no new band, so the text no longer promises a laser link. That is the
@@ -5954,8 +5954,10 @@ nodes:
     discipline: OpticsPhotonics
     tier: 10
     parents: [opt_digitalImaging]
-    flavor: "The sharpest eye yet — a large-optics, solid-state imager that resolves fine surface detail from orbit, the reconnaissance-grade camera turned on other worlds."
+    flavor: "The sharpest eye yet — a large-optics, solid-state imager that resolves fine surface detail from orbit, the reconnaissance-grade camera turned on other worlds. Its pictures are huge: until Comms Tech Level 8, sending one set takes weeks or months, even from the Moon."
     parts: [RO-HIRES]
+    # LAST SENTENCE 2026-12-27: its images (Video Imaging 5, 365 GB) come two tiers before the link that carries them.
+    # The texts of the comms upgrades say what each level can send, design/Tree/AxeCommsTexts.cfg.
   - id: opt_syntheticApertureRadar
     title: "Synthetic-Aperture Radar"
     discipline: OpticsPhotonics
