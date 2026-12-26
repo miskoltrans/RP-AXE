@@ -35,6 +35,7 @@ One step at a time: agree, build on a branch, test offline, look in KSP, release
 | Deep-Space Laser Network, T15, 2,304 science, **new** | a laser band with ten times the data of Ka for the same dish and power | `design/Tree/AxeLaserComms.cfg` |
 | Late solar panels | make the power their config says, not 3 to 21 times as much | `design/Parts/AxeUpstreamPartFixes.cfg` stanza 10, `BUG-CLASSES.md` |
 | Comms Tech Level 1 to 11 | each says which camera it sends home from where, then the numbers, then what else you need (a player's wish) | `design/Tree/AxeCommsTexts.cfg`, level 11 in `AxeLaserComms.cfg` |
+| The eleven comms nodes, T4 to T15 | say the same in short, because players read the node first: what you can send, two rates, the tracking station level, how it works | `tree/nodes.yaml` |
 | High-Resolution Orbital Imager, T10, and Optical Deep-Space Downlink, T14 | text only: the camera's images are too big until comms level 8; two to four times the data, not twice | `tree/nodes.yaml` |
 | Ten Deep Space Network cards | say that research opens the level and you buy it; no more promise about tracked craft, which KSP never enforces | `tools/build_tree.py` |
 | Round blanket panel, sandbox only | 0.4 kW, not 114 | `design/Parts/AxeUpstreamPartFixes.cfg` stanza 11 |
@@ -75,7 +76,8 @@ Not seen in KSP:
   unrolled. The large rigid array, the concentrator and the curved array now come with the best solar cells, because a panel
   you size yourself is nearly as good. The rigid one folds back in, and the concentrator keeps 95% of its power for ten
   years. If you bought one of the three, you keep it and get the cells for free.
-- **Every comms level says what it is good for:** which camera you can send home from where, and how long it takes.
+- **Every comms node says what it is good for:** which camera you can send home from where, how fast, and which level of the
+  tracking station you need. Its upgrade has the details.
 - **The smallest roll-out array fits its size now:** the OKEB-25R 'Starship' weighs 11 kg, not 2.8.
 - **Solar cell and insulation upgrades** no longer say that you have to buy them. They were free with their node all along.
 - **Corrected the Deep Space Network cards.** Research opens a level of the tracking station, and you buy it in the Space
