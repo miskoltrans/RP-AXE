@@ -65,8 +65,11 @@ Not seen in KSP:
 - The two solar nodes, the comms texts and the station cards. The test checks them, but this version has not run yet.
 - The texts in the side panel of R&D, and the whole step on the Sol install.
 
-Found on the way, not changed: the smallest roll-out blanket (`nfs-panel-deploying-blanket-starship-1`) makes about a quarter of
-the power its size suggests, see `BUG-CLASSES.md`.
+Found on the way, not changed:
+
+- The smallest roll-out blanket (`nfs-panel-deploying-blanket-starship-1`) makes about a quarter of the power its size suggests,
+  see `BUG-CLASSES.md`.
+- 17 upgrades (`solarTL0` to `10`, the `MLI` ones) say that you have to purchase them. AXE grants every upgrade with its node.
 
 ## Draft for the changelog
 
@@ -77,7 +80,7 @@ the power its size suggests, see `BUG-CLASSES.md`.
   you size yourself is nearly as good. The rigid one folds back in, and the concentrator keeps 95% of its power for ten
   years. If you bought one of the three, you keep it and get the cells for free.
 - **Every comms level says what it is good for:** which camera you can send home from where, and how long it takes.
-- **The Deep Space Network cards are right now.** Research opens a level of the tracking station, and you buy it in the Space
+- **Corrected the Deep Space Network cards.** Research opens a level of the tracking station, and you buy it in the Space
   Center. The old cards said it comes by itself.
 - **New at tier 15: Deep-Space Laser Network.** The same dish sends ten times as much data as with Ka band, once your
   tracking station has its last upgrade. Near Earth, aim a big dish at the ground station itself.
