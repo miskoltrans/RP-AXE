@@ -490,6 +490,12 @@ make sense from gameplay"*.)
 `elec_deployablePanelII` folded TL4+TL5 -- where the TL4 is at parity with procedural and the TL5 is
 the 1.27x reward, so neither is dead.
 
+**2026-12-26: the four T13 arrays get one job each.** They measured alike (376-418 W/kg), so the tree had four nodes
+that were hard to tell apart. Now: roll-out blankets 527 W/kg, but they stay out; the large rigid array 376 and folds
+back in; the concentrator 376 and keeps 95% for ten years; the curved array needs no pointing. The resizable panel
+reaches 299 at its best level. Numbers and reasons: `design/Parts/AxeLateSolarArrays.cfg`. Before that day the game did
+not use any of these numbers, see `BUG-CLASSES.md`, finding of 2026-12-26.
+
 **Left standing, deliberately:**
 - `ca_landv_hga` (TL3/tracking, implies T6) stays on `int_surveyorLanderBus` (T8) -- it is a combined
   antenna-and-array integral to the Surveyor bus, and pulling it out would break that mission set.
