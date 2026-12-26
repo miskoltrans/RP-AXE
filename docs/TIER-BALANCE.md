@@ -450,6 +450,8 @@ vs tracking on the same TL5 rung* -- legitimate geometry variety, not a generati
   `elec_concentratingPhotovoltaic` and `elec_advancedRigidArray` **re-tiered T11 -> T13**, with
   `elec_tripleJunctionCell` (T12) added as a second parent: the plain physical prerequisite (the cells
   the arrays are built from), which also keeps the edge to a single tier.
+  **2026-12-27:** of these nodes only the blanket is left. The concentrator, the large rigid and the curved array moved
+  into `elec_metamorphicMultijunction`: a panel sized with those cells gives 358 W/kg, they give 376.
 - **Dead content -- 4 Coatl bus arrays 2-5 tiers late on a main-lane node.** `ca_vor_sp2` at
   **2.8 W/kg is below the TL0 1956 floor of 5.0** -- worse than the panel you start with, offered at
   T9. Moved off `elec_probeBusSolarWings` into a new dead-end, **`elec_busArrayCatalog` (T8),
@@ -504,7 +506,7 @@ not use any of these numbers, see `BUG-CLASSES.md`, finding of 2026-12-26.
   case but the same shape; not acted on.
 - `nfs-panel-deploying-curved-375-1` on `elec_curvedExpandingArray` (T11) exposes **no solar output at
   all** in the cache, so it could not be fitted to the grid. Worth a look on its own -- a solar node
-  whose only part may not generate power.
+  whose only part may not generate power. (It does; since 2026-12-27 it sits on `elec_metamorphicMultijunction`.)
 
 ### G. Tanks -- the material ladder (2026-07-29)
 Tanks were one of five families the capability model punted on ("no defensible scalar"), which meant

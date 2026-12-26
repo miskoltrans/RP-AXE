@@ -58,7 +58,7 @@ namespace RPAxe
         private static void Tell(List<string> opened)
         {
             if (MessageSystem.Instance == null) return;
-            MessageSystem.Instance.AddMessage(new MessageSystem.Message("Your engines moved in the tech tree",
+            MessageSystem.Instance.AddMessage(new MessageSystem.Message("Parts you own moved in the tech tree",
                 "You already own these, so you keep them, and the node each one sits on now is yours for free:\n\n"
                 + string.Join("\n", opened.Select(t => "  • " + t).ToArray()),
                 MessageSystemButton.MessageButtonColor.GREEN, MessageSystemButton.ButtonIcons.ACHIEVE));

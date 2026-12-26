@@ -155,7 +155,7 @@ namespace RPAxe
 
             // Careers that started a program before pads came with it.
             AxeProgramPads.Grant(new HashSet<string>(_active.Concat(_concluded)));
-            // Careers that bought an engine before it moved to another node.
+            // Careers that bought a part before it moved to another node.
             AxeMovedParts.Apply();
 
             // Unconditional, not just when the repair loop changed something: `enabled` is static

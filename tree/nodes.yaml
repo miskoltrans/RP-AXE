@@ -5387,7 +5387,12 @@ nodes:
     # (6 -> 3.5 kg/m²) and lands at 15.1% panel efficiency, the practical ceiling of space-grade silicon.
     # That ceiling is a property of the material, not of how large a paddle this node builds.
 
-  # ---- Lane 5b: the fold-out paddle's generation ends -- four parallel, unrelated next mechanisms ----
+  # ---- Lane 5b: the fold-out paddle's generation ends -- the roll-out blanket takes over ----
+  # FIVE T13 SOLAR NODES -> TWO 2026-12-27 (tree review, user's pick). The large rigid, concentrating and curved
+  # arrays had a node each, but at 376 W/kg they hardly beat the panel a player sizes at this tier (358 W/kg with
+  # the TL10 cells, any shape, tracks and folds for free), so three nodes at 1,908 science bought nothing. They now
+  # come with those cells, elec_metamorphicMultijunction. The blanket stays: 527 W/kg is a reason to go there.
+  # Whoever bought one of the three keeps it: design/Tree/AxeMovedParts.cfg.
   - id: elec_deployableBlanketArray
     title: "Roll-Out Blanket Solar Array"
     discipline: ElectricalPower
@@ -5395,7 +5400,7 @@ nodes:
     parents: [elec_matureSolarArrays, elec_tripleJunctionCell]
     flavor: "The most power for its weight. A thin blanket of solar cells unrolls from a spool like a tape measure, which suits big ships and hungry electric engines. It unrolls once and stays out, so leave room for it when you dock."
     parts: [nfs-panel-deploying-blanket-starship-1, nfs-panel-deploying-blanket-dsg-1, nfs-panel-deploying-blanket-arm-1]
-    # ONE JOB EACH 2026-12-26 (tree review): most W/kg, unrolls once. Numbers: design/Parts/AxeLateSolarArrays.cfg.
+    # ITS JOB 2026-12-26 (tree review): most W/kg, unrolls once. Numbers: design/Parts/AxeLateSolarArrays.cfg.
     # RE-TIERED T11 -> T13 2026-07-29 (tier-balance audit, docs/TIER-BALANCE.md F). Every FIXED solar
     # panel is frozen at one (solarTL rung x deployment type) grid point - only ROSolar's procedural
     # panel carries the solarTL1-10 upgrades and tracks the ladder. These arrays measure 376-418 W/kg
@@ -5405,56 +5410,6 @@ nodes:
     # are built from) and keeps the edge to a single tier.
     # 2026-07 backlog sweep: real ROSA/Gateway-heritage roll-out blanket mechanism, one lineage, three
     # sizes (small vehicle / station / large circular) - a single breakthrough, kept as one node.
-  - id: elec_concentratingPhotovoltaic
-    title: "Concentrating Photovoltaic Array"
-    discipline: ElectricalPower
-    tier: 13
-    parents: [elec_matureSolarArrays, elec_tripleJunctionCell]
-    flavor: "Power for the long haul. Lenses focus sunlight on a few small cells, and so few cells can be well protected from radiation. After ten years in space it still gives almost everything it gave on the first day."
-    parts: [nfs-panel-deploying-concentrator-1x4-juno-1]
-    # ONE JOB EACH 2026-12-26 (tree review): barely wears. Numbers: design/Parts/AxeLateSolarArrays.cfg.
-    # RE-TIERED T11 -> T13 2026-07-29 (tier-balance audit, docs/TIER-BALANCE.md F). Every FIXED solar
-    # panel is frozen at one (solarTL rung x deployment type) grid point - only ROSolar's procedural
-    # panel carries the solarTL1-10 upgrades and tracks the ladder. These arrays measure 376-418 W/kg
-    # = TL10 (Modern), which unlocks at elec_metamorphicMultijunction (T13); at T11 the ladder only
-    # reaches TL8 (122.6 W/kg), so they were 3.4x better than anything else at their tier.
-    # Second parent elec_tripleJunctionCell is the plain physical prerequisite (the cells these arrays
-    # are built from) and keeps the edge to a single tier.
-    # 2026-07 backlog sweep: a genuinely different mechanism (optical concentration vs. flat-cell coverage)
-    # from the blanket/rigid/curved siblings - split into its own node rather than a shared catalog.
-  - id: elec_advancedRigidArray
-    title: "Large Rigid Photovoltaic Array"
-    discipline: ElectricalPower
-    tier: 13
-    parents: [elec_matureSolarArrays, elec_tripleJunctionCell]
-    flavor: "Big power that folds away again. It's the hinged panel you know, one size larger. Fold it in before you dock, land or brake in an atmosphere, then open it again."
-    parts: [nfs-panel-deploying-advanced-2x20-hub-1]
-    # ONE JOB EACH 2026-12-26 (tree review): the one that folds back in. design/Parts/AxeLateSolarArrays.cfg.
-    # RE-TIERED T11 -> T13 2026-07-29 (tier-balance audit, docs/TIER-BALANCE.md F). Every FIXED solar
-    # panel is frozen at one (solarTL rung x deployment type) grid point - only ROSolar's procedural
-    # panel carries the solarTL1-10 upgrades and tracks the ladder. These arrays measure 376-418 W/kg
-    # = TL10 (Modern), which unlocks at elec_metamorphicMultijunction (T13); at T11 the ladder only
-    # reaches TL8 (122.6 W/kg), so they were 3.4x better than anything else at their tier.
-    # Second parent elec_tripleJunctionCell is the plain physical prerequisite (the cells these arrays
-    # are built from) and keeps the edge to a single tier.
-    # 2026-07 backlog sweep: brute-force scaling of the familiar rigid-panel mechanism - kept separate from
-    # the blanket/concentrating/curved siblings since it's a different design lineage (rigid vs flexible).
-  - id: elec_curvedExpandingArray
-    title: "Curved Expanding Solar Array"
-    discipline: ElectricalPower
-    tier: 13
-    parents: [elec_matureSolarArrays, elec_tripleJunctionCell]
-    flavor: "Power without pointing. The array opens into a curve around the hull, so part of it faces the Sun however the craft rolls. It gives less than a flat panel, but a spinning satellite never has to aim it."
-    parts: [nfs-panel-deploying-curved-375-1]
-    # ONE JOB EACH 2026-12-26 (tree review): needs no pointing. Text only, the part already works that way.
-    # RE-TIERED T11 -> T13 2026-07-29, joining the three sibling NFS array nodes moved in the same
-    # audit (docs/TIER-BALANCE.md F). It was left behind then only because its part exposed NO solar
-    # output to the scan: NearFutureSolar's curved panels use ModuleCurvedSolarPanel, not
-    # ModuleDeployableSolarPanel. Once read, NIV-75-R is TL10 like its siblings -- 2.2384 m2 at
-    # ROSolar's TL10 rung -- so it belongs where TL10 unlocks, not at T11 where the ladder reaches TL8.
-    # Its 111x over-output is corrected in design/Parts/AxeUpstreamPartFixes.cfg stanza 4.
-    # 2026-07 backlog sweep: a third, separate stowage mechanism (curved/wrapped vs. rigid-fold vs.
-    # roll-out blanket) - own node, not folded into either sibling.
 
   # ---- Lane 5c: the CELL, not the paddle -- the silicon-cell ladder ----
   # Added 2026-07-28. Lane 5 above builds PADDLES (area, stowage, and all the real solar hardware); this
@@ -5549,8 +5504,11 @@ nodes:
     discipline: ElectricalPower
     tier: 13
     parents: [elec_tripleJunctionCell]
-    flavor: "Grow the junctions upside down on a wafer, then peel the finished cell away and discard the wafer it was built on. What is left is a few microns of semiconductor with no substrate to carry — the most efficient cell ever flown, and light enough that the array's mass stops being the reason it is small."
+    flavor: "The best solar cells you can fly. Every panel you size yourself gives about 50% more power for its weight. The cells are peeled off the wafer they grew on, so they're thin enough to bend. Three ready-made panels come with them: a large wing that folds away, one with lenses that ages slowly, and a curved one for the side of a hull."
+    parts: [nfs-panel-deploying-advanced-2x20-hub-1, nfs-panel-deploying-concentrator-1x4-juno-1, nfs-panel-deploying-curved-375-1]
     upgrades: [solarTL10]
+    # PARTS ADDED 2026-12-27 (tree review, user's pick): the three had a node each, see Lane 5b. Realism Overhaul builds
+    # all of them from this very cell (0.301 kW/m2, 0.0008 t/m2), so the node that brings the cell brings them too.
 
   # ---- Lane 6: RTG generations (multi-hundred-watt -> GPHS) ----
   - id: elec_multiHundredWattRTG
