@@ -84,10 +84,12 @@ The reason a bug in family A or B survives long enough to reach playtesting.
 | Hand-authored test fixtures (FTO) | Inputs built from the mental model under test can only confirm it. Sprang three times. |
 | `AVIONICS_SPEC.md`'s "one heater owner per vessel" | The invariant was **stated as a property of the module** and implemented on two of its three code paths — flight and background had the owner test, the Kerbalism planner never did. So the VAB billed a five-core craft's heaters 5×, and the sentence asserting otherwise is what stopped anyone looking. Third bug of this family; the 2026-08-12 pass fixed two and missed this one *because it trusted the same sentence*. **A doc claim is not a check** — a per-vessel quantity computed by a per-part module needs its ownership test on every path that reports it, UI-only ones included. *Fixed 2026-08-18, `ModuleAxeThermal.IsPlannerOwner`.* |
 | `AxeFundraisingTip`'s "is anything converting?" test | Guarded `Strategies == null` but not `Strategies.Count == 0`. `StrategySystem.OnLoad` defers to a coroutine that opens `yield return null`, so for a frame the list is **non-null and empty** — and empty answers every "is X active?" question with "no". It then latched the verdict, making the wrong answer final. **Empty is not absent; it is the state a lazily-populated collection is in before its coroutine runs.** *Caught by playtest the day it shipped, ECONOMY.md §12.* |
+| Every solar number read from the merged cache | A `ModuleB9PartSwitch` writes its choice onto the part when the part starts, after the cache. The cache said 1.2 kW, the game made 25 kW (finding of 2026-12-26). |
 
 **Rules, in order of how often they would have helped:**
 1. Prove it against the **merged `ModuleManager.ConfigCache`** and the **save the game actually
-   wrote**, never against the repo, the log line, or another instance's save.
+   wrote**, never against the repo, the log line, or another instance's save. On a part with a
+   `ModuleB9PartSwitch` even the cache is not the last word: read what its choices write.
 2. Any bounded pass must `log()` what it dropped. Silent truncation reads as coverage.
 3. A gate that reports and exits 0 is documentation, not a gate.
 4. New `CONTRACT_TYPE` configs need two runs before a verdict.
@@ -112,7 +114,7 @@ The reason a bug in family A or B survives long enough to reach playtesting.
 | `tools/check_forks.py`, `check_ladder_collapse` (in `build_tree.py`) | tree-design invariants | repo only |
 | `tools/check_nonreentry.py` | reentry-rating coverage | repo only |
 | `tools/check_model_anims.py` | A6 | a booted instance + the `.mu` assets |
-| `tools/check_solar_wear.py` | A8 | a booted instance (`ConfigCache`) |
+| `tools/check_solar_wear.py` | A8, and part switches that overwrite a panel's power (finding of 2026-12-26) | a booted instance (`ConfigCache`) |
 
 `rebuild-instance.ps1` step 6 boots the instance with `-axe-autotest` and runs `check_liveness.py`
 + `check_settings_parity.py` + `check_model_anims.py` + `check_solar_wear.py` against the cache that
@@ -477,3 +479,41 @@ detector with that reason; it needs a Kerbalism-side fix or a different part.
 The 29 uncurated parts in the same state (Mir/Zvezda/Spektr station panels, Juno, MAVEN, Odyssey,
 STEREO — all parked) are left alone: `--all` lists them, and any promotion into the tree will trip
 the gate on the way in.
+
+---
+
+## Finding (2026-12-26) — late solar panels make 3 to 21 times the power their config says · C · **high** · ✅ FIXED, not yet seen in KSP
+
+Found while giving each of the four T13 arrays its own job: the numbers in the merged config are not the ones the
+game uses.
+
+**Mechanism.** NearFutureSolar's flat panels carry a `ModuleB9PartSwitch` ("Cell Type"). Realism Overhaul sizes the
+panel and removes all choices but one, and corrects that one only for the curved panels (`TotalEnergyRate`). The flat
+ones keep the mod's stock `chargeRate`. When the part starts, B9PartSwitch clears the panel's output and loads the
+choice onto it, and Kerbalism takes the result.
+
+| Part in the tree | Config | In game |
+|---|---|---|
+| `nfs-panel-deploying-blanket-starship-1` | 1.18 kW | 25 kW |
+| `nfs-panel-deploying-blanket-dsg-1` | 31.4 kW | 100 kW |
+| `nfs-panel-deploying-blanket-arm-1` | 43.8 kW | 150 kW |
+| `nfs-panel-deploying-advanced-2x20-hub-1` | 9.29 kW | 55 kW |
+| `nfs-panel-deploying-concentrator-1x4-juno-1` | 0.656 kW | 7 kW, and 63 kg lighter than its own 1.7 kg |
+
+**Proof.** The real KSP panel module and the real B9PartSwitch code, run on the merged config outside the game: all 27
+panels with this switch come out wrong before the fix (one parked panel makes less, 4 kW instead of 114), and all 27 match
+after it. Not yet seen in KSP.
+
+**Fix.** `design/Parts/AxeUpstreamPartFixes.cfg` stanza 10 copies the finished rate into the switch and zeroes its added
+mass and cost. A craft that already flies with these panels drops to the intended power.
+
+**The curved panels are the other way round:** their switch holds Realism Overhaul's number and the config the stock one.
+So the 111-fold output of `nfs-panel-deploying-curved-375-1` (stanza 4) only ever stood in the config; players always
+got the right power. The stanza stays, because our tools read the config.
+
+**Sweep.** 702 parts carry 1,625 part switches. 37 start with a choice that differs from the part's own numbers: these 27
+panels, one parked curved panel, six fission fuel tanks (on purpose, the switch sets their volume) and three thruster
+blocks, `nflv-rcs-aero-heavy-2` and Realism Overhaul's two copies. Those still show the stock "RCS Propellant" choice
+beside RealFuels' own. **Open:** what picking it does in the editor is not checked.
+
+**Detector.** `tools/check_solar_wear.py` fails when a panel's only switch choice holds another rate than the panel.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_solar_wear.py -- every solar panel AXE ships must actually wear out.
+"""check_solar_wear.py -- every solar panel AXE ships must actually wear out, and make the power its config says.
 
 Why: solar degradation is the one property of a panel that no playtest surfaces. Power and mass
 are visible in the editor the moment you attach the part; life is invisible until a station has
@@ -48,6 +48,13 @@ Scope limits, stated so they are not mistaken for coverage:
     config can guarantee. If that route is ever proven in flight, accept it here.
   * A curve is judged present, not correct. The reported "-20% at N d" is printed so the rung can
     be eyeballed against the part's node; nothing here asserts the rung is the right one.
+
+Second check, added 2026-12-26: PART SWITCHES. NearFutureSolar's panels carry a ModuleB9PartSwitch that picks
+the cell type. RO removes all but one of its choices and rewrites the panel, but the choice that is left still
+holds the mod's stock chargeRate, and B9 loads it onto the panel every time the part starts. So the merged
+config read 1.2 kW and the part made 25 kW, and every tool that reads the config saw the right number. A
+switch with ONE choice is no choice, so its chargeRate must equal the panel's own. Fixed by stanza 10 of
+design/Parts/AxeUpstreamPartFixes.cfg.
 
 Usage:
   python tools/check_solar_wear.py                       # uses the default instance below
@@ -154,6 +161,21 @@ def curve_life(module_body):
     return "min %.2f at %.0f d" % (min(v for _, v in keys), keys[-1][0])
 
 
+def switched_rate(body):
+    """(power the config says, power the part's only switch choice writes over it), or None if they agree.
+
+    A switch with two or more choices is a real choice and may well differ from the part's own numbers."""
+    mods = modules(body)
+    rate = next((re.search(r"^\s*chargeRate = (\S+)", b, re.M) for n, b in mods if n in SOLAR_MODULES), None)
+    for name, b in mods:
+        if name != "ModuleB9PartSwitch" or len(re.findall(r"^\s*SUBTYPE$", b, re.M)) != 1 or not rate:
+            continue
+        for new in re.findall(r"^\s*chargeRate = (\S+)", b, re.M):
+            if abs(float(new) - float(rate.group(1))) > 1e-4 * float(rate.group(1)):
+                return float(rate.group(1)), float(new)
+    return None
+
+
 def stale(cache):
     """Warn if this cache predates the configs it is being asked about. Same reasoning as check 0
     of check_liveness.py: a cache-derived verdict about an edit the cache never saw is worse than
@@ -204,8 +226,12 @@ def main():
     warn = stale(args.cache)
     cache = open(args.cache, encoding="utf-8", errors="replace").read()
 
-    bad, ok, exempt, runtime, panels = [], [], [], [], 0
+    bad, ok, exempt, runtime, panels, switched = [], [], [], [], 0, []
     for name, url, body in parse_parts(cache):
+        if "ModuleB9PartSwitch" in body and (name in curated or args.all):
+            rates = switched_rate(body)
+            if rates:
+                switched.append((name, rates))
         for mod, mbody in modules(body):
             if mod in RUNTIME_CURVE:
                 runtime.append((name, mod))
@@ -247,6 +273,12 @@ def main():
         for name, (url, mod, n) in group(other):
             print("  %-32s %s%s" % (name, mod, "  x%d" % n if n > 1 else ""))
         print()
+    if switched:
+        print("WRONG POWER -- the part's only switch choice overwrites the panel's own rate:")
+        for name, (config, game) in sorted(switched):
+            print("  %-46s config %.3g kW, in game %.3g kW%s"
+                  % (name, config, game, "" if name in curated else "   [uncurated]"))
+        print()
     if exempt:
         print("EXEMPT -- reviewed, cannot be fixed from config:")
         for name, mod, url, _ in exempt:
@@ -267,7 +299,7 @@ def main():
           % (len(ok), len(bad), len(fail), len(group(fail)), len(other), len(exempt), len(runtime)))
     if not args.all:
         print("  (curated parts only for the no-wear failure; --all for the rest)")
-    return 1 if fail else 0
+    return 1 if fail or any(n in curated for n, _ in switched) else 0
 
 
 if __name__ == "__main__":
