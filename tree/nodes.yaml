@@ -6398,14 +6398,16 @@ nodes:
     # propellant into the fragment stream to trade some of that absurd Isp for usable thrust. Fissile
     # magazine tankage (nuc_fissilePropellantMagazine, T12) already exists for this class of drive.
   - id: nuc_magneticFusionPulsePropulsion
-    title: "Magnetically-Confined Fusion Pulse Drive"
+    title: "Mini-Mag Orion"
     discipline: NuclearEngineering
     tier: 16
-    parents: [nuc_pulsePropulsion]
-    flavor: "Compress a small fusion-fuel target with a magnetic pulse and ride the shockwave off a plate — Project Orion's own pusher-plate trick, but the charge is a magnetically-confined fusion pellet instead of a fission bomb. Real theoretical NASA/MSNW study, one full generation past classic Orion."
+    parents: [nuc_pulsePropulsion, nuc_fissionFragmentRocket]
+    flavor: "The best way to move a big crew ship. Magnets crush a small pellet of fission fuel until it goes off, and a magnetic nozzle rides the blast. It takes what Orion taught you about explosions and the strong magnets of the fission-fragment engine, but none of Orion's bombs."
     parts: [fft-fission-zpinch-1, RO-fft20mMMO]
-    # King 10m Mini-Mag Orion (+ the 20m mark). Deliberate deep tier jump off nuc_pulsePropulsion (T10) -
-    # same "idle-then-leap" precedent already accepted for the RL-10 chain.
+    # King 10m Mini-Mag Orion (+ the 20m mark). RENAMED + REWIRED 2026-12-26 (tree review, user's pick): both
+    # parts are Mini-Mag Orion, a FISSION pellet crushed by magnets, so the old title and text ("fusion",
+    # "pusher plate") described another engine. Two parents on purpose: Orion (T10) and the fission-fragment
+    # engine (T15, magnetic nozzle) now both lead somewhere. The id keeps its old name for running careers.
   - id: nuc_nuclearSaltWaterRocket
     title: "Nuclear Salt Water Rocket"
     discipline: NuclearEngineering
@@ -6417,7 +6419,7 @@ nodes:
                                           # (every other class stops at 7), and RP-1 maps only 0..7 — so upstream
                                           # leaves rung 8 on stock `experimentalRocketry`. AXE fills it: NSWR is
                                           # still a fission rocket, so it belongs to class N, and it is the
-                                          # highest fission propulsion in the tree. Fusion-pulse (also T16) does
-                                          # NOT go here — it is not fission and not what class N models.
+                                          # highest fission propulsion in the tree. Mini-Mag Orion (also T16) does
+                                          # NOT go here — it rides pellet blasts, and class N models reactors.
     # King NSWR. Capstone of the exotic-nuclear cluster and the tree's new tier ceiling - deliberate
     # what-if/fun curation (never built even as a ground article), per [[rp-axe-fun-over-history]].

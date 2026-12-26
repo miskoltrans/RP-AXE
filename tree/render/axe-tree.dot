@@ -520,7 +520,7 @@ digraph AXE {
   "ep_variableSpecificImpulsePlasma" [label="Variable-Specific-Impulse Plasma Rocket\nElectricalPower T14 · 2088",fillcolor="#ffd23f",fontcolor="#111111"];
   "nuc_bimodalNTR" [label="Bimodal Nuclear Thermal + Power\nNuclearEngineering T14 · 2088",fillcolor="#83c341",fontcolor="#111111"];
   "nuc_fissionFragmentRocket" [label="Fission-Fragment Rocket\nNuclearEngineering T15 · 2304",fillcolor="#83c341",fontcolor="#111111"];
-  "nuc_magneticFusionPulsePropulsion" [label="Magnetically-Confined Fusion Pulse Drive\nNuclearEngineering T16 · 2520",fillcolor="#83c341",fontcolor="#111111"];
+  "nuc_magneticFusionPulsePropulsion" [label="Mini-Mag Orion\nNuclearEngineering T16 · 2520",fillcolor="#83c341",fontcolor="#111111"];
   "nuc_nuclearSaltWaterRocket" [label="Nuclear Salt Water Rocket\nNuclearEngineering T16 · 2520",fillcolor="#83c341",fontcolor="#111111"];
   { rank=same; "start" }
   { rank=same; "hire_JPL" "hire_OKB" "pc_storables" "cryo_hydrogen" "pc_doubleBaseSolid" "fd_injectors" "met_weldedTank" "tel_telemetry" "opt_filmReturn" "nuc_geiger" "bio_cultures" "mic_atmoSounding" "aero_subsonicWing" "str_structuralHardware" "gnc_postWarAvionics" "prop_recipEngine" "gs_soundingStands" }
@@ -1156,6 +1156,7 @@ digraph AXE {
   "nuc_advancedCoreNTR" -> "nuc_bimodalNTR" [style=solid];
   "nuc_bimodalNTR" -> "nuc_fissionFragmentRocket" [style=solid];
   "nuc_pulsePropulsion" -> "nuc_magneticFusionPulsePropulsion" [style=solid];
+  "nuc_fissionFragmentRocket" -> "nuc_magneticFusionPulsePropulsion" [style=solid];
   "nuc_fissionFragmentRocket" -> "nuc_nuclearSaltWaterRocket" [style=solid];
   labelloc="t"; fontcolor="#eeeeee"; fontsize=16;
   label="RP-AXE tech tree — vertical slice  (dashed = multi-entry / anyToUnlock=True)";
