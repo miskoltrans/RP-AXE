@@ -53,6 +53,11 @@ through the VAB into orbit: a program brings its pads, the Prototype Deep-Space 
 and ends with `RESULT`. It builds its own small craft and *places* it in orbit, so ascent and stage separation are not
 covered. New or changed contracts need KSP started twice before the result counts.
 
+**Late lines test (`-axe-autotest-late`).** The tier 13 solar arrays and the laser band of tier 15, from the Space Center
+through the VAB into orbits around the Sun: every array makes the power its config says, only the large rigid one folds
+back in, and a dish on the laser band sends ten times what the same dish sends on Ka. Same lines and same `RESULT` as the
+gameplay test. Run one of the two at a time. Pictures of the open arrays land in `<KSP>/axe_autotest/`.
+
 **Career load test (`-axe-autotest-career=<folder>`).** Loads an existing save instead of a new game and compares it with
 its file: researched nodes, bought parts, money, craft, accepted contracts, programs, and the pads that started programs
 bring. Lines under `[AXE][AutoTest][CAREER]`. **Give it a copy of a save, never the save itself:** the game writes to it.

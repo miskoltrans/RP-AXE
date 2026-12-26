@@ -26,7 +26,7 @@ namespace RPAxe.AutoTest
     ///
     /// `gameplayTest = true` in AutoTest.cfg or -axe-autotest-gameplay. Results: [AXE][AutoTest][PLAY].
     /// </summary>
-    internal static class AxeGameplayTest
+    internal static partial class AxeGameplayTest
     {
         internal const string Tag = "[AXE][AutoTest][PLAY] ";
         internal const string CmdFlag = "-axe-autotest-gameplay";

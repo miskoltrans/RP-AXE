@@ -40,7 +40,8 @@ Checked offline: the tree build and all its gates, the offline tests, and a full
 ModuleManager on both installs (RSS and Sol). The laser link and the panels also ran through the real code of
 RealAntennas and B9PartSwitch.
 
-**To see in KSP:**
+**To see in KSP** (`-axe-autotest-late` checks the first two by itself, add
+`-axe-rndfocus=tel_deepSpaceLaserNetwork,nuc_magneticFusionPulsePropulsion,elec_deployableBlanketArray` for pictures of the third):
 
 - The four arrays make the power their config says, in the editor and in flight. The rigid array folds back in, the
   blankets have no button for it.
