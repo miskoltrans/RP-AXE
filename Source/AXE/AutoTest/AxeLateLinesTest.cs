@@ -87,6 +87,10 @@ namespace RPAxe.AutoTest
                 Check(text.Length == 3 && text[1].Contains("bit/s"), "comms level " + level + " says what it is good for, in " + text.Length + " paragraphs: " + text[0]);
                 if (level > 1) Check(Words("RP0Level" + level + "TrackingStation").Contains("Buy the upgrade"), "the card of station level " + level + " says that you buy it");
             }
+            var forSale = new List<string>();                         // AXE grants every upgrade, none may ask to be bought
+            foreach (PartUpgradeHandler.Upgrade u in PartUpgradeManager.Handler)
+                if ((u.description ?? "").IndexOf("purchase", StringComparison.OrdinalIgnoreCase) >= 0) forSale.Add(u.name);
+            Check(forSale.Count == 0, "no upgrade asks to be bought: " + string.Join(", ", forSale.ToArray()));
 
             string raw = CraftPath("AxeLateRaw.craft"), built = CraftPath("AxeLate.craft");
             File.WriteAllText(raw, LateCraftText());
