@@ -72,7 +72,7 @@ namespace RPAxe
             internal Push Push;
             internal double Size;
             internal Vector3d Left;                // of the burn under way, in a frame that doesn't turn
-            internal Orbit Target, Drawn;          // the path that burn leads to, and the one that KSP draws for it
+            internal Orbit Target, Drawn;          // the path the marker leads to, and the one that KSP draws for it
         }
 
         private void Awake()
@@ -180,6 +180,7 @@ namespace RPAxe
                 w.Last = double.NaN;
                 w.Told = w.Over = w.TooBig = false;
                 w.Before = null;
+                w.Target = w.Drawn = null;
                 w.Plan = null;
                 w.Push = null;
             }
@@ -188,6 +189,7 @@ namespace RPAxe
             if (w.Over || !InSpace(v) || w.Push == null && dv.magnitude < Good) return;
             bool shown = HighLogic.LoadedSceneIsFlight && v == FlightGlobals.ActiveVessel, real = v.loaded && !v.packed;
             if (Principia && !shown) return;
+            if (node != null && !Principia) KeepPath(w, node, now);
             if (w.Push != null) { GoOn(w, node, now, shown, real); return; }
 
             double left = ut - now;
@@ -235,8 +237,6 @@ namespace RPAxe
                 if (now < start || clock - w.Since < Quiet) return;
                 w.Push = new Push(v, w.Plan.Drive);
                 w.Left = Steady(rest);
-                w.Drawn = node == null || Principia ? null : node.nextPatch;
-                w.Target = w.Drawn == null ? null : new Orbit(w.Drawn);
                 Say(v, $"Small burn: {AxeBurnMath.Speed(size)} with the small thrusters, {AxeBurnMath.Span(w.Plan.Seconds)}.", false);
                 return;
             }
@@ -266,18 +266,8 @@ namespace RPAxe
                 return;
             }
             if (!real && Principia) return;
-            // On the map the path shows what is left. For other ships the helper keeps count.
-            Vector3d rest = w.Target != null && w.Target.referenceBody == v.orbit.referenceBody
-                ? (w.Target.getOrbitalVelocityAtUT(w.UT) - v.orbit.getOrbitalVelocityAtUT(w.UT)).xzy : World(w.Left);
+            Vector3d rest = Missing(w);
             w.Left = Steady(rest);
-            if (node != null && w.Drawn != null && node.nextPatch != w.Drawn)
-            {
-                // KSP worked all paths out anew, for example because the player placed another marker. It took this one at its full
-                // size for that, and what is flown already would come on top.
-                w.Marker = node.DeltaV = ToMarker(v, w.UT, rest);
-                node.solver.UpdateFlightPlan();
-                w.Drawn = node.nextPatch;
-            }
             double size = rest.magnitude;
             if (!real)
             {
@@ -310,6 +300,29 @@ namespace RPAxe
             // This ship is next to the one on screen, and its marker is in its save data. There it counts down with the burn.
             w.Marker = ToMarker(v, w.UT, World(w.Left));
             v.flightPlanNode.GetNode("MANEUVER").SetValue("dV", KSPUtil.WriteVector(w.Marker));
+        }
+
+        /// <summary>What a burn under way still lacks. With a map the paths show it, otherwise the helper keeps count.</summary>
+        private static Vector3d Missing(Watch w) => w.Target != null && w.Target.referenceBody == w.Ship.orbit.referenceBody
+            ? (w.Target.getOrbitalVelocityAtUT(w.UT) - w.Ship.orbit.getOrbitalVelocityAtUT(w.UT)).xzy : World(w.Left);
+
+        /// <summary>KSP works all paths out anew when the player places another marker, for example. It takes every marker at its full
+        /// size for that, so what is flown of this one already would come on top. The marker gets what is left instead.</summary>
+        private static void KeepPath(Watch w, ManeuverNode node, double now)
+        {
+            if (node.nextPatch == w.Drawn) return;
+            // Without a burn under way only near the marker's time, for the same reason as in HalfFlown.
+            if (w.Push != null || w.Target != null && w.Target.referenceBody == w.Ship.orbit.referenceBody && w.UT - now < Longest(w.Ship, w.UT))
+            {
+                Vector3d left = ToMarker(w.Ship, w.UT, Missing(w));
+                if ((left - w.Marker).magnitude > Good)
+                {
+                    w.Marker = node.DeltaV = left;
+                    node.solver.UpdateFlightPlan();
+                }
+            }
+            w.Drawn = node.nextPatch;
+            w.Target = w.Drawn == null ? null : new Orbit(w.Drawn);
         }
 
         private void Finish(Watch w, ManeuverNode node, double dv, double fuel)

@@ -408,6 +408,17 @@ static partial class Suites
                "the player places another marker with " + part.ToString("0.0") + " of 5.9 m/s to go: KSP says " + full.ToString("0.0") + " again, a tick later " + shown.ToString("0.0") + ", then " + Off_(f, want, 200).ToString("0.000") + " m/s off");
         }
 
+        {
+            Clock.time = 0; Flyer f = Ship(1); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); f.Switch.exactBurns = false; ManeuverNode n = Point(f, 300, 60, 0); Orbit want = new Orbit(n.nextPatch); Until(h, 280);
+            Throttle(1); while (n.GetBurnVector(f.O).magnitude > 6) f.Step(h); Throttle(0); f.Step(h); f.Node(40000, new Vector3d(0, 0, 7)); double full = n.GetBurnVector(f.O).magnitude; Until(h, 3000);
+            Is(full > 59 && f.Marks == 1 && Off_(f, want, 300) < 0.02, "the same after 54 of 60 m/s by hand: KSP says " + full.ToString("0") + " again, the helper flies the 6 m/s, " + Off_(f, want, 300).ToString("0.000") + " m/s off");
+        }
+        {
+            // Long before a marker the ship has changed its path for another reason. KSP plans anew from there, and that is right.
+            Clock.time = 0; Flyer f = Ship(); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); ManeuverNode n = f.Node(40000, new Vector3d(0, 0, 3)); Until(h, 5); AxeBurnHelper.Kick(f.V, f.O, 5, f.O.getOrbitalVelocityAtUT(5).normalized * 0.5); f.Node(60000, new Vector3d(0, 1, 0)); Until(h, 10);
+            Is(n.DeltaV.z == 3 && n.DeltaV.x == 0 && Near(n.GetBurnVector(f.O).magnitude, 3, 1e-6), "a marker that is still far ahead stays as the player made it");
+        }
+
         // --- saved, or left for another ship, in the middle of a burn. KSP writes the marker at its full size
         foreach (bool leave in new[] { false, true })
         {
