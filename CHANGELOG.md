@@ -3,6 +3,37 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
+## 0.9.13 — stations worth building, and late lines that lead somewhere
+
+- **Three ways to build a station.** Mir, or the 4.5 m station with inflatables and greenhouses: either one opens all five
+  science modules. Or the big one, from Skylab to 9 m modules with the biggest labs and spin rings.
+- **Existing careers continue.** 16 nodes are gone, 13 for stations and three for solar arrays, and everything on them moved to
+  a neighbour. If you own one, you keep what you bought and get the neighbour for free. **Science spent on a removed node is not
+  refunded.**
+- **The big solar arrays of tier 13 made up to 11 times the power they should.** A ship or station that runs on them has less power
+  after this update, so check it before you update.
+- **Mir and the TKS keep a crew alive.** Their rooms clean the air and hold pressure, Mir's core recycles water and has a
+  treadmill, and the TKS launches with full supplies.
+- **Bigger labs run more at once:** 2, 4, 6 or 10 experiments, where every lab used to run 2. Labs that are flying already keep
+  what they have.
+- **Two new experiments, worth 3,000 science each.** Semiconductor Crystals grow for half a year and only count once you bring
+  them home. Quail Life Cycle takes three months, and the birds eat like one more crew member.
+- **Every science module has its field:** Kvant-1 the stars, Spektr cosmic rays, Kristall materials, Priroda the Earth and
+  Kvant-2 life. CALET and AMS-02 open with Spektr and need a particle detector now. NICER and ASTERIA open with the outside
+  platforms, which only take experiments that belong outside.
+- **Every crewed lab stores at least ten samples.** Most of them stored none.
+- **More station parts can steer:** Mir's core, the 3.38 m and 9 m cores, Skylab's workshop and the TKS control block.
+- **Two solar nodes at tier 13 instead of five.** Roll-out blankets give the most power for their weight, but stay out once
+  unrolled. The large rigid array, the concentrator and the curved array come with the best solar cells. The rigid one folds
+  back in, and the concentrator keeps 95% of its power for ten years.
+- **New at tier 15: Deep-Space Laser Network.** The same dish sends ten times as much data as with Ka band, once your tracking
+  station has its last upgrade. Near Earth, aim a big dish at the ground station itself.
+- **Mini-Mag Orion** has its real name now and needs both Orion and the fission-fragment engine. If you own it, you keep it.
+- **Every comms node says what it is good for:** which camera you can send home from where, how fast, and which level of the
+  tracking station you need. Its upgrade has the details.
+- **Smaller fixes:** the roll-out array OKEB-25R 'Starship' has the size and weight of its model. Solar cell and insulation
+  upgrades no longer say that you have to buy them. The Deep Space Network cards say that you buy a level in the Space Center.
+
 ## 0.9.12 — more real choices in the tech tree, fewer dead ends
 
 - **16 nodes that were rarely worth buying are gone** (10,836 science in all). Everything on them moved to a node you
