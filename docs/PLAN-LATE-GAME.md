@@ -21,8 +21,8 @@ One step at a time: agree, build on a branch, test offline, look in KSP, release
 | 1 | Three late lines: Mini-Mag Orion, late solar arrays, laser network. Plus what each comms level is good for | released in 0.9.13 |
 | 2 | Space stations: three ways to build one, a science field for each module, bigger labs | released in 0.9.13 |
 | 3 | Test electric engines that burn in time warp | flown on 2026-12-27, Background Thrust works |
-| 4 | Release them, with 100 times the thrust as a difficulty switch, off by default | built on `electric`, waits for the user |
-| 5 | Moon base: fuel from ice, greenhouses that feed people | open: which tiers |
+| 4 | Release them, with 100 times the thrust as a difficulty switch, off by default, and engines that live with the power they get | built on `electric`; the last part still has to fly in KSP, then the user tries it |
+| 5 | Moon base: greenhouses that feed people at tier 15, fuel from Moon ice at tier 16 | agreed on 2026-12-27; the nodes are shown to the user before they are built |
 | 6 | Exact burns at tier 14, burns without you at tier 16 | open: how a burn starts |
 
 ## Step 1, as built
