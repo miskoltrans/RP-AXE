@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Test contracts, launch pads, what moved in the tree, samples, the avionics bus, RCS levels, reactors, electric engines and their power, and the burn helper without starting KSP. About 20 seconds, little memory.
+"""Test contracts, launch pads, what moved in the tree, samples, the avionics bus, RCS levels, reactors, electric engines and their power, the
+burn helper, the Moon base and hot engines without starting KSP. Under a minute, little memory.
 
     python tools/offline_test.py [--ksp C:/git/ksp/Instance] [-v] [suite ...]
 
@@ -38,7 +39,9 @@ def main():
     jobs = [["attitude"], ["ignition"], ["spin"], ["landing"], ["text"], ["power"], ["burns"], ["pads", str(cache)], ["bus", str(cache)], ["rcs", str(cache)],
             ["moved", str(HERE.parents[1] / "GameData/RP-AXE/design/Tree")],
             ["home", str(HERE.parents[1] / "GameData/RP-AXE/design/Science/KerbalismLab/StationExperiments.cfg")],
-            ["electric", str(cache), str(HERE.parents[1] / "GameData/RP-AXE/design/Parts")]]
+            ["electric", str(cache), str(HERE.parents[1] / "GameData/RP-AXE/design/Parts")],
+            ["moonbase", str(cache), str(HERE.parents[1] / "GameData/RP-AXE/design/Parts/AxeMoonBase.cfg")],
+            ["heat", str(cache), str(HERE.parents[1] / "GameData/RP-AXE/design/Parts/AxeHotRadiator.cfg")]]
     jobs += [["missions", str(cache), str(i), str(SHARDS)] for i in range(SHARDS)]
     if a.suites:
         jobs = [j for j in jobs if j[0] in a.suites]
