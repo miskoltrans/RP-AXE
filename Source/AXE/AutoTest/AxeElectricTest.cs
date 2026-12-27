@@ -377,6 +377,8 @@ namespace RPAxe.AutoTest
             UIPartActionWindow w = menus.GetItem(p, false);
             if (w == null) { Debug.Log(Tag + "no menu opened for " + p.partInfo.title); yield break; }
             if (w.togglePinned != null) w.togglePinned.isOn = true;
+            // to the right of the ship: MechJeb's and other windows lie over the rest of the screen and would cover it
+            ((RectTransform)w.transform).anchoredPosition = new Vector2(0.815f * Screen.width, 0.8f * Screen.height) / KSP.UI.UIMasterController.Instance.uiScale;
             yield return AutoTestUtil.Dwell(0.9f);
             Shot(name, away);
             yield return AutoTestUtil.Dwell(0.5f);
@@ -1012,8 +1014,11 @@ namespace RPAxe.AutoTest
                 good &= slowest > 0.99f * rate && Math.Abs(share - 1.0) < 0.05 && Math.Abs(used - 1.0) < 0.03 && low > 0.5 && e.EngineIgnited;
             }
             Check(good, "it burns in time warp on its own fuel and its own power, " + (push * 1000.0).ToString("0") + " N: " + string.Join("; ", said.ToArray()) + "; nose " + Vector3d.Angle(v.ReferenceTransform.up, v.obt_velocity).ToString("0.0") + " degrees off");
-            Shot("nuclear-ship", 60f);
-            yield return AutoTestUtil.Dwell(0.6f);
+            TimeWarp.SetRate(0, true);
+            float slow = Time.realtimeSinceStartup + 20f;
+            while ((v.packed || TimeWarp.CurrentRate > 1.01f) && Time.realtimeSinceStartup < slow) yield return null;
+            yield return Ticks(3f);
+            yield return Views("nuclear-ship", 60f);                                               // still burning, the panels glow
             yield return Settle(v);
             v.ActionGroups.ToggleGroup(KSPActionGroup.Custom02);
             Throttle(v, 0f);                                               // the player opens it
