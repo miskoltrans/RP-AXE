@@ -114,7 +114,7 @@ namespace RPAxe.AutoTest
             ModuleEngines e = v.FindPartModulesImplementing<ModuleEngines>().Where(m => m.EngineIgnited).OrderByDescending(m => m.maxThrust).First();
             const double want = 40.0;
             double seconds = want * v.GetTotalMass() / e.maxThrust;
-            ManeuverNode n = Put(v, Now + 40.0 + seconds / 2.0, new Vector3d(8.0, -12.0, 37.3));
+            ManeuverNode n = Put(v, Now + 90.0 + seconds / 2.0, new Vector3d(8.0, -12.0, 37.3));
             Orbit target = new Orbit(n.nextPatch);
             double ut = n.UT, size = n.DeltaV.magnitude;
             v.ActionGroups.SetGroup(KSPActionGroup.RCS, true);
@@ -128,7 +128,7 @@ namespace RPAxe.AutoTest
             float deadline = Time.realtimeSinceStartup + (float)seconds + 60f;
             double cut = double.NaN, before = double.NaN, push = 0.0;
             int still = 0;
-            string said = AxeBurnHelper.Said;
+            AxeBurnHelper.Said = "";
             while (There(v, n) && Time.realtimeSinceStartup < deadline)
             {
                 double left = n.GetBurnVector(v.orbit).magnitude;
@@ -141,7 +141,7 @@ namespace RPAxe.AutoTest
             yield return AxeGameplayTest.Ticks(1f);
             Off(v.orbit, target, ut, out double speed, out double km);
             _say("   by hand: " + F(push, "0.0") + " kN, one tick of it is " + F(push / v.GetTotalMass() * TimeWarp.fixedDeltaTime) + " m/s; in the last tick with thrust " + F(before) + " m/s were left, after it " + F(cut) + "; " + AxeBurnHelper.Said);
-            _check(gone && push > 0.0 && v.ctrlState.mainThrottle == 0f && AxeBurnHelper.Said != said && AxeBurnHelper.Said.Contains("exact to"), "burning by hand along a marker of " + F(size, "0.0") + " m/s: the engine stops by itself, and the marker is gone");
+            _check(gone && push > 0.0 && v.ctrlState.mainThrottle == 0f && AxeBurnHelper.Said.Contains("exact to"), "burning by hand along a marker of " + F(size, "0.0") + " m/s: the engine stops by itself, and the marker is gone");
             _check(speed < 0.05 && km < 5.0, "the path is the planned one: " + F(speed) + " m/s and " + F(km, "0.0") + " km off");
             if (!gone) { AxeGameplayTest.Throttle(v, 0f); Clear(v); }
             AxeGameplayTest.SmartAss(v, "OFF", _say);
@@ -149,7 +149,7 @@ namespace RPAxe.AutoTest
 
         private static IEnumerator AfterMechJeb(Vessel v)
         {
-            string said = AxeBurnHelper.Said;
+            AxeBurnHelper.Said = "";
             Orbit target = null;
             double ut = 0.0;
             // MechJebBurns puts its own marker and removes it in the end. Its plan is needed to compare.
@@ -164,11 +164,11 @@ namespace RPAxe.AutoTest
                 yield return stack.Peek().Current;
             }
             float deadline = Time.realtimeSinceStartup + 40f;
-            while (AxeBurnHelper.Said == said && Time.realtimeSinceStartup < deadline) yield return null;
+            while (AxeBurnHelper.Said.Length == 0 && Time.realtimeSinceStartup < deadline) yield return null;
             yield return AxeGameplayTest.Ticks(1f);
             double speed = double.NaN, km = double.NaN;
             if (target != null) Off(v.orbit, target, ut, out speed, out km);
-            _check(AxeBurnHelper.Said != said && AxeBurnHelper.Said.Contains("exact to") && speed < 0.05, "after MechJeb's burn the small thrusters do the rest: " + F(speed) + " m/s and " + F(km, "0.0") + " km off the plan. It says: " + AxeBurnHelper.Said);
+            _check(AxeBurnHelper.Said.Contains("exact to") && speed < 0.05, "after MechJeb's burn the small thrusters do the rest: " + F(speed) + " m/s and " + F(km, "0.0") + " km off the plan. It says: " + AxeBurnHelper.Said);
         }
 
         /// <summary>A marker a minute ahead, and hands off.</summary>
@@ -180,6 +180,7 @@ namespace RPAxe.AutoTest
             double dv = Math.Min(6.0, 40.0 * p.Drive.Thrust / mass);
             ManeuverNode n = Put(v, ut, new Vector3d(0.4, -0.5, 0.77).normalized * dv);
             Orbit target = new Orbit(n.nextPatch);
+            AxeBurnHelper.Said = "";
             v.ActionGroups.SetGroup(KSPActionGroup.SAS, false);
             v.ActionGroups.SetGroup(KSPActionGroup.RCS, false);
             foreach (Part q in v.Parts) if (q.Rigidbody != null) q.Rigidbody.angularVelocity = Vector3.zero;
@@ -211,6 +212,7 @@ namespace RPAxe.AutoTest
             ManeuverNode n = Put(v, ut, dv);
             Orbit target = new Orbit(n.nextPatch);
             AxeBurnHelper.Plan p = AxeBurnHelper.Make(v, dv.magnitude, ut, 100.0);
+            AxeBurnHelper.Said = "";
             yield return Warp(rate);
             float deadline = Time.realtimeSinceStartup + 60f, slowest = rate;
             double past = ut + Math.Max(3600.0, 0.1 * days * 86400.0);
@@ -231,6 +233,7 @@ namespace RPAxe.AutoTest
             double ut = Now + 5.0 * 86400.0;
             ManeuverNode n = Put(v, ut, new Vector3d(0.0, 0.0, 150.0));
             Orbit was = new Orbit(v.orbit);
+            AxeBurnHelper.Said = "";
             yield return Warp(100000f);
             float fastest = TimeWarp.CurrentRate, deadline = Time.realtimeSinceStartup + 60f;
             while (Now < ut && TimeWarp.CurrentRate > 1.01f && Time.realtimeSinceStartup < deadline) yield return new WaitForFixedUpdate();
@@ -256,6 +259,7 @@ namespace RPAxe.AutoTest
             double dv = Math.Min(4.0, 25.0 * p.Drive.Thrust / mass);
             ManeuverNode n = Put(v, ut, new Vector3d(-0.4, 0.3, -0.86).normalized * dv);
             Orbit target = new Orbit(n.nextPatch);
+            AxeBurnHelper.Said = "";
             yield return Warp(10000f);
             float deadline = Time.realtimeSinceStartup + 60f;
             while (Now < ut && TimeWarp.CurrentRate > 1.01f && Time.realtimeSinceStartup < deadline) yield return new WaitForFixedUpdate();
@@ -321,6 +325,7 @@ namespace RPAxe.AutoTest
             Vessel v = Ship;
             _check(v != null && !v.loaded && Markers(v) == 2, "at the Space Center the ship still has its two markers: " + (v == null ? "no ship" : Markers(v).ToString()));
             if (v == null) yield break;
+            AxeBurnHelper.Said = "";
             yield return Past(_first, 10000f);
             _check(Markers(v) == 1 && AxeBurnHelper.Said.Contains("burn of 6.4 m/s done") && Letters() > _letters, "it flies the first one while the player is at the Space Center, " + (Letters() - _letters) + " letter(s) tell about it. It says: " + AxeBurnHelper.Said);
             GamePersistence.SaveGame("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
@@ -339,6 +344,7 @@ namespace RPAxe.AutoTest
                 SpaceTracking.Instance.SetVessel(v, true);
                 yield return AutoTestUtil.Dwell(3f);
                 _say("   selected on the map, the game draws its path: " + (v.patchedConicSolver != null) + ", markers " + Markers(v));
+                AxeBurnHelper.Said = "";
                 yield return Past(_second, 10000f);
                 _check(Markers(v) == 0 && AxeBurnHelper.Said.Contains("burn of 5.1 m/s done"), "it flies the second one in the Tracking Station, selected on the map. It says: " + AxeBurnHelper.Said);
             }
