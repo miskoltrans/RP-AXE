@@ -82,12 +82,18 @@ def block(s,i):
     return "",len(s)
 
 def parse_experiments():
-    """-> list of dicts from the shipped per-experiment cfgs (65) + the 6 base exps in Framework-2."""
+    """-> list of dicts from the shipped per-experiment cfgs (65), our own (StationExperiments.cfg) + the 6 base exps in Framework-2."""
     out=[]
-    for p in sorted(glob.glob(os.path.join(SRC,"Experiments","*.cfg"))):
-        t=open(p,encoding="utf-8",errors="ignore").read()
-        stem=os.path.basename(p)[:-4]
-        d={"name":stem,"src":"fork","sit":[],"ba":"","bn":"","cap":0.0,"value":0.0,
+    texts=[(os.path.basename(p)[:-4],"fork",open(p,encoding="utf-8",errors="ignore").read())
+           for p in sorted(glob.glob(os.path.join(SRC,"Experiments","*.cfg")))]
+    own=os.path.join(SRC,"StationExperiments.cfg")
+    if os.path.exists(own):   # several in one file: one piece from each EXPERIMENT_DEFINITION to the next
+        t=open(own,encoding="utf-8",errors="ignore").read()
+        cut=[m.start() for m in re.finditer(r'(?m)^EXPERIMENT_DEFINITION',t)]+[len(t)]
+        for a,b in zip(cut,cut[1:]):
+            texts.append((re.search(r'(?m)^\s*id\s*=\s*kerbalism_(\S+)',t[a:b]).group(1),"own",t[a:b]))
+    for stem,src,t in texts:
+        d={"name":stem,"src":src,"sit":[],"ba":"","bn":"","cap":0.0,"value":0.0,
            "crew":"","tech":"","req":"","duration":0.0,"size":0.0}
         # EXPERIMENT_DEFINITION (the literal cap/base as shipped)
         me=re.search(r'(?m)^\s*EXPERIMENT_DEFINITION',t)
@@ -202,9 +208,9 @@ if __name__=="__main__":
     ap.add_argument("--model",choices=["current","fixed","both"],default="both")
     a=ap.parse_args()
     rows=parse_experiments()
-    nfork=sum(1 for d in rows if d["src"]=="fork"); nbase=len(rows)-nfork
+    nfork=sum(1 for d in rows if d["src"]=="fork"); nown=sum(1 for d in rows if d["src"]=="own"); nbase=len(rows)-nfork-nown
     print(f"source: {os.path.normpath(SRC)}")
-    print(f"crewed-lab experiments: {len(rows)} ({nfork} fork + {nbase} base)")
+    print(f"crewed-lab experiments: {len(rows)} ({nfork} fork + {nown} own + {nbase} base)")
     miss=[d["name"] for d in rows if d.get("missing_def")]
     if miss: print(f"!! base experiments with NO EXPERIMENT_DEFINITION (dead menu entries): {', '.join(miss)}")
     ncapmismatch=sum(1 for d in rows if d["src"]=="fork" and abs(d["cap"]-d["value"])>1e-9)

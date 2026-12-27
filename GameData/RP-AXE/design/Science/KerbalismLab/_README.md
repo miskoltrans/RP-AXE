@@ -14,10 +14,12 @@ from-scratch tree + RO part set force. **Do not re-author the experiments.**
 | `Framework-4-Host.cfg` | authored | adds the `Configure` "Laboratory Experiments" host to AXE crewed labs at `:FIRST`. |
 | `Framework-5-BaseExperimentDefs.cfg` | KerbalismScienceOnly `ScienceDefs-Kerbalism.cfg` | **generated** — the 6 base lab `EXPERIMENT_DEFINITION`s, verbatim. Only those 6: the rest of that file is the Crew/Orbital/Unmanned alt-science system. |
 | `Framework-6-ScienceCap.cfg` | authored | makes the authored `value` the actual payout (`@scienceCap = #$baseValue$`). See "Payout" below. |
+| `Framework-7-Stations.cfg` | authored | how many racks each lab has, what the outside platforms take, and the order on parts that are flying already. See "Racks" and "Order" below. |
+| `StationExperiments.cfg` | authored | our own two experiments: Semiconductor Crystals and Quail Life Cycle. **New experiments go at its end.** |
 | `InstrumentTagging.cfg` | fork, re-pointed | `*LabExperimentPackage` tags moved onto AXE/RO parts; ScienceBox clone deleted. |
 | `Experiments/*.cfg` (65) | fork, **generated** | verbatim except `UnlockTech` remapped (+ marquee Mir/Kvant gates, + the single-body value scale). |
 
-**Generated files come from `tools/build_kerbalismlab.py`** — do not hand-edit `Framework-2` or `Experiments/*`;
+**Generated files come from `tools/build_kerbalismlab.py`** — do not hand-edit `Framework-2`, `-3`, `-5` or `Experiments/*`;
 edit the script's `REMAP` / `MARQUEE` tables and re-run. This folder is design-owned (tech-remapped), so
 `sync-seed` never touches it.
 
@@ -72,38 +74,66 @@ planet cannot be grinded. Pricing them would be a false signal; the generator re
 
 Philosophy: for crewed-**station** experiments, menu availability tracks **station capability** → the
 Life-Support / station ladder, era-stepped, preserving the creator's early→late stagger. Runnability is
-carried separately by the instrument requirement (§3 re-point). Lab unlocks at `int_orbitalLab` (T9):
-techs ≤ T9 are "available with your first lab"; techs > T9 stagger as the station program grows.
+carried separately by the instrument requirement (§3 re-point). The first labs come at T7 and T9, so what sits below that is
+there with your first lab, and the rest arrives as the station program grows.
 
 | stock tech | AXE node | T | | stock tech | AXE node | T |
 |---|---|---|---|---|---|---|
-| `highAltitudeFlight` | `life_highAltCompartment` | 3 | | `advExploration` | `life_convertedStageStation` | 9 |
-| `engineering101` | `life_openLoopECLSS` | 5 | | `advScienceTech` | `life_convertedStageStation` | 9 |
-| `survivability` | `life_openLoopECLSS` | 5 | | `advConstruction` | `life_habitatModuleCatalog` | 9 |
-| `basicScience` | `life_pressurisedCabin` | 5 | | `experimentalElectrics` | `life_habitatModuleCatalog` | 9 |
-| `electrics` | `life_pressurisedCabin` | 5 | | `miniaturization` | `life_mirCore` | 10 |
-| `generalConstruction` | `life_crewedExperimentBay` | 7 | | `advUnmanned` | `life_mirCore` | 10 |
-| `spaceExploration` | `life_crewedExperimentBay` | 7 | | `heavyLanding` | `life_isru` | 10 |
-| `scienceTech` | `life_crewedExperimentBay` | 7 | | `specializedScienceTech` | `life_largeObservationDome` | 11 |
-| `electronics` | `life_crewedExperimentBay` | 7 | | `hydroponics` | `life_bioregenerativeECLSS` | 11 |
-| `unmannedTech` | `life_crewedExperimentBay` | 7 | | `experimentalScience` | `life_largeStationModule` | 11 |
-| `fieldScience` | `life_stationHabitation` | 8 | | `longTermScienceTech` | `life_largeScaleHabitat` | 12 |
-| `precisionEngineering` | `life_stationHabitation` | 8 | | `aerodynamicSystems` | `life_stationHabitation` | 8 |
+| `highAltitudeFlight` | `life_highAltCompartment` | 3 | | `aerodynamicSystems` | `life_stationHabitation` | 8 |
+| `engineering101` | `life_openLoopECLSS` | 4 | | `advExploration` | `life_convertedStageStation` | 9 |
+| `survivability` | `life_openLoopECLSS` | 4 | | `advScienceTech` | `life_convertedStageStation` | 9 |
+| `basicScience` | `life_pressurisedCabin` | 5 | | `advConstruction` | `life_habitatModuleCatalog` | 9 |
+| `electrics` | `life_pressurisedCabin` | 5 | | `experimentalElectrics` | `life_habitatModuleCatalog` | 9 |
+| `generalConstruction` | `life_crewedExperimentBay` | 7 | | `miniaturization` | `life_mirCore` | 10 |
+| `spaceExploration` | `life_crewedExperimentBay` | 7 | | `advUnmanned` | `life_mirCore` | 10 |
+| `scienceTech` | `life_crewedExperimentBay` | 7 | | `heavyLanding` | `life_isru` | 10 |
+| `electronics` | `life_crewedExperimentBay` | 7 | | `specializedScienceTech` | `life_largeStationModule` | 11 |
+| `unmannedTech` | `life_crewedExperimentBay` | 7 | | `hydroponics` | `life_bioregenerativeECLSS` | 11 |
+| `fieldScience` | `life_stationHabitation` | 8 | | `experimentalScience` | `life_largeStationModule` | 11 |
+| `precisionEngineering` | `life_stationHabitation` | 8 | | `longTermScienceTech` | `life_largeStationModule` | 11 |
 
-Slot-upgrade techs (in Framework-2): `advScienceTech` (+1 slot) → `life_convertedStageStation`;
-`fieldScience` (field-reconfigure) → `life_stationHabitation`.
+## Racks (`Framework-7-Stations.cfg`)
 
-## Marquee Mir/Kvant gates (per-experiment override of the table above)
+A bigger lab holds more experiments, or nobody would pay for its mass. `Lab-Upgrade1` (`life_convertedStageStation`, T9) doubles
+them, `Lab-Upgrade2` (`life_stationHabitation`, T8) lets the crew swap experiments in flight.
 
-Ten iconic experiments gate on their thematic Mir module (T11) instead of their base tech — you fly an
-ambitious station to earn them:
+| lab | racks | with `Lab-Upgrade1` |
+|---|---|---|
+| small labs, the four Mir labs, Kristall's largest room, outside platforms | 1 | 2 |
+| Skylab's workshop, the lander's mobile lab | 2 | 4 |
+| 6.75 m station lab | 3 | 6 |
+| 9 m station lab | 5 | 10 |
 
-| module (T11) | experiments |
+A lab that is flying keeps the racks it was launched with, because Kerbalism stores its choice in the save.
+
+The two outside platforms take only what flew on the outside in reality: 32 of the 73 experiments. The others are parked on
+`parking`, a node no tree has, so the menu never shows them.
+
+## Order: new things go last
+
+A save knows the menus and experiments of a flying part only by their order among their own kind. One that slips in between
+hands the saved state of the next one to the wrong module, and whatever was running stops. So:
+
+- a new experiment goes at the end of `StationExperiments.cfg`, which runs `:LAST[RP-AXE]`;
+- never delete an `Experiment` or `Configure` module from a part, park it;
+- a part that becomes a lab later gets its lab menu and experiments behind the ones it had (last section of `Framework-7`).
+
+## One field of science per module (overrides of the table above)
+
+Each Mir module opens the experiments its real one was built for, and the platforms open the two space telescopes that really
+hang on the outside of a station. Our own two are bold.
+
+| node | experiments |
 |---|---|
-| `int_kvant1Module` (Astrophysics) | HaloSat, NICER, CALET |
-| `int_kristallModule` (Materials-Processing) | SODI-Colloid, Platan, TPSMMO |
-| `int_prirodaModule` (Earth-Observation) | ECOSTRESS, GEDI, BeaverCube |
-| `int_kvant2Module` (EVA & Biology) | Tanpopo |
+| `int_kvant1Module`, T11 (Kvant-1: the stars) | HaloSat |
+| `int_spektrModule`, T11 (Spektr: cosmic rays) | CALET, AMS-02 |
+| `int_kristallModule`, T11 (Kristall: materials) | SODI-Colloid, Platan, TPSMMO, **Semiconductor Crystals** |
+| `int_prirodaModule`, T11 (Priroda: the Earth) | ECOSTRESS, GEDI, BeaverCube |
+| `int_kvant2Module`, T11 (Kvant-2: life) | Tanpopo, **Quail Life Cycle** |
+| `life_externalStowage`, T12 (External Payload Platforms: telescopes outside) | NICER, ASTERIA |
+
+If an experiment moves to another node, add an `EXPERIMENTS` rule to `design/Tree/AxeMovedParts.cfg`: Kerbalism switches it off on
+flying labs whose owner doesn't have the new node.
 
 ## §3 instrument re-point (which part carries each package)
 
