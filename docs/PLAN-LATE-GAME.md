@@ -147,10 +147,11 @@ before the game's own autopilot, also when it was left on an old direction.
 | Reactors have one power system, Kerbalism's. SystemHeat's is gone, RealismOverhaul's radiator masses are back in (24 kg to 2.5 t) | `design/Parts/AxeReactors.cfg` |
 | Dawn's and Deep Space 1's built-in engine takes 2.3 kW, like the same engine as a part | `design/Parts/AxeElectricEngines.cfg` |
 | Switch "Electric engines push 100 times harder", difficulty settings, page RP-AXE, off by default. In flight: 99.6 times the push, same power, same Isp, ages 100 times faster | `Source/AXE/AxeElectricThrust.cs` |
+| The pulsed inductive thruster (NuPIT) runs on batteries. Upstream calls it pressure-fed, and RealFuels then wants its electricity in a pressurized tank | `design/Parts/AxeElectricEngines.cfg` |
 | The radiator node says that only late nuclear engines need its panels | `tree/nodes.yaml` |
 | 15 engine nodes and 3 reactor nodes say what each one is good for, every number checked against the merged config | `tree/nodes.yaml` |
 
-Offline: suite `electric` in `tools/offline_test.py`, 30 checks. `tools/check_saved_modules.py` knows the two modules that are gone on
+Offline: suite `electric` in `tools/offline_test.py`, 32 checks. `tools/check_saved_modules.py` knows the two modules that are gone on
 purpose.
 
 ### Engines that live with the power they get
@@ -167,7 +168,8 @@ from the battery:
 - **The push is the share of the power they can have:** what was left over in the last tick, what reactors and fuel cells hold back behind
   a full battery, and what the battery holds above its reserve. The share goes into RealFuels' `flowMult`; gauge and plume follow.
 - **The reserve** is a quarter of the battery, or more if the rest of the ship needs more to get through the longest night of this orbit.
-- **They never quite stop** (0.01% glows on): to TestFlight every start is a new ignition that can fail.
+- **They never quite stop** (0.01% glows on): to TestFlight every start is a new ignition that can fail. The price: it counts the wait as
+  running time, so an engine that sits out every night ages by the clock and not by its push.
 - **Free electricity changes nothing for them.** Kerbalism doesn't know that cheat.
 - **Background Thrust's hidden tank for electricity is off for these engines.** In fast time warp it is many times bigger than the ship's
   battery and empty.
@@ -256,14 +258,24 @@ every part that can command a ship.
 - **It only uses the small thrusters.** Main engines would have to turn the ship and could use up an ignition.
 - **It has to be able to:** propellant, electricity, avionics that can steer the ship, and a burn that isn't too long for the orbit. A
   radio link isn't needed.
-- **If it can't, it says why** and ends time warp a minute before, once for each marker. So it is also an alarm for bigger burns.
-- **It keeps its hands off** while the main engines burn and while MechJeb flies a marker.
+- **If it can't, it says why** and ends time warp 15 minutes before, once for each marker. On screen that is a minute before the main
+  engines have to start: 60 s plus half their burn time, 15 minutes at most. So it is also an alarm for bigger burns.
+- **Now or never:** far away a burn is only flown at the marker's time. If the reason goes away before that, the ship flies it. If a burn
+  was not flown, the next marker isn't either, because it was planned for another path.
+- **It keeps its hands off** while the main engines or solid motors burn and while MechJeb flies a marker.
+- **It never burns next to somebody:** not while a kerbal is outside, and not on a ship that is loaded but not on screen.
+- **Two ships out of one:** KSP leaves all markers with the half that has the first part, whoever they were meant for. After undocking, and
+  after a decoupler if the player goes with the other half, those markers wait until the player turns the switch off and on (`held` in the
+  save). A spent stage that drops off changes nothing. Docking doesn't touch the switches of either ship.
 - **What is flown stays flown.** KSP saves a marker at its full size even in the middle of its burn, and when another marker is placed it
   works all paths out from the full size again. A ship that flies its markers by itself would then fly the first part twice. So the save gets
-  what is left, and near its time a marker keeps the path it leads to.
+  what is left, and near its time a marker keeps the path it leads to. An electric engine works for days on one burn, so there the main
+  engines count, however far away the marker is.
+- **A marker in the tick in which the ship changes to another body** is flown on the path before, and the helper brings the ship over itself:
+  KSP doesn't look for the crossing for the next 50 ticks, which are days in fast warp.
 - **Principia:** Principia rules out mods that change orbits in time warp, so there the helper works for the ship on screen. Time warp ends ten
   seconds before, the burn is flown in normal time, and Principia's own plan stays as it is. Never tried with Principia itself.
 
-Offline: suite `burns`, 56 checks. In KSP: the last ship of `-axe-autotest-career`, alone with `-axe-autotest-burns`.
+Offline: suite `burns`, 78 checks. In KSP: the last ship of `-axe-autotest-career`, alone with `-axe-autotest-burns`.
 
 The changelog of 0.9.14 is in `CHANGELOG.md` and, shorter, in `RP-AXE-Changelog.cfg`.

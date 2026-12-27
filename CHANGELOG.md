@@ -7,7 +7,8 @@ The in-game copy (shown once per new version by KerbalChangelog) is
 
 - **Ships fly their small burns by themselves.** From tier 16 on (Deep-Space Bus, Commercial) every part that can command a ship has
   a switch for it. Turn it on, set a maneuver marker of up to 100 m/s and forget about it. The small thrusters fly it on time, also
-  in time warp and while you fly another ship. If a ship can't do it, time warp ends one minute before the burn and tells you why.
+  in time warp and while you fly another ship. If a ship can't do it, time warp ends in time for you to fly it, 15 minutes before for
+  a ship far away, and you are told why.
 - **Burns come out exact.** From tier 14 on (Deep-Space Bus, Software-Defined) the engine stops by itself when you burn along a
   maneuver marker, and the small thrusters correct what is left, up to 2 m/s. That works after MechJeb's burns too. Both switches
   also show up on ships that are flying already.
@@ -15,7 +16,7 @@ The in-game copy (shown once per new version by KerbalChangelog) is
   water. They take 36 kW for each person, so bring a reactor. The old greenhouses stay as they are, and their texts no longer promise
   to feed a crew.
 - **Fuel from Lunar Ice, new at tier 16.** One plant at a pole of the Moon makes up to 5 tonnes of liquid hydrogen and oxygen a month.
-  Only the Moon has ice.
+  Bring insulated tanks for them. Only the Moon has ice.
 - **High-Temperature Radiators, new at tier 16.** The fission-fragment and salt water rockets make hundreds of megawatts of heat and
   went out after seconds. Eleven of the new radiators keep one of them running, or seven for the salt water rocket. The three engines
   weigh 10 to 35 t more, because the cooling of their magnets is built in now.
@@ -32,6 +33,7 @@ The in-game copy (shown once per new version by KerbalChangelog) is
   update.**
 - **Reactors have their radiators built in.** They weigh 24 kg to 2.5 t more and need no panels. A running reactor no longer
   holds time warp down at 100 times speed.
+- **The pulsed inductive thruster (NuPIT) works now.** With batteries it never started, whatever you did.
 - **Dawn and Deep Space 1 need power for their engine.** The ion engine built into them ran on xenon alone. Now it takes 2.3 kW,
   like the same engine as a part. That holds for probes that are already flying.
 - **Every electric engine and reactor node says what it is good for,** like the comms nodes: a small probe, two asteroids in one
