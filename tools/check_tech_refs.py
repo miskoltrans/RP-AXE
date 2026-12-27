@@ -104,6 +104,7 @@ GATE_PATTERNS = [
     ("techRequired",   re.compile(r"^\s*techRequired\s*=\s*(\S+)", re.M)),
     ("techRequired__", re.compile(r"^\s*techRequired__\s*=\s*(\S+)", re.M)),
     ("tech",           re.compile(r"^\s*tech\s*=\s*(\w+)\s*$", re.M)),        # Kerbalism SETUP / contract; node-shaped only
+    ("AXE module",     re.compile(r"^\s*(?:exact|small|sh)Tech\s*=\s*(\S+)", re.M)),   # burn helper, avionics tiers
     ("#TechRequired",  re.compile(r"#TechRequired\[(\w+)\]")),
     # RealFuels RF_TECHLEVELS: TechLevel.CanTL gates engine tech level n on
     # GetTechnologyState(TLTECH<n>) == Available, so these ARE tech gates even though the key is not
