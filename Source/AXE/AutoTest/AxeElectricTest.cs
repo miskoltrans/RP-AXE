@@ -429,20 +429,26 @@ namespace RPAxe.AutoTest
             bool warpMod = AssemblyLoader.loadedAssemblies.Any(a => a.name == "BackgroundThrust");
             Check(warpMod, "Background Thrust is installed");
 
-            // --- at Earth's distance from the Sun: first in normal time, that is the yardstick
-            yield return Place(v, 1.0);
+            // --- the game for the user to try, as far out as all four arrays are just enough
+            yield return Place(v, HandTest);
             if (v.packed) { Finish("the probe reaches its orbit around the Sun"); yield break; }
             List<ModuleDeployableSolarPanel> arrays = v.FindPartModulesImplementing<ModuleDeployableSolarPanel>();
-            foreach (ModuleDeployableSolarPanel p in arrays) p.Extend();
-            deadline = Time.realtimeSinceStartup + 90f;
-            while (arrays.Any(p => p.deployState != ModuleDeployablePart.DeployState.EXTENDED) && Time.realtimeSinceStartup < deadline) yield return null;
+            yield return Turn(arrays, true);
+            AlongPath(v);
+            yield return Ticks(6f);
+            Fill(v, 0.15, 0.0);
+            Thruster(v).Shutdown();
+            SaveToTry(v, "try-electric");
+            Thruster(v).Activate();
+
+            // --- at Earth's distance from the Sun: first in normal time, that is the yardstick
+            yield return Place(v, 1.0);
             AlongPath(v);
             yield return Ticks(6f);
             double sun = Sunlight(v), idle = 0.0;
             yield return Balance(v, 4f, x => idle = x);
             Fill(v, 0.15, 0.0);
             Debug.Log(Tag + "the probe: " + (v.GetTotalMass() * 1000.0).ToString("N0") + " kg, " + arrays.Count + " arrays make " + sun.ToString("0.00") + " kW, " + idle.ToString("0.00") + " kW are left for the engine, link home: " + (v.Connection != null && v.Connection.IsConnectedHome) + ", control: " + v.IsControllable);
-            SaveToTry(v, "try-electric");
             ModuleEngines e = Thruster(v);
             Debug.Log(Tag + "engine: " + e.GetType().Name + " on " + e.part.partInfo.title + ", propellants " + string.Join(" + ", e.propellants.Select(p => p.name + " " + p.ratio.ToString("0.##")).ToArray()) + ", clamped " + e.clampPropReceived + ", goes out below " + Get(e, "calculatedResiduals") + " of the battery, restarts by itself above " + Get(e, "autoignitionTemp"));
             e.Activate();
@@ -478,6 +484,9 @@ namespace RPAxe.AutoTest
 
             // --- MechJeb holds the direction instead of SAS
             yield return Segment(MechJebHolds(v), "MechJeb");
+
+            // --- what the user is asked to do with this probe
+            yield return Segment(AsTheUserWill(v, arrays), "two arrays folded in");
 
             // --- two and a half times as far from the Sun: a sixth of the light
             yield return Segment(FarOut(v), "far from the Sun");
@@ -546,6 +555,45 @@ namespace RPAxe.AutoTest
             Check(v.ctrlState.mainThrottle <= 0f && TimeWarp.CurrentRate < 1.01f && left >= 0.0 && left < 0.01 * plan, "a planned burn of " + plan + " m/s stops by itself, " + left.ToString("0.00") + " m/s off");
             if (v.patchedConicSolver.maneuverNodes.Count > 0) node.RemoveSelf();
             yield return Settle(v);
+        }
+
+        private const double HandTest = 1.8;
+
+        private static IEnumerator Turn(IEnumerable<ModuleDeployableSolarPanel> arrays, bool open)
+        {
+            ModuleDeployablePart.DeployState end = open ? ModuleDeployablePart.DeployState.EXTENDED : ModuleDeployablePart.DeployState.RETRACTED;
+            List<ModuleDeployableSolarPanel> all = arrays.ToList();
+            foreach (ModuleDeployableSolarPanel p in all) if (open) p.Extend(); else p.Retract();
+            float deadline = Time.realtimeSinceStartup + 90f;
+            while (all.Any(p => p.deployState != end) && Time.realtimeSinceStartup < deadline) yield return null;
+            if (all.Any(p => p.deployState != end)) Check(false, "the arrays " + (open ? "unfold" : "fold in") + ", one says " + all.First(p => p.deployState != end).deployState);
+        }
+
+        /// <summary>The steps from the plan's page: burn in time warp, fold in two of the four arrays, burn on, unfold them, burn on.</summary>
+        private static IEnumerator AsTheUserWill(Vessel v, List<ModuleDeployableSolarPanel> arrays)
+        {
+            yield return Place(v, HandTest);
+            Throttle(v, 1f);
+            yield return Ticks(2f);
+            yield return Measure(v, 10000f, "all four arrays");
+            double all = _pushShare;
+            yield return Settle(v);
+            yield return Turn(arrays.Take(2), false);
+            Throttle(v, 1f);
+            yield return Ticks(4f);
+            yield return AutoTestUtil.Guard(PartMenu(Thruster(v).part, "two-arrays"), Failed);
+            string says = Thruster(v).status;
+            yield return Measure(v, 10000f, "two of them folded in");
+            double two = _pushShare, power = _spare, low = _lowest;
+            yield return Settle(v);
+            yield return Turn(arrays.Take(2), true);
+            Throttle(v, 1f);
+            yield return Ticks(2f);
+            yield return Measure(v, 10000f, "all four again");
+            double again = _pushShare;
+            yield return Settle(v);
+            Check(all > 0.97 && two > 0.3 && two < 0.65 && Math.Abs(two - power) < 0.03 && low > 0.2 && again > 0.97 && says.Contains("power for"), HandTest.ToString("0.0") + " times as far from the Sun, at 10,000x: " + Pct(all) + " of the push with four arrays, "
+                  + Pct(two) + " with two of them (\"" + says + "\"), battery never below " + Pct(low) + ", " + Pct(again) + " with all four again");
         }
 
         /// <summary>
