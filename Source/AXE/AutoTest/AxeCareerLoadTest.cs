@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Contracts;
+using KERBALISM;
 using UnityEngine;
 
 namespace RPAxe.AutoTest
@@ -11,7 +12,9 @@ namespace RPAxe.AutoTest
     /// <summary>
     /// AutoTest: load an existing career and compare what the game holds afterwards with what the file said.
     /// Nothing may be lost: researched nodes, bought parts, contracts, craft, money. Pads of started programs may
-    /// only be ADDED. Run it on a copy of a save: -axe-autotest-career=&lt;folder&gt;. Results: [AXE][AutoTest][CAREER].
+    /// only be ADDED. What moved in the tech tree has to come along. Then it goes aboard the station with the most
+    /// laboratories and compares their menus, experiments and storage with the save.
+    /// Run it on a copy of a save: -axe-autotest-career=&lt;folder&gt;. Results: [AXE][AutoTest][CAREER].
     /// </summary>
     internal static class AxeCareerLoadTest
     {
@@ -94,6 +97,26 @@ namespace RPAxe.AutoTest
                       && ResearchAndDevelopment.PartModelPurchased(ap), "moved part kept: " + part + " on " + to);
                 due.Add(to);
             }
+            // Nodes that are gone: the one their parts went to, with everything bought there.
+            foreach (ConfigNode n in GameDatabase.Instance.GetConfigNodes("AXE_MOVED_PARTS").SelectMany(r => r.GetNodes("NODE")))
+            {
+                string to = n.GetValue("to");
+                if (!before.TryGetValue(n.GetValue("from"), out HashSet<string> had)) continue;
+                var mine = had.Select(p => PartLoader.getPartInfoByName(p.Replace('_', '.'))).Where(p => p != null && p.TechRequired == to).ToList();
+                Check(ResearchAndDevelopment.GetTechnologyState(to) == RDTech.State.Available && mine.All(ResearchAndDevelopment.PartModelPurchased),
+                      n.GetValue("title") + " is gone: " + to + (before.ContainsKey(to) ? " was researched already" : " is yours for free") + ", " + mine.Count + " bought part(s) kept");
+                due.Add(to);
+            }
+            // Experiments that open with another node now, once per career.
+            var once = new HashSet<string>(programs.GetValues("movedOnce"));
+            foreach (ConfigNode n in GameDatabase.Instance.GetConfigNodes("AXE_MOVED_PARTS").SelectMany(r => r.GetNodes("EXPERIMENTS")))
+            {
+                string from = n.GetValue("from"), to = n.GetValue("to");
+                if (!before.ContainsKey(from) || once.Contains(from + ">" + to)) continue;
+                Check(ResearchAndDevelopment.GetTechnologyState(to) == RDTech.State.Available,
+                      n.GetValue("names") + " still work: " + to + (before.ContainsKey(to) ? " was researched already" : " is yours for free"));
+                due.Add(to);
+            }
             foreach (KeyValuePair<string, string[]> pad in AxeProgramPads.Pads())
             {
                 bool has = ResearchAndDevelopment.GetTechnologyState(pad.Key) == RDTech.State.Available;
@@ -128,6 +151,82 @@ namespace RPAxe.AutoTest
             Check(AxeProgramHandler.Instance != null && started.All(p => AxeProgramHandler.Instance.IsActive(p) || AxeProgramHandler.Instance.IsConcluded(p)),
                   started.Count + " programs keep their state");
             Debug.Log(Tag + "RESULT " + (_fail == 0 ? "PASS" : "FAIL") + " (" + _pass + " passed, " + _fail + " failed)");
+        }
+
+        // ------------------------------------------------------------------ aboard a station
+
+        private const string Lab = "Laboratory Experiments";
+        internal static bool Boarding, Boarded;
+
+        private static bool IsLab(ProtoPartSnapshot p) => p.partInfo?.partPrefab != null && p.partInfo.partPrefab.FindModulesImplementing<Configure>().Any(c => c.title == Lab);
+
+        /// <summary>Leaves for the station with the most laboratories. False if the career has none.</summary>
+        internal static bool Board()
+        {
+            List<ProtoVessel> all = HighLogic.CurrentGame.flightState.protoVessels;
+            int best = -1, most = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                int labs = all[i].protoPartSnapshots.Count(IsLab);
+                if (labs > most) { most = labs; best = i; }
+            }
+            if (best < 0) { Debug.Log(Tag + "no laboratory is flying in this career"); return false; }
+            Debug.Log(Tag + "going aboard " + all[best].vesselName + ", " + most + " laboratories");
+            Boarding = true;
+            GamePersistence.SaveGame("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
+            FlightDriver.StartAndFocusVessel("persistent", best);
+            return true;
+        }
+
+        internal static IEnumerator RunAboard()
+        {
+            Boarded = true;
+            float deadline = Time.realtimeSinceStartup + 240f;
+            while (!(FlightGlobals.ready && FlightGlobals.ActiveVessel != null && !FlightGlobals.ActiveVessel.packed))
+            {
+                if (Time.realtimeSinceStartup > deadline) { Check(false, "the station loads within 4 minutes"); yield break; }
+                yield return null;
+            }
+            yield return AutoTestUtil.Dwell(8f);
+            Vessel v = FlightGlobals.ActiveVessel;
+            ConfigNode was = _file.GetNode("FLIGHTSTATE").GetNodes("VESSEL").First(n => n.GetValue("persistentId") == v.persistentId.ToString());
+            ConfigNode[] parts = was.GetNodes("PART");
+            Check(v.Parts.Count == parts.Length, v.vesselName + " has " + v.Parts.Count + " of " + parts.Length + " parts");
+            Check(v.GetCrewCount() == parts.Sum(p => p.GetValues("crew").Length), "with its crew of " + v.GetCrewCount());
+            foreach (Part p in v.Parts.Where(p => p.FindModulesImplementing<Configure>().Any(c => c.title == Lab)))
+            {
+                ConfigNode saved = parts.First(n => n.GetValue("persistentId") == p.persistentId.ToString());
+                string[] menusWere = saved.GetNodes("MODULE").Where(m => m.GetValue("name") == "Configure").Select(m => m.GetValue("cfg")).ToArray();
+                List<Configure> menus = p.FindModulesImplementing<Configure>();
+                Check(menusWere.Length <= menus.Count && menusWere.Select((c, i) => menus[i].cfg == c).All(x => x),
+                      p.partInfo.title + ": its " + menus.Count + " menus are as saved; lab: " + string.Join(", ", menus.First(c => c.title == Lab).selected.ToArray()));
+                // by order, the way KSP itself hands the states back
+                string[] stateWas = saved.GetNodes("MODULE").Where(m => m.GetValue("name") == "Experiment").Select(m => m.GetValue("expState")).ToArray();
+                List<Experiment> now = p.FindModulesImplementing<Experiment>();
+                Check(stateWas.Length <= now.Count && stateWas.Select((x, i) => x == null || x == now[i].State.ToString()).All(x => x),
+                      "  " + now.Count + " experiments, the first " + stateWas.Length + " in the state they were saved in; running: "
+                      + string.Join(", ", now.Where(e => e.isEnabled && e.Running).Select(e => e.experiment_id + " (" + e.Status + (string.IsNullOrEmpty(e.issue) ? "" : ", " + e.issue) + ")").ToArray()));
+                HardDrive d = p.FindModuleImplementing<HardDrive>();
+                Check(d != null && d.effectiveSampleCapacity >= 10 && d.effectiveSampleCapacity < 100, "  it stores " + (d == null ? 0 : d.effectiveSampleCapacity) + " samples now");
+            }
+            Debug.Log(Tag + "RESULT " + (_fail == 0 ? "PASS" : "FAIL") + " (" + _pass + " passed, " + _fail + " failed) aboard");
+        }
+    }
+
+    [KSPAddon(KSPAddon.Startup.Flight, false)]
+    public class AxeCareerStationTest : MonoBehaviour
+    {
+        private void Start()
+        {
+            if (AxeCareerLoadTest.Boarding && !AxeCareerLoadTest.Boarded) StartCoroutine(Run());
+        }
+
+        private IEnumerator Run()
+        {
+            yield return AxeCareerLoadTest.RunAboard();
+            if (!AutoTestConfig.QuitWhenDone) yield break;
+            yield return AutoTestUtil.Dwell(AutoTestConfig.QuitDelaySeconds);
+            AutoTestUtil.HardQuit();
         }
     }
 }

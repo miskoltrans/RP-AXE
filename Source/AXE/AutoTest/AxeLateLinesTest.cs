@@ -306,7 +306,7 @@ namespace RPAxe.AutoTest
     {
         private void Start()
         {
-            if (AxeGameplayTest.LateRequested && !AxeGameplayTest.LateEditorDone) StartCoroutine(Run());
+            if (AxeGameplayTest.LateRequested && !AxeGameplayTest.LateEditorDone && !AxeGameplayTest.StationsRequested) StartCoroutine(Run());
         }
 
         private IEnumerator Run()
@@ -323,12 +323,13 @@ namespace RPAxe.AutoTest
     {
         private void Start()
         {
-            if (AxeGameplayTest.LateRequested && !AxeGameplayTest.LateFlightDone) StartCoroutine(Run());
+            if (AxeGameplayTest.LateLaunched && !AxeGameplayTest.LateFlightDone) StartCoroutine(Run());
         }
 
         private IEnumerator Run()
         {
             yield return AxeGameplayTest.RunLateFlight();
+            if (AxeGameplayTest.StationsRequested) { AxeGameplayTest.LaunchStation(); yield break; }
             if (!AutoTestConfig.QuitWhenDone) yield break;
             yield return AutoTestUtil.Dwell(AutoTestConfig.QuitDelaySeconds);
             AutoTestUtil.HardQuit();

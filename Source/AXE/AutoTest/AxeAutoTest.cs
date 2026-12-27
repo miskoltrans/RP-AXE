@@ -60,6 +60,8 @@ namespace RPAxe.AutoTest
         public static bool GameplayTest = false;
         // The late lines of the tree, Space Center -> VAB -> orbit (AxeLateLinesTest). Command line only.
         public static bool LateLinesTest = false;
+        // The space stations, the same way (AxeStationsTest). Command line only, also together with the late lines.
+        public static bool StationsTest = false;
         // Load this save folder instead of starting a new game, and compare it with its file (AxeCareerLoadTest).
         // Command line only: -axe-autotest-career=<folder under saves/>. Always point it at a COPY.
         public static string CareerSave = "";
@@ -115,6 +117,12 @@ namespace RPAxe.AutoTest
                     Enabled = true;
                     LateLinesTest = true;
                     Debug.Log("[AXE][AutoTest] late lines test enabled via " + AxeGameplayTest.LateFlag + ".");
+                }
+                if (Environment.GetCommandLineArgs().Any(a => string.Equals(a, AxeGameplayTest.StationsFlag, StringComparison.OrdinalIgnoreCase)))
+                {
+                    Enabled = true;
+                    StationsTest = true;
+                    Debug.Log("[AXE][AutoTest] stations test enabled via " + AxeGameplayTest.StationsFlag + ".");
                 }
             }
             catch { /* args/env unavailable */ }
@@ -477,8 +485,11 @@ AXE_AUTOTEST
                 if (AxeAvionicsFlightTest.Launch()) yield break;
             }
 
+            // A career that has a station with a laboratory: go aboard and compare its labs with the save, then quit there.
+            if (AutoTestConfig.CareerSave.Length > 0 && AxeCareerLoadTest.Board()) yield break;
+
             // Gameplay test: its VAB and flight drivers carry on from here, and quit.
-            if (AxeGameplayTest.Requested || AxeGameplayTest.LateRequested)
+            if (AxeGameplayTest.Requested || AxeGameplayTest.LateRequested || AxeGameplayTest.StationsRequested)
             {
                 Debug.Log("[AXE][AutoTest] Loading the VAB for the gameplay test...");
                 yield return AutoTestUtil.Dwell(1f);
@@ -580,6 +591,8 @@ AXE_AUTOTEST
                 yield return AxeGameplayTest.RunSpaceCenter();
             else if (AutoTestConfig.LateLinesTest)
                 yield return AxeGameplayTest.RunLateSpaceCenter();
+            if (AutoTestConfig.StationsTest)
+                AxeGameplayTest.RunStationsSpaceCenter();
 
             foreach (ScreenDef s in defs)
             {
@@ -597,7 +610,7 @@ AXE_AUTOTEST
 
             // Opt-in: hand off to the VAB for the craft-pricing sweep (economy-pass ground truth). Not together with a
             // gameplay test: the sweep would run in the same VAB and quit KSP under it.
-            if (AutoTestConfig.PriceCraftTest && !AxeGameplayTest.Requested && !AxeGameplayTest.LateRequested)
+            if (AutoTestConfig.PriceCraftTest && AutoTestConfig.CareerSave.Length == 0 && !AxeGameplayTest.Requested && !AxeGameplayTest.LateRequested && !AxeGameplayTest.StationsRequested)
                 AxeCraftPricer.RequestEditorPhase();
 
             // Opt-in: launch a probe and measure the avionics corruption in flight. Takes precedence over
