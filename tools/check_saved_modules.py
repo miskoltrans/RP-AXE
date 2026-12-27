@@ -27,6 +27,7 @@ KEYS = ("experiment_id", "resource", "title", "bonus", "moduleID", "engineID", "
 ON_PURPOSE = {
     "ModuleSystemHeat": "reactors have one power system (design/Parts/AxeReactors.cfg)",
     "ModuleSystemHeatFissionReactor": "reactors have one power system (design/Parts/AxeReactors.cfg)",
+    "ModuleAlternator": "two late engines have a generator of ours, and KSP's saves nothing (design/Parts/AxeHotRadiator.cfg)",
 }
 
 # Taken off the END of a list on purpose, by what tells them apart. The ones before them keep their place and their states, and KSP
