@@ -623,6 +623,14 @@ static partial class Suites
             Orbit want = new Orbit(n.nextPatch); Until(h, 300 - 45 / pull); Throttle(1); int late = 0; while (FlightInputHandler.state.mainThrottle > 0 && late++ < 100000) f.Step(h); double rest = n.GetBurnVector(f.O).magnitude; f.Step(h); Until(h, Clock.time + 60);
             Is(Math.Abs(rest) < 0.32 + pull * 0.02 && f.Marks == 0 && Off_(f, want, 300) < 0.02 && _said.Count == 1, "90 m/s by hand at " + pull + " m/s2: engine off with " + rest.ToString("0.00") + " m/s left, then exact to " + Off_(f, want, 300).ToString("0.000") + ". \"" + Said() + "\"");
         }
+        // --- the same with both switches on, and too much for the small thrusters: the player flies, the helper only ends it
+        foreach (double pull in new[] { 0.5, 3.6, 30.0 })
+        {
+            Clock.time = 0; Flyer f = Ship(pull * 0.6004); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); f.Switch.smallBurns = f.Switch.exactBurns = true; ManeuverNode n = Point(f, 1000, 150, 0.3);
+            Orbit want = new Orbit(n.nextPatch); double had = f.Tank.amount; Until(h, 1000 - 75 / pull); bool hands = f.Tank.amount == had; Throttle(1); int late = 0; while (FlightInputHandler.state.mainThrottle > 0 && late++ < 100000) f.Step(h);
+            double rest = n.GetBurnVector(f.O).magnitude; hands &= f.Tank.amount == had; Until(h, Clock.time + 120);
+            Is(hands && rest < 0.32 + pull * 0.02 && f.Marks == 0 && Off_(f, want, 1000) < 0.02 && _said.Count == (75 / pull < 60 ? 2 : 1), "both switches on, 150 m/s by hand at " + pull + " m/s2: engine off with " + rest.ToString("0.00") + " m/s left, then exact to " + Off_(f, want, 1000).ToString("0.000") + ". \"" + Said() + "\"");
+        }
         {
             Clock.time = 0; Flyer f = Ship(3); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); f.Switch.smallBurns = false; ManeuverNode n = Point(f, 300, 90, 5);
             double had = f.Tank.amount; Until(h, 291); Throttle(1); Until(h, 360);

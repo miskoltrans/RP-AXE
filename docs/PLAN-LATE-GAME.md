@@ -283,6 +283,6 @@ every part that can command a ship.
 - **Principia:** Principia rules out mods that change orbits in time warp, so there the helper works for the ship on screen. Time warp ends ten
   seconds before, the burn is flown in normal time, and Principia's own plan stays as it is. Never tried with Principia itself.
 
-Offline: suite `burns`, 78 checks. In KSP: the last ship of `-axe-autotest-career`, alone with `-axe-autotest-burns`.
+Offline: suite `burns`, 81 checks. In KSP: the last ship of `-axe-autotest-career`, alone with `-axe-autotest-burns`.
 
 The changelog of 0.9.14 is in `CHANGELOG.md` and, shorter, in `RP-AXE-Changelog.cfg`.

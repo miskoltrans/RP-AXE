@@ -104,10 +104,11 @@ namespace RPAxe.AutoTest
                     + F(mass, "0.00") + " t, avionics steer it: " + AxeBurnHelper.CanSteer(v));
             check(drives.Count > 0 && AxeBurnHelper.CanSteer(v), "it has small thrusters, and its avionics can steer it");
             if (drives.Count == 0) yield break;
-            yield return AutoTestUtil.Guard(ByHand(v), AxeCareerLoadTest.Failed);
+            yield return AutoTestUtil.Guard(ByHand(v, 40.0), AxeCareerLoadTest.Failed);
             yield return AutoTestUtil.Guard(AfterMechJeb(v), AxeCareerLoadTest.Failed);
             Click(h, true);
             check(v.Parts.SelectMany(p => p.FindModulesImplementing<ModuleAxeBurnHelper>()).All(m => m.smallBurns), "the switch for small burns turns on all parts");
+            yield return AutoTestUtil.Guard(ByHand(v, 150.0), AxeCareerLoadTest.Failed);         // with both switches on, and too much for the small thrusters
             yield return AutoTestUtil.Guard(InNormalTime(v), AxeCareerLoadTest.Failed);
             yield return AutoTestUtil.Guard(InWarp(v, 10000f, 1.0, new Vector3d(-3.0, 2.0, 9.0)), AxeCareerLoadTest.Failed);
             yield return AutoTestUtil.Guard(InWarp(v, 1000000f, 20.0, new Vector3d(1.0, -4.0, -8.0)), AxeCareerLoadTest.Failed);
@@ -118,12 +119,11 @@ namespace RPAxe.AutoTest
         }
 
         /// <summary>The player flies: turned to the marker, throttle open half the burn before it, hands off after that.</summary>
-        private static IEnumerator ByHand(Vessel v)
+        private static IEnumerator ByHand(Vessel v, double want)
         {
             ModuleEngines e = v.FindPartModulesImplementing<ModuleEngines>().Where(m => m.EngineIgnited).OrderByDescending(m => m.maxThrust).First();
-            const double want = 40.0;
             double seconds = want * v.GetTotalMass() / e.maxThrust;
-            ManeuverNode n = Put(v, Now + 90.0 + seconds / 2.0, new Vector3d(8.0, -12.0, 37.3));
+            ManeuverNode n = Put(v, Now + 90.0 + seconds / 2.0, new Vector3d(8.0, -12.0, 37.3) * (want / 40.0));
             Orbit target = new Orbit(n.nextPatch);
             double ut = n.UT, size = n.DeltaV.magnitude;
             v.ActionGroups.SetGroup(KSPActionGroup.RCS, true);
@@ -150,7 +150,7 @@ namespace RPAxe.AutoTest
             yield return AxeGameplayTest.Ticks(1f);
             Off(v.orbit, target, ut, out double speed, out double km);
             _say("   by hand: " + F(push, "0.0") + " kN, one tick of it is " + F(push / v.GetTotalMass() * TimeWarp.fixedDeltaTime) + " m/s; in the last tick with thrust " + F(before) + " m/s were left, after it " + F(cut) + "; " + AxeBurnHelper.Said);
-            _check(gone && push > 0.0 && v.ctrlState.mainThrottle == 0f && AxeBurnHelper.Said.Contains("exact to"), "burning by hand along a marker of " + F(size, "0.0") + " m/s: the engine stops by itself, and the marker is gone");
+            _check(gone && push > 0.0 && v.ctrlState.mainThrottle == 0f && AxeBurnHelper.Said.Contains("exact to"), "burning by hand along a marker of " + F(size, "0.0") + " m/s, small burns " + (ModuleAxeBurnHelper.Of(v).smallBurns ? "on" : "off") + ": the engine stops by itself, and the marker is gone");
             _check(speed < 0.05 && km < 5.0, "the path is the planned one: " + F(speed) + " m/s and " + F(km, "0.0") + " km off");
             if (!gone) { AxeGameplayTest.Throttle(v, 0f); Clear(v); }
             AxeGameplayTest.SmartAss(v, "OFF", _say);
