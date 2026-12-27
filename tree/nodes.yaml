@@ -6027,7 +6027,7 @@ nodes:
     discipline: LifeSupport
     tier: 15
     parents: [life_permanentHabitation]
-    flavor: "The first greenhouses that feed a whole crew. There is a module for two people, a dome for four and a big module for eight. Out of the crew's breath, waste and waste water they make all its food and oxygen and nearly all its water, so a base no longer waits for supply ships. They are heavy and take 36 kW per person: bring a reactor, and a scrubber that keeps the carbon dioxide."
+    flavor: "The first greenhouses that feed a whole crew. There is a module for two people, a dome for four and a big module for eight. Out of the crew's breath, waste and waste water they make all its food and oxygen and nearly all its water, so a base can go for years without a supply ship. They are heavy and take 36 kW per person: bring a reactor, a scrubber that keeps the carbon dioxide, and nitrogen, because a little air always leaks out. A small base needs about 100 kg of it a year."
     parts: [AXE-farm-4m, AXE-farm-dome, AXE-farm-9m]
     # ADDED 2026-12-27 (docs/PLAN-LATE-GAME.md, step 5), tier by the user. The parts: design/Parts/AxeMoonBase.cfg.
 
