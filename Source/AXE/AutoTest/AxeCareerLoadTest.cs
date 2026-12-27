@@ -199,6 +199,10 @@ namespace RPAxe.AutoTest
             ConfigNode[] parts = was.GetNodes("PART");
             Check(v.Parts.Count == parts.Length, v.vesselName + " has " + v.Parts.Count + " of " + parts.Length + " parts");
             Check(v.GetCrewCount() == parts.Sum(p => p.GetValues("crew").Length), "with its crew of " + v.GetCrewCount());
+            ModuleAxeBurnHelper h = ModuleAxeBurnHelper.Of(v);
+            if (h != null && !ModuleAxeBurnHelper.Researched(AxeBurnHelperTest.Exact) && !ModuleAxeBurnHelper.Researched(AxeBurnHelperTest.Small))
+                Check(!h.Exact && !h.Small && new[] { "exactBurns", "smallBurns", "nextBurn" }.All(f => !h.Fields[f].guiActive), "without its two nodes the burn helper does nothing and shows nothing");
+            else Debug.Log(Tag + "the burn helper here: " + (h == null ? "none" : "exact burns " + h.Exact + ", small burns " + h.Small));
             foreach (Part p in v.Parts.Where(p => p.FindModulesImplementing<Configure>().Any(c => c.title == Lab)))
             {
                 ConfigNode saved = parts.FirstOrDefault(n => n.GetValue("persistentId") == p.persistentId.ToString()) ?? parts[v.Parts.IndexOf(p)];
