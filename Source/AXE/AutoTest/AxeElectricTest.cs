@@ -905,7 +905,13 @@ namespace RPAxe.AutoTest
             double push = e.finalThrust, flow = (a.mass - b.mass) / (b.ut - a.ut);
             if (push <= 0.0 || flow <= 0.0) { check(false, "the engine starts"); yield break; }
             int left = ignitions();
-            double fuel = v.Parts.SelectMany(p => p.Resources).Where(r => e.propellants.Any(q => q.name == r.resourceName)).Sum(r => r.amount * r.info.density), burn = 0.25 * fuel / flow;
+            double fuel = 0.0;
+            foreach (Propellant q in e.propellants)
+            {
+                e.part.GetConnectedResourceTotals(q.id, q.GetFlowMode(), out double amount, out double _);     // only the tanks this engine draws from
+                fuel += amount * q.resourceDef.density;
+            }
+            double burn = 0.25 * fuel / flow;
             say("   normal time: " + push.ToString("0.00") + " kN, Isp " + (push / flow / G0).ToString("0") + " s, " + (flow * 1000.0).ToString("0.00") + " kg/s, " + b.mass.ToString("0.00") + " t");
             foreach (float rate in new[] { 10f, 100f, 1000f })
             {
@@ -934,6 +940,52 @@ namespace RPAxe.AutoTest
             check(wrong.Length == 0 && !v.packed, "its tanks are as big as before" + (wrong.Length > 0 ? ", not: " + string.Join(", ", wrong) : ""));
             Throttle(v, 0f);
             yield return Ticks(2f);
+        }
+
+        /// <summary>
+        /// MechJeb's "execute next node" on an ordinary ship, the way most burns are flown: it warps to the marker, burns in normal time and stops by itself.
+        /// Background Thrust changes how engines and time warp work together, and none of this may suffer from it.
+        /// </summary>
+        internal static IEnumerator MechJebBurns(Vessel v, Action<bool, string> check, Action<string> say)
+        {
+            const double want = 40.0;
+            var user = new object();
+            object pilot = null;
+            ManeuverNode node = null;
+            try
+            {
+                Type helpers = v.Parts.SelectMany(p => p.Modules.Cast<PartModule>()).First(m => m.moduleName == "MechJebCore").GetType().Assembly.GetType("MuMech.VesselExtensions");
+                object core = helpers.GetMethod("GetMasterMechJeb", Any).Invoke(null, new object[] { v });
+                pilot = core.GetType().GetMethod("GetComputerModule", new[] { typeof(string) }).Invoke(core, new object[] { "MechJebModuleNodeExecutor" });
+                v.ActionGroups.SetGroup(KSPActionGroup.SAS, false);
+                node = v.patchedConicSolver.AddManeuverNode(Planetarium.GetUniversalTime() + 1500.0);
+                node.OnGizmoUpdated(new Vector3d(0.0, 0.0, want), node.UT);
+            }
+            catch (Exception x) { say("MechJeb: " + x); }
+            if (pilot == null || node == null) { check(false, "MechJeb can fly a planned burn"); yield break; }
+            yield return Ticks(1f);
+            State a = Now(v);
+            double left = want, fastest = 1.0, burned = 0.0, warped = 0.0;
+            float deadline = Time.realtimeSinceStartup + 240f;
+            try { pilot.GetType().GetMethod("ExecuteOneNode", Any).Invoke(pilot, new[] { user }); }
+            catch (Exception x) { say("MechJeb: " + x); }
+            while (v.patchedConicSolver.maneuverNodes.Contains(node) && Time.realtimeSinceStartup < deadline)
+            {
+                left = node.GetBurnVector(v.orbit).magnitude;
+                fastest = Math.Max(fastest, TimeWarp.CurrentRate);
+                double thrust = v.FindPartModulesImplementing<ModuleEngines>().Sum(m => m.finalThrust);
+                if (thrust > 0.0 && v.packed) warped += TimeWarp.fixedDeltaTime;
+                if (thrust > 0.0 && !v.packed) burned += TimeWarp.fixedDeltaTime;
+                yield return new WaitForFixedUpdate();
+            }
+            bool done = !v.patchedConicSolver.maneuverNodes.Contains(node);
+            State b = Now(v);
+            say("   MechJeb: " + (done ? "finished" : "NOT finished, state " + Get(pilot, "State")) + " after " + (b.ut - a.ut).ToString("0") + " s, fastest " + fastest.ToString("0") + "x, burned " + burned.ToString("0.0") + " s in normal time and "
+                + warped.ToString("0.0") + " s in time warp, " + ((a.mass - b.mass) * 1000.0).ToString("0") + " kg, " + left.ToString("0.00") + " of " + want + " m/s left");
+            check(done && left < 0.5 && fastest > 4.0 && burned > 1.0, "MechJeb's \"execute next node\" works as before: warps to the marker, burns " + burned.ToString("0") + " s, " + left.ToString("0.00") + " m/s left");
+            if (!done) try { pilot.GetType().GetMethod("Abort", Any).Invoke(pilot, null); } catch (Exception x) { say("MechJeb: " + x); }
+            Throttle(v, 0f);
+            yield return Ticks(1f);
         }
 
         // ------------------------------------------------------------------ Space Center and back

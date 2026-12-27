@@ -314,6 +314,7 @@ namespace RPAxe.AutoTest
             }
             yield return AutoTestUtil.Dwell(8f);
             yield return AxeGameplayTest.BurnInWarp(FlightGlobals.ActiveVessel, Check, x => Debug.Log(Tag + x));
+            yield return AxeGameplayTest.MechJebBurns(FlightGlobals.ActiveVessel, Check, x => Debug.Log(Tag + x));
             Debug.Log(Tag + "RESULT " + (_fail == 0 ? "PASS" : "FAIL") + " (" + _pass + " passed, " + _fail + " failed) with " + FlightGlobals.ActiveVessel.vesselName);
         }
     }

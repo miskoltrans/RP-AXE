@@ -66,6 +66,7 @@ After that it goes aboard the station with the most laboratories, and then to ev
 reactor switched on: does the crew still have power, also at 100,000x?
 With Background Thrust installed it then goes to the ship around the Sun with the most fuel and burns its ordinary rocket
 engine at 10, 100 and 1,000 times speed: the mod changes every engine, not only the electric ones.
+Then MechJeb flies a planned burn with "execute next node", as it does in every normal flight.
 
 **Electric engine test (`-axe-autotest-electric`).** Needs the mod Background Thrust in GameData; the harness is written for the
 Sol install but nothing in it depends on the planets. It builds a probe with an NSTAR ion engine, puts it around the Sun and
