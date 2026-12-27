@@ -280,7 +280,7 @@ namespace RPAxe
         {
             if (__state == null) return;
             __instance.propellants = __state;
-            if (!(__result > 0)) return;                   // the xenon is gone
+            if (!(__result > 0) || CheatOptions.InfinitePropellant) return;      // the xenon is gone, or nothing costs anything
             Propellant electricity = AxeElectricPower.Electricity(__instance);
             electricity.currentRequirement = electricity.currentAmount = mass * __instance.mixtureDensityRecip * electricity.ratio;
             electricity.isDeprived = false;

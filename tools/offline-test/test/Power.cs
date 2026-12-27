@@ -293,7 +293,7 @@ static partial class Suites
             Is(Near(x, 0.35), "free electricity above 100,000x is not used: " + Pc(x));
             var p = new PowerShip(2000) { Sun = (t, dt) => 0.908, Load = 0.1 }; p.Engine(); CheatOptions.InfinitePropellant = true;
             double y = p.Fly(1000, 100); CheatOptions.InfinitePropellant = false;
-            Is(Near(y, 1), "the player's own cheat for infinite propellant gives full thrust");
+            Is(Near(y, 1) && p.Paid == 0 && p.Lowest > 0.95, "the player's own cheat for infinite propellant gives full thrust and takes no electricity: battery never below " + Pc(p.Lowest));
         }
 
         // --- everybody else
