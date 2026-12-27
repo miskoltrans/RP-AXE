@@ -1,7 +1,8 @@
 # Plan: late lines that lead somewhere
 
-**You are here (2026-12-27): steps 1 and 2 are released together in 0.9.13, tested in KSP. Next is step 3, the test of electric
-engines, once the user says go. Open on the plan page: whether to build the mission "six people for a year".**
+**You are here (2026-12-27): steps 1 and 2 are released in 0.9.13. Step 3 is flown: electric engines burn in time warp. Step 4 is
+built on the branch `electric`, not released. Open: whether engines should follow the power there is, what to do about late nuclear
+engines that overheat, and whether to build the mission "six people for a year".**
 
 One step at a time: agree, build on a branch, test offline, look in KSP, release, next step. No step starts without a go.
 
@@ -19,8 +20,8 @@ One step at a time: agree, build on a branch, test offline, look in KSP, release
 |---|---|---|
 | 1 | Three late lines: Mini-Mag Orion, late solar arrays, laser network. Plus what each comms level is good for | released in 0.9.13 |
 | 2 | Space stations: three ways to build one, a science field for each module, bigger labs | released in 0.9.13 |
-| 3 | Test electric engines that burn in time warp | needs a test plugin and KSP |
-| 4 | Release them, with 100 times the thrust as a difficulty switch, off by default | after step 3 |
+| 3 | Test electric engines that burn in time warp | flown on 2026-12-27, Background Thrust works |
+| 4 | Release them, with 100 times the thrust as a difficulty switch, off by default | built on `electric`, waits for the user |
 | 5 | Moon base: fuel from ice, greenhouses that feed people | open: which tiers |
 | 6 | Exact burns at tier 14, burns without you at tier 16 | open: how a burn starts |
 
@@ -106,6 +107,61 @@ user's (`-axe-autotest-career=<folder>`), one start each:
 The merge that KSP wrote passes `check_saved_modules.py`, `check_tech_refs.py`, `contracts.py check` and `check_solar_wear.py`.
 
 Not seen in KSP: the Sol install (its merge passes the same checks offline), and a flight from the ground with the new parts.
+
+## Step 3, as tested
+
+Sol install, Background Thrust 0.6.12, `-axe-autotest-electric` (`Source/AXE/AutoTest/AxeElectricTest.cs`), third flight, 2026-12-27.
+A probe on the Dawn bus with an NSTAR: 91.7 mN, Isp 3,096 s, 2.31 kW in normal time.
+
+| Question | Answer |
+|---|---|
+| Does it burn at 100 to 100,000 times speed? | Yes. 99.8 to 99.9% of the speed and of the xenon at every rate, up to 6,000,000 |
+| Does a planned burn stop by itself? | Yes. 60 m/s, 13.8 days in 86 s, 0.00 m/s left. Time slows down step by step |
+| Does MechJeb hold a direction in time warp? | Yes, Smart A.S.S. holds prograde within 0.01 degrees. "Execute next node" doesn't work in time warp (their issue 9) |
+| Far from the Sun? | At full throttle the engine drains the battery, goes out below 0.8% and stays out until it is shut down and started by hand. It wastes no xenon. Throttled down to the power there is, it burns on at every rate |
+| At night? | With the Dawn bus's own battery (22,050 kJ) it burns through every night 800 km up. With 4,000 kJ it goes out in the first night |
+| With a reactor? | Yes. Before step 4, SystemHeat's half dropped time warp to 100 times. Now it runs at 1,000,000 |
+| Leave the probe and come back? | Nothing is lost. The engine works, also without a radio link |
+
+- **Only the ship being flown burns:** the mod switches its background part off for RealFuels engines (`AllowBackgroundProcessing`).
+- **From 100,000 times speed on, electricity is free.** That is BetterTimeWarp, which we recommend: its preset sets the cheat
+  `InfiniteElectricity` above warp index 4. An ion engine needs no arrays there. Kerbalism's own consumers still pay.
+- SAS modes and MechJeb need Basic Avionics on a probe with fixed avionics, like everything else in the game.
+
+## Step 4, as built
+
+| What | Where |
+|---|---|
+| Background Thrust is recommended, in every preset and in the README | `tools/gen_netkan.py` |
+| Reactors have one power system, Kerbalism's. SystemHeat's is gone, RealismOverhaul's radiator masses are back in (24 kg to 2.5 t) | `design/Parts/AxeReactors.cfg` |
+| Dawn's and Deep Space 1's built-in engine takes 2.3 kW, like the same engine as a part | `design/Parts/AxeElectricEngines.cfg` |
+| Switch "Electric engines push 100 times harder", difficulty settings, page RP-AXE, off by default. In flight: 99.6 times the push, same power, same Isp, ages 100 times faster | `Source/AXE/AxeElectricThrust.cs` |
+| The radiator node says that only late nuclear engines need its panels | `tree/nodes.yaml` |
+
+Offline: suite `electric` in `tools/offline_test.py`, 30 checks. `tools/check_saved_modules.py` knows the two modules that are gone on
+purpose.
+
+**Proposed, not built:** engines that take only the power there is, at every warp rate, and go on by themselves after a night. The
+flight test has a prototype (`Follower`): 35% push with 35% of the power, no flame-out.
+
+## Found on the way: late nuclear engines overheat
+
+By the numbers in the merged config and SystemHeat's code, not flown. SystemHeat switches an engine off above its limit.
+
+| Engine | Heat | Limit | Off after | Our biggest panel, 1.3 MW and 3.8 t |
+|---|---|---|---|---|
+| Dusty plasma fission fragment, T15 | 705 MW | 1,500 K | 7 s | 543 panels, 2,057 t |
+| Afterburning fission fragment, T15 | 450 MW | 1,400 K | 8 min | 347 panels, 1,313 t |
+| Nuclear salt water, T16 | 536 MW | 2,500 K | 1 s | 413 panels, 1,564 t |
+| Mini-Mag Orion, T16, both sizes | 2.6 MW | 473 K | 3 s | 3 panels, 11 t |
+
+Our six panels radiate no more above 500 K. The engines are meant for radiators at 1,200 K and more, which only the mod Heat Control
+has. NASA's study of the dusty plasma engine (Werka, NIAC 2011, `niac_2011_phasei_werka_ffre_tagged.pdf`, pages 11 and 12) gives 113.4 t for
+the engine, the mass ours has, and 64.1 t for its cooling. For the afterburning one it is 179 t of radiators plus 15% for pumps
+(figure 6-4). RealismOverhaul calls the salt-water engine science fiction and cites a paper that says it doesn't work.
+
+Ways out: build the cooling into the engines like in the reactors, with NASA's masses, and move the six panels to a node where they
+are useful; or add Heat Control; or leave it.
 
 ## Draft for the changelog
 
