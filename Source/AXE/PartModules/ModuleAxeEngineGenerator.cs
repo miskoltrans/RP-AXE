@@ -18,12 +18,12 @@ namespace RPAxe
         [KSPField(guiActive = true, guiName = "Generator", guiFormat = "N0", guiUnits = " kW")]
         public float now;
 
-        private ModuleEngines _engine;
+        private List<ModuleEngines> _engines;                              // one for each mode, when the engine has two
 
         public override void OnStart(StartState state)
         {
             base.OnStart(state);
-            _engine = part.FindModuleImplementing<ModuleEngines>();
+            _engines = part.FindModulesImplementing<ModuleEngines>();
         }
 
         public override string GetModuleDisplayName() => "Generator";
@@ -32,7 +32,10 @@ namespace RPAxe
         /// <summary>Kerbalism calls this by its name on every tick of a loaded ship, and takes the changes per second.</summary>
         public string ResourceUpdate(Dictionary<string, double> availableResources, List<KeyValuePair<string, double>> resourceChangeRequest)
         {
-            now = _engine == null || !(_engine.finalThrust > 0f) || !(_engine.maxThrust > 0f) ? 0f : power * Mathf.Clamp01(_engine.finalThrust / _engine.maxThrust);
+            now = 0f;
+            if (_engines != null)
+                foreach (ModuleEngines e in _engines)
+                    if (e.finalThrust > 0f && e.maxThrust > 0f) now = Mathf.Max(now, power * Mathf.Clamp01(e.finalThrust / e.maxThrust));
             if (now > 0f) resourceChangeRequest.Add(new KeyValuePair<string, double>("ElectricCharge", now));
             return "engine generator";
         }

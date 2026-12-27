@@ -439,6 +439,8 @@ namespace RPAxe.AutoTest
             Fill(v, 0.15, 0.0);
             Thruster(v).Shutdown();
             SaveToTry(v, "try-electric");
+            v.BackupVessel();
+            v.protoVessel.protoPartSnapshots.First(p => p.partName == Live(Dish)).Save(_dish = new ConfigNode("PART"));
             Thruster(v).Activate();
 
             // --- at Earth's distance from the Sun: first in normal time, that is the yardstick
@@ -859,6 +861,7 @@ namespace RPAxe.AutoTest
         }
 
         private const string Spawned = "AXE late engine";
+        private static ConfigNode _dish;                                   // the probe's dish while its radio works: the test switches that off for good
 
         private static ConfigNode Piece(string part) => ProtoVessel.CreatePartNode(part, ShipConstruction.GetUniqueFlightID(HighLogic.CurrentGame.flightState));
 
@@ -943,8 +946,7 @@ namespace RPAxe.AutoTest
             const string fuel = "FissionParticles";
             const double litres = 538.0;                                   // what the tank says in the VAB when it is set to fission fragments
             AvailablePart engine = Info("RO-fftdustyplasmaffre"), ring = Info("restock-drone-core-375-1"), tank = Info("fft-fueltank-fission-radial-3");
-            Vessel probe = FlightGlobals.Vessels.FirstOrDefault(x => x.vesselName == ElectricName);
-            if (engine == null || ring == null || tank == null || probe == null || Info("AXE-hot-radiator") == null) { Debug.Log(Tag + "no nuclear ship to try, a part of it is not in this install"); yield break; }
+            if (engine == null || ring == null || tank == null || _dish == null || Info("AXE-hot-radiator") == null) { Debug.Log(Tag + "no nuclear ship to try, a part of it is not in this install"); yield break; }
             CheatOptions.InfinitePropellant = CheatOptions.InfiniteElectricity = false;
             List<ConfigNode> pieces = Hot(engine, 11);
             float up = Top(pieces, engine, ring) + ring.partPrefab.FindAttachNode("top").position.y;
@@ -958,10 +960,7 @@ namespace RPAxe.AutoTest
             Outside(pieces, store, new Vector3(0f, up + 2.5f, 0f), Quaternion.identity);
 
             // the dish as the probe has it, with the technology it got in the VAB
-            if (probe.loaded) probe.BackupVessel();
-            var dish = new ConfigNode("PART");
-            probe.protoVessel.protoPartSnapshots.First(p => p.partName == Live(Dish)).Save(dish);
-            ConfigNode fresh = Piece(Live(Dish));
+            ConfigNode dish = _dish.CreateCopy(), fresh = Piece(Live(Dish));
             foreach (string id in new[] { "uid", "mid", "persistentId", "parent" }) dish.SetValue(id, fresh.GetValue(id), true);
             dish.RemoveValues("attN");
             dish.RemoveValues("sym");
@@ -975,7 +974,9 @@ namespace RPAxe.AutoTest
             AlongPath(v);
             yield return SasHold(v, VesselAutopilot.AutopilotMode.Prograde);
             Part stored = v.Parts.First(p => p.partInfo == tank);
-            Check(v.Parts.Count == 15 && stored.Resources.Contains(fuel) && stored.Resources.Count == 1 && Math.Abs(stored.Resources[fuel].maxAmount - litres) < 1.0,
+            float heard = Time.realtimeSinceStartup + 30f;
+            while ((v.Connection == null || !v.Connection.IsConnectedHome) && Time.realtimeSinceStartup < heard) yield return null;
+            Check(v.Parts.Count == 15 && v.Connection != null && v.Connection.IsConnectedHome && v.IsControllable && stored.Resources.Contains(fuel) && stored.Resources.Count == 1 && Math.Abs(stored.Resources[fuel].maxAmount - litres) < 1.0,
                   "a nuclear ship to try by hand: " + v.Parts.Count + " parts, " + v.GetTotalMass().ToString("N0") + " t, in the tank " + string.Join(", ", stored.Resources.Cast<PartResource>().Select(r => r.amount.ToString("N0") + " of " + r.maxAmount.ToString("N0") + " l " + r.resourceName).ToArray())
                   + ", link home: " + (v.Connection != null && v.Connection.IsConnectedHome) + ", control: " + v.IsControllable);
 
@@ -1015,6 +1016,7 @@ namespace RPAxe.AutoTest
             yield return AutoTestUtil.Dwell(0.6f);
             yield return Settle(v);
             v.ActionGroups.ToggleGroup(KSPActionGroup.Custom02);
+            Throttle(v, 0f);                                               // the player opens it
             yield return Ticks(2f);
             double had = Amount(v, "ElectricCharge");
             yield return Ticks(10f);

@@ -225,9 +225,10 @@ engine).
   speed. If an engine or the panel changes, that suite says which number in a description is wrong.
 
 - **A panel takes 1.5 kW as long as it is unfolded,** also while the engine is off. That is 17 kW for eleven, so its text says to fold it in.
-- **The generators of the two fission-fragment engines** (300 and 150 kW at full thrust) go through Kerbalism's books now
+- **The generators of the two fission-fragment engines** (300 and 500 kW at full thrust) go through Kerbalism's books now
   (`Source/AXE/PartModules/ModuleAxeEngineGenerator.cs`). KSP's own `ModuleAlternator` fills the battery past them. Kerbalism calls that
-  incoherent above 1,000x and ends time warp, and these engines have to burn for months. Suite `power` has both on Kerbalism's own code.
+  incoherent above 1,000x and ends time warp, and these engines have to burn for months. The afterburning one had two of them, 150 and
+  500 kW, now it has RealismOverhaul's. Suite `power` has KSP's and ours on Kerbalism's own code.
 
 ## Step 5, as built
 

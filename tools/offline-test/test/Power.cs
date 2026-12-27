@@ -330,15 +330,17 @@ static partial class Suites
             var old = new PowerShip(500) { Straight = 300, Load = 0.5 }; _ended = 0; old.Fly(1000, 200); int slow = _ended; old.Fly(10000, 200);
             Is(slow == 0 && _ended > 100, "a generator as KSP has it: Kerbalism leaves it alone at 1,000x, at 10,000x it ends time warp");
             var burn = Raw<ModuleEnginesRF>(); burn.maxThrust = burn.finalThrust = 0.043f;
-            var ours = Raw<RPAxe.ModuleAxeEngineGenerator>(); ours.power = 300; Set(ours, "_engine", burn);
+            var other = Raw<ModuleEnginesRF>(); other.maxThrust = 4.651f;                      // the second mode of the afterburning one
+            var ours = Raw<RPAxe.ModuleAxeEngineGenerator>(); ours.power = 300; Set(ours, "_engines", new List<ModuleEngines> { burn, other });
             foreach (double w in Warps)
             {
                 var s = new PowerShip(500) { Generator = ours, Load = 17.5, Crew = 0.5 }; _ended = 0; s.Fly(w, 300);
                 Is(_ended == 0 && s.Lowest > 0.99 && s.Hungry == 0 && ours.now == 300, "ours at " + w.ToString("N0") + "x: time warp goes on, 18 kW out of a battery of 500 kJ, which is never below " + Pc(s.Lowest));
             }
             burn.finalThrust = 0.0215f; var half = new PowerShip(500) { Generator = ours, Load = 1 }; half.Tick(0.02); float now = ours.now;
-            burn.finalThrust = 0; half.Fly(1, 100);
-            Is(Near(now, 150) && ours.now == 0 && half.Battery.amount < 500, "at half the thrust it makes " + now + " kW, and nothing when the engine is off");
+            burn.finalThrust = 0; half.Fly(1, 100); float off = ours.now; double left = half.Battery.amount;
+            other.finalThrust = 4.651f; half.Tick(0.02);
+            Is(Near(now, 150) && off == 0 && left < 500 && ours.now == 300 && half.Battery.amount > left, "at half the thrust it makes " + now + " kW, nothing when the engine is off, and all of it in the engine's other mode");
         }
         Is(Errors.Count == before, "nothing was logged as an error");
     }
