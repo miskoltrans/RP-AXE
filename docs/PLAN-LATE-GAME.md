@@ -292,8 +292,17 @@ capacity (it removes the liquid's own on purpose, `ResourceHsps.cfg`). In that s
 tank, with nothing boiling, and in the warm tank the liquid then boils for the whole time. The extra loss grows with the third power of the
 absence. It hits every ship with hydrogen, methane or oxygen that nobody flies for months, in RO without RP-AXE too.
 
-**Corrected in RP-AXE** (`Source/AXE/AxeBoiloffWhileAway.cs`, the maintainer's decision, 2026-12-27). It hands RealFuels the absence in hours,
-and RealFuels does the rest. Offline: suite `boiloff`, 28 checks with RealFuels' own code. In KSP: live test `boil`, the base's two tanks
+**Corrected in RP-AXE** (`Source/AXE/AxeBoiloffWhileAway.cs`, the maintainer's decision, 2026-12-27). It hands RealFuels the absence in small
+steps, an hour under good insulation and minutes for a bare tank, and RealFuels does the rest. A tank takes 2 ms for 90 days and about 50 ms for
+ten years, once, when the ship loads. On the launch pad the pump keeps the tanks full, so there the fix leaves everything to RealFuels (its first
+version did not, and would have emptied every tank on the pad).
+
+**RealFuels knows about it.** A comment in `SetAnalyticTemperature` (2021) says that boiling should slow the warming down, and
+[pull request 359](https://github.com/KSP-RO/RealFuels/pull/359), a draft since April 2026, replaces all of this with a boil-off that Kerbalism
+also runs while nobody is on board. An absence would then count twice, so the fix switches itself off as soon as `ModuleFuelTanks` has a
+`BackgroundUpdate`. The maintainer reported the numbers below as [issue 388](https://github.com/KSP-RO/RealFuels/issues/388).
+
+Offline: suite `boiloff`, 34 checks with RealFuels' own code. In KSP, with the first version of the fix: live test `boil`, the base's two tanks
 (31,000 l of hydrogen, 15,100 l of oxygen, 50 layers) on a probe around the Sun, each time from the same save:
 
 | 90 days, the last two a year | skin | hydrogen gone | the heat is enough for | oxygen gone | the heat is enough for |

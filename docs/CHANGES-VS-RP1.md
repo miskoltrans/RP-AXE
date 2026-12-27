@@ -329,7 +329,8 @@ All of these lived in RP0.dll / KCT and are **REMOVED** with it (`docs/RESTART.m
   alone and documented).
 - **NEW — boil-off after an absence is corrected** (`Source/AXE/AxeBoiloffWhileAway.cs`). RealFuels works out a whole absence in one
   step and boils off far too much: a full, insulated hydrogen tank was almost empty after 90 days alone, with the player on board it loses
-  about 3%. AXE hands RealFuels the absence in hours. The one patch AXE carries for another mod's bug, on purpose.
+  about 3%. AXE hands RealFuels the absence in small steps. The one patch AXE carries for another mod's bug, on purpose. It switches itself
+  off once RealFuels has a boil-off that runs while nobody is on board (their pull request 359).
 - **NEW — electric engines worth flying**: Background Thrust is a recommended mod (burns in time warp, tested
   in flight 2026-12-27). The ion engines built into Dawn and Deep Space 1 need electricity
   (`AxeElectricEngines.cfg`). A switch in the difficulty settings makes electric engines push 100 times

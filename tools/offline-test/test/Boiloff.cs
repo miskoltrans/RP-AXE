@@ -83,6 +83,10 @@ static partial class Suites
             return this;
         }
 
+        /// On the launch pad the pump of the clamps leaves this note with every tank before each tick.
+        internal ColdTank OnThePump() { Tank.fueledByLaunchClamp = true; return this; }
+        internal ColdTank Cooled(double watts) { _part.thermalInternalFlux = -watts / 1000; return this; }                  // a radiator or a cooler
+
         internal ColdTank Fly(double days, double warp = 100000) { double dt = 0.02 * warp; for (double t = days * 86400; t > 1; t -= dt) Tick(Math.Min(dt, t)); return this; }
         internal ColdTank Away(params double[] days) { foreach (double d in days) Tick(d * 86400).Fly(1, 1000); return this; }                    // a day on board after each absence
     }
@@ -92,6 +96,12 @@ static partial class Suites
 
     static ColdTank Hydrogen(int layers = 50, double around = 253.07, double skin = 253.07, double mass = 0.65923) => new ColdTank(mass, 49.44, layers, around, skin, 22.091, (ForHydrogen(), 31000, 0.07085, 448500));
     static ColdTank Oxygen(int layers = 50, double around = 253.07, double skin = 253.07, double mass = 0.51940) => new ColdTank(mass, 30.61, layers, around, skin, 94.3036, (ForOxygen(), 15100, 1.141, 213000));
+
+    static ColdTank Fluorine() => new ColdTank(0.5194, 30.61, 0, 253.07, 253.07, 88.45, (new FuelTank { name = "LqdFluorine", temperature = 88.4f, wallThickness = 0, resourceConductivity = 0.1355 }, 15100, 1.505, 172112));
+
+    /// What RealFuels' pull request 359 looks like from outside.
+    sealed class Rebuilt { void ProcessBoiloff(double deltaTime) { } public static string BackgroundUpdate() => ""; }
+    sealed class HalfRebuilt { void CalculateTankBoiloff(double deltaTime) { } public static string BackgroundUpdate() => ""; }
 
     static void Boiloff()
     {
@@ -123,8 +133,17 @@ static partial class Suites
             Is(once.Boiled > 10 * fly.Heat && thrice.Lost() < 0.2 * once.Lost(), $"{what}, RealFuels alone: away for 90 days in one go {Pct(once.Lost())} is gone ({once.Boiled / 1000:0} MJ), away three times 30 days {Pct(thrice.Lost())}. That's the bug: it takes the wall to be {make(50, 1).Tick(90 * 86400).Warmer:0.0} K warmer than the {what} for 90 days, and really it is {fly.Warmer:0.00} K");
         }
 
+        Is(Oxygen(0).OnThePump().Tick(90 * 86400).Lost() == 0, "RealFuels alone, 90 days on the launch pad: the pump keeps the tank full");
+        var bare = new[] { ("hydrogen", (Func<ColdTank>)(() => Hydrogen(0))), ("oxygen", () => Oxygen(0)), ("fluorine without foam", Fluorine) };
+        double[] hours = { 3, 12, 24, 72 };
+        double[][] alone = bare.Select(b => hours.Select(x => b.Item2().Tick(x * 3600).Lost()).ToArray()).ToArray();
+
         // ---- and with ours
-        Is(H.CreateClassProcessor(typeof(RPAxe.AxeHarmony).Assembly.GetType("RPAxe.AxeBoiloffWhileAway", true)).Patch()?.Count > 0, "AxeBoiloffWhileAway fits RealFuels");
+        Type fix = typeof(RPAxe.AxeHarmony).Assembly.GetType("RPAxe.AxeBoiloffWhileAway", true);
+        bool Needed(Type tanks) => (bool)fix.GetMethod("Needed", Members).Invoke(null, new object[] { tanks });
+        Is(Needed(typeof(ModuleFuelTanks)) && !Needed(typeof(Rebuilt)) && !Needed(typeof(HalfRebuilt)), "it steps aside once RealFuels has a boil-off of its own for the time away, or an absence would count twice");
+        Is(H.CreateClassProcessor(fix).Patch()?.Count > 0, "AxeBoiloffWhileAway fits RealFuels");
+        Is(Oxygen(0).OnThePump().Tick(90 * 86400).Lost() == 0, "90 days on the launch pad: the pump still keeps the tank full");
         foreach ((string what, Func<int, double, ColdTank> make) in liquids)
         {
             Is(make(50, 1).Fly(90).Lost() == flown[what], $"{what}: on board nothing changes");
@@ -141,11 +160,16 @@ static partial class Suites
         Is(Near(leave, stay, 0.03), $"left while the sun shone on its skin: {Pct(stay)} on board, {Pct(leave)} away");
         ColdTank dry = Hydrogen(10).Tick(20 * 365 * 86400.0);
         Is(dry.Left() == 0 && dry.Coldest == 0, "a tank that runs dry on the way is empty, not less");
-        ColdTank bare = Hydrogen(0).Tick(86400), left = Hydrogen(0).Fly(1);
-        Is(bare.Lost() <= 1 && Math.Abs(bare.Lost() - left.Lost()) < 0.15, $"without insulation a day costs {Pct(bare.Lost())}, on board {Pct(left.Lost())}");
+        for (int b = 0; b < bare.Length; b++)              // small ticks on board: at 100,000x RealFuels itself loses up to a quarter too much from a bare tank
+        {
+            double[] on = hours.Select(x => bare[b].Item2().Fly(x / 24, 1000).Lost()).ToArray(), off = hours.Select(x => bare[b].Item2().Tick(x * 3600).Lost()).ToArray();
+            Is(hours.Select((_, k) => Near(off[k], on[k], 0.01)).All(x => x), $"{bare[b].Item1}, no layers: on board / away / RealFuels alone for " + string.Join(", ", hours.Select((x, k) => $"{x} hours {Pct(on[k])} / {Pct(off[k])} / {Pct(alone[b][k])}")));
+        }
+        double[] watts = { 1, 2, 5 }, warm = watts.Select(w => Hydrogen().Cooled(w).Fly(90).Lost()).ToArray(), away = watts.Select(w => Hydrogen().Cooled(w).Tick(90 * 86400).Lost()).ToArray();
+        Is(watts.Select((_, k) => Math.Abs(away[k] - warm[k]) < 0.0005).All(x => x) && away[2] < 0.0005, "cooled with " + string.Join(", ", watts.Select((w, k) => $"{w} W: {Pct(warm[k])} on board, {Pct(away[k])} away")));
         ColdTank Both() => new ColdTank(0.9, 60, 50, 253.07, 253.07, 22.091, (ForHydrogen(), 25000, 0.07085, 448500), (ForOxygen(), 9000, 1.141, 213000));
-        ColdTank on = Both().Fly(120), off = Both().Tick(120 * 86400);
-        Is(Near(off.Lost(), on.Lost(), 0.03) && off.Lost(1) == 0 && on.Lost(1) == 0, $"hydrogen and oxygen in one tank: {Pct(on.Lost())} on board and {Pct(off.Lost())} away of the hydrogen, none of the oxygen, which is far below its boiling point there");
+        ColdTank both = Both().Fly(120), left = Both().Tick(120 * 86400);
+        Is(Near(left.Lost(), both.Lost(), 0.03) && left.Lost(1) == 0 && both.Lost(1) == 0, $"hydrogen and oxygen in one tank: {Pct(both.Lost())} on board and {Pct(left.Lost())} away of the hydrogen, none of the oxygen, which is far below its boiling point there");
         ColdTank gas = Oxygen(); _gas = 0; gas.Tick(90 * 86400);
         double average = gas.Lost() * 15100 * 1.141 / 1000 / 1e-6 / (90 * 86400);
         Is(Near(-gas.GasRate, average, 0.01), $"Kerbalism hears of the gas at the rate it came, {-gas.GasRate:0.000} l/s on average {average:0.000}");
