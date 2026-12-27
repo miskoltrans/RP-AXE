@@ -47,6 +47,7 @@ namespace RPAxe.AutoTest
                 case "toobig": return OnBurnShip(AxeBurnHelperTest.TooBig);
                 case "principia": return OnBurnShip(AxeBurnHelperTest.PrincipiasWay);
                 case "away": return OnBurnShip(LiveAway);
+                case "boil": return LiveBoil();
                 default: return null;
             }
         }
