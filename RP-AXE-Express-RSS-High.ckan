@@ -14,6 +14,12 @@
     "ksp_version_max": "1.12.5",
     "depends": [
         {
+            "name": "Scatterer-config-default"
+        },
+        {
+            "name": "Scatterer-sunflare-default"
+        },
+        {
             "name": "MechJeb2"
         },
         {
@@ -90,12 +96,6 @@
         },
         {
             "name": "Scatterer"
-        },
-        {
-            "name": "Scatterer-config-default"
-        },
-        {
-            "name": "Scatterer-sunflare-default"
         },
         {
             "name": "DistantObject"

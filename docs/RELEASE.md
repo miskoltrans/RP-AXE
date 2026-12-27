@@ -6,6 +6,23 @@ place the version number lives**), `GameData/RP-AXE/RP-AXE-Changelog.cfg` + `CHA
 
 ## Resume here (state as of 2026-12-27)
 
+**CKAN lists RP-AXE and both RSS presets since 2026-12-27** (https://github.com/KSP-CKAN/NetKAN/pull/12042 merged).
+What that means for every release:
+
+- **Publish a normal GitHub release, never a pre-release.** The bot marks a pre-release `testing`, and CKAN's default
+  setting hides that completely. "(beta)" in the title is fine. 0.9.0 to 0.9.12 were pre-releases; 0.9.13 was switched
+  with `gh release edit v0.9.13 --prerelease=false --latest` (fires `released`, so Discord does not announce twice).
+- The bot looks every 30 minutes and downloads the zip from the GitHub release. Never replace a published zip: CKAN
+  keeps its hash. A broken release gets a new number.
+- **`RP-AXE*.netkan` on `main` is live**, for the version that is out now. A new dependency goes to `main` together with
+  the release that needs it.
+- After a change to a list, press through it with dry runs on a throwaway instance (`ckan instance fake`, pipe `n` to the
+  last question), **with and without `--no-recommends`**. Order matters: `NAME_FIRST` and the Sol list in
+  `tools/gen_netkan.py`.
+- Sol is not in CKAN's default repository, so `RP-AXE-Express-Sol.ckan` stays a release file. It depends on RP-AXE and
+  installs the version CKAN lists. Next step if wanted: ask Sol's team to list it (https://github.com/RSS-Reborn/CKAN-meta).
+- SpaceDock (https://spacedock.info/mod/4731/RP-AXE) needs no more uploads: CKAN does not read it. "Request addition to CKAN" stays unticked.
+
 **0.9.13 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.13 (pre-release, tag `v0.9.13` =
 `fc88274`, eight assets; zip sha256 `114337a3…3ff4`, 55.5 MB, a copy in `dist/` for SpaceDock). Steps 1 and 2 of
 docs/PLAN-LATE-GAME.md in one release: three late lines with an end, and stations (44 nodes became 31, five science
@@ -182,23 +199,8 @@ re-inflated with netkan.exe (running the downloaded exe was blocked this session
 each `asset_match` selects exactly one v0.9.1 asset and its zip holds the `find` folder. The PR showed no
 checks after the push (fork workflows likely await maintainer approval).
 
-**0.9.0 public beta** went out 2026-10-11 (seven assets). **The CKAN listing is waiting on a human:**
-https://github.com/KSP-CKAN/NetKAN/pull/12042, opened 2026-12-15 from the fork `miskoltrans/NetKAN`,
-branch `add-rp-axe` (it replaces #11689, open since 2026-10-12 and never reviewed; three metanetkan stubs; the real metadata is `RP-AXE.netkan` and
-`RP-AXE-Express-RSS-{High,Low}.netkan` on `main`). Expect weeks; nobody is polling it.
-
-When something happens on the PR:
-- **Reviewer asks for a change in a stub** → edit `NetKAN/RP-AXE*.netkan` on the fork's `rp-axe` branch
-  and push; the PR updates itself.
-- **Reviewer asks for a change in the metadata** (lists, install stanza, description) → edit
-  `tools/gen_netkan.py`, run `python tools/gen_netkan.py`, re-inflate with netkan.exe (see "Publishing"),
-  commit + push `main`, re-upload the `.ckan` assets (`gh release upload v0.9.0 ... --clobber`). No PR
-  change needed: the stubs read `main`.
-- **Merged** → (1) README "Install" becomes: *in CKAN, tick `RP-AXE Express (RSS, High graphics)` or
-  `RP-AXE Express (RSS, Low graphics)` and install; untick the further recommendations* (keep the two-file path as the fallback for people
-  who read old posts); (2) edit the forum thread and the SpaceDock description: "installing becomes a
-  single tick" is now true; (3) tick the checklist below.
-- **Closed / stalled** → ask in the PR; the fallback stays the release-page `.ckan` files, which work today.
+**0.9.0 public beta** went out 2026-10-11 (seven assets). The CKAN listing took from 2026-10-12 (#11689, never reviewed)
+to 2026-12-27 (#12042, merged): three metanetkan stubs there, the real metadata here.
 
 **Promotion did not wait for the merge (decided 2026-10-19).** SpaceDock and the announcements go out
 now, with the two-`.ckan`-file install. The working copy of every text (SpaceDock form values + long
@@ -210,9 +212,6 @@ push `main`, re-upload the `.ckan` assets; link both from the README.
 
 Independent of the PR: delete `..\ksp_instance_cleanroom_gui` once the GUI run is done; the seed is
 in step with RP-1 v4.9.0.0 (2026-12-23, branch `rp1-4.9-refresh`).
-
-To pick this up in a fresh session: *"Resume the RP-AXE release: read docs/RELEASE.md 'Resume here',
-then check https://github.com/KSP-CKAN/NetKAN/pull/12042 with `gh pr view 12042 --repo KSP-CKAN/NetKAN`."*
 
 ## Release checklist
 
@@ -253,9 +252,8 @@ Still needs you (each is outward-facing or needs credentials):
       two `.ckan` installs).
 - [x] **Indexer dry run** (2026-10-12): all three netkans inflate with `netkan.exe v1.36.5`; the Express
       presets became marker zips on the release because a metapackage cannot be indexed (see "Publishing").
-- [ ] **CKAN listing**: https://github.com/KSP-CKAN/NetKAN/pull/12042 (opened 2026-12-15 from the
-      `miskoltrans/NetKAN` fork, branch `add-rp-axe`; it replaces #11689, which sat unreviewed for two months; the three metanetkan stubs); the bot validates on the PR. Until it is merged, players install the `.ckan` files from the release page.
-      After the merge: README "Install" becomes "tick RP-AXE Express RSS-High or RSS-Low in CKAN".
+- [x] **CKAN listing**: https://github.com/KSP-CKAN/NetKAN/pull/12042 merged 2026-12-27; all three entries indexed at 20:01 UTC,
+      `stable`, zip hash = the release asset. README "Install" says to tick an Express preset.
 - [x] R&D screen eyeballed via the AutoTest screenshot (`Instance/axe-shot-RD.png`, 2026-10-11): every node shows its stock discipline glyph.
 
 ## History rewrite (2026-10-11, before the first push)
