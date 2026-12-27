@@ -47,7 +47,10 @@ ROOT = os.path.dirname(RPAXE)
 SEED = os.path.join(RPAXE, "GameData", "RP-AXE", "seed", "Tree", "TREE-Engines.cfg")
 OVERLAY = os.path.join(RPAXE, "GameData", "RP-AXE", "design", "Tree", "AxeEngineConfigGates.cfg")
 TREE = os.path.join(RPAXE, "GameData", "RP-AXE", "design", "Tree", "AxeTechTree.cfg")
+# Any install with RO shows which part carries which configs. The two RP-1 references were cleaned out on the maintainer's PC (2026-12),
+# and for a while this check passed without having looked at a single engine.
 CACHES = [
+    os.path.join(ROOT, "Instance", "GameData", "ModuleManager.ConfigCache"),
     os.path.join(ROOT, "ksp_rp1_expanded", "GameData", "ModuleManager.ConfigCache"),
     os.path.join(ROOT, "ksp_ro_expanded", "GameData", "ModuleManager.ConfigCache"),
 ]
@@ -88,10 +91,17 @@ ROW = re.compile(
 )
 
 
+# The catch-alls are rows of one @PART[*] patch: `@CONFIG...,* { @techRequired = X }`, each on a line of its own.
+INNER = re.compile(r"@CONFIG(?:\[|:HAS)")
+
+
 def load_overlay_rows(path):
     rows = []
     for line in open(path, encoding="utf-8", errors="replace"):
-        m = ROW.match(line.strip())
+        s = line.strip()
+        if INNER.match(s):
+            s = "@PART[*]:FINAL { @MODULE[Module*EngineConfigs],* { " + s
+        m = ROW.match(s)
         if m:
             part, cfgname, guard, op, target = m.groups()
             rows.append(dict(part=part, cfg=cfgname, guard=guard, op=op, target=target))
@@ -141,6 +151,7 @@ def resolve(part, cfg, rp1, rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verbose", action="store_true", help="list every resolved config")
+    ap.add_argument("--cache", action="append", help="another ModuleManager.ConfigCache to take the engines from")
     args = ap.parse_args()
 
     for p in (SEED, OVERLAY, TREE):
@@ -150,7 +161,10 @@ def main():
     nodes = load_tree_nodes(TREE)
     seed = load_seed_gates(SEED)
     rows = load_overlay_rows(OVERLAY)
-    partcfgs = load_part_configs(CACHES)
+    partcfgs = load_part_configs(CACHES + (args.cache or []))
+    if not partcfgs:
+        print("NOTHING CHECKED: no merged cache with engines in it. Give one with --cache <ModuleManager.ConfigCache>")
+        return 2
 
     print(f"tree:    {os.path.relpath(TREE, RPAXE)}  ({len(nodes)} nodes)")
     print(f"seed:    {os.path.relpath(SEED, RPAXE)}  ({len(seed)} gated CONFIG names)")

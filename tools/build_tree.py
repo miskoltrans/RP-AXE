@@ -1629,6 +1629,7 @@ def emit_engine_config_gates(ladders, pinned, missing, p2n, by):
          upgrade ladder proper; see engine_config_ladders() for the homing rules and their guards.
       1. Per-part fallback from manifest/engine-stats.tsv: @PART[p]{ CONFIG:HAS[#techRequired[R]] -> p2n[p] }
          -- catches what layer 0 left: base configs, the guards above, and configs with no placed token.
+      2a and 2b are rows of ONE @PART[*] patch, in this order.
       2a. Global catch-all per (RP-1 node, CONFIG name), for RP-1 nodes layer 2b cannot see. Config names
          are global identities in RealFuels, so the curated homing of `MMH+NTO` is the right answer for
          `MMH+NTO` on any part -- this reproduces the ladder on parts engine-stats never heard of.
@@ -1689,30 +1690,36 @@ def emit_engine_config_gates(ladders, pinned, missing, p2n, by):
         node = p2n.get(part, "parking")
         L.append(f"@PART[{part}]:HAS[@MODULE[Module*EngineConfigs]]:FINAL "
                  f"{{ @MODULE[Module*EngineConfigs],* {{ @CONFIG:HAS[#techRequired[{rp1}]],* {{ @techRequired = {node} }} }} }}")
+    # Both parts of layer 2 are ONE patch: ModuleManager copies a part for every patch that fits it, and with a patch per row it copied
+    # every engine in the game 233 times, 10 minutes of a merge in KSP. Inside a patch the rows run one after the other just the same.
     # 2a runs before 2b so a config name we curated keeps its own node instead of the era modal.
     uncovered = sorted(all_rp1 - set(r2a))
-    L.append("// LAYER 2a -- global per-CONFIG catch-all for RP-1 nodes carried ONLY by curated parts (no")
-    L.append("//             residual rung to build a modal from). Config names are global in RealFuels, so")
-    L.append("//             the curated homing is the right answer for that name on any part:")
+    L.append("// LAYER 2 -- every engine part, all rows in one patch (a patch per row makes ModuleManager copy every engine again):")
+    L.append("@PART[*]:HAS[@MODULE[Module*EngineConfigs]]:FINAL")
+    L.append("{")
+    L.append("\t@MODULE[Module*EngineConfigs],*")
+    L.append("\t{")
+    L.append("\t\t// LAYER 2a -- per CONFIG, for RP-1 nodes carried ONLY by curated parts (no residual rung to build a")
+    L.append("\t\t//             modal from). Config names are global in RealFuels, so the curated homing is the right")
+    L.append("\t\t//             answer for that name on any part:")
     bycfg = 0
     for rp1 in uncovered:
         for (r, cfg), tally in sorted(c2a.items()):
             if r != rp1: continue
             node = tally.most_common(1)[0][0]
-            L.append(f"@PART[*]:HAS[@MODULE[Module*EngineConfigs]]:FINAL "
-                     f"{{ @MODULE[Module*EngineConfigs],* {{ @CONFIG[{cfg}]:HAS[#techRequired[{rp1}]],* {{ @techRequired = {node} }} }} }}")
+            L.append(f"\t\t@CONFIG[{cfg}]:HAS[#techRequired[{rp1}]],* {{ @techRequired = {node} }}")
             bycfg += 1
-    L.append("// LAYER 2b -- global per-node catch-all for configs the per-part pass missed (engine-stats-absent")
-    L.append("//             curated engines + uncurated parts); modal AXE node per RP-1 tech generation:")
+    L.append("\t\t// LAYER 2b -- per node, for configs the per-part pass missed (engine-stats-absent curated engines +")
+    L.append("\t\t//             uncurated parts); modal AXE node per RP-1 tech generation:")
     catchall, orphans = 0, []
     for rp1 in sorted(all_rp1):
         tally = r2a.get(rp1) or r2a_moved.get(rp1)
         if not tally:
             orphans.append(rp1); continue
         node = tally.most_common(1)[0][0]
-        L.append(f"@PART[*]:HAS[@MODULE[Module*EngineConfigs]]:FINAL "
-                 f"{{ @MODULE[Module*EngineConfigs],* {{ @CONFIG:HAS[#techRequired[{rp1}]],* {{ @techRequired = {node} }} }} }}")
+        L.append(f"\t\t@CONFIG:HAS[#techRequired[{rp1}]],* {{ @techRequired = {node} }}")
         catchall += 1
+    L += ["\t}", "}"]
     if orphans:
         raise SystemExit("engine config gates: no AXE node to catch-all these RP-1 nodes onto -- every "
                          "config still carrying one would be permanently locked: " + ", ".join(orphans))
@@ -2617,7 +2624,11 @@ def check_engine_config_gates():
     seed = cecg.load_seed_gates(cecg.SEED)
     rows = cecg.load_overlay_rows(cecg.OVERLAY)
     bad = []
-    for part, cfgs in cecg.load_part_configs(cecg.CACHES).items():
+    parts = cecg.load_part_configs(cecg.CACHES)
+    if not parts:
+        print("engine config gate sweep: NOTHING CHECKED -- no merged cache with engines (see tools/check_engine_config_gates.py)")
+        return
+    for part, cfgs in parts.items():
         for cfg in (c for c in cfgs if c and c in seed):
             target, rule = cecg.resolve(part, cfg, seed[cfg], rows)
             if rule is None or target == cecg.PARKING or target not in nodes:
