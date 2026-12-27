@@ -32,7 +32,7 @@ namespace RPAxe.AutoTest
         private const int MoonParts = 7, MoonCrew = 2, MoonLayers = 50;
         private static readonly string[] MoonWraps = { "th_hermeticBus", "th_netSpacedFilm", "th_extendedMLIWrapping", "th_advancedMLI", "th_bondedBlanketAttachment" };
         private static Dictionary<string, double> _stored;
-        private static double _storedAt, _ice;
+        private static double _storedAt, _ice, _leaned, _stood;
 
         /// <summary>Is it the Moon base's turn now? Then the VAB opens for it.</summary>
         internal static bool GoToMoon()
@@ -209,6 +209,20 @@ namespace RPAxe.AutoTest
                   + leans.ToString("0.0") + " degrees off upright, the Sun is " + SunUp(v.latitude, v.longitude).ToString("0.0") + " degrees up");
         }
 
+        private static double Leans(Vessel v) => Vector3.Angle(Named(v.Parts, MoonCore).First().transform.up, v.upAxis);
+        private static double Stands(Vessel v) { Vector3d at = Named(v.Parts, MoonCore).First().transform.position; return (at - TheMoon.position).magnitude - TheMoon.pqsController.GetSurfaceHeight(TheMoon.GetRelSurfaceNVector(TheMoon.GetLatitude(at), TheMoon.GetLongitude(at))); }
+
+        /// <summary>The drill goes 4 m down and the plant hangs 1.8 m above the ground: it must not lift the base.</summary>
+        private static void StandsStill(Vessel v, string when)
+        {
+            Part plant = Named(v.Parts, MoonPlant).First();
+            Collider box = plant.GetPartColliders().First(c => c.name == "drill-body");
+            double leans = Leans(v), stands = Stands(v);
+            Check(v.Parts.Count == MoonParts && v.LandedOrSplashed && Math.Abs(leans - _leaned) < 1.0 && Math.Abs(stands - _stood) < 0.3 && !box.enabled && plant.collider != null && plant.collider.enabled, "with the drill out " + when + " the base stands as before: "
+                  + leans.ToString("0.0") + " degrees off upright (" + _leaned.ToString("0.0") + " before), the core's middle " + stands.ToString("0.00") + " m above the ground (" + _stood.ToString("0.00") + "), " + v.Parts.Count + " parts; "
+                  + "the drill is " + (box.enabled ? "solid" : "not solid") + ", KSP's own box is " + plant.collider?.name);
+        }
+
         /// <summary>The crew's radiation and nerves are not this test's business, and a solar storm would make it a lottery.</summary>
         private static void KeepWell(Vessel v)
         {
@@ -373,9 +387,12 @@ namespace RPAxe.AutoTest
             legs.RetractModule();
             yield return Ticks(8f);
             yield return Land(v, bestLat, bestLon);
+            _leaned = Leans(v); _stood = Stands(v);
             legs.DeployModule();
             deadline = Time.realtimeSinceStartup + 40f;
             while (!dig.deployed && Time.realtimeSinceStartup < deadline) yield return null;
+            yield return Ticks(12f);                                               // the drill takes 11 seconds to come down
+            StandsStill(v, "for the first time");
             if (!dig.running) dig.Toggle();
             yield return Ticks(2f);
             _ice = Abundance(v.latitude, v.longitude);
@@ -390,6 +407,7 @@ namespace RPAxe.AutoTest
             yield return LetPass(v, 100000f, 40.0, "pole");
             KerbalismCheck(v);
 
+            StandsStill(v, "after 48 days in time warp");
             yield return UntilMorning(v);
             yield return AutoTestUtil.Guard(Views("moon-base-later", 38f), Failed);
             SaveToTry(v, "try-moon");
@@ -447,6 +465,7 @@ namespace RPAxe.AutoTest
             Debug.Log(Tag + "back at the base after " + t.ToString("0.0") + " days: " + Stock(v));
             Judge(v, _stored, t, "while nobody looked", true);
             KerbalismCheck(v);
+            StandsStill(v, "after loading");
             Harvester dig = Named(v.Parts, MoonPlant).First().FindModuleImplementing<Harvester>();
             Check(dig.deployed && dig.running && dig.issue.Length == 0 && Piles(v).All(c => c.IsRunning()), "the plant is unfolded and digs, both reactors run");
             Quiet(v);

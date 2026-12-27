@@ -192,6 +192,9 @@ static partial class Suites
         // --- the ice plant
         ConfigNode plant = ours.First(n => n.name.StartsWith("+PART[") && n.GetNodes().Any(m => m.GetValue("@resource") == "LunarIce"));
         ConfigNode drill = plant.GetNodes().First(m => m.GetValue("@resource") == "LunarIce");
+        string model = merged.SelectMany(u => u.GetNodes("PART")).First(p => p.GetValue("name") == "kerbalism-large-drill").GetNode("MODEL").GetValue("model");
+        string box = plant.GetNodes("MODULE").First(m => m.GetValue("name") == nameof(RPAxe.ModuleAxeSoftDrill)).GetValue("boxes");
+        Is(box.Length > 0 && System.Text.Encoding.ASCII.GetString(System.IO.File.ReadAllBytes(Path.Combine(_root, "GameData", model + ".mu"))).Contains((char)box.Length + box), $"the ice plant's drill doesn't lift the base: its model has the box \"{box}\"");
         double Rate(double ice) => N(drill, "@rate") * ice / N(drill, "@abundance_rate");
         double hopper = N(plant.GetNodes("RESOURCE").First(r => r.GetValue("name") == "LunarIce"), "maxAmount");
         int first = int.Parse(plant.GetNodes("MODULE").First(m => m.GetValue("resource") == "_LunarIceFuel").GetValue("valve_i"));
