@@ -1,0 +1,473 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using HarmonyLib;
+using KSP.UI.Screens;
+using RPAxe;
+using UnityEngine;
+using static World;
+
+/// The burn helper. KSP's orbits, markers and save data and the helper are the real code. A ship on rails follows its orbit; a
+/// ship in normal time is one part whose forces the test turns into speed, as the physics engine would.
+static partial class Suites
+{
+    const double SunGm = 1.32712440018e20, EarthGm = 3.986004418e14, Au = 1.495978707e11, Day = 86400;
+
+    static double _tick = 0.02, _bodyMass;
+    static int _rate;
+    static readonly float[] Rates = { 1, 5, 10, 50, 100, 1000, 10000, 100000, 1000000 };
+    static readonly List<string> _said = new List<string>();
+    static readonly List<int> _stops = new List<int>();
+    static bool _power = true, _steer = true, _mj;
+    static Vector3 _ahead = Vector3.up;
+    static List<AxeSmallDrive> _small = new List<AxeSmallDrive>();
+    static readonly Dictionary<string, PartResourceDefinition> _defs = new Dictionary<string, PartResourceDefinition>();
+
+    static bool WarpTick(ref float __result) { __result = (float)_tick; return false; }
+    static bool BaseTick(ref float __result) { __result = 0.02f; return false; }
+    static bool RateIndex(ref int __result) { __result = _rate; return false; }
+    static bool Rate(ref float __result) { __result = Rates[_rate]; return false; }
+    static bool SetRate(int rate_index) { _rate = rate_index; _tick = 0.02 * Rates[_rate]; _stops.Add(rate_index); return false; }
+    static bool Screen(string message) { _said.Add(message); return false; }
+    static bool Definition(string name, ref PartResourceDefinition __result) { _defs.TryGetValue(name, out __result); return false; }
+    static bool Power_(ref bool __result) { __result = _power; return false; }
+    static bool Steer(ref bool __result) { __result = _steer; return false; }
+    static bool Drives(ref List<AxeSmallDrive> __result) { __result = _small; return false; }
+    static bool MechJeb(ref bool __result) { __result = _mj; return false; }
+    static bool Ahead(ref Vector3 __result) { __result = -_ahead; return false; }       // engines push away from their nozzle's forward
+    static bool BodyMass(ref float __result) { __result = (float)_bodyMass; return false; }
+    static bool NoGender(string inputString, ref string __result) { __result = inputString; return false; }
+
+    static CelestialBody Planet(string name, double gm, double radius, double soi, CelestialBody parent = null, Orbit o = null)
+    {
+        var b = Raw<CelestialBody>();
+        b.bodyName = b.bodyDisplayName = name; b.gravParameter = gm; b.Radius = radius; b.sphereOfInfluence = soi; b.orbitingBodies = new List<CelestialBody>();
+        Set(b, "_position", Vector3d.zero);
+        if (parent == null) return b;
+        var d = Raw<OrbitDriver>();
+        Set(d, "orbit", o); d.celestialBody = b; d.referenceBody = parent; d.updateMode = OrbitDriver.UpdateMode.UPDATE;
+        b.orbitDriver = d; parent.orbitingBodies.Add(b); Clock.orbits.Add(d);
+        return b;
+    }
+
+    static Orbit Course(CelestialBody around, double a, double e, double inc, double lan, double argPe, double m0, double epoch = 0)
+    {
+        var o = new Orbit(inc, e, a, lan, argPe, m0, epoch, around); o.Init(); o.UpdateFromUT(Clock.time);
+        o.StartUT = Clock.time; o.EndUT = double.IsInfinity(o.period) ? 1e12 : Clock.time + o.period; o.activePatch = true; o.patchEndTransition = Orbit.PatchTransitionType.FINAL;
+        return o;
+    }
+
+    /// The path a marker leads to, worked out on a copy.
+    static Orbit After(Orbit path, double ut, Vector3d dv)
+    {
+        var o = new Orbit(path); Vector3d p = path.getRelativePositionAtUT(ut), v = path.getOrbitalVelocityAtUT(ut);
+        o.UpdateFromStateVectors(p, v + AxeBurnMath.FromMarker(p, v, dv), path.referenceBody, ut);
+        return o;
+    }
+    /// Distance between two paths a day after `ut`, in metres.
+    static double Apart(Orbit a, Orbit b, double ut) => (a.getRelativePositionAtUT(ut + Day) - b.getRelativePositionAtUT(ut + Day)).magnitude;
+
+    static Part Prefab()
+    {
+        var p = Raw<Part>(); var m = Raw<ModuleAxeBurnHelper>();
+        m.smallLimit = 100; m.exactLimit = 2; m.exactBurns = true; m.moduleValuesInit();
+        return p;
+    }
+    static void moduleValuesInit(this ModuleAxeBurnHelper m) { m.exactTech = m.smallTech = ""; }
+
+    static Part WithModules(Part p, params PartModule[] modules)
+    {
+        var list = Raw_<PartModuleList>(); Set(list, "modules", modules.ToList()); Set(p, "modules", list);
+        return p;
+    }
+    static T Raw_<T>() => (T)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(T));
+
+    sealed class Flyer
+    {
+        internal readonly Vessel V = Raw<Vessel>();
+        internal readonly ModuleAxeBurnHelper Switch = Raw<ModuleAxeBurnHelper>();
+        internal readonly ModuleEngines Main = Raw<ModuleEngines>();
+        internal readonly Part Hull = Raw<Part>();
+        internal double Engine;                // kN of the main engine
+        internal PatchedConicSolver Map;
+        internal Orbit O => V.orbit;
+
+        internal Flyer(Orbit o, bool loaded, string name = "Probe")
+        {
+            V.id = Guid.NewGuid(); V.vesselName = name; V.loaded = loaded; V.packed = !loaded; V.situation = Vessel.Situations.ORBITING;
+            V.orbitDriver = Raw<OrbitDriver>(); V.orbitDriver.vessel = V; V.orbitDriver.updateMode = OrbitDriver.UpdateMode.UPDATE; Set(V.orbitDriver, "orbit", o);
+            V.flightPlanNode = new ConfigNode("FLIGHTPLAN"); V.ctrlState = Raw_<FlightCtrlState>();
+            Switch.moduleValuesInit(); Switch.smallLimit = 100; Switch.exactLimit = 2; Switch.exactBurns = Switch.smallBurns = true;
+            Fg.vessels.Add(V);
+        }
+
+        // -------------------------------------------------------------- far away: only save data
+        internal ProtoVessel Data;
+        internal Flyer Stage(int stage, double dry, uint id, params (string name, double amount)[] tanks)
+        {
+            if (Data == null) { Data = Raw_<ProtoVessel>(); Data.protoPartSnapshots = new List<ProtoPartSnapshot>(); Data.flightPlan = V.flightPlanNode; V.protoVessel = Data; }
+            var p = Raw_<ProtoPartSnapshot>();
+            p.mass = (float)dry; p.flightID = id; p.inverseStageIndex = stage; p.modules = new List<ProtoPartModuleSnapshot>(); p.resources = new List<ProtoPartResourceSnapshot>();
+            foreach ((string name, double amount) in tanks)
+            {
+                var n = new ConfigNode("RESOURCE"); n.AddValue("name", name); n.AddValue("amount", amount); n.AddValue("maxAmount", amount); n.AddValue("flowState", true);
+                p.resources.Add(new ProtoPartResourceSnapshot(n));
+            }
+            p.partInfo = Raw_<AvailablePart>(); p.partInfo.partPrefab = WithModules(Raw<Part>(), Switch);
+            Data.protoPartSnapshots.Add(p);
+            return this;
+        }
+        internal Flyer Helper(bool on, params AxeSmallDrive[] drives)
+        {
+            var n = new ConfigNode("MODULE"); n.AddValue("name", ModuleAxeBurnHelper.Name); n.AddValue("smallBurns", on); n.AddValue("steers", _steer);
+            n.AddValue("thrusters", AxeSmallDrive.Write(drives));
+            Data.protoPartSnapshots[0].modules.Add(new ProtoPartModuleSnapshot(n));
+            return this;
+        }
+        internal double Left(int part, string name) => Data.protoPartSnapshots[part].resources.First(r => r.resourceName == name).amount;
+        internal Flyer Mark(double ut, Vector3d dv)
+        {
+            var n = V.flightPlanNode.AddNode("MANEUVER"); n.AddValue("UT", ut.ToString("R")); n.AddValue("dV", dv.x.ToString("R") + "," + dv.y.ToString("R") + "," + dv.z.ToString("R"));
+            return this;
+        }
+        internal int Marks => Map != null ? Map.maneuverNodes.Count : V.flightPlanNode.CountNodes;
+
+        // -------------------------------------------------------------- on screen: one part with an engine, a tank and a map
+        internal PartResource Tank;
+        internal Flyer Loaded(double dry, string fuel, double amount)
+        {
+            Hull.mass = (float)dry; Hull.vessel = V; Set(Hull, "_resources", new PartResourceList(Hull)); Set(Hull, "rb", Raw<Rigidbody>()); Hull.physicalSignificance = Part.PhysicalSignificance.FULL;
+            Tank = new PartResource(Hull) { info = _defs[fuel], resourceName = fuel, amount = amount, maxAmount = amount, _flowState = true };
+            Hull.Resources.dict.Add(fuel.GetHashCode(), Tank);
+            Main.thrustTransforms = new List<Transform> { Raw<Transform>() }; Main.thrustTransformMultipliers = new List<float> { 1 }; Main.EngineIgnited = true; Set(Main, "isEnabled", true);
+            WithModules(Hull, Switch, Main); Switch.part = Hull; Main.part = Hull;
+            V.parts = new List<Part> { Hull }; V.rootPart = Hull; Fg.activeVessel = V; FlightGlobals.ready = true;
+            Map = Raw<PatchedConicSolver>(); Map.obtDriver = V.orbitDriver; Map.maneuverNodes = new List<ManeuverNode>(); Map.patches = new List<Orbit> { O }; Map.flightPlan = new List<Orbit>();
+            Set(Map, "parameters", new PatchedConics.SolverParameters()); Set(Map, "patchLimit", 2); V.patchedConicSolver = Map;
+            return this;
+        }
+        /// KSP itself works out where the marker leads.
+        internal ManeuverNode Node(double ut, Vector3d dv)
+        {
+            var n = new ManeuverNode { UT = ut, DeltaV = dv, solver = Map }; Map.maneuverNodes.Add(n); Map.UpdateFlightPlan();
+            return n;
+        }
+
+        /// One tick: the clock and the ship on rails, then the engines, then the helper, then what the forces did.
+        internal void Step(AxeBurnHelper h)
+        {
+            Clock.time += _tick; Stub.now += 0.02f;
+            foreach (Flyer f in Fleet) f.O.UpdateFromUT(Clock.time);
+            double m = 0;
+            if (V.loaded)
+            {
+                m = V.GetTotalMass(); _bodyMass = m;
+                Main.finalThrust = !V.packed && FlightInputHandler.state.mainThrottle > 0 ? (float)Engine : 0;
+                V.ctrlState.mainThrottle = FlightInputHandler.state.mainThrottle;
+            }
+            Fixed.Invoke(h, null);
+            if (!V.loaded || V.packed) return;
+            Vector3d a = (Hull.force + (Vector3d)_ahead * Main.finalThrust) / m; Hull.force = Vector3d.zero;
+            if (a.magnitude > 0) AxeBurnHelper.Kick(V, O, Clock.time, (a * _tick).xzy);
+        }
+        internal static readonly List<Flyer> Fleet = new List<Flyer>();
+        static readonly MethodInfo Fixed = typeof(AxeBurnHelper).GetMethod("FixedUpdate", Members);
+    }
+
+    static AxeBurnHelper Scene(GameScenes scene, params Flyer[] ships)
+    {
+        HighLogic.LoadedScene = scene; HighLogic.LoadedSceneIsFlight = scene == GameScenes.FLIGHT;
+        Flyer.Fleet.Clear(); Flyer.Fleet.AddRange(ships); Fg.vessels.Clear(); foreach (Flyer f in ships) Fg.vessels.Add(f.V);
+        Fg.activeVessel = scene == GameScenes.FLIGHT ? ships[0].V : null;
+        _said.Clear(); _stops.Clear(); Warp(0); FlightInputHandler.state = Raw_<FlightCtrlState>(); _mj = false; _power = _steer = true; AxeBurnHelper.Principia = false;
+        return new AxeBurnHelper();
+    }
+    static void Warp(int rate) { _rate = rate; _tick = 0.02 * Rates[rate]; }
+    static void Until(AxeBurnHelper h, double ut, int most = 2000000) { while (Clock.time < ut && most-- > 0) Flyer.Fleet[0].Step(h); }
+
+    static void Burns()
+    {
+        MethodInfo Get_(Type t, string p) => t.GetProperty(p, Members).GetGetMethod(true);
+        HarmonyMethod B(string name) { var m = Mine(name, typeof(Suites)); m.priority = Priority.First; return m; }
+        H.Patch(Get_(typeof(TimeWarp), "fixedDeltaTime"), B("WarpTick")); H.Patch(Get_(typeof(Time), "fixedDeltaTime"), B("BaseTick"));
+        H.Patch(Get_(typeof(TimeWarp), "CurrentRateIndex"), B("RateIndex")); H.Patch(Get_(typeof(TimeWarp), "CurrentRate"), B("Rate"));
+        H.Patch(typeof(TimeWarp).GetMethod("SetRate", new[] { typeof(int), typeof(bool), typeof(bool) }), B("SetRate"));
+        H.Patch(typeof(TimeWarp).GetMethod("CancelAutoWarp", Members), B("Off"));
+        H.Patch(typeof(ScreenMessages).GetMethod("PostScreenMessage", new[] { typeof(string), typeof(float), typeof(ScreenMessageStyle) }), B("Screen"));
+        H.Patch(typeof(PartResourceLibrary).GetMethod("GetDefinition", new[] { typeof(string) }), B("Definition"));
+        H.Patch(typeof(AxeBurnHelper).GetMethod("CanSteer", Members), B("Steer")); H.Patch(typeof(AxeBurnHelper).GetMethod("DrivesOf", Members), B("Drives"));
+        H.Patch(typeof(AxeAvionicsController).GetMethod("MechJebFliesMarker", Members), B("MechJeb")); H.Patch(Get_(typeof(Transform), "forward"), B("Ahead"));
+        H.Patch(Get_(typeof(Rigidbody), "mass"), B("BodyMass"));
+        foreach (MethodInfo m in typeof(StringExtensions).GetMethods(Members).Where(m => m.Name == "LocalizeRemoveGender")) H.Patch(m, B("NoGender"));
+        MethodInfo power = typeof(AxeBurnHelper).GetMethod("HasPower", Members);
+        Set(null, "<Instance>k__BackingField", Raw<PartResourceLibrary>(), typeof(PartResourceLibrary));
+        foreach ((string name, float density) in new[] { ("Hydrazine", 0.001004f), ("MMH", 0.00088f), ("NTO", 0.00145f), (EC, 0f) })
+        {
+            var d = Raw_<PartResourceDefinition>(); Set(d, "_name", name); Set(d, "_id", name.GetHashCode()); Set(d, "_density", density); _defs[name] = d;
+        }
+        TimeWarp.fetch = Raw<TimeWarp>(); TimeWarp.fetch.warpRates = Rates;
+        Clock.orbits = new List<OrbitDriver>(); Clock.inverseRotAngle = 0; Set(Clock, "rotation", QuaternionD.identity); Planetarium.CelestialFrame.PlanetaryFrame(0, 90, 0, ref Planetarium.Zup);
+        CelestialBody sun = Planet("Sun", SunGm, 6.957e8, double.PositiveInfinity);
+        CelestialBody earth = Planet("Earth", EarthGm, 6.371e6, 9.24e8, sun, Course(sun, Au, 0.0167, 0.001, 10, 100, 1));
+        var hydrazine = new AxeSmallDrive { Thrust = 0.02, Isp = 220 }; hydrazine.Mix.Add(new KeyValuePair<string, double>("Hydrazine", 1));
+        double before = Errors.Count;
+
+        BurnArithmetic(sun, earth);
+        FarAway(sun, earth, hydrazine);
+        H.Patch(power, B("Power_"));
+        OnScreen(sun, earth, hydrazine);
+        Is(Errors.Count == before, "nothing was logged as an error");
+    }
+    static bool Off() => false;
+
+    static void BurnArithmetic(CelestialBody sun, CelestialBody earth)
+    {
+        // --- a marker means what KSP says it means
+        var r = new System.Random(7); double worst = 0;
+        for (int i = 0; i < 200; i++)
+        {
+            Clock.time = 0;
+            var f = new Flyer(Course(earth, 7e6 + r.NextDouble() * 4e7, r.NextDouble() * 0.6, r.NextDouble() * 180, r.NextDouble() * 360, r.NextDouble() * 360, r.NextDouble() * 6), true).Loaded(1, "Hydrazine", 100);
+            double ut = f.O.period * (0.02 + 0.9 * r.NextDouble()); var dv = new Vector3d(r.NextDouble() - 0.5, r.NextDouble() - 0.5, r.NextDouble() - 0.5) * 200;
+            Vector3d ksp = f.Node(ut, dv).GetBurnVector(f.O), mine = AxeBurnMath.FromMarker(f.O.getRelativePositionAtUT(ut), f.O.getOrbitalVelocityAtUT(ut), dv).xzy;
+            worst = Math.Max(worst, (ksp - mine).magnitude);
+        }
+        Is(worst < 1e-5, "200 markers on 200 orbits: the helper reads them as KSP does, to " + worst.ToString("0.0e0") + " m/s");
+
+        // --- the best way to push
+        KeyValuePair<Vector3d, double> N(double x, double y, double z, double kn = 1) => new KeyValuePair<Vector3d, double>(new Vector3d(x, y, z).normalized, kn);
+        double Best(out double share, out Vector3d way, params KeyValuePair<Vector3d, double>[] n) => AxeBurnMath.BestPush(n, out way, out share);
+        var quads = new List<KeyValuePair<Vector3d, double>>();       // four blocks of four nozzles around a ship, as on Apollo
+        for (int i = 0; i < 4; i++) { double c = Math.Cos(i * Math.PI / 2), s = Math.Sin(i * Math.PI / 2); quads.Add(N(0, 1, 0)); quads.Add(N(0, -1, 0)); quads.Add(N(-s, 0, c)); quads.Add(N(s, 0, -c)); }
+        double p = Best(out double e, out Vector3d w, quads.ToArray());
+        Is(Near(p, 4) && Near(e, 1) && Near(Math.Abs(w.y), 1), "four blocks of four: 4 of 16 nozzles push along the ship, none sideways");
+        p = Best(out e, out w, Enumerable.Range(0, 8).Select(i => N(Math.Cos(i * Math.PI / 4), 1, Math.Sin(i * Math.PI / 4))).ToArray());
+        Is(Near(p, 4) && Near(e, Math.Sqrt(0.5)), "eight nozzles that all point 45 degrees outwards: half the thrust, 71% of the Isp");
+        p = Best(out e, out w, N(1, 0, 0, 5), N(0, 1, 0, 1), N(0, 1, 0, 1)); Is(Near(p, 5) && Near(w.x, 1), "one strong nozzle beats two weak ones");
+        p = Best(out e, out w, N(1, 0, 0, 1), N(-1, 0, 0, 1), N(0, 1, 1, 1), N(0, 1, -1, 1)); Is(Near(p, 1) && Near(e, 1), "of two ways that push the same it takes the one that wastes nothing");
+
+        // --- propellant and time
+        double fuel = AxeBurnMath.Fuel(50, 2, 220), secs = AxeBurnMath.Seconds(50, 2, 220, 0.1);
+        Is(Near(fuel, 2 * (1 - Math.Exp(-50 / (220 * 9.80665))), 1e-9) && Near(AxeBurnMath.Reach(fuel, 2, 220), 50, 1e-9) && secs > 970 && secs < 1000,
+           "50 m/s for a 2 t probe: " + AxeBurnMath.Kilograms(fuel) + " of hydrazine, " + AxeBurnMath.Span(secs) + " with 100 N");
+        Is(AxeBurnMath.LongestBurn(6.671e6, EarthGm) is double low && low > 230 && low < 280 && AxeBurnMath.LongestBurn(Au, SunGm) > 15 * Day,
+           "a small burn may take " + AxeBurnMath.Span(AxeBurnMath.LongestBurn(6.671e6, EarthGm)) + " in low Earth orbit and " + AxeBurnMath.Span(AxeBurnMath.LongestBurn(Au, SunGm)) + " on the way to Mars");
+
+        // --- what goes into the save file comes out again
+        var a = new AxeSmallDrive { Thrust = 0.4448, Isp = 221.5 }; a.Mix.Add(new KeyValuePair<string, double>("Hydrazine", 1));
+        var b = new AxeSmallDrive { Thrust = 1.76, Isp = 285, Tanks = new HashSet<uint> { 77, 5 } }; b.Mix.Add(new KeyValuePair<string, double>("MMH", 0.38)); b.Mix.Add(new KeyValuePair<string, double>("NTO", 0.62));
+        string text = AxeSmallDrive.Write(new[] { a, b }); var node = new ConfigNode("MODULE"); node.AddValue("thrusters", text);
+        List<AxeSmallDrive> back = AxeSmallDrive.Read(ConfigNode.Parse(node.ToString()).GetNode("MODULE").GetValue("thrusters"));
+        Is(back.Count == 2 && AxeSmallDrive.Write(back) == text && back[0].Tanks == null && back[1].Tanks.SetEquals(new uint[] { 5, 77 }) && AxeSmallDrive.Read(null).Count == 0 && AxeSmallDrive.Read("x;y|1;2;3").Count == 0,
+           "the save file keeps the thrusters: " + text);
+        Is(new[] { 0.4, 1, 12.34, 99.6, 1234.5 }.Select(AxeBurnMath.Speed).SequenceEqual(new[] { "0.40 m/s", "1.0 m/s", "12.3 m/s", "100 m/s", "1,235 m/s" })
+           && new[] { 0.2, 45, 600, 7200, 400000 }.Select(AxeBurnMath.Span).SequenceEqual(new[] { "1 s", "45 s", "10 min", "2 h", "5 days" }), "speeds and times read well");
+    }
+
+    static void FarAway(CelestialBody sun, CelestialBody earth, AxeSmallDrive hydrazine)
+    {
+        Orbit Cruise() => Course(sun, 1.3 * Au, 0.25, 2, 40, 60, 0.4);
+        Flyer Probe(Orbit o, params AxeSmallDrive[] d) => new Flyer(o, false).Stage(0, 0.4, 1, ("Hydrazine", 60), (EC, 500)).Stage(3, 0.05, 2, ("Hydrazine", 20)).Helper(true, d.Length > 0 ? d : new[] { hydrazine });
+        var dv = new Vector3d(3, -4, 12);      // 13 m/s
+
+        // --- the same burn at every speed of time warp
+        foreach (int rate in new[] { 3, 5, 6, 7, 8 })
+        {
+            Clock.time = 1000; double ut = Clock.time + Math.Max(300 * 0.02 * Rates[rate], 1000) + 3.7;
+            Flyer f = Probe(Cruise()).Mark(ut, dv); AxeBurnHelper h = Scene(GameScenes.TRACKSTATION, f); Warp(rate);
+            Orbit want = After(f.O, ut, dv); double mass = f.V.GetTotalMass(); Until(h, ut + 5 * _tick);
+            double used = (60 + 20 - f.Left(0, "Hydrazine") - f.Left(1, "Hydrazine")) * 1.004, need = AxeBurnMath.Fuel(13, mass, 220) * 1000;
+            Is(f.Marks == 0 && Apart(f.O, want, ut) < 100 && Near(used, need, 1e-3) && _said.Count == 1 && _stops.Count == 0,
+               "far away at " + Rates[rate].ToString("#,0") + "x: the ship flies 13 m/s, a day later it is " + Apart(f.O, want, ut).ToString("0.0") + " m off the plan, " + used.ToString("0.00") + " kg used");
+            if (rate == 3) Is(f.Left(1, "Hydrazine") < 20 && f.Left(0, "Hydrazine") == 60 && _said[0] == "Probe: burn of 13.0 m/s done with 3.2 kg of propellant.", "  out of the tank that drops first; it says \"" + _said[0] + "\"");
+        }
+
+        // --- two markers in one tick of 5.5 hours
+        {
+            Clock.time = 1000; Flyer f = Probe(Cruise()); AxeBurnHelper h = Scene(GameScenes.SPACECENTER, f); double one = 1000 + 20000 * 200.2, two = 1000 + 20000 * 200.7; var second = new Vector3d(0, 5, -2);
+            f.Mark(one, dv).Mark(two, second); Orbit want = After(After(f.O, one, dv), two, second); Warp(8); Until(h, two + 5 * _tick);
+            Is(f.Marks == 0 && Apart(f.O, want, two) < 200 && _said.Count == 2, "two markers in one tick of 5.5 hours: both flown, " + Apart(f.O, want, two).ToString("0") + " m off after a day");
+        }
+
+        // --- the switch is off
+        {
+            Clock.time = 1000; Flyer f = Probe(Cruise()).Mark(5000, dv); f.Data.protoPartSnapshots[0].modules[0].moduleValues.SetValue("smallBurns", "False");
+            Orbit was = new Orbit(f.O); AxeBurnHelper h = Scene(GameScenes.TRACKSTATION, f); Warp(5); Until(h, 9000);
+            Is(f.Marks == 1 && Apart(f.O, was, 5000) < 1 && _said.Count == 0 && _stops.Count == 0, "switch off: nothing happens");
+        }
+
+        // --- what it can't fly it says, and time warp ends for it, once
+        void Cant(string what, Func<Flyer> make, Vector3d d, string words, int rate = 7, Action set = null)
+        {
+            Clock.time = 1000; Flyer f = make(); double ut = 1000 + 1000 * 0.02 * Rates[rate] + 77; f.Mark(ut, d); Orbit was = new Orbit(f.O); AxeBurnHelper h = Scene(GameScenes.TRACKSTATION, f); set?.Invoke(); Warp(rate);
+            int most = 60000; while (_said.Count == 0 && most-- > 0) f.Step(h);
+            double left = ut - Clock.time; bool stopped = _rate == 0 && left > 50 && left <= 60.1 && _stops.Zip(_stops.Skip(1), (x, y) => y < x).All(x => x);
+            string said = _said.FirstOrDefault() ?? ""; int stops = _stops.Count; Warp(rate); Until(h, ut + 20 * _tick);
+            Is(stopped && said.Contains(words) && _said.Count == 1 && _stops.Count == stops && f.Marks == 1 && Apart(f.O, was, ut) < 1 && f.Left(0, "Hydrazine") == 60,
+               what + ": time warp is off " + left.ToString("0") + " s before, the marker stays. \"" + said + "\"");
+        }
+        Cant("a big burn", () => Probe(Cruise()), new Vector3d(0, 0, 850), "burn of 850 m/s in 60 s. That is more than the 100 m/s");
+        Cant("a big burn at 100x", () => Probe(Cruise()), new Vector3d(0, 0, 850), "more than the 100 m/s", 4);
+        Cant("not enough propellant", () => { Flyer f = Probe(Cruise()); f.Data.protoPartSnapshots[1].resources[0].amount = 0; f.Data.protoPartSnapshots[0].mass = 9.4f; return f; }, new Vector3d(0, 60, 0), "only have propellant for 13.7 m/s");
+        Cant("no small thrusters", () => { Flyer f = Probe(Cruise()); f.Data.protoPartSnapshots[0].modules[0].moduleValues.SetValue("thrusters", ""); return f; }, dv, "It has no small thrusters.");
+        Cant("an empty battery", () => { Flyer f = Probe(Cruise()); f.Data.protoPartSnapshots[0].resources[1].amount = 1; return f; }, dv, "It has no electricity.");
+        Cant("too heavy for its avionics", () => { Flyer f = Probe(Cruise()); f.Data.protoPartSnapshots[0].modules[0].moduleValues.SetValue("steers", "False"); return f; }, dv, "avionics can't steer it");
+        Cant("too slow in low orbit", () => Probe(Course(earth, 6.671e6, 0.001, 28, 0, 0, 0)), new Vector3d(0, 0, 13), "would need 6 min, too long this close to Earth", 3);
+
+        // --- thrusters that reach only their own tank
+        {
+            Clock.time = 1000; var own = new AxeSmallDrive { Thrust = 0.02, Isp = 220, Tanks = new HashSet<uint> { 1 } }; own.Mix.AddRange(hydrazine.Mix);
+            Flyer f = Probe(Cruise(), own).Mark(5000, dv); AxeBurnHelper h = Scene(GameScenes.TRACKSTATION, f); Warp(5); Until(h, 5100);
+            Is(f.Marks == 0 && f.Left(1, "Hydrazine") == 20 && f.Left(0, "Hydrazine") < 58, "thrusters that only reach one tank leave the other one alone");
+        }
+
+        // --- a marker from last month
+        {
+            Clock.time = 40 * Day; Flyer f = Probe(Cruise()).Mark(10 * Day, dv); Orbit was = new Orbit(f.O); AxeBurnHelper h = Scene(GameScenes.TRACKSTATION, f); Warp(5); Until(h, 40 * Day + 5000);
+            Is(f.Marks == 1 && Apart(f.O, was, 40 * Day) < 1 && _said.Count == 1 && _said[0].EndsWith("The marker is 30 days old."), "a marker from last month is not flown: \"" + _said.FirstOrDefault() + "\"");
+        }
+
+        // --- the tick in which the ship leaves Earth, with the marker just before and just after
+        foreach (double shift in new[] { -3000.0, 3000.0 })
+        {
+            Clock.time = 0; Orbit o = Course(earth, -3e7, 1.25, 20, 30, 40, 0.5); double edge = 0;
+            for (double lo = 0, hi = 60 * Day, i = 0; i < 80; i++) { edge = (lo + hi) / 2; if (o.getRelativePositionAtUT(edge).magnitude < earth.sphereOfInfluence) lo = edge; else hi = edge; }
+            Flyer f = Probe(o); AxeBurnHelper h = Scene(GameScenes.TRACKSTATION, f); double ut = edge + shift; f.Mark(ut, dv);
+            Orbit Leave(Orbit x) { var y = new Orbit(x); y.UpdateFromOrbitAtUT(x, edge, sun); return y; }
+            Orbit want = shift < 0 ? After(o, ut, dv) : After(Leave(o), ut, dv);
+            double tick = 20000; Clock.time = edge - 7.5 * tick; bool left = false;
+            for (int i = 0; i < 12; i++)
+            {
+                _tick = tick; _rate = 8;
+                // KSP changes the body while the ship moves, before the helper looks
+                if (!left && Clock.time + tick > edge) { left = true; f.O.UpdateFromOrbitAtUT(f.O, edge, sun); }
+                f.Step(h);
+            }
+            Orbit got = f.O; if (shift < 0) want = got.referenceBody == earth ? want : null;
+            Is(want != null && f.Marks == 0 && Apart(got, want, ut) < 300, "a marker 50 minutes " + (shift < 0 ? "before" : "after") + " the ship leaves Earth, all in one tick: flown on the path it belongs to, "
+               + (want == null ? "wrong body" : Apart(got, want, ut).ToString("0") + " m off after a day"));
+        }
+
+        // --- Principia keeps ships that are far away to itself
+        {
+            Clock.time = 1000; Flyer f = Probe(Cruise()).Mark(5000, dv); Orbit was = new Orbit(f.O); AxeBurnHelper h = Scene(GameScenes.TRACKSTATION, f); AxeBurnHelper.Principia = true; Warp(5); Until(h, 9000);
+            Is(f.Marks == 1 && Apart(f.O, was, 5000) < 1 && _said.Count == 0, "with Principia the helper leaves ships alone that are far away");
+        }
+    }
+
+    static void OnScreen(CelestialBody sun, CelestialBody earth, AxeSmallDrive hydrazine)
+    {
+        _small = new List<AxeSmallDrive> { hydrazine };
+        Flyer Ship(double thrust = 0, double dry = 0.5) => new Flyer(Course(earth, 4.2164e7, 0.001, 5, 20, 30, 1), true) { Engine = thrust }.Loaded(dry, "Hydrazine", 100);
+        double Off_(Flyer f, Orbit want, double ut) => (f.O.getOrbitalVelocityAtUT(ut) - want.getOrbitalVelocityAtUT(ut)).magnitude;
+        void Throttle(float x) => FlightInputHandler.state.mainThrottle = x;
+        /// A marker of `dv` along the orbit's normal with a bit sideways, and a ship that points along the normal.
+        ManeuverNode Point(Flyer f, double ut, double dv, double sideways)
+        {
+            _ahead = (Vector3)AxeBurnMath.FromMarker(f.O.getRelativePositionAtUT(ut), f.O.getOrbitalVelocityAtUT(ut), new Vector3d(0, 1, 0)).xzy;
+            return f.Node(ut, new Vector3d(sideways, dv, 0));
+        }
+        string Said() => string.Join(" / ", _said.ToArray());
+
+        // --- normal time
+        {
+            Clock.time = 0; Flyer f = Ship(); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); double ut = 200; Vector3d dv = new Vector3d(1, 2, -2); Orbit want = new Orbit(f.Node(ut, dv).nextPatch);
+            double t = 3 * 0.6 / 0.02 / 2, had = f.Tank.amount; Until(h, ut - t - 3); bool early = f.Tank.amount < had; Until(h, ut + 60);
+            Is(!early && f.Marks == 0 && Off_(f, want, ut) < 0.02 && _said.Count == 2 && Near((had - f.Tank.amount) * 1.004, AxeBurnMath.Fuel(3, 0.6004, 220) * 1000, 0.01),
+               "on screen: 3 m/s from half the burn before the marker, " + Off_(f, want, ut).ToString("0.000") + " m/s off. \"" + Said() + "\"");
+        }
+
+        // --- a new marker is at zero, and one that the player still pulls at has to stand still first
+        {
+            Clock.time = 0; Flyer f = Ship(); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); ManeuverNode n = f.Node(20, Vector3d.zero); Until(h, 15); bool kept = f.Marks == 1; double had = f.Tank.amount;
+            while (Clock.time < 40) { n.DeltaV = new Vector3d(0, 0, Clock.time / 10); f.Map.UpdateFlightPlan(); f.Step(h); }
+            bool waited = f.Tank.amount == had; Orbit want = new Orbit(n.nextPatch); Until(h, 44); waited &= f.Tank.amount == had; Until(h, 250);
+            Is(kept && waited && f.Marks == 0 && Off_(f, want, 20) < 0.02, "a new marker is left alone at 0 m/s, and while the player changes it; it flies 5 s after the last change");
+        }
+
+        // --- into time warp in the middle of it
+        {
+            Clock.time = 0; Flyer f = Ship(); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); Orbit want = new Orbit(f.Node(200, new Vector3d(0, 0, 3)).nextPatch); Until(h, 200); double part = Off_(f, want, 200);
+            f.V.packed = true; Warp(5); f.Step(h);
+            Is(part > 1 && part < 2 && f.Marks == 0 && Off_(f, want, 200) < 0.02 && Near((100 - f.Tank.amount) * 1.004, AxeBurnMath.Fuel(3, 0.6004, 220) * 1000, 0.02),
+               "time warp with " + part.ToString("0.0") + " of 3 m/s to go: the rest happens at once, " + Off_(f, want, 200).ToString("0.000") + " m/s off");
+        }
+        {
+            Clock.time = 0; Flyer f = Ship(); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); double ut = 5e6; Orbit want = new Orbit(f.Node(ut, new Vector3d(0, 0, 3)).nextPatch); f.V.packed = true; Warp(7); Until(h, ut + 5 * _tick);
+            Is(f.Marks == 0 && Apart(f.O, want, ut) < 100 && _stops.Count == 0, "time warp past the marker at 100,000x: flown, " + Apart(f.O, want, ut).ToString("0") + " m off after a day");
+        }
+
+        // --- the player takes over with the main engine
+        {
+            Clock.time = 0; Flyer f = Ship(1); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); f.Switch.exactBurns = false; ManeuverNode n = f.Node(200, new Vector3d(0, 0, 3)); Until(h, 180); double had = f.Tank.amount;
+            Throttle(1); Until(h, 180.5); double held = f.Tank.amount; Throttle(0); Until(h, 184); bool waits = f.Tank.amount == held && had - held < 0.01; Until(h, 400);
+            Is(had < 100 && waits && f.Marks == 0 && n.GetBurnVector(f.O).magnitude < 0.02, "the main engine starts in the middle: the helper stops, and goes on 5 s after the engine is off");
+        }
+
+        // --- a big burn by hand, then the small one that is left
+        {
+            Clock.time = 0; Flyer f = Ship(1); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); f.Switch.exactBurns = false; ManeuverNode n = Point(f, 300, 200, 0);
+            Orbit want = new Orbit(n.nextPatch); Until(h, 245); string told = Said(); Throttle(1); while (n.GetBurnVector(f.O).magnitude > 6) f.Step(h); Throttle(0); Until(h, 2000);
+            Is(told.Contains("200 m/s in 60 s") && f.Marks == 0 && Off_(f, want, 300) < 0.02, "200 m/s: it tells the player, who leaves 6 m/s to go, and it flies those. \"" + Said() + "\"");
+        }
+
+        // --- the cut alone, on a ship without small thrusters
+        foreach (bool principia in new[] { false, true })
+        {
+            double worst = 0;
+            foreach (double pull in new[] { 0.31, 2.7, 9.1, 33.0 })
+            {
+                Clock.time = 0; Flyer f = Ship(pull * 0.6004); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); AxeBurnHelper.Principia = principia; f.Switch.smallBurns = false; _small = new List<AxeSmallDrive>(); Point(f, 400, 90, 0);
+                Until(h, 400 - 45 / pull); Vector3d was = f.O.getOrbitalVelocityAtUT(400); Throttle(1); while (FlightInputHandler.state.mainThrottle > 0 && Clock.time < 900) f.Step(h); Until(h, Clock.time + 5);
+                worst = Math.Max(worst, Math.Abs((f.O.getOrbitalVelocityAtUT(400) - was).magnitude - 90) / (pull * 0.02));
+            }
+            Is(worst <= 0.51, "the engine goes off within " + worst.ToString("0.00") + " of a tick" + (principia ? ", also with Principia" : ""));
+        }
+        AxeBurnHelper.Principia = false; _small = new List<AxeSmallDrive> { hydrazine };
+
+        // --- exact burns by hand
+        foreach (double pull in new[] { 0.5, 5.0, 30.0 })
+        {
+            Clock.time = 0; Flyer f = Ship(pull * 0.6004); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); f.Switch.smallBurns = false; ManeuverNode n = Point(f, 300, 90, 0.3);
+            Orbit want = new Orbit(n.nextPatch); Until(h, 300 - 45 / pull); Throttle(1); int late = 0; while (FlightInputHandler.state.mainThrottle > 0 && late++ < 100000) f.Step(h); double rest = n.GetBurnVector(f.O).magnitude; f.Step(h); Until(h, Clock.time + 60);
+            Is(Math.Abs(rest) < 0.32 + pull * 0.02 && f.Marks == 0 && Off_(f, want, 300) < 0.02 && _said.Count == 1, "90 m/s by hand at " + pull + " m/s2: engine off with " + rest.ToString("0.00") + " m/s left, then exact to " + Off_(f, want, 300).ToString("0.000") + ". \"" + Said() + "\"");
+        }
+        {
+            Clock.time = 0; Flyer f = Ship(3); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); f.Switch.smallBurns = false; ManeuverNode n = Point(f, 300, 90, 5);
+            double had = f.Tank.amount; Until(h, 291); Throttle(1); Until(h, 360);
+            Is(FlightInputHandler.state.mainThrottle == 0 && f.Marks == 1 && f.Tank.amount == had && Near(n.GetBurnVector(f.O).magnitude, 5, 0.03) && Said() == "Engine off, 5.0 m/s left.", "5 m/s sideways are too much for the thrusters' share: \"" + Said() + "\"");
+        }
+        {
+            Clock.time = 0; Flyer f = Ship(3); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); f.Switch.exactBurns = f.Switch.smallBurns = false; Point(f, 300, 90, 0); Until(h, 291); Throttle(1); Until(h, 330);
+            Is(FlightInputHandler.state.mainThrottle == 1 && f.Marks == 1 && _said.Count == 0, "both switches off: the player's engine is the player's");
+        }
+        {
+            Clock.time = 0; Flyer f = Ship(3); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); f.Switch.smallBurns = false; Point(f, 300, 90, 0);
+            Until(h, 291); Throttle(1); Until(h, 295); _ahead = -_ahead; Until(h, 330);
+            Is(FlightInputHandler.state.mainThrottle == 1 && _said.Count == 0, "the player turns the ship around in the middle of a burn: the engine stays on");
+        }
+
+        // --- MechJeb ends its burn a little late and takes the marker away
+        {
+            Clock.time = 0; Flyer f = Ship(6); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); f.Switch.smallBurns = true; ManeuverNode n = Point(f, 300, 90, 0.2);
+            Orbit want = new Orbit(n.nextPatch); _mj = true; double had = f.Tank.amount; Until(h, 295.5); bool hands = f.Tank.amount == had && _said.Count == 0; Throttle(1); while (Vector3d.Dot(n.GetBurnVector(f.O), _ahead) > -0.3) f.Step(h);
+            double over = Off_(f, want, 300); bool on = FlightInputHandler.state.mainThrottle == 1; Throttle(0); f.Map.maneuverNodes.Clear(); Until(h, Clock.time + 60);
+            Is(hands && on && over > 0.3 && Off_(f, want, 300) < 0.02 && _said.Count == 1, "MechJeb flies: hands off until it is done " + over.ToString("0.0") + " m/s too far, then exact to " + Off_(f, want, 300).ToString("0.000"));
+        }
+
+        // --- Principia: the marker is the start of the burn, stays as it is, and only normal time counts
+        {
+            Clock.time = 0; Flyer f = Ship(); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); AxeBurnHelper.Principia = true; ManeuverNode n = f.Node(4000, new Vector3d(0, 0, 3)); double had = f.Tank.amount; f.V.packed = true; Warp(4);
+            int most = 100000; while (_rate > 0 && most-- > 0) f.Step(h); double woke = Clock.time; f.V.packed = false; Until(h, 3999.9); bool early = f.Tank.amount < had; Vector3d was = f.O.getOrbitalVelocityAtUT(4000);
+            Until(h, 4400); double got = (f.O.getOrbitalVelocityAtUT(4000) - was).magnitude; double end = f.Tank.amount; Until(h, 4600);
+            Is(woke > 3980 && woke < 3995 && !early && f.Marks == 1 && Near(got, 3, 0.01) && f.Tank.amount == end && _said.Count == 2, "with Principia: normal time " + (4000 - woke).ToString("0") + " s before, " + got.ToString("0.00") + " of 3 m/s from the marker's time on, once. \"" + Said() + "\"");
+        }
+        {
+            Clock.time = 0; Flyer f = Ship(3); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); AxeBurnHelper.Principia = true; f.Switch.smallBurns = false; Point(f, 300, 90, 0);
+            Until(h, 300); Vector3d was = f.O.getOrbitalVelocityAtUT(300); Throttle(1); Until(h, 360); double got = (f.O.getOrbitalVelocityAtUT(300) - was).magnitude;
+            Is(FlightInputHandler.state.mainThrottle == 0 && Near(got, 90, 0.051) && f.Marks == 1, "with Principia a burn by hand ends after " + got.ToString("0.00") + " of 90 m/s");
+            AxeBurnHelper.Principia = false;
+        }
+    }
+}

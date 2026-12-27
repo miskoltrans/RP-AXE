@@ -277,6 +277,14 @@ namespace RPAxe
             return false;
         }
 
+        /// <summary>MechJeb's node executor is flying a marker right now, or waiting for its time.</summary>
+        internal bool MechJebFliesMarker()
+        {
+            if (_masterMechJeb == null || _mjGetModule == null || _mjModuleEnabled == null) return false;
+            object mod = _mjGetModule.Invoke(_masterMechJeb, new object[] { "MechJebModuleNodeExecutor" });
+            return mod != null && (bool)_mjModuleEnabled.GetValue(mod, null);
+        }
+
         IEnumerator CheckLoop()
         {
             int i = 0;
