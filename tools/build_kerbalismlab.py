@@ -19,7 +19,10 @@ import os, re, sys
 G = r"C:\git\ksp"
 FORK = os.path.join(G, "KerbalismLabExperimentsExpandedContinued", "GameData", "KerbalismLabExperimentsExpandedContinued")
 FW   = os.path.join(G, "KerbalismScienceOnly", "GameData", "KerbalismScienceOnly", "System", "ScienceRework")
-OUT  = os.path.join(G, "RP-AXE", "GameData", "RP-AXE", "design", "Science", "KerbalismLab")
+# Written into the repo this script sits in (a git worktree has its own copy), never into a fixed folder: the
+# main checkout's GameData is linked live into the game.
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT  = os.path.join(REPO, "GameData", "RP-AXE", "design", "Science", "KerbalismLab")
 
 # ---- §4 remap: stock/CTT tech -> AXE node (era-stepped on the Life-Support / station ladder) ----
 REMAP = {
