@@ -254,6 +254,9 @@ RP-AXE, and the presets bring it.
   it. Time slows down near the end, and the engine stops when the marker is used up. MechJeb's
   "execute next node" [doesn't work in time warp yet](https://github.com/Phantomical/BackgroundThrust/issues/9).
 - **Only the ship you are flying burns.**
+- **Ordinary engines burn in time warp too,** which shortens the long burn of a weak upper stage. If
+  you don't want that, close the throttle before you speed up time. MechJeb's "execute next node"
+  flies such burns in normal time, as always.
 - **Mind the power.** The engine always asks for the power that goes with its throttle. Far from the
   Sun, or in a planet's shadow with a small battery, the battery runs empty and the engine goes out.
   Start it again by hand, and throttle down until the battery holds.

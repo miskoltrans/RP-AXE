@@ -113,6 +113,17 @@ Not seen in KSP: the Sol install (its merge passes the same checks offline), and
 Sol install, Background Thrust 0.6.12, `-axe-autotest-electric` (`Source/AXE/AutoTest/AxeElectricTest.cs`), third flight, 2026-12-27.
 A probe on the Dawn bus with an NSTAR: 91.7 mN, Isp 3,096 s, 2.31 kW in normal time.
 
+**The same test with the mods of the RSS install** (Kerbalism 3.41, RealFuels 15.15.0, TestFlight 2.12.0, in a separate test folder,
+2026-12-27): 44 passed, 0 failed. 99.8 to 100.0% of the speed and the xenon at every rate up to 6,000,000, the planned burn ends with
+0.00 m/s left, and the switch for Principia players pushes exactly 100.0 times as hard.
+
+**A copy of a real career** (63 craft, 1987, `-axe-autotest-career`, 2026-12-27): 63 passed, 0 failed. Nodes, science, funds, reputation,
+contracts and programs are as saved. A base with three people and a SNAP-2 has one power system, runs as before and uses 5.1 of the
+10 kW, up to 100,000 times speed. **Ordinary engines burn in time warp too:** an AJ23 Transtar (26.8 kN) on a probe that has been flying
+for years gets 100% of the speed for 100% of the fuel at 10 and 100 times speed and 98% at 1,000, on the same ignition, and its tanks
+keep their size. MechJeb's "execute next node" flies an ordinary burn as always, 0.03 m/s left. The mod follows MechJeb's Smart A.S.S.
+before the game's own autopilot, also when it was left on an old direction.
+
 | Question | Answer |
 |---|---|
 | Does it burn at 100 to 100,000 times speed? | Yes. 99.8 to 99.9% of the speed and of the xenon at every rate, up to 6,000,000 |
@@ -147,23 +158,37 @@ flight test has a prototype (`Follower`): 35% push with 35% of the power, no fla
 
 ## Found on the way: late nuclear engines overheat
 
-By the numbers in the merged config and SystemHeat's code, not flown. SystemHeat switches an engine off above its limit.
+Flown on 2026-12-27 in the RSS mod list, each engine alone in space with endless propellant (`LateEngines` in
+`Source/AXE/AutoTest/AxeElectricTest.cs`). SystemHeat switches an engine off above its limit.
 
-| Engine | Heat | Limit | Off after | Our biggest panel, 1.3 MW and 3.8 t |
-|---|---|---|---|---|
-| Dusty plasma fission fragment, T15 | 705 MW | 1,500 K | 8 s | 544 panels, 2,060 t |
-| Afterburning fission fragment, T15 | 450 MW | 1,400 K | 10 min | 337 panels, 1,280 t |
-| Nuclear salt water, T16 | 536 MW | 2,500 K | 1 s | 413 panels, 1,560 t |
-| Mini-Mag Orion, T16, both sizes | 2.6 MW | 473 K | 8 s | 3 panels, 11 t |
+| Engine | Heat | Limit | Off after, as delivered | With a loop each | Our biggest panel, 1.3 MW and 3.8 t |
+|---|---|---|---|---|---|
+| Dusty plasma fission fragment, T15 | 705 MW | 1,500 K | 0.7 s | 8.5 s | 544 panels, 2,060 t |
+| Afterburning fission fragment, T15 | 450 MW | 1,400 K | 65 s | 73 s, the magnets | 337 panels, 1,280 t |
+| Nuclear salt water, T16 | 536 MW | 2,500 K | 0.1 s | 1.0 s | 413 panels, 1,560 t |
+| Mini-Mag Orion, T16, both sizes | 2.6 MW | 473 K | 8 s (by the numbers, not flown) | has one loop | 3 panels, 11 t |
+
+- **Engine and magnets share loop 0 as delivered.** The magnets of the first three stop working at 130 to 150 K, so the engine's heat
+  stops them at once. Whatever we decide, the magnets need a loop number of their own in the config.
+- **Straight from the pad they don't start at all:** a loop begins at the temperature of the air, about 290 K.
+- The magnets make only 40 to 50 kW, but a panel gets rid of 6 to 10 kW at that temperature. 9, 4 and 5 of our biggest panels keep them
+  below their limit, 12, 6 and 7 at the temperature they are built for.
+- The times with a loop each match a calculation from SystemHeat's formulas to a tenth of a second.
 
 Our six panels radiate no more above 500 K. The engines are meant for radiators at 1,200 K and more, which only the mod Heat Control
 has. NASA's study of the dusty plasma engine (Werka, NIAC 2011, `niac_2011_phasei_werka_ffre_tagged.pdf`, pages 11 and 12) gives 113.4 t for
 the engine, the mass ours has, and 64.1 t for its cooling. For the afterburning one it is 179 t of radiators plus 15% for pumps
 (figure 6-4). RealismOverhaul calls the salt-water engine science fiction and cites a paper that says it doesn't work.
 
-Ways out, to be decided by the user: a hot version of our biggest panel comes with the fission-fragment node (at 1,350 K it radiates 53
-times as much, so 7 to 11 panels of 27 to 42 t are enough, and the cold part of NASA's cooling, 35 t, goes into the first engine); or all
-cooling is built into the engines, like in the reactors; or the mod Heat Control comes in.
+Ways out, to be decided by the user:
+
+1. A hot version of our biggest panel comes with the fission-fragment node. At 1,350 K it radiates 53 times as much, so 7 to 11 panels of
+   27 to 42 t are enough. The magnets' cooling is built in: 35 t more for the first engine, 10 and 12 t for the other two.
+2. The same hot panel, and the magnets are cooled with 4 to 9 of the old ones on a loop of their own. That gives `th_pumpedLoopRadiators`
+   a second job, and the weight comes close to NASA's.
+3. All cooling is built into the engines, like in the reactors.
+
+The mod Heat Control would work too, but the first engine needs 43 of its biggest panels.
 
 ## Draft for the changelog
 

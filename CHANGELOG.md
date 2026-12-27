@@ -7,7 +7,7 @@ The in-game copy (shown once per new version by KerbalChangelog) is
 
 - **Ion, Hall and plasma engines can burn in time warp.** RP-AXE recommends the mod Background Thrust for that now. Point the
   ship, start the engine, speed up time: a month of thrust takes half a minute at 100,000 times speed. A planned burn stops by
-  itself. Only the ship you are flying burns. The README has a short guide.
+  itself. Only the ship you are flying burns. Ordinary engines can do it too. The README has a short guide.
 - **Mind the power.** Far from the Sun, or at night with a small battery, an electric engine drains the battery and goes out.
   Throttle down to the power you have, or bring a reactor.
 - **Reactors made twice the power they should.** Each one had two power systems, and with both switched on a 10 kW reactor made
@@ -18,8 +18,8 @@ The in-game copy (shown once per new version by KerbalChangelog) is
 - **Dawn and Deep Space 1 need power for their engine.** The ion engine built into them ran on xenon alone. Now it takes 2.3 kW,
   like the same engine as a part. That holds for probes that are already flying.
 - **Every electric engine and reactor node says what it is good for,** like the comms nodes: a small probe, two asteroids in one
-  trip, a Moon base at night or a ship of a hundred tons, and how much power it wants or makes. Two old texts promised things that this game doesn't have:
-  cheaper krypton, and a plasma rocket that trades thrust for fuel economy in flight.
+  trip, a Moon base at night or a ship of a hundred tons, and how much power it wants or makes. Two old texts promised things
+  that this game doesn't have: cheaper krypton, and a plasma rocket that trades thrust for fuel economy in flight.
 - **A switch for Principia players.** In the difficulty settings, page RP-AXE, you can make electric engines push 100 times
   harder for the same power and the same propellant, so a burn takes days instead of years. It is off by default.
 
