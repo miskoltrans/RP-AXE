@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Test contracts, launch pads, what moved in the tree, samples, the avionics bus and RCS levels without starting KSP. About 20 seconds, little memory.
+"""Test contracts, launch pads, what moved in the tree, samples, the avionics bus, RCS levels, reactors and electric engines without starting KSP. About 20 seconds, little memory.
 
     python tools/offline_test.py [--ksp C:/git/ksp/Instance] [-v] [suite ...]
 
 It runs the real AXE.dll, Contract Configurator, ModuleManager and KSP code in a small stand-in world
 (tools/offline-test). What it cannot see: rendering, physics, real orbits, other mods' effects, how hard a mission is.
-Build AXE.dll first. The mission, pad, bus and rcs suites read the install's ModuleManager.ConfigCache, so after a config
+Build AXE.dll first. The mission, pad, bus, rcs and electric suites read the install's ModuleManager.ConfigCache, so after a config
 change they are as old as the last KSP start; the others read the repo's files.
 """
 import argparse, os, re, subprocess, sys, time
@@ -37,7 +37,8 @@ def main():
     cache = ksp / "GameData" / "ModuleManager.ConfigCache"
     jobs = [["attitude"], ["ignition"], ["spin"], ["landing"], ["text"], ["pads", str(cache)], ["bus", str(cache)], ["rcs", str(cache)],
             ["moved", str(HERE.parents[1] / "GameData/RP-AXE/design/Tree")],
-            ["home", str(HERE.parents[1] / "GameData/RP-AXE/design/Science/KerbalismLab/StationExperiments.cfg")]]
+            ["home", str(HERE.parents[1] / "GameData/RP-AXE/design/Science/KerbalismLab/StationExperiments.cfg")],
+            ["electric", str(cache), str(HERE.parents[1] / "GameData/RP-AXE/design/Parts")]]
     jobs += [["missions", str(cache), str(i), str(SHARDS)] for i in range(SHARDS)]
     if a.suites:
         jobs = [j for j in jobs if j[0] in a.suites]

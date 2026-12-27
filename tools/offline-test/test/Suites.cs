@@ -33,6 +33,7 @@ static class Suites
             case "text": Text(); break;
             case "bus": Bus(a[1]); break;
             case "rcs": Rcs(a[1]); break;
+            case "electric": Electric(a[1], a[2]); break;
             default: throw new ArgumentException(a[0]);
         }
         foreach (string e in Errors.Distinct().Take(5)) Console.WriteLine("LOGGED " + e.Substring(0, Math.Min(400, e.Length)));
@@ -470,6 +471,93 @@ static class Suites
         Is(parts.All(p => !RealFuels.TechLevels.TechLevel.CanTL(null, p, "L", 8) && !RealFuels.TechLevels.TechLevel.CanTL(null, p, "L", -1)), "a level that does not exist stays refused");
         Know(1); var w = System.Diagnostics.Stopwatch.StartNew(); for (int i = 0; i < 1000; i++) for (int l = 0; l < 8; l++) RealFuels.TechLevels.TechLevel.CanTL(null, parts[0], "L", l);
         double ms = w.Elapsed.TotalMilliseconds / 1000; Is(ms < 1, "asking for all 8 levels takes " + ms.ToString("0.00") + " ms");
+    }
+
+    // ------------------------------------------------------------------ reactors, built-in ion engines, and the switch for 100 times the thrust
+    static Type _mm; static MethodInfo _modify;
+    static ConfigNode Modify(ConfigNode part, ConfigNode patch)
+    {
+        ParameterInfo[] p = _modify.GetParameters();
+        object stack = p[0].ParameterType.GetConstructors()[0].Invoke(new object[] { part });
+        return (ConfigNode)_modify.Invoke(null, new[] { stack, patch, System.Runtime.Serialization.FormatterServices.GetUninitializedObject(p[2].ParameterType) });
+    }
+    /// The [...] that starts at `at`, brackets inside it included.
+    static string Bracket(string s, int at) { int depth = 0, i = at; do { if (s[i] == '[') depth++; else if (s[i] == ']') depth--; i++; } while (depth > 0); return s.Substring(at + 1, i - at - 2); }
+    static string[] Names(ConfigNode part) => part.GetNodes("MODULE").Select(m => m.GetValue("name")).ToArray();
+    static double N(ConfigNode n, string key) => double.Parse(n.GetValue(key), System.Globalization.CultureInfo.InvariantCulture);
+    static ConfigNode Burns(ConfigNode config, string what) => config.GetNodes("PROPELLANT").FirstOrDefault(p => p.GetValue("name") == what);
+    static double Isp(ConfigNode config) => config.GetNode("atmosphereCurve")?.GetValue("key") == null ? 0 : double.Parse(config.GetNode("atmosphereCurve").GetValue("key").Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries)[1], System.Globalization.CultureInfo.InvariantCulture);
+    /// Up to one constant (propellant density), the electric power an engine takes at full thrust.
+    static double Power(ConfigNode c) => N(c, "maxThrust") / Isp(c) * N(Burns(c, "ElectricCharge"), "ratio") / c.GetNodes("PROPELLANT").Where(p => p.GetValue("name") != "ElectricCharge").Sum(p => N(p, "ratio"));
+
+    static void Electric(string cache, string dir)
+    {
+        _mm = Assembly.LoadFrom(Directory.GetFiles(Path.Combine(_root, "GameData"), "ModuleManager.*.dll")[0]).GetType("ModuleManager.MMPatchLoader", true);
+        _modify = _mm.GetMethod("ModifyNode", Members);
+        Type matcher = _mm.Assembly.GetType("ModuleManager.NodeMatcher", true);
+        List<ConfigNode> before = ConfigNode.Load(cache).GetNodes("UrlConfig").SelectMany(u => u.GetNodes("PART")).ToList(), after = before.ToList();
+        const string Other = "ModuleSystemHeatFissionReactor";
+        bool old = before.Any(p => Names(p).Contains(Other) && Names(p).Contains("ProcessController"));
+        Console.WriteLine(old ? "     the cache is from before these patches: applying them" : "     the cache has these patches already: checking it as it is");
+        if (old)
+            foreach (string file in new[] { "AxeReactors.cfg", "AxeElectricEngines.cfg" })
+                foreach (ConfigNode patch in ConfigNode.Load(Path.Combine(dir, file)).GetNodes())
+                {
+                    string head = patch.name; int at = head.IndexOf('['), has = head.IndexOf(":HAS[");
+                    object which = Activator.CreateInstance(matcher, "PART", Bracket(head, at), has < 0 ? null : Bracket(head, has + 4));
+                    int hit = 0;
+                    for (int i = 0; i < after.Count; i++)
+                        if ((bool)matcher.GetMethod("IsMatch").Invoke(which, new object[] { after[i] })) { after[i] = Modify(after[i], patch); hit++; }
+                    Is(hit >= Bracket(head, at).Split('|').Length && (Bracket(head, at) != "*" || hit < 40), head.Substring(0, Math.Min(70, head.Length)) + " changes " + hit + " part(s)");
+                }
+
+        // --- one reactor, one power system
+        ConfigNode[] reactors = after.Where(p => Names(p).Contains("ProcessController") && Names(p).Contains("ModuleSystemHeatFissionFuelContainer")).ToArray();
+        Is(reactors.Length >= 12 && !after.Any(p => Names(p).Contains("ProcessController") && Names(p).Contains(Other)), reactors.Length + " reactors, none with a second power system");
+        Is(reactors.All(p => !Names(p).Contains("ModuleSystemHeat")), "no heat loop is left without its reactor");
+        foreach (ConfigNode p in reactors)
+        {
+            ConfigNode was = before[after.IndexOf(p)];
+            string[] keep = Names(was).Where(n => n != Other && n != "ModuleSystemHeat").ToArray();
+            string[] orphans = p.GetNodes("MODULE").SelectMany(m => m.GetNodes("SUBTYPE")).SelectMany(t => t.GetNodes("MODULE")).SelectMany(m => m.GetNodes("IDENTIFIER")).Select(i => i.GetValue("name")).Where(n => n != null && !Names(p).Contains(n)).ToArray();
+            if (!keep.SequenceEqual(Names(p)) || orphans.Length > 0) Is(false, p.GetValue("name") + ": the other modules stay in their order, and no switch points to a module that is gone " + string.Join(", ", orphans));
+        }
+        Is(true, "each kept its other modules in their order");
+        if (old) Is(reactors.Count(p => N(p, "mass") > N(before[after.IndexOf(p)], "mass") + 0.02) == 12, "12 of them weigh more now: their radiators are built in");
+
+        // --- built-in ion engines
+        IEnumerable<ConfigNode> Configs(ConfigNode p) => p.GetNodes("MODULE").Where(m => (m.GetValue("name") ?? "").Contains("EngineConfigs")).SelectMany(m => m.GetNodes("CONFIG"));
+        ConfigNode Nstar(string part) => Configs(after.First(p => p.GetValue("name") == part)).First(c => c.GetValue("name") == "NSTAR");
+        ConfigNode real = Nstar("ionEngine");
+        foreach (string probe in new[] { "neo_dawn", "neo_ds1" })
+        {
+            ConfigNode c = Nstar(probe);
+            Is(Burns(c, "ElectricCharge") != null && Math.Abs(Power(c) / Power(real) - 1) < 0.01 && N(c, "maxThrust") == N(real, "maxThrust") && Isp(c) == Isp(real) && N(c, "minThrust") < 0.3 * N(c, "maxThrust"),
+               probe + ": its built-in engine pushes like the part, takes the same power, and can be throttled down");
+            Is(Burns(c, "ElectricCharge").GetValue("minResToLeave") == Burns(real, "ElectricCharge").GetValue("minResToLeave") && c.GetNodes("PROPELLANT").Length == 2, "  and leaves as much in the battery");
+        }
+
+        // --- the switch, with the mod's own code on every engine there is
+        var settings = Raw<RealFuels.RFSettings>();
+        settings.engineConfigs = after.GroupBy(p => p.GetValue("name")).ToDictionary(g => g.Key, g => g.SelectMany(Configs).ToList());
+        Set(null, "Instance", settings, typeof(RealFuels.RFSettings));
+        List<ConfigNode> all = settings.engineConfigs.Values.SelectMany(l => l).ToList();
+        string[] text = all.Select(c => c.ToString()).ToArray();
+        double[] thrust = all.Select(c => c.HasValue("maxThrust") ? N(c, "maxThrust") : 0).ToArray();
+        MethodInfo electric = typeof(RPAxe.AxeElectricThrust).GetMethod("IsElectric", Members), apply = typeof(RPAxe.AxeElectricThrust).GetMethod("Apply", Members);
+        bool[] caught = all.Select(c => (bool)electric.Invoke(null, new object[] { c })).ToArray();
+        double[] power = all.Select((c, i) => caught[i] ? Power(c) : 0).ToArray();
+        Is(caught.Count(x => x) >= 50 && all.Where((c, i) => caught[i]).All(c => N(c, "maxThrust") < 1) && all.Where((c, i) => !caught[i] && c.HasValue("maxThrust")).All(c => Isp(c) < 800 || Burns(c, "ElectricCharge") == null),
+           caught.Count(x => x) + " of " + all.Count + " engine configs are electric engines, none of them above 1 kN");
+        for (int round = 1; round <= 2; round++)
+        {
+            apply.Invoke(null, new object[] { true });
+            Is(all.Select((c, i) => !caught[i] ? c.ToString() == text[i] : Math.Abs(N(c, "maxThrust") / thrust[i] / 100 - 1) < 1e-6 && Math.Abs(Power(c) / power[i] - 1) < 1e-6).All(x => x), "switched on: 100 times the thrust, the same power, every other engine as before");
+            if (round == 1) { apply.Invoke(null, new object[] { true }); Is(all.Select((c, i) => !caught[i] || Math.Abs(N(c, "maxThrust") / thrust[i] / 100 - 1) < 1e-6).All(x => x), "switched on again: still 100 times, not 10,000"); }
+            apply.Invoke(null, new object[] { false });
+            Is(all.Select((c, i) => c.ToString() == text[i]).All(x => x), "switched off: every text as it was");
+        }
+        Is(!new RPAxe.AxeDifficultyParams().strongElectric, "it is off in a new game");
     }
 
     // ------------------------------------------------------------------ text and version files
