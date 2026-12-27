@@ -171,8 +171,8 @@ Flown on 2026-12-27 in the RSS mod list, each engine alone in space with endless
 - **Engine and magnets share loop 0 as delivered.** The magnets of the first three stop working at 130 to 150 K, so the engine's heat
   stops them at once. Whatever we decide, the magnets need a loop number of their own in the config.
 - **Straight from the pad they don't start at all:** a loop begins at the temperature of the air, about 290 K.
-- The magnets make only 40 to 50 kW, but a panel gets rid of 6 to 10 kW at that temperature. 9, 4 and 5 of our biggest panels keep them
-  below their limit, 12, 6 and 7 at the temperature they are built for.
+- The magnets make only 40 to 50 kW, but a panel gets rid of 6 to 10 kW at that temperature. 9, 5 and 6 of our biggest panels keep them
+  below their limit.
 - The times with a loop each match a calculation from SystemHeat's formulas to a tenth of a second.
 
 Our six panels radiate no more above 500 K. The engines are meant for radiators at 1,200 K and more, which only the mod Heat Control
@@ -184,9 +184,11 @@ Ways out, to be decided by the user:
 
 1. A hot version of our biggest panel comes with the fission-fragment node. At 1,350 K it radiates 53 times as much, so 7 to 11 panels of
    27 to 42 t are enough. The magnets' cooling is built in: 35 t more for the first engine, 10 and 12 t for the other two.
-2. The same hot panel, and the magnets are cooled with 4 to 9 of the old ones on a loop of their own. That gives `th_pumpedLoopRadiators`
-   a second job, and the weight comes close to NASA's.
+2. The same hot panel, and the player cools the magnets too, with 5 to 9 more panels on a loop of their own.
 3. All cooling is built into the engines, like in the reactors.
+
+With 1 and 2, `th_pumpedLoopRadiators` (T9) becomes a second parent of the fission-fragment node. Today it leads nowhere, and only the
+Mini-Mag needs its panels, because cabins, stations and reactors cool themselves.
 
 The mod Heat Control would work too, but the first engine needs 43 of its biggest panels.
 
