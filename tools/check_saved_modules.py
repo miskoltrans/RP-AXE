@@ -22,6 +22,13 @@ import sys
 # what tells two modules of the same type apart, first match wins; only used to compare and to print
 KEYS = ("experiment_id", "resource", "title", "bonus", "moduleID", "engineID", "animationName", "deployAnimationName", "type")
 
+# Taken off a part completely and on purpose. No other module of the type is left, so nobody gets a wrong state; what it did is
+# gone from flying craft too. Say so in the changelog.
+ON_PURPOSE = {
+    "ModuleSystemHeat": "reactors have one power system (design/Parts/AxeReactors.cfg)",
+    "ModuleSystemHeatFissionReactor": "reactors have one power system (design/Parts/AxeReactors.cfg)",
+}
+
 
 def parts(path):
     """-> {part name: [(module name, key, {field: value})]} in the order of the cache."""
@@ -70,7 +77,7 @@ def main():
     old, new = parts(a.old), parts(a.new)
     if len(old) < 100 or len(new) < 100:
         sys.exit(f"these are not merged caches of a full install: {len(old)} and {len(new)} parts")
-    bad = []
+    bad, gone = [], {}
     for name, was in old.items():
         if name not in new:
             bad.append(f"{name}: the part is gone, a craft that has it can't be loaded")
@@ -78,6 +85,9 @@ def main():
         o, n = by_type(was), by_type(new[name])
         for kind, keys in o.items():
             now = n.get(kind, [])
+            if not now and kind in ON_PURPOSE:
+                gone.setdefault(kind, []).append(name)
+                continue
             if now[:len(keys)] != keys:
                 i = next((i for i, (x, y) in enumerate(zip(keys, now)) if x != y), len(now))
                 bad.append(f"{name}: {kind} {len(keys)} -> {len(now)}, number {i + 1} was {keys[i]}" + (f", is {now[i]}" if i < len(now) else ", is gone"))
@@ -88,6 +98,8 @@ def main():
     print(f"{len(old)} parts before, {len(new)} now, {len(bad)} that would mix up or lose what a flying craft has saved")
     for b in bad:
         print("  !!", b)
+    for kind, names in gone.items():
+        print(f"  on purpose: {len(names)} parts lose {kind}, {ON_PURPOSE[kind]}")
     return 1 if bad else 0
 
 

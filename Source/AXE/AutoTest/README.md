@@ -62,6 +62,16 @@ gameplay test. Run one of the two at a time. Pictures of the open arrays land in
 its file: researched nodes, bought parts, money, craft, accepted contracts, programs, and the pads that started programs
 bring. Lines under `[AXE][AutoTest][CAREER]`. **Give it a copy of a save, never the save itself:** the game writes to it.
 
+After that it goes aboard the station with the most laboratories, and then to every ship that was saved with SystemHeat's half of its
+reactor switched on: does the crew still have power, also at 100,000x?
+
+**Electric engine test (`-axe-autotest-electric`).** Needs the mod Background Thrust in GameData; the harness is written for the
+Sol install but nothing in it depends on the planets. It builds a probe with an NSTAR ion engine, puts it around the Sun and
+compares speed, propellant and power with the numbers of the engine, at 1x, 100x, 1,000x, 10,000x and 100,000x: with solar arrays, with a reactor,
+2.5 AU from the Sun, through the nights of a low orbit, on a planned burn, with MechJeb holding the direction, without a radio
+link, and after a visit to the Space Center. Then it switches "Electric engines push 100 times harder" on and off again. About 15
+minutes after the main menu. Same lines and same `RESULT` as the gameplay test.
+
 **Screen tokens** (for `screens`, comma-separated, any order, repeats allowed):
 `RND`, `MISSIONCONTROL`, `ADMINISTRATION`, `ASTRONAUTCOMPLEX`. Unknown tokens are skipped with a
 warning. Examples: `screens = MISSIONCONTROL` (just contracts), `screens = RND, ASTRONAUTCOMPLEX, ADMINISTRATION`.
