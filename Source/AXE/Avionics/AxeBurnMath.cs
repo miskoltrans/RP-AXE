@@ -38,6 +38,14 @@ namespace RPAxe
             return (right * dv.x + up * dv.y + forward * dv.z).xzy;
         }
 
+        /// <summary>The way back: a speed change in the frame of the path as (radial out, normal, prograde).</summary>
+        internal static Vector3d ToMarker(Vector3d pos, Vector3d vel, Vector3d change)
+        {
+            Vector3d p = pos.xzy, forward = vel.xzy.normalized, c = change.xzy;
+            Vector3d up = Vector3d.Cross(-p, forward).normalized, right = Vector3d.Cross(up, forward);
+            return new Vector3d(Vector3d.Dot(right, c), Vector3d.Dot(up, c), Vector3d.Dot(forward, c));
+        }
+
         /// <summary>
         /// The direction in which a set of nozzles pushes best. Each nozzle burns as much as it points that way, which is what KSP
         /// does for a hand on the translation keys: power * c of thrust, of which power * c² helps.

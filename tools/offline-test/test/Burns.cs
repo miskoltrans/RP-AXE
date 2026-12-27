@@ -220,6 +220,7 @@ static partial class Suites
         Is(Errors.Count == before, "nothing was logged as an error");
     }
     static bool Off() => false;
+    static void Call(object o, string method, params object[] with) => (o.GetType().GetMethod(method, Members) ?? throw new Exception("no " + method)).Invoke(o, with);
 
     static void BurnArithmetic(CelestialBody sun, CelestialBody earth)
     {
@@ -396,6 +397,33 @@ static partial class Suites
         {
             Clock.time = 0; Flyer f = Ship(); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); double ut = 5e6; Orbit want = new Orbit(f.Node(ut, new Vector3d(0, 0, 3)).nextPatch); f.V.packed = true; Warp(7); Until(h, ut + 5 * _tick);
             Is(f.Marks == 0 && Apart(f.O, want, ut) < 100 && _stops.Count == 0, "time warp past the marker at 100,000x: flown, " + Apart(f.O, want, ut).ToString("0") + " m off after a day");
+        }
+
+        // --- saved, or left for another ship, in the middle of a burn. KSP writes the marker at its full size
+        foreach (bool leave in new[] { false, true })
+        {
+            Clock.time = 0; Flyer f = Ship(); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); ManeuverNode n = f.Node(200, new Vector3d(1, 2, -5.5)); Orbit want = new Orbit(n.nextPatch); Until(h, 210); double part = Off_(f, want, 200);
+            if (leave) Call(f.Switch, "OnVesselInactive");
+            var save = Raw_<ProtoVessel>(); save.vesselRef = f.V; save.flightPlan = new ConfigNode("FLIGHTPLAN"); f.Map.Save(save.flightPlan); Call(h, "OnSaved", new GameEvents.FromToAction<ProtoVessel, ConfigNode>(save, null));
+            bool live = leave || (n.DeltaV - new Vector3d(1, 2, -5.5)).magnitude == 0;
+            Flyer g = new Flyer(new Orbit(f.O), false).Stage(0, 0.5, 1, ("Hydrazine", f.Tank.amount), (EC, 500)).Helper(true, hydrazine); g.V.flightPlanNode.AddNode(save.flightPlan.GetNode("MANEUVER"));
+            h = Scene(GameScenes.SPACECENTER, g); Until(h, 220);
+            Is(part > 2 && part < 4 && live && g.Marks == 0 && Off_(g, want, 200) < 0.02 && Near((100 - g.Left(0, "Hydrazine")) * 1.004, AxeBurnMath.Fuel(5.94, 0.6004, 220) * 1000, 0.02),
+               (leave ? "left for another ship" : "saved") + " with " + part.ToString("0.0") + " of 5.9 m/s to go: far away it flies just those, " + Off_(g, want, 200).ToString("0.000") + " m/s off");
+        }
+        {
+            // A marker that is days away stays as the player made it, even if the ship is a bit off by now.
+            Clock.time = 0; Flyer f = Ship(); Scene(GameScenes.FLIGHT, f); f.Node(40000, new Vector3d(0, 0, 3)); AxeBurnHelper.Kick(f.V, f.O, 0, f.O.getOrbitalVelocityAtUT(0).normalized * 0.5);
+            var save = Raw_<ProtoVessel>(); save.vesselRef = f.V; save.flightPlan = new ConfigNode("FLIGHTPLAN"); f.Map.Save(save.flightPlan); string was = save.flightPlan.GetNode("MANEUVER").GetValue("dV");
+            Call(new AxeBurnHelper(), "OnSaved", new GameEvents.FromToAction<ProtoVessel, ConfigNode>(save, null)); Is(save.flightPlan.GetNode("MANEUVER").GetValue("dV") == was, "a marker that is still far ahead is saved as it is");
+        }
+
+        // --- the ship next to the one on screen: no map, so the marker in its save data counts down
+        {
+            Clock.time = 0; Flyer f = Ship(), other = new Flyer(Course(earth, 4.2164e7, 0.001, 5, 20, 30, 1), false, "Other"); f.Map = null; f.V.patchedConicSolver = null; f.Mark(200, new Vector3d(0, 3, -5));
+            Orbit want = After(f.O, 200, new Vector3d(0, 3, -5)); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f, other); Fg.activeVessel = other.V; Until(h, 210); double part = Off_(f, want, 200);
+            double noted = KSPUtil.ParseVector3d(f.V.flightPlanNode.GetNode("MANEUVER").GetValue("dV")).magnitude; Until(h, 600);
+            Is(part > 2 && part < 4 && Near(noted, part, 0.01) && f.Marks == 0 && Off_(f, want, 200) < 0.03 && _said.Count == 2, "a ship next door: with " + part.ToString("0.0") + " of 5.8 m/s to go its marker says " + noted.ToString("0.0") + ", then " + Off_(f, want, 200).ToString("0.000") + " m/s off");
         }
 
         // --- the player takes over with the main engine

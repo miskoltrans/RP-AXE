@@ -145,6 +145,12 @@ namespace RPAxe
             catch (System.Exception e) { UnityEngine.Debug.LogError("[AXE] burn helper could not measure " + vessel.vesselName + ": " + e); }   // never lose a save over it
         }
 
+        /// <summary>KSP sends this to every part when the player goes to another ship, before it puts the markers away.</summary>
+        private void OnVesselInactive()
+        {
+            if (Of(vessel) == this) AxeBurnHelper.PutAway(vessel);
+        }
+
         private void Update()
         {
             if (!HighLogic.LoadedSceneIsFlight || UnityEngine.Time.unscaledTime < _nextText || part.PartActionWindow == null) return;

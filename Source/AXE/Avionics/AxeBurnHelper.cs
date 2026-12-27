@@ -78,6 +78,7 @@ namespace RPAxe
         {
             GameEvents.onVesselWasModified.Add(OnModified);
             GameEvents.onVesselLoaded.Add(OnModified);
+            GameEvents.onProtoVesselSave.Add(OnSaved);
             TimingManager.FixedUpdateAdd(TimingManager.TimingStage.FashionablyLate, ShowFlames);
         }
 
@@ -85,6 +86,7 @@ namespace RPAxe
         {
             GameEvents.onVesselWasModified.Remove(OnModified);
             GameEvents.onVesselLoaded.Remove(OnModified);
+            GameEvents.onProtoVesselSave.Remove(OnSaved);
             TimingManager.FixedUpdateRemove(TimingManager.TimingStage.FashionablyLate, ShowFlames);
         }
 
@@ -182,7 +184,7 @@ namespace RPAxe
             }
             w.Marker = dv;
             // A new marker starts at zero, and the player is about to pull it into shape.
-            if (w.Over || !InSpace(v) || dv.magnitude < Good) return;
+            if (w.Over || !InSpace(v) || w.Push == null && dv.magnitude < Good) return;
             bool shown = HighLogic.LoadedSceneIsFlight && v == FlightGlobals.ActiveVessel, real = v.loaded && !v.packed;
             if (Principia && !shown) return;
             if (w.Push != null) { GoOn(w, node, now, shown, real); return; }
@@ -292,6 +294,10 @@ namespace RPAxe
                 return;
             }
             w.Left -= Steady(w.Push.Last);
+            if (node != null) return;
+            // This ship is next to the one on screen, and its marker is in its save data. There it counts down with the burn.
+            w.Marker = ToMarker(v, w.UT, World(w.Left));
+            v.flightPlanNode.GetNode("MANEUVER").SetValue("dV", KSPUtil.WriteVector(w.Marker));
         }
 
         private void Finish(Watch w, ManeuverNode node, double dv, double fuel)
@@ -345,6 +351,40 @@ namespace RPAxe
                 ConfigNode m = plan?.GetNode("MANEUVER");
                 if (m != null) plan.RemoveNode(m);
             }
+        }
+
+        private static Vector3d ToMarker(Vessel v, double ut, Vector3d world) =>
+            AxeBurnMath.ToMarker(v.orbit.getRelativePositionAtUT(ut), v.orbit.getOrbitalVelocityAtUT(ut), world.xzy);
+
+        // KSP saves a marker as it was planned, even in the middle of its burn. A ship that flies markers by itself would then fly
+        // the first half again, so its save gets what is left.
+        private void OnSaved(GameEvents.FromToAction<ProtoVessel, ConfigNode> e)
+        {
+            if (e.to != null || e.from == null) return;                            // it comes a second time when the file is written
+            try
+            {
+                if (HalfFlown(e.from.vesselRef, out _, out Vector3d left)) e.from.flightPlan?.GetNode("MANEUVER")?.SetValue("dV", KSPUtil.WriteVector(left));
+            }
+            catch (Exception x) { Debug.LogError("[AXE] burn helper could not write what is left of a burn: " + x); }      // never lose a save over it
+        }
+
+        /// <summary>The player goes to another ship, and KSP is about to put the markers of this one away.</summary>
+        internal static void PutAway(Vessel v)
+        {
+            if (HalfFlown(v, out ManeuverNode node, out Vector3d left)) node.DeltaV = left;
+        }
+
+        /// <summary>What is left of the next marker on the map, if that is not what the marker says.</summary>
+        private static bool HalfFlown(Vessel v, out ManeuverNode node, out Vector3d left)
+        {
+            node = null;
+            left = Vector3d.zero;
+            if (Principia || v == null || !v.loaded || !InSpace(v) || !Wanted(v, out _)) return false;
+            if (!Marker(v, out double ut, out Vector3d dv, out node) || node == null || !SameBody(node, v)) return false;
+            // Long before a marker a ship that is a little ahead of the plan would look like one that is much too fast.
+            if (ut - Planetarium.GetUniversalTime() > Longest(v, ut)) return false;
+            left = ToMarker(v, ut, node.GetBurnVector(v.orbit));
+            return (left - dv).magnitude > Good;
         }
 
         // ------------------------------------------------------------------ what a ship can do
