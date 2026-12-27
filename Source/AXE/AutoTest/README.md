@@ -64,6 +64,8 @@ bring. Lines under `[AXE][AutoTest][CAREER]`. **Give it a copy of a save, never 
 
 After that it goes aboard the station with the most laboratories, and then to every ship that was saved with SystemHeat's half of its
 reactor switched on: does the crew still have power, also at 100,000x?
+With Background Thrust installed it then goes to the ship around the Sun with the most fuel and burns its ordinary rocket
+engine at 10, 100 and 1,000 times speed: the mod changes every engine, not only the electric ones.
 
 **Electric engine test (`-axe-autotest-electric`).** Needs the mod Background Thrust in GameData; the harness is written for the
 Sol install but nothing in it depends on the planets. It builds a probe with an NSTAR ion engine, puts it around the Sun and

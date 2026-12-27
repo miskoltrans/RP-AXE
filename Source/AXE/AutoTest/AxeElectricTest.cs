@@ -341,7 +341,7 @@ namespace RPAxe.AutoTest
 
         private static void Shot(string name)
         {
-            FlightCamera.fetch.SetDistance(14f);
+            if (FlightCamera.fetch != null) FlightCamera.fetch.SetDistance(14f);
             ScreenCapture.CaptureScreenshot(CraftPath("electric-" + (++_shots) + "-" + name + ".png"));
         }
 
@@ -792,6 +792,72 @@ namespace RPAxe.AutoTest
                 yield return Settle(v);
             }
             Fill(v, 0.15, _battery);
+        }
+
+        // ------------------------------------------------------------------ an ordinary rocket engine, for the career test
+
+        /// <summary>
+        /// Background Thrust changes every engine. An ordinary one, on a ship that was flying long before the mod came, has to burn in time warp as in normal
+        /// time: same speed, same fuel, no new ignition, fuel that stays settled.
+        /// </summary>
+        internal static IEnumerator BurnInWarp(Vessel v, Action<bool, string> check, Action<string> say)
+        {
+            var e = v.FindPartModulesImplementing<ModuleEngines>().Where(m => m.EngineIgnited).OrderByDescending(m => m.maxThrust).FirstOrDefault();
+            if (e == null || !e.moduleName.StartsWith("ModuleEnginesRF")) { check(false, v.vesselName + " has a rocket engine that is switched on"); yield break; }
+            Func<int> ignitions = () => Convert.ToInt32(Get(e, "ignitions") ?? -1);
+            object fuelState = Get(e, "ullageSet");
+            Quiet(v);
+            v.ActionGroups.SetGroup(KSPActionGroup.SAS, true);
+            v.SetRotation(Quaternion.FromToRotation(v.ReferenceTransform.up, v.obt_velocity) * v.transform.rotation);
+            foreach (Part p in v.Parts) if (p.Rigidbody != null) p.Rigidbody.angularVelocity = Vector3.zero;
+            Dictionary<string, double> sizes = Sizes(v);
+            say("   " + e.part.partInfo.title + ", " + ignitions() + " ignitions, in control: " + v.IsControllable + ", helper: " + e.part.Modules.Cast<PartModule>().Any(m => m.moduleName.StartsWith("BackgroundEngine")));
+            for (int go = 1; go <= 5 && e.finalThrust < 0.5f * e.maxThrust; go++)
+            {
+                Throttle(v, 0f);
+                yield return Ticks(1f);
+                e.Shutdown();
+                e.Activate();
+                fuelState?.GetType().GetMethod("SetUllageStability")?.Invoke(fuelState, new object[] { 1.0 });       // what a player does with a push from the small thrusters
+                Throttle(v, 1f);
+                yield return Ticks(4f);
+                say("   start " + go + ": " + e.finalThrust.ToString("0.00") + " of " + e.maxThrust.ToString("0.00") + " kN, " + e.status + " " + e.statusL2);
+            }
+            State a = Now(v);
+            yield return Ticks(8f);
+            State b = Now(v);
+            double push = e.finalThrust, flow = (a.mass - b.mass) / (b.ut - a.ut);
+            if (push <= 0.0 || flow <= 0.0) { check(false, "the engine starts"); yield break; }
+            int left = ignitions();
+            double fuel = v.Parts.SelectMany(p => p.Resources).Where(r => e.propellants.Any(q => q.name == r.resourceName)).Sum(r => r.amount * r.info.density), burn = 0.25 * fuel / flow;
+            say("   normal time: " + push.ToString("0.00") + " kN, Isp " + (push / flow / G0).ToString("0") + " s, " + (flow * 1000.0).ToString("0.00") + " kg/s, " + b.mass.ToString("0.00") + " t");
+            foreach (float rate in new[] { 10f, 100f, 1000f })
+            {
+                TimeWarp.SetRate(Math.Max(0, System.Array.FindIndex(TimeWarp.fetch.warpRates, r => r > 0.99f * rate)), true);
+                float deadline = Time.realtimeSinceStartup + 10f;
+                while (TimeWarp.CurrentRate < 0.99f * rate && Time.realtimeSinceStartup < deadline) yield return null;
+                for (int i = 0; i < 5; i++) yield return new WaitForFixedUpdate();
+                a = Now(v);
+                int n = (int)Math.Max(15.0, Math.Min(500.0, Math.Min(burn, 500.0) / TimeWarp.fixedDeltaTime)), off = 0;
+                for (int i = 0; i < n; i++)
+                {
+                    yield return new WaitForFixedUpdate();
+                    if (e.finalThrust <= 0f) off++;
+                }
+                b = Now(v);
+                double dt = b.ut - a.ut, speed = (b.energy - a.energy) / (Reckon(v.mainBody.gravParameter, a, dt, push, flow) - a.energy), used = (a.mass - b.mass) / (flow * dt);
+                say("   " + TimeWarp.CurrentRate.ToString("N0") + "x for " + dt.ToString("0") + " s: +" + Flown(a, b).ToString("0.0") + " m/s = " + Pct(speed) + ", fuel " + Pct(used) + ", without thrust " + off + " of " + n + " ticks, " + Get(e, "propellantStatus"));
+                check(TimeWarp.CurrentRate > 0.99f * rate && Math.Abs(speed - 1.0) < 0.03 && Math.Abs(used - 1.0) < 0.03, "an ordinary engine burns at " + rate.ToString("N0") + " times speed: " + Pct(speed) + " of the speed, " + Pct(used) + " of the fuel");
+            }
+            TimeWarp.SetRate(0, true);
+            float until = Time.realtimeSinceStartup + 20f;
+            while ((v.packed || TimeWarp.CurrentRate > 1.01f) && Time.realtimeSinceStartup < until) yield return null;
+            yield return Ticks(2f);
+            check(e.finalThrust > 0.9 * push && ignitions() == left, "back in normal time it still burns, on the same ignition: " + e.finalThrust.ToString("0.00") + " kN, " + ignitions() + " of " + left + " ignitions left");
+            string[] wrong = Sizes(v).Where(s => !sizes.ContainsKey(s.Key) || Math.Abs(sizes[s.Key] - s.Value) > 0.001 * s.Value + 0.01).Select(s => s.Key).ToArray();
+            check(wrong.Length == 0 && !v.packed, "its tanks are as big as before" + (wrong.Length > 0 ? ", not: " + string.Join(", ", wrong) : ""));
+            Throttle(v, 0f);
+            yield return Ticks(2f);
         }
 
         // ------------------------------------------------------------------ Space Center and back

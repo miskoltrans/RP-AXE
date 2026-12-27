@@ -14,7 +14,8 @@ namespace RPAxe.AutoTest
     /// Nothing may be lost: researched nodes, bought parts, contracts, craft, money. Pads of started programs may
     /// only be ADDED. What moved in the tech tree has to come along. Then it goes aboard the station with the most
     /// laboratories and compares their menus, experiments and storage with the save. At the end it visits every ship that was saved
-    /// with SystemHeat's half of its reactor switched on: does Kerbalism's half alone carry it?
+    /// with SystemHeat's half of its reactor switched on: does Kerbalism's half alone carry it? With Background Thrust installed it then goes to
+    /// the ship around the Sun with the most fuel and burns its rocket engine in time warp.
     /// Run it on a copy of a save: -axe-autotest-career=&lt;folder&gt;. Results: [AXE][AutoTest][CAREER].
     /// </summary>
     internal static class AxeCareerLoadTest
@@ -220,9 +221,19 @@ namespace RPAxe.AutoTest
 
         private const string OldHalf = "ModuleSystemHeatFissionReactor";
         private static List<string> _reactors;
-        internal static bool Visiting;
+        private static bool _burned;
+        internal static bool Visiting, Burning;
 
-        /// <summary>Leaves for the next ship whose reactor ran with both power systems. False when none is left.</summary>
+        private static bool HasModule(ConfigNode ship, Func<ConfigNode, bool> which) => ship.GetNodes("PART").Any(p => p.GetNodes("MODULE").Any(which));
+
+        /// <summary>The ship around the Sun with the most fuel and a rocket engine that is switched on, or null.</summary>
+        private static string Burner() =>
+            _file.GetNode("FLIGHTSTATE").GetNodes("VESSEL")
+                .Where(v => v.GetNode("ORBIT")?.GetValue("REF") == "0" && v.GetValue("type") != "Debris" && HasModule(v, m => m.GetValue("name") == "ModuleEnginesRF" && m.GetValue("EngineIgnited") == "True"))
+                .OrderByDescending(v => v.GetNodes("PART").SelectMany(p => p.GetNodes("RESOURCE")).Where(r => r.GetValue("name") != "ElectricCharge" && r.GetValue("name") != "Helium").Sum(r => Num(r, "amount")))
+                .Select(v => v.GetValue("persistentId")).FirstOrDefault();
+
+        /// <summary>Leaves for the next ship: those whose reactor ran with both power systems, then the one for the burn. False when none is left.</summary>
         internal static bool Visit()
         {
             if (HighLogic.SaveFolder != AutoTestConfig.CareerSave) return false;
@@ -230,14 +241,17 @@ namespace RPAxe.AutoTest
                 _reactors = _file.GetNode("FLIGHTSTATE").GetNodes("VESSEL")
                     .Where(v => v.GetNodes("PART").Any(p => p.GetNodes("MODULE").Any(m => m.GetValue("name") == OldHalf && m.GetValue("Enabled") == "True")))
                     .Select(v => v.GetValue("persistentId")).ToList();
-            if (_reactors.Count == 0) return false;
-            string id = _reactors[0];
-            _reactors.RemoveAt(0);
+            string id = null;
+            bool burn = false;
+            if (_reactors.Count > 0) { id = _reactors[0]; _reactors.RemoveAt(0); }
+            else if (!_burned && AssemblyLoader.loadedAssemblies.Any(a => a.name == "BackgroundThrust")) { _burned = burn = true; id = Burner(); }
+            if (id == null) return false;
             GamePersistence.SaveGame("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
             int at = HighLogic.CurrentGame.flightState.protoVessels.FindIndex(p => p.persistentId.ToString() == id);
             if (at < 0) { Check(false, "the ship with the id " + id + " is still there"); return Visit(); }
             Debug.Log(Tag + "going to " + HighLogic.CurrentGame.flightState.protoVessels[at].vesselName);
-            Visiting = true;
+            Visiting = !burn;
+            Burning = burn;
             FlightDriver.StartAndFocusVessel("persistent", at);
             return true;
         }
@@ -285,6 +299,20 @@ namespace RPAxe.AutoTest
             yield return AutoTestUtil.Dwell(3f);
             Debug.Log(Tag + "RESULT " + (_fail == 0 ? "PASS" : "FAIL") + " (" + _pass + " passed, " + _fail + " failed) at " + v.vesselName);
         }
+
+        internal static IEnumerator RunBurn()
+        {
+            Burning = false;
+            float deadline = Time.realtimeSinceStartup + 240f;
+            while (!(FlightGlobals.ready && FlightGlobals.ActiveVessel != null && !FlightGlobals.ActiveVessel.packed))
+            {
+                if (Time.realtimeSinceStartup > deadline) { Check(false, "the ship loads within 4 minutes"); yield break; }
+                yield return null;
+            }
+            yield return AutoTestUtil.Dwell(8f);
+            yield return AxeGameplayTest.BurnInWarp(FlightGlobals.ActiveVessel, Check, x => Debug.Log(Tag + x));
+            Debug.Log(Tag + "RESULT " + (_fail == 0 ? "PASS" : "FAIL") + " (" + _pass + " passed, " + _fail + " failed) with " + FlightGlobals.ActiveVessel.vesselName);
+        }
     }
 
     [KSPAddon(KSPAddon.Startup.Flight, false)]
@@ -294,6 +322,7 @@ namespace RPAxe.AutoTest
         {
             if (AxeCareerLoadTest.Boarding && !AxeCareerLoadTest.Boarded) StartCoroutine(Run(AxeCareerLoadTest.RunAboard()));
             else if (AxeCareerLoadTest.Visiting) StartCoroutine(Run(AxeCareerLoadTest.RunReactor()));
+            else if (AxeCareerLoadTest.Burning) StartCoroutine(Run(AxeCareerLoadTest.RunBurn()));
         }
 
         private IEnumerator Run(IEnumerator test)
