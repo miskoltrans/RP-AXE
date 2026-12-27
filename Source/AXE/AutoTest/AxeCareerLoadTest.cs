@@ -13,7 +13,8 @@ namespace RPAxe.AutoTest
     /// AutoTest: load an existing career and compare what the game holds afterwards with what the file said.
     /// Nothing may be lost: researched nodes, bought parts, contracts, craft, money. Pads of started programs may
     /// only be ADDED. What moved in the tech tree has to come along. Then it goes aboard the station with the most
-    /// laboratories and compares their menus, experiments and storage with the save.
+    /// laboratories and compares their menus, experiments and storage with the save. At the end it visits every ship that was saved
+    /// with SystemHeat's half of its reactor switched on: does Kerbalism's half alone carry it?
     /// Run it on a copy of a save: -axe-autotest-career=&lt;folder&gt;. Results: [AXE][AutoTest][CAREER].
     /// </summary>
     internal static class AxeCareerLoadTest
@@ -214,6 +215,76 @@ namespace RPAxe.AutoTest
             }
             Debug.Log(Tag + "RESULT " + (_fail == 0 ? "PASS" : "FAIL") + " (" + _pass + " passed, " + _fail + " failed) aboard");
         }
+
+        // ------------------------------------------------------------------ at a ship with a reactor
+
+        private const string OldHalf = "ModuleSystemHeatFissionReactor";
+        private static List<string> _reactors;
+        internal static bool Visiting;
+
+        /// <summary>Leaves for the next ship whose reactor ran with both power systems. False when none is left.</summary>
+        internal static bool Visit()
+        {
+            if (HighLogic.SaveFolder != AutoTestConfig.CareerSave) return false;
+            if (_reactors == null)
+                _reactors = _file.GetNode("FLIGHTSTATE").GetNodes("VESSEL")
+                    .Where(v => v.GetNodes("PART").Any(p => p.GetNodes("MODULE").Any(m => m.GetValue("name") == OldHalf && m.GetValue("Enabled") == "True")))
+                    .Select(v => v.GetValue("persistentId")).ToList();
+            if (_reactors.Count == 0) return false;
+            string id = _reactors[0];
+            _reactors.RemoveAt(0);
+            GamePersistence.SaveGame("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
+            int at = HighLogic.CurrentGame.flightState.protoVessels.FindIndex(p => p.persistentId.ToString() == id);
+            if (at < 0) { Check(false, "the ship with the id " + id + " is still there"); return Visit(); }
+            Debug.Log(Tag + "going to " + HighLogic.CurrentGame.flightState.protoVessels[at].vesselName);
+            Visiting = true;
+            FlightDriver.StartAndFocusVessel("persistent", at);
+            return true;
+        }
+
+        private static string Power(Vessel v)
+        {
+            ResourceInfo ec = KERBALISM.ResourceCache.GetResource(v, "ElectricCharge");
+            return ec.Amount.ToString("N0") + " of " + ec.Capacity.ToString("N0") + " kJ, " + ec.Rate.ToString("+0.00;-0.00") + " kW: "
+                   + string.Join(", ", v.KerbalismData().Supply("ElectricCharge").ResourceBrokers.OrderByDescending(b => b.rate).Select(b => b.broker.Title + " " + b.rate.ToString("+0.000;-0.000")).ToArray());
+        }
+
+        internal static IEnumerator RunReactor()
+        {
+            Visiting = false;
+            float deadline = Time.realtimeSinceStartup + 240f;
+            while (!(FlightGlobals.ready && FlightGlobals.ActiveVessel != null && !FlightGlobals.ActiveVessel.packed))
+            {
+                if (Time.realtimeSinceStartup > deadline) { Check(false, "the ship loads within 4 minutes"); yield break; }
+                yield return null;
+            }
+            yield return AutoTestUtil.Dwell(10f);
+            Vessel v = FlightGlobals.ActiveVessel;
+            ConfigNode[] parts = _file.GetNode("FLIGHTSTATE").GetNodes("VESSEL").First(n => n.GetValue("persistentId") == v.persistentId.ToString()).GetNodes("PART");
+            int crew = parts.Sum(p => p.GetValues("crew").Length);
+            Check(v.Parts.Count == parts.Length && v.GetCrewCount() == crew, v.vesselName + " has " + v.Parts.Count + " of " + parts.Length + " parts and " + v.GetCrewCount() + " of " + crew + " crew");
+            foreach (Part p in v.Parts)
+            {
+                ConfigNode saved = parts.FirstOrDefault(n => n.GetValue("persistentId") == p.persistentId.ToString());
+                if (saved == null || !saved.GetNodes("MODULE").Any(m => m.GetValue("name") == OldHalf)) continue;
+                List<ProcessController> now = p.FindModulesImplementing<ProcessController>();
+                string[] was = saved.GetNodes("MODULE").Where(m => m.GetValue("name") == "ProcessController").Select(m => m.GetValue("running")).ToArray();
+                Check(!p.Modules.Contains(OldHalf) && was.Length == now.Count && was.Select((r, i) => now[i].IsRunning().ToString() == r).All(x => x),
+                      p.partInfo.title + ": one power system, " + string.Join(", ", now.Select(c => c.title + (c.IsRunning() ? " runs" : " is off")).ToArray()) + " as saved, " + (p.mass * 1000f).ToString("N0") + " kg dry");
+            }
+            Debug.Log(Tag + "   power: " + Power(v));
+            foreach (float rate in new[] { 100f, 10000f, 100000f })
+            {
+                TimeWarp.SetRate(Array.FindIndex(TimeWarp.fetch.warpRates, r => r > 0.99f * rate), true);
+                yield return AutoTestUtil.Dwell(8f);
+                Debug.Log(Tag + "   at " + TimeWarp.CurrentRate.ToString("N0") + "x: " + Power(v));
+                Check(TimeWarp.CurrentRate > 0.99f * rate, "time goes " + rate.ToString("N0") + " times as fast when asked");
+                Check(KERBALISM.ResourceCache.GetResource(v, "ElectricCharge").Level > 0.2 && v.GetCrewCount() == crew, "there is power, and the crew of " + v.GetCrewCount() + " is well");
+            }
+            TimeWarp.SetRate(0, true);
+            yield return AutoTestUtil.Dwell(3f);
+            Debug.Log(Tag + "RESULT " + (_fail == 0 ? "PASS" : "FAIL") + " (" + _pass + " passed, " + _fail + " failed) at " + v.vesselName);
+        }
     }
 
     [KSPAddon(KSPAddon.Startup.Flight, false)]
@@ -221,13 +292,14 @@ namespace RPAxe.AutoTest
     {
         private void Start()
         {
-            if (AxeCareerLoadTest.Boarding && !AxeCareerLoadTest.Boarded) StartCoroutine(Run());
+            if (AxeCareerLoadTest.Boarding && !AxeCareerLoadTest.Boarded) StartCoroutine(Run(AxeCareerLoadTest.RunAboard()));
+            else if (AxeCareerLoadTest.Visiting) StartCoroutine(Run(AxeCareerLoadTest.RunReactor()));
         }
 
-        private IEnumerator Run()
+        private IEnumerator Run(IEnumerator test)
         {
-            yield return AutoTestUtil.Guard(AxeCareerLoadTest.RunAboard(), AxeCareerLoadTest.Failed);
-            if (!AutoTestConfig.QuitWhenDone) yield break;
+            yield return AutoTestUtil.Guard(test, AxeCareerLoadTest.Failed);
+            if (AxeCareerLoadTest.Visit() || !AutoTestConfig.QuitWhenDone) yield break;
             yield return AutoTestUtil.Dwell(AutoTestConfig.QuitDelaySeconds);
             AutoTestUtil.HardQuit();
         }

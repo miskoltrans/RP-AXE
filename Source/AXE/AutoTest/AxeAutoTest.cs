@@ -518,7 +518,7 @@ AXE_AUTOTEST
             }
 
             // A career that has a station with a laboratory: go aboard and compare its labs with the save, then quit there.
-            if (AutoTestConfig.CareerSave.Length > 0 && AxeCareerLoadTest.Board()) yield break;
+            if (AutoTestConfig.CareerSave.Length > 0 && (AxeCareerLoadTest.Board() || AxeCareerLoadTest.Visit())) yield break;
 
             // Gameplay test: its VAB and flight drivers carry on from here, and quit.
             if (AxeGameplayTest.Requested || AxeGameplayTest.LateRequested || AxeGameplayTest.StationsRequested || AxeGameplayTest.ElectricRequested)
