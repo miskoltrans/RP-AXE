@@ -167,6 +167,14 @@ namespace RPAxe.AutoTest
 
         private static ModuleEngines Thruster(Vessel v) => v.Parts.First(p => p.partInfo.name == Ion).FindModuleImplementing<ModuleEngines>();
 
+        /// <summary>How long TestFlight thinks this engine has run, in seconds.</summary>
+        private static double Worn(Part p)
+        {
+            PartModule m = p.Modules.Cast<PartModule>().FirstOrDefault(x => x.moduleName == "TestFlightReliability_EngineCycle");
+            object t = m == null ? null : Get(m, "engineOperatingTime");
+            return t == null ? 0.0 : Convert.ToDouble(t);
+        }
+
         private static double Flown(State a, State b) => (b.energy - a.energy) / Math.Sqrt(a.vr * a.vr + a.vt * a.vt);
 
         private static string Pct(double x) => (100.0 * x).ToString("0.0") + "%";
@@ -363,6 +371,7 @@ namespace RPAxe.AutoTest
             if (!warpMod) { yield return Settle(v); Finish(); yield break; }
 
             // --- every warp rate from 100x on
+            double worn = Worn(e.part), since = Planetarium.GetUniversalTime();
             foreach (float rate in TimeWarp.fetch.warpRates.Where(r => r > 50f).ToArray())
             {
                 yield return Measure(v, rate, "Earth's distance");
@@ -370,6 +379,7 @@ namespace RPAxe.AutoTest
                 if (Mathf.Approximately(rate, 100000f)) { Shot("burning"); yield return AutoTestUtil.Dwell(0.6f); }
                 if (Amount(v, "XenonGas") * Density("XenonGas") < 0.06) Fill(v, 0.15, 0.0);
             }
+            Debug.Log(Tag + "TestFlight counts " + ((Worn(e.part) - worn) / 86400.0).ToString("0.0") + " days of running for " + ((Planetarium.GetUniversalTime() - since) / 86400.0).ToString("0.0") + " days that have passed");
             yield return Settle(v);
             CheckSizes(v, "after time warp");
             Check(v.Parts.Count == ElectricParts.Count, "the probe is whole after time warp (" + v.Parts.Count + " parts)");
