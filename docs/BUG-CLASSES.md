@@ -56,8 +56,10 @@ built on: a balance pass, a shipped price curve, a plugin predicate.
 | CBK `unlockedEVAChute` | Read as a facility level, like the four keys it sits next to. CBK only treats it as one when `EVAChuteOnBuilding = true` — false everywhere in this install — and otherwise tests raw crew **XP**. "EVA chutes at a maxed Astronaut Complex" was never true. | the settings pass, 2026-07-29 |
 | CC `NewVessel` parameter | Read as a fact about the launch — "this craft was launched after the contract". It is an **all-parts predicate re-evaluated forever**: `VesselLaunchedAfterID` fails the vessel if *any* part is older than the contract. So docking, which merges the target's pre-contract parts in, un-satisfies it at the instant the group's `Docking` parameter is satisfied. `first_Docking` and `first_SpaceplaneDocking` could never complete. | `AxeDockingNewVesselLatch.cfg`; `check_liveness.py` check G |
 | `GameVariables.GetCrewLevelLimit` | Assumed enforced, and written off as harmless collateral of cutting crew progression. It has **two** references in all of Assembly-CSharp: its own definition and `KSCFacilityLevelText` — the upgrade **tooltip**. It caps nothing. | the settings pass, 2026-07-29 |
+| The saved modules of a flying part | Read as "KSP matches them by name". It matches by **order among the modules of one type**, and Kerbalism's `Experiment` has no id that would help. Two new experiments near the front of the list would have moved every saved state one place along, so the studies running aboard every lab in orbit would have stopped. New things go last. | `03373a7`, before release |
+| A `HardDrive` added to a part | Read as "empty until the game fills it in". Only the editor fills in `effective*Capacity`; on a craft that flies already it stays at -1, which means unlimited. | `ea4f5c4`, before release |
 
-The last two are worth more than their severity: both wrong beliefs were **written down in `check_settings_parity.py`'s own disposition table**, i.e. in the detector. A disposition is a claim like any other, and "we looked at this" is not the same as "we read the consumer". Decompiling five keys took about ten minutes and overturned two of them.
+`unlockedEVAChute` and `GetCrewLevelLimit` are worth more than their severity: both wrong beliefs were **written down in `check_settings_parity.py`'s own disposition table**, i.e. in the detector. A disposition is a claim like any other, and "we looked at this" is not the same as "we read the consumer". Decompiling five keys took about ten minutes and overturned two of them.
 
 **The rule that would have prevented all seven: decompile, don't infer.** `ilspycmd` is installed
 globally; a stock-semantics question is one command and about a minute:
@@ -114,6 +116,7 @@ The reason a bug in family A or B survives long enough to reach playtesting.
 | `tools/check_forks.py`, `check_ladder_collapse` (in `build_tree.py`) | tree-design invariants | repo only |
 | `tools/check_nonreentry.py` | reentry-rating coverage | repo only |
 | `tools/check_model_anims.py` | A6 | a booted instance + the `.mu` assets |
+| `tools/check_saved_modules.py` | what an update does to craft that are flying already: saved modules that would get mixed up, storage without a limit | the `ConfigCache` of the last release and of this version |
 | `tools/check_solar_wear.py` | A8, and part switches that overwrite a panel's power (finding of 2026-12-26) | a booted instance (`ConfigCache`) |
 
 `rebuild-instance.ps1` step 6 boots the instance with `-axe-autotest` and runs `check_liveness.py`
