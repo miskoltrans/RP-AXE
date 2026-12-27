@@ -71,6 +71,10 @@
       <HintPath>$(KSPRoot)\GameData\RealFuels\Plugins\RealFuels.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="SolverEngines">
+      <HintPath>$(KSPRoot)\GameData\SolverEngines\Plugins\SolverEngines.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="ModularFlightIntegrator">
       <HintPath>$(KSPRoot)\GameData\ModularFlightIntegrator\ModularFlightIntegrator.dll</HintPath>
       <Private>false</Private>

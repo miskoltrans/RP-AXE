@@ -38,7 +38,7 @@ namespace RPAxe
     public class AxeElectricThrust : MonoBehaviour
     {
         internal const float Factor = 100f;
-        private const float LeastIsp = 800f;          // above every chemical engine and resistojet, below the weakest Hall thruster
+        internal const float LeastIsp = 800f;          // above every chemical engine and resistojet, below the weakest Hall thruster
 
         internal static bool On { get; private set; }
         private static readonly List<Action> Undo = new List<Action>();
