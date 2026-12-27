@@ -147,6 +147,11 @@ namespace RPAxe.AutoTest
         private static IEnumerator LiveMoonAway()
         {
             Corrected(true);
+            yield return MoonGone("while nobody looked, corrected");
+        }
+
+        private static IEnumerator MoonGone(string what)
+        {
             const string save = "Moon base";
             // the base test put it there right from the launch pad, so KSP still thinks it waits for its launch
             File.WriteAllText(SavePath("live-moon"), File.ReadAllText(Path.Combine(Path.Combine(Path.Combine(KSPUtil.ApplicationRootPath, "saves"), save), "persistent.sfs")).Replace("sit = PRELAUNCH", "sit = LANDED"));
@@ -161,7 +166,7 @@ namespace RPAxe.AutoTest
             double t = Planetarium.GetUniversalTime();
             yield return Gone(20.0, x => v = x);
             if (v == null) yield break;
-            Judge(v, stored, (Planetarium.GetUniversalTime() - t) / 86400.0, "while nobody looked, corrected", true);
+            Judge(v, stored, (Planetarium.GetUniversalTime() - t) / 86400.0, what, true);
             Say("   the base is " + v.situation + ", mission time " + (v.missionTime / 86400.0).ToString("0.0") + " days, " + Leans(v).ToString("0.0") + " degrees off, " + v.Parts.Count + " parts");
             KerbalismCheck(v);
         }

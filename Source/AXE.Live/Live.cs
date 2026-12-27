@@ -49,6 +49,11 @@ namespace RPAxe.AutoTest
                 case "away": return OnBurnShip(LiveAway);
                 case "boil": return LiveBoil();
                 case "moonaway": return LiveMoonAway();
+                case "realfuels": return LiveRealFuels();
+                case "howlong": return LiveHowLong();
+                case "tenyears": return LiveTenYears();
+                case "pad": return LivePad();
+                case "moonown": return LiveMoonOwn();
                 default: return null;
             }
         }

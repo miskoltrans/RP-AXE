@@ -300,9 +300,12 @@ version did not, and would have emptied every tank on the pad).
 **RealFuels knows about it.** A comment in `SetAnalyticTemperature` (2021) says that boiling should slow the warming down, and
 [pull request 359](https://github.com/KSP-RO/RealFuels/pull/359), a draft since April 2026, replaces all of this with a boil-off that Kerbalism
 also runs while nobody is on board. An absence would then count twice, so the fix switches itself off as soon as `ModuleFuelTanks` has a
-`BackgroundUpdate`. The maintainer reported the numbers below as [issue 388](https://github.com/KSP-RO/RealFuels/issues/388).
+`BackgroundUpdate`. The maintainer reported the numbers below as [issue 388](https://github.com/KSP-RO/RealFuels/issues/388) and sent RealFuels the same
+fix as [pull request 389](https://github.com/KSP-RO/RealFuels/pull/389). With both at work a ship loses the same as with one of them.
 
-Offline: suite `boiloff`, 34 checks with RealFuels' own code. In KSP, with the first version of the fix: live test `boil`, the base's two tanks
+Offline: suite `boiloff`, 34 checks with RealFuels' own code. In KSP on 2026-12-28, with the final version (`Source/AXE.Live/BoilRealFuels.cs`): 1.7% of the
+hydrogen and 0.3% of the oxygen after 90 days, the same with pull request 389 and with both; ten days on the launch pad with bare tanks cost nothing
+while the pump is on; the Moon base keeps 103 kg of fuel a day. The table is from the first version: live test `boil`, the base's two tanks
 (31,000 l of hydrogen, 15,100 l of oxygen, 50 layers) on a probe around the Sun, each time from the same save:
 
 | 90 days, the last two a year | skin | hydrogen gone | the heat is enough for | oxygen gone | the heat is enough for |
