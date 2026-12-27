@@ -71,8 +71,9 @@ engine at 10, 100 and 1,000 times speed: the mod changes every engine, not only 
 Sol install but nothing in it depends on the planets. It builds a probe with an NSTAR ion engine, puts it around the Sun and
 compares speed, propellant and power with the numbers of the engine, at 1x, 100x, 1,000x, 10,000x and 100,000x: with solar arrays, with a reactor,
 2.5 AU from the Sun, through the nights of a low orbit, on a planned burn, with MechJeb holding the direction, without a radio
-link, and after a visit to the Space Center. Then it switches "Electric engines push 100 times harder" on and off again. About 15
-minutes after the main menu. Same lines and same `RESULT` as the gameplay test.
+link, and after a visit to the Space Center. Then it switches "Electric engines push 100 times harder" on and off again. At the very
+end it hangs three late nuclear engines in space without a radiator and logs when SystemHeat switches them off (`late engine:`, nothing
+there passes or fails). About 15 minutes after the main menu. Same lines and same `RESULT` as the gameplay test.
 
 **Screen tokens** (for `screens`, comma-separated, any order, repeats allowed):
 `RND`, `MISSIONCONTROL`, `ADMINISTRATION`, `ASTRONAUTCOMPLEX`. Unknown tokens are skipped with a

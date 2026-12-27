@@ -794,6 +794,82 @@ namespace RPAxe.AutoTest
             Fill(v, 0.15, _battery);
         }
 
+        // ------------------------------------------------------------------ the late nuclear engines and their heat
+
+        /// <summary>
+        /// The late nuclear engines without a radiator: how long until SystemHeat switches them off? Each one hangs in space by itself, with endless propellant
+        /// and a throttle of its own. The engine and its magnets have a heat loop each, and as delivered both have the same number, so they are one loop. Three
+        /// times: as delivered; with a loop each, cold as space; with a loop each, warm as on the launch pad. Only measured, nothing here passes or fails.
+        /// </summary>
+        private static IEnumerator LateEngines()
+        {
+            foreach (string part in new[] { "fft-nswr-2", "RO-fftdustyplasmaffre", "fft-ffre-plasma-1" })
+                yield return AutoTestUtil.Guard(Overheat(part), Debug.LogException);
+            CheatOptions.InfinitePropellant = CheatOptions.InfiniteElectricity = false;
+        }
+
+        private static IEnumerator Overheat(string part)
+        {
+            AvailablePart info = Info(part);
+            if (info == null) { Debug.Log(Tag + "late engine: " + part + " is not in this install"); yield break; }
+            Vessel from = FlightGlobals.ActiveVessel;
+            double t = Planetarium.GetUniversalTime();
+            Vector3d at = from.orbit.getRelativePositionAtUT(t), way = from.orbit.getOrbitalVelocityAtUT(t);
+            var orbit = new Orbit();
+            orbit.UpdateFromStateVectors(at + way.normalized * 1500.0, way, from.mainBody, t);
+            ConfigNode piece = ProtoVessel.CreatePartNode(info.name, ShipConstruction.GetUniqueFlightID(HighLogic.CurrentGame.flightState));
+            Vessel v = HighLogic.CurrentGame.AddVessel(ProtoVessel.CreateVesselNode("AXE late engine", VesselType.Probe, orbit, 0, new[] { piece })).vesselRef;
+            float deadline = Time.realtimeSinceStartup + 30f;
+            while (!v.loaded && Time.realtimeSinceStartup < deadline) yield return null;
+            FlightGlobals.ForceSetActiveVessel(v);
+            while ((v.packed || FlightGlobals.ActiveVessel != v) && Time.realtimeSinceStartup < deadline) yield return null;
+            if (from.vesselName == "AXE late engine") from.Die();
+            yield return Ticks(1f);
+            ModuleEngines e = v.FindPartModulesImplementing<ModuleEngines>().First();
+            PartModule[] loops = v.Parts.SelectMany(p => p.Modules.Cast<PartModule>()).Where(m => m.moduleName == "ModuleSystemHeat").ToArray();
+            Func<string> warmth = () => string.Join(", ", loops.Select(l => Get(l, "moduleID") + " " + Convert.ToDouble(Get(l, "currentLoopTemperature")).ToString("N0") + " K").ToArray());
+            CheatOptions.InfinitePropellant = CheatOptions.InfiniteElectricity = true;
+            foreach (string how in new[] { "as delivered", "a loop each", "a loop each, warm as on the pad" })
+            {
+                for (int i = 1; i < loops.Length && how != "as delivered" && Convert.ToInt32(Get(loops[i], "currentLoopID")) == Convert.ToInt32(Get(loops[0], "currentLoopID")); i++)
+                {
+                    object pipes = Get(loops[i], "simulator");      // what the slider in the part's menu does
+                    pipes.GetType().GetMethod("RemoveHeatModuleFromLoop", Any).Invoke(pipes, new[] { Get(loops[i], "currentLoopID"), loops[i] });
+                    loops[i].GetType().GetField("currentLoopID", Any).SetValue(loops[i], i);
+                    pipes.GetType().GetMethod("AddHeatModuleToLoop", Any).Invoke(pipes, new object[] { i, loops[i] });
+                }
+                foreach (PartModule l in loops)
+                {
+                    object loop = Get(l, "Loop");
+                    loop?.GetType().GetProperty("Temperature", Any)?.SetValue(loop, how.EndsWith("pad") ? 290f : 4f, null);
+                }
+                yield return Ticks(0.2f);
+                string before = warmth();
+                e.Shutdown();
+                e.Activate();
+                e.independentThrottle = true;
+                e.independentThrottlePercentage = 100f;
+                double start = Planetarium.GetUniversalTime();
+                float push = 0f, isp = 0f;
+                bool fast = false;
+                deadline = Time.realtimeSinceStartup + 110f;
+                while (e.EngineIgnited && Time.realtimeSinceStartup < deadline)
+                {
+                    yield return new WaitForFixedUpdate();
+                    if (e.finalThrust > push) { push = e.finalThrust; isp = e.realIsp; }
+                    if (fast || Planetarium.GetUniversalTime() - start < 20.0) continue;
+                    fast = true;
+                    TimeWarp.SetRate(System.Array.FindIndex(TimeWarp.fetch.warpRates, r => r > 9.9f), true);
+                }
+                Debug.Log(Tag + "late engine: " + info.title + ", " + how + ", loops " + before + ": " + push.ToString("0.000") + " kN, Isp " + isp.ToString("N0") + ", "
+                          + (e.EngineIgnited ? "still runs after " : "off after ") + (Planetarium.GetUniversalTime() - start).ToString("0.0") + " s, loops " + warmth() + ", " + e.status + " " + e.statusL2);
+                TimeWarp.SetRate(0, true);
+                deadline = Time.realtimeSinceStartup + 10f;
+                while (v.packed && Time.realtimeSinceStartup < deadline) yield return null;
+                yield return Ticks(0.5f);
+            }
+        }
+
         // ------------------------------------------------------------------ an ordinary rocket engine, for the career test
 
         /// <summary>
@@ -895,7 +971,9 @@ namespace RPAxe.AutoTest
             if (_round > 0)
             {
                 yield return Segment(Switched(v), "switch");
-                if (_round == 1) Leave(2); else Finish();
+                if (_round == 1) { Leave(2); yield break; }
+                yield return AutoTestUtil.Guard(LateEngines(), Debug.LogException);
+                Finish();
                 yield break;
             }
             State a = Now(v);
