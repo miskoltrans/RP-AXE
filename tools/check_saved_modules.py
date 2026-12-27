@@ -29,6 +29,13 @@ ON_PURPOSE = {
     "ModuleSystemHeatFissionReactor": "reactors have one power system (design/Parts/AxeReactors.cfg)",
 }
 
+# Taken off the END of a list on purpose, by what tells them apart. The ones before them keep their place and their states, and KSP
+# skips a saved state that has no module any more.
+LAST_ON_PURPOSE = {
+    "magnozzle": "the cooling for the engine's magnets is built in (design/Parts/AxeHotRadiator.cfg)",
+    "magnozzle2": "the cooling for the engine's magnets is built in (design/Parts/AxeHotRadiator.cfg)",
+}
+
 
 def parts(path):
     """-> {part name: [(module name, key, {field: value})]} in the order of the cache."""
@@ -77,7 +84,7 @@ def main():
     old, new = parts(a.old), parts(a.new)
     if len(old) < 100 or len(new) < 100:
         sys.exit(f"these are not merged caches of a full install: {len(old)} and {len(new)} parts")
-    bad, gone = [], {}
+    bad, gone, last = [], {}, {}
     for name, was in old.items():
         if name not in new:
             bad.append(f"{name}: the part is gone, a craft that has it can't be loaded")
@@ -87,6 +94,10 @@ def main():
             now = n.get(kind, [])
             if not now and kind in ON_PURPOSE:
                 gone.setdefault(kind, []).append(name)
+                continue
+            rest = keys[len(now):]
+            if rest and now == keys[:len(now)] and all(k in LAST_ON_PURPOSE for k in rest):
+                last.setdefault(rest[0], set()).add(name)
                 continue
             if now[:len(keys)] != keys:
                 i = next((i for i, (x, y) in enumerate(zip(keys, now)) if x != y), len(now))
@@ -100,6 +111,8 @@ def main():
         print("  !!", b)
     for kind, names in gone.items():
         print(f"  on purpose: {len(names)} parts lose {kind}, {ON_PURPOSE[kind]}")
+    for key, names in last.items():
+        print(f"  on purpose: {', '.join(sorted(names))} lose their last modules ({key}), {LAST_ON_PURPOSE[key]}")
     return 1 if bad else 0
 
 
