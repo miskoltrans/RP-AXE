@@ -258,9 +258,12 @@ every part that can command a ship.
   radio link isn't needed.
 - **If it can't, it says why** and ends time warp a minute before, once for each marker. So it is also an alarm for bigger burns.
 - **It keeps its hands off** while the main engines burn and while MechJeb flies a marker.
+- **What is flown stays flown.** KSP saves a marker at its full size even in the middle of its burn, and when another marker is placed it
+  works all paths out from the full size again. A ship that flies its markers by itself would then fly the first part twice. So the save gets
+  what is left, and near its time a marker keeps the path it leads to.
 - **Principia:** Principia rules out mods that change orbits in time warp, so there the helper works for the ship on screen. Time warp ends ten
   seconds before, the burn is flown in normal time, and Principia's own plan stays as it is. Never tried with Principia itself.
 
-Offline: suite `burns`, 47 checks. In KSP: the last ship of `-axe-autotest-career`, alone with `-axe-autotest-burns`.
+Offline: suite `burns`, 56 checks. In KSP: the last ship of `-axe-autotest-career`, alone with `-axe-autotest-burns`.
 
 The changelog of 0.9.14 is in `CHANGELOG.md` and, shorter, in `RP-AXE-Changelog.cfg`.
