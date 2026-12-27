@@ -1,8 +1,8 @@
 # Plan: late lines that lead somewhere
 
-**You are here (2026-12-27): steps 1 and 2 are released in 0.9.13. Step 3 is flown: electric engines burn in time warp. Step 4 is
-built on the branch `electric`, not released: engines that live with the power they get came last and still have to fly in KSP. Open:
-what to do about late nuclear engines that overheat, and whether to build the mission "six people for a year".**
+**You are here (2026-12-27): steps 1 and 2 are released in 0.9.13. Steps 3 to 6 are built on the branch `electric` and come together as
+0.9.14. Everything is built first, then it is tested in KSP, then the user tries it, then it is released. Open: whether to build the
+mission "six people for a year".**
 
 One step at a time: agree, build on a branch, test offline, look in KSP, release, next step. No step starts without a go.
 
@@ -21,9 +21,9 @@ One step at a time: agree, build on a branch, test offline, look in KSP, release
 | 1 | Three late lines: Mini-Mag Orion, late solar arrays, laser network. Plus what each comms level is good for | released in 0.9.13 |
 | 2 | Space stations: three ways to build one, a science field for each module, bigger labs | released in 0.9.13 |
 | 3 | Test electric engines that burn in time warp | flown on 2026-12-27, Background Thrust works |
-| 4 | Release them, with 100 times the thrust as a difficulty switch, off by default, and engines that live with the power they get | built on `electric`; the last part still has to fly in KSP, then the user tries it |
-| 5 | Moon base: greenhouses that feed people at tier 15, fuel from Moon ice at tier 16 | agreed on 2026-12-27; the nodes are shown to the user before they are built |
-| 6 | Exact burns at tier 14, burns without you at tier 16 | open: how a burn starts |
+| 4 | Release them, with 100 times the thrust as a difficulty switch, off by default, and engines that live with the power they get. A hot radiator at tier 16 for the late nuclear engines | built; the last two parts still have to fly in KSP |
+| 5 | Moon base: greenhouses that feed people at tier 15, fuel from Moon ice at tier 16 | built, still has to run in KSP |
+| 6 | Burn helper: exact burns at tier 14, small burns without you at tier 16 | built, still has to fly in KSP |
 
 ## Step 1, as built
 
@@ -201,45 +201,83 @@ has. NASA's study of the dusty plasma engine (Werka, NIAC 2011, `niac_2011_phase
 the engine, the mass ours has, and 64.1 t for its cooling. For the afterburning one it is 179 t of radiators plus 15% for pumps
 (figure 6-4). RealismOverhaul calls the salt-water engine science fiction and cites a paper that says it doesn't work.
 
-Ways out, to be decided by the user:
+**Decided by the user on 2026-12-27:** "you have an engine - you can run it but it's expensive - you need future to make it usable it's
+good story". So the engines stay at tier 15, where a few hundred of today's panels cool them, and a hot radiator comes at tier 16.
 
-1. A hot version of our biggest panel comes with the fission-fragment node. At 1,350 K it radiates 53 times as much, so 7 to 11 panels of
-   27 to 42 t are enough. The magnets' cooling is built in: 35 t more for the first engine, 10 and 12 t for the other two.
-2. The same hot panel, and the player cools the magnets too, with 5 to 9 more panels on a loop of their own.
-3. All cooling is built into the engines, like in the reactors.
+### The hot radiator, as built
 
-With 1 and 2, `th_pumpedLoopRadiators` (T9) becomes a second parent of the fission-fragment node. Today it leads nowhere, and only the
-Mini-Mag needs its panels, because cabins, stations and reactors cool themselves.
+`design/Parts/AxeHotRadiator.cfg`, node `th_highTemperatureRadiator` (T16, parents: the pumped-loop radiators and the fission-fragment
+engine).
 
-The mod Heat Control would work too, but the first engine needs 43 of its biggest panels.
+| Engine | Hot panels | Of the old ones | Heavier by, for the magnets' cooling |
+|---|---|---|---|
+| Dusty plasma fission fragment | 11 | 544 | 35 t |
+| Afterburning fission fragment | 11 | 347 | 10 t |
+| Nuclear salt water | 7 | 413 | 12.4 t |
 
-## Draft for the changelog
+- **The panel** is our biggest one (398 m2, 3.8 t) with a curve that goes on to 1,400 K. At 1,350 K it gets rid of 69 MW. Cold it is no
+  better than the old one. It glows orange.
+- **The magnets** no longer have a heat loop of their own. Their cooling is built in and its mass is in the engine, by NASA's study.
+- **The numbers are exact.** With one panel fewer the first two engines run in normal time and go out in fast time warp, because
+  SystemHeat splits a tick into 25 steps at most. Suite `heat` in `tools/offline_test.py` runs SystemHeat's own simulation at every warp
+  speed. If an engine or the panel changes, that suite says which number in a description is wrong.
 
-- **Late solar panels no longer make too much power.** The big Near Future arrays of tier 13 made up to 11 times what they
-  should. **A ship or station that runs on them has less power after this update, so check it before you update.**
-- **Two solar nodes at tier 13 instead of five.** Roll-out blankets give the most power for their weight, but stay out once
-  unrolled. The large rigid array, the concentrator and the curved array now come with the best solar cells, because a panel
-  you size yourself is nearly as good. The rigid one folds back in, and the concentrator keeps 95% of its power for ten
-  years. If you bought one of the three, you keep it and get the cells for free.
-- **Every comms node says what it is good for:** which camera you can send home from where, how fast, and which level of the
-  tracking station you need. Its upgrade has the details.
-- **The smallest roll-out array fits its size now:** the OKEB-25R 'Starship' weighs 11 kg, not 2.8.
-- **Solar cell and insulation upgrades** no longer say that you have to buy them. They were free with their node all along.
-- **Corrected the Deep Space Network cards.** Research opens a level of the tracking station, and you buy it in the Space
-  Center. The old cards said it comes by itself.
-- **New at tier 15: Deep-Space Laser Network.** The same dish sends ten times as much data as with Ka band, once your
-  tracking station has its last upgrade. Near Earth, aim a big dish at the ground station itself.
-- **Mini-Mag Orion** has its real name now and needs both Orion and the fission-fragment engine. If you own it, you keep it.
-- **Three ways to build a station.** Mir, or the 4.5 m station with inflatables and greenhouses: either one opens all five science
-  modules. Or the big one, from Skylab to 9 m modules with the biggest labs and spin rings. 13 station nodes are now part of their
-  neighbours. You keep everything you bought.
-- **Mir and the TKS keep a crew alive.** Their rooms clean the air and hold pressure, Mir's core recycles water and has a
-  treadmill, and the TKS launches with full supplies.
-- **Bigger labs run more at once:** 2, 4, 6 or 10 experiments, where every lab used to run 2. This counts for labs you build from
-  now on.
-- **Two new experiments for stations.** Grow semiconductor crystals for half a year and bring them home, or raise quail for three
-  months. They're worth 3,000 science each.
-- **Every crewed lab stores at least ten samples.** Most of them stored none.
-- **More station parts can steer:** Mir's core, the 3.38 m and 9 m cores, Skylab's workshop and the TKS control block.
-- **CALET and AMS-02 now need a particle detector** and open with Spektr. NICER and ASTERIA open with the outside platforms, which
-  only take experiments that belong outside.
+## Step 5, as built
+
+`design/Parts/AxeMoonBase.cfg`. New parts, copies of parts we have, so nothing changes on a base that is already flying.
+
+| Node | Part | What it does |
+|---|---|---|
+| `life_spaceFarming`, T15 (parent: permanent habitation) | farms for 2, 4 and 8 people: 14, 18.7 and 40 t | all food and oxygen for that crew, and all but 0.12 l of the water each of them needs a day. 36 kW for each person |
+| `res_lunarIceFuel`, T16 (parents: large regolith extraction, ISRU, space farming) | ice plant, 7 t, 100 kW | 172 kg of fuel a day at 5% ice, 69 kg at 2%. It fills the water tanks on the side |
+
+- **The farm closes the loop** with exactly what its crew leaves: breath through a scrubber, waste, waste water. Mass in is mass out. A
+  smaller crew leaves less, so the farm makes less and takes less power.
+- **It needs a scrubber that keeps the carbon dioxide.** A LiOH scrubber destroys it, and then nothing grows. The farms start with the
+  advanced one.
+- **It stands before the recyclers in Kerbalism's list,** because the first process takes what it wants. Next to a water recycler and
+  an incinerator it still grows everything.
+- **The ice is a resource of its own** and lies only at the two poles of the Moon. The planets stay as they are, the user's words.
+- **An engineer digs faster.** With one aboard the plant makes its full amount at poorer places too.
+- Today's greenhouses grow 2.7% of the food for the crew the new farm of the same size feeds. They stay as they are.
+
+Offline: suite `moonbase`, 55 checks in Kerbalism's own books at 1,000 to 6,000,000 times speed. In KSP: `-axe-autotest-moon`.
+
+## Step 6, as built
+
+`Source/AXE/Avionics/AxeBurnHelper.cs`, `AxeBurnMath.cs`, `ModuleAxeBurnHelper.cs`; `design/Tree/AxeBurnHelper.cfg` puts the two switches on
+every part that can command a ship.
+
+| Switch | Node | What it does |
+|---|---|---|
+| Exact burns, on by default | Deep-Space Bus — Software-Defined, T14 | the engine stops when the marker is used up, and the small thrusters fly the rest, up to 2 m/s. After MechJeb's burns only the rest |
+| Fly small burns by itself, off by default | Deep-Space Bus — Commercial, T16 | the ship flies every marker of up to 100 m/s with its small thrusters: on screen, in time warp, and far away |
+
+- **It only uses the small thrusters.** Main engines would have to turn the ship and could use up an ignition.
+- **It has to be able to:** propellant, electricity, avionics that can steer the ship, and a burn that isn't too long for the orbit. A
+  radio link isn't needed.
+- **If it can't, it says why** and ends time warp a minute before, once for each marker. So it is also an alarm for bigger burns.
+- **It keeps its hands off** while the main engines burn and while MechJeb flies a marker.
+- **Principia:** Principia rules out mods that change orbits in time warp, so there the helper works for the ship on screen. Time warp ends ten
+  seconds before, the burn is flown in normal time, and Principia's own plan stays as it is. Never tried with Principia itself.
+
+Offline: suite `burns`, 47 checks. In KSP: the last ship of `-axe-autotest-career`, alone with `-axe-autotest-burns`.
+
+## Draft for the changelog of 0.9.14
+
+- **Electric engines burn in time warp,** with the mod Background Thrust, which CKAN now recommends. A burn of two weeks takes a
+  minute and a half. Only the ship you're flying burns. **Ordinary engines burn in time warp too, so close the throttle first.**
+- **Electric engines live with the power they get.** Far from the Sun or at night they push less instead of going out, and in the
+  morning they go on by themselves. Life support comes first.
+- **Reactors make their power once.** They used to make it twice. **A base that runs on a reactor has half the power after this update,
+  so check it before you update.**
+- **Dawn's and Deep Space 1's built-in ion engine needs electricity now,** like the same engine as a part.
+- **New difficulty setting:** electric engines push 100 times harder. It's meant for Principia, where they can't burn in time warp.
+- **New at tier 16: High-Temperature Radiators.** They glow orange and make the fission-fragment and salt water rockets practical: 7 to 11
+  of them instead of several hundred. The three engines weigh 10 to 35 tonnes more, because they cool their own magnets now.
+- **New at tier 15: Space Farming.** Three farms for 2, 4 and 8 people grow all the food and oxygen their crew needs.
+- **New at tier 16: Fuel from Lunar Ice.** One plant at a pole of the Moon makes up to 5 tonnes of hydrogen and oxygen a month.
+- **Burn helper, exact burns:** with "Deep-Space Bus — Software-Defined" (tier 14) your engine stops exactly at the end of a maneuver.
+- **Burn helper, small burns:** with "Deep-Space Bus — Commercial" (tier 16) a ship flies maneuvers of up to 100 m/s by itself, even
+  while you do something else. Switch it on in the menu of its avionics.
+- **Electric engines and reactors** say in the tree what each one is good for.
