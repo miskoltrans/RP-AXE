@@ -357,6 +357,23 @@ namespace RPAxe.AutoTest
             ScreenCapture.CaptureScreenshot(CraftPath("electric-" + (++_shots) + "-" + name + ".png"));
         }
 
+        /// <summary>A picture with a part's menu open, as a player sees it.</summary>
+        internal static IEnumerator PartMenu(Part p, string name, float away = 14f)
+        {
+            UIPartActionController menus = UIPartActionController.Instance;
+            if (menus == null || p == null) yield break;
+            menus.SpawnPartActionWindow(p);
+            yield return AutoTestUtil.Dwell(0.3f);
+            UIPartActionWindow w = menus.GetItem(p, false);
+            if (w == null) { Debug.Log(Tag + "no menu opened for " + p.partInfo.title); yield break; }
+            if (w.togglePinned != null) w.togglePinned.isOn = true;
+            yield return AutoTestUtil.Dwell(0.9f);
+            Shot(name, away);
+            yield return AutoTestUtil.Dwell(0.5f);
+            if (w != null && w.togglePinned != null) w.togglePinned.isOn = false;
+            menus.Deselect(false);
+        }
+
         private static IEnumerator Place(Vessel v, double times)
         {
             yield return Settle(v);
@@ -537,8 +554,7 @@ namespace RPAxe.AutoTest
             Debug.Log(Tag + "at " + Distance(v).ToString("0.00") + " times Earth's distance: " + Books(v) + "; engine: " + e.status + ", throttle gauge " + Pct(e.currentThrottle) + ", push " + Pct(push));
             Check(push > 0.2 && push < 0.6 && Math.Abs(push - spare / _power) < 0.05 && Math.Abs(paid / _power - push) < 0.03, "with " + Pct(spare / _power) + " of its power the engine pushes with " + Pct(push) + " in normal time and pays for " + Pct(paid / _power));
             Check(e.status.Contains("power for") && Math.Abs(e.currentThrottle - push) < 0.05, "the engine says so (\"" + e.status + "\"), and its throttle gauge shows " + Pct(e.currentThrottle));
-            Shot("far");
-            yield return AutoTestUtil.Dwell(0.6f);
+            yield return AutoTestUtil.Guard(PartMenu(e.part, "far"), Failed);
             foreach (float rate in TimeWarp.fetch.warpRates.Where(r => r > 50f).ToArray())
             {
                 yield return Settle(v);

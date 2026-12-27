@@ -188,6 +188,8 @@ namespace RPAxe.AutoTest
             float deadline = Time.realtimeSinceStartup + 220f, turned = 0f;
             double began = double.NaN;
             bool shot = false;
+            yield return AxeGameplayTest.Ticks(1f);
+            yield return AutoTestUtil.Guard(AxeGameplayTest.PartMenu(ModuleAxeBurnHelper.Of(v)?.part, "burn-helper-menu", 9f), AxeCareerLoadTest.Failed);
             while (There(v, n) && Time.realtimeSinceStartup < deadline)
             {
                 yield return new WaitForFixedUpdate();

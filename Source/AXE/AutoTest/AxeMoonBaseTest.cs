@@ -286,6 +286,8 @@ namespace RPAxe.AutoTest
             FlightCamera.fetch.SetDistance(32f);
             ScreenCapture.CaptureScreenshot(CraftPath("moon-base.png"));
             yield return AutoTestUtil.Dwell(1f);
+            yield return AutoTestUtil.Guard(PartMenu(farm, "moon-farm", 32f), Failed);
+            yield return AutoTestUtil.Guard(PartMenu(plant, "moon-plant", 32f), Failed);
 
             yield return LetPass(v, 10000f, 3.0, "first days", false);               // until there is waste for the farm to work with
             yield return LetPass(v, 1000f, 0.5, "pole");
