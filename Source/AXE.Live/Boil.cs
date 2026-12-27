@@ -14,7 +14,8 @@ namespace RPAxe.AutoTest
     /// <summary>
     /// Does a ship lose the same fuel whether somebody is on board or not? The ion probe carries the Moon base's two tanks around the Sun, full of liquid
     /// hydrogen and oxygen. Every round starts from the same save: 90 days on board in time warp, 90 days away in one go, 90 days away in three parts, first
-    /// with RealFuels alone and then with AxeBoiloffWhileAway.
+    /// with RealFuels alone and then with AxeBoiloffWhileAway. KSP takes the temperature at the return for the whole absence (221 K here, 193 K on board), so each
+    /// round is judged against the heat that the insulation lets in at its own temperature.
     /// </summary>
     internal static partial class AxeGameplayTest
     {
@@ -24,14 +25,26 @@ namespace RPAxe.AutoTest
         private sealed class Lost
         {
             internal double days;
-            internal double[] kg = new double[2], share = new double[2];
+            internal double[] kg = new double[2], share = new double[2], skin = new double[2], due = new double[2];      // due: kg that the heat through the insulation can boil off
             internal string Text => days.ToString("0.0") + " days, " + string.Join(", ", ColdLiquids.Select((l, i) => l.Substring(3).ToLowerInvariant() + " " + Pct(share[i]) + " (" + kg[i].ToString("0") + " kg, " + (kg[i] * KjPerKg[i] / 1000.0).ToString("0") + " MJ)").ToArray());
         }
 
         private static string SavePath(string file) => Path.Combine(Path.Combine(Path.Combine(KSPUtil.ApplicationRootPath, "saves"), TestSave), file + ".sfs");
 
+        /// <summary>Switches AxeBoiloffWhileAway on or off and says whether it was on. A test that was stopped half way can have left it off.</summary>
+        private static bool Corrected(bool on)
+        {
+            var patch = new Harmony(AxeHarmony.HarmonyId);
+            var method = AccessTools.Method(typeof(ModuleFuelTanks), "SetAnalyticTemperature");
+            bool was = Harmony.GetPatchInfo(method)?.Prefixes.Any(p => p.owner == AxeHarmony.HarmonyId) == true;
+            if (was && !on) patch.Unpatch(method, HarmonyPatchType.Prefix, AxeHarmony.HarmonyId);
+            if (!was && on) patch.CreateClassProcessor(AccessTools.TypeByName("RPAxe.AxeBoiloffWhileAway")).Patch();
+            return was;
+        }
+
         private static IEnumerator LiveBoil()
         {
+            Corrected(true);
             // the probe with the two tanks behind it
             ConfigNode save = ConfigNode.Load(SavePath("try-electric")), moon = ConfigNode.Load(SavePath("try-moon"));
             ConfigNode Ship(ConfigNode file, string name) => file.GetNode("GAME").GetNode("FLIGHTSTATE").GetNodes("VESSEL").First(n => n.GetValue("name") == name);
@@ -67,30 +80,46 @@ namespace RPAxe.AutoTest
             TenYears(v);
 
             // ---- RealFuels alone
-            var patch = new Harmony(AxeHarmony.HarmonyId);
-            var method = AccessTools.Method(typeof(ModuleFuelTanks), "SetAnalyticTemperature");
-            Check(Harmony.GetPatchInfo(method)?.Prefixes.Any(p => p.owner == AxeHarmony.HarmonyId) == true, "RP-AXE's correction is in place");
-            patch.Unpatch(method, HarmonyPatchType.Prefix, AxeHarmony.HarmonyId);
+            Check(Corrected(false), "RP-AXE's correction was in place, now it is off");
             Lost stay = null, once = null, thrice = null, fixedOnce = null, fixedYear = null, stayYear = null;
             yield return Round("RealFuels alone, on board", new double[0], 90.0, x => stay = x);
             yield return Round("RealFuels alone, away in one go", new[] { 90.0 }, 0.0, x => once = x);
             yield return Round("RealFuels alone, away three times", new[] { 30.0, 30.0, 30.0 }, 0.0, x => thrice = x);
 
             // ---- with the correction
-            patch.CreateClassProcessor(AccessTools.TypeByName("RPAxe.AxeBoiloffWhileAway")).Patch();
-            Check(Harmony.GetPatchInfo(method)?.Prefixes.Count(p => p.owner == AxeHarmony.HarmonyId) == 1, "RP-AXE's correction is back");
+            Corrected(true);
+            Check(Corrected(true), "RP-AXE's correction is back");
             yield return Round("corrected, away in one go", new[] { 90.0 }, 0.0, x => fixedOnce = x);
             yield return Round("corrected, away for a year", new[] { 365.0 }, 0.0, x => fixedYear = x);
             yield return Round("corrected, a year on board", new double[0], 365.0, x => stayYear = x);
             if (stay == null || once == null || thrice == null || fixedOnce == null || fixedYear == null || stayYear == null) { Check(false, "all six rounds are flown"); yield break; }
 
+            Verdict(stay, once, fixedOnce);
+            Verdict(stayYear, null, fixedYear);
+            Check(thrice.kg[0] < 0.5 * once.kg[0] && thrice.kg[1] < 0.5 * once.kg[1], "RealFuels alone: the same 90 days in three parts cost " + Pct(thrice.share[0]) + " of the hydrogen, not " + Pct(once.share[0]));
+        }
+
+        /// <summary>As much boils off as heat comes through the insulation: on board, and after an absence with the correction. With RealFuels alone it is far more.</summary>
+        private static void Verdict(Lost aboard, Lost alone, Lost corrected)
+        {
             for (int i = 0; i < 2; i++)
             {
                 string what = ColdLiquids[i].Substring(3).ToLowerInvariant();
-                Check(once.kg[i] > 10.0 * stay.kg[i] && thrice.kg[i] < 0.5 * once.kg[i], what + ", RealFuels alone: " + Pct(stay.share[i]) + " gone after 90 days on board, " + Pct(once.share[i]) + " after 90 days away, " + Pct(thrice.share[i]) + " after three times 30");
-                Check(Math.Abs(fixedOnce.kg[i] / stay.kg[i] - 1.0) < 0.1, what + ", corrected: " + Pct(fixedOnce.share[i]) + " gone after 90 days away, " + Pct(stay.share[i]) + " on board");
-                Check(Math.Abs(fixedYear.kg[i] / stayYear.kg[i] - 1.0) < 0.1, what + ", corrected: " + Pct(fixedYear.share[i]) + " gone after a year away, " + Pct(stayYear.share[i]) + " on board");
+                string Tell(Lost l) => l.kg[i].ToString("0") + " kg gone (" + Pct(l.share[i]) + "), the heat is enough for " + l.due[i].ToString("0") + " kg at a skin of " + l.skin[i].ToString("0") + " K";
+                Check(Math.Abs(aboard.kg[i] / aboard.due[i] - 1.0) < 0.15, what + ", " + aboard.days.ToString("0") + " days on board: " + Tell(aboard));
+                if (alone != null) Check(alone.share[i] > 0.99 || alone.kg[i] > 5.0 * alone.due[i], what + ", RealFuels alone, " + alone.days.ToString("0") + " days away: " + Tell(alone));
+                Check(Math.Abs(corrected.kg[i] / corrected.due[i] - 1.0) < 0.1, what + ", corrected, " + corrected.days.ToString("0") + " days away: " + Tell(corrected));
             }
+        }
+
+        /// <summary>W per m2 through the insulation, RealFuels' formula in a vacuum.</summary>
+        private static double Leak(double outside, double inside, double layers) =>
+            4.944e-10 * 0.03 * (Math.Pow(outside, 4.67) - Math.Pow(inside, 4.67)) / layers + 8.95e-8 * Math.Pow(10.055, 2.63) * (outside + inside) / 2.0 / (layers + 1.0) * (outside - inside);
+
+        private static double Area(Part tank)
+        {
+            object cold = ((IEnumerable)Get(tank.Modules["ModuleFuelTanks"], "cryoTanks")).Cast<object>().First();
+            return Convert.ToDouble(AccessTools.Field(cold.GetType(), "totalArea").GetValue(cold));
         }
 
         /// <summary>How long a very long absence takes to work out, for a tank whose gas somebody asks for.</summary>
@@ -100,11 +129,14 @@ namespace RPAxe.AutoTest
             var tank = p.FindModuleImplementing<ModuleFuelTanks>();
             FlightIntegrator fi = v.vesselModules.OfType<FlightIntegrator>().First();
             double tick = fi.timeSinceLastUpdate, amount = p.Resources[ColdLiquids[1]].amount, inside = p.temperature, skin = p.skinTemperature;
+            bool mode = fi.isAnalytical;
+            fi.isAnalytical = true;                              // KSP asks for this only then. Otherwise the gas wouldn't take its heat along
             fi.timeSinceLastUpdate = 3650.0 * 86400.0;
             var clock = Stopwatch.StartNew();
             tank.SetAnalyticTemperature(fi, skin, inside, skin);
             clock.Stop();
             Check(clock.ElapsedMilliseconds < 1000 && fi.timeSinceLastUpdate == 3650.0 * 86400.0, "ten years away take " + clock.ElapsedMilliseconds + " ms for a tank, " + Pct(1.0 - p.Resources[ColdLiquids[1]].amount / amount) + " of its oxygen is gone");
+            fi.isAnalytical = mode;
             fi.timeSinceLastUpdate = tick;
             p.Resources[ColdLiquids[1]].amount = amount;
             p.temperature = inside;
@@ -114,6 +146,7 @@ namespace RPAxe.AutoTest
         /// <summary>The Moon base makes fuel for 20 days while the player is at the Space Center. With RealFuels alone it was a tenth less than with somebody there.</summary>
         private static IEnumerator LiveMoonAway()
         {
+            Corrected(true);
             const string save = "Moon base";
             // the base test put it there right from the launch pad, so KSP still thinks it waits for its launch
             File.WriteAllText(SavePath("live-moon"), File.ReadAllText(Path.Combine(Path.Combine(Path.Combine(KSPUtil.ApplicationRootPath, "saves"), save), "persistent.sfs")).Replace("sit = PRELAUNCH", "sit = LANDED"));
@@ -153,8 +186,11 @@ namespace RPAxe.AutoTest
                 double litres = full[i] - Amount(v, ColdLiquids[i]);
                 lost.kg[i] = litres * KgPerLitre[i];
                 lost.share[i] = litres / full[i];
+                Part tank = Store(v.Parts, ColdLiquids[i]);
+                lost.skin[i] = tank.skinTemperature;
+                lost.due[i] = Leak(lost.skin[i], i == 0 ? 21.9 : 94.3, Layers(tank)) * Area(tank) * lost.days * 86.4 / KjPerKg[i];
             }
-            Say("   " + what + ": " + lost.Text + "; now " + string.Join(", ", ColdLiquids.Select(l => Store(v.Parts, l).temperature.ToString("0.00") + " K").ToArray()));
+            Say("   " + what + ": " + lost.Text + "; now " + string.Join(", ", ColdLiquids.Select(l => Store(v.Parts, l).temperature.ToString("0.00") + " K").ToArray()) + ", skin " + lost.skin[0].ToString("0.0") + " K, the heat is enough for " + lost.due[0].ToString("0") + " and " + lost.due[1].ToString("0") + " kg");
             tell(lost);
         }
 

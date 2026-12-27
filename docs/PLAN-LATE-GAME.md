@@ -287,21 +287,29 @@ doesn't move it. 88 kg of fuel a day at 1,000 times speed, 87 at 10,000, 99 at 1
 while the player was at the Space Center for 20 days it was 89 kg a day, a tenth less. The plant works just as well alone: Kerbalism's
 own steps, calculated outside the game, give the same amount either way. The fuel is lost when the base loads again.
 
-**Why, and why it matters more than it looks:** RealFuels works out the boil-off of the whole absence in one step, with the empty tank's heat
-capacity (it removes the liquid's own on purpose, `ResourceHsps.cfg`), so the tank wall seems to warm up while nobody looks. The extra loss
-grows with the third power of the time. Its formula gives 47 kg of hydrogen and 172 kg of oxygen for the 20 days, the base lost 44 and 158;
-18 and 24 would really boil away. Calculated for longer absences, for a full tank on the Moon (31,000 l of hydrogen, 15,100 l of oxygen):
+**Why, and why it matters more than it looks:** RealFuels works out the boil-off of the whole absence in ONE step, with the empty tank's heat
+capacity (it removes the liquid's own on purpose, `ResourceHsps.cfg`). In that step all the heat of the absence first goes into the empty
+tank, with nothing boiling, and in the warm tank the liquid then boils for the whole time. The extra loss grows with the third power of the
+absence. It hits every ship with hydrogen, methane or oxygen that nobody flies for months, in RO without RP-AXE too.
 
-| away | hydrogen, 50 layers | hydrogen, 100 layers | oxygen, 50 layers | oxygen, 100 layers | hydrogen really, 50 layers |
+**Corrected in RP-AXE** (`Source/AXE/AxeBoiloffWhileAway.cs`, the maintainer's decision, 2026-12-27). It hands RealFuels the absence in hours,
+and RealFuels does the rest. Offline: suite `boiloff`, 28 checks with RealFuels' own code. In KSP: live test `boil`, the base's two tanks
+(31,000 l of hydrogen, 15,100 l of oxygen, 50 layers) on a probe around the Sun, each time from the same save:
+
+| 90 days, the last two a year | skin | hydrogen gone | the heat is enough for | oxygen gone | the heat is enough for |
 |---|---|---|---|---|---|
-| 30 days | 6% | 2% | 3% | 1% | 1% |
-| 60 days | 38% | 11% | 24% | 6% | 2% |
-| 90 days | all | 34% | 79% | 20% | 4% |
-| 180 days | all | all | all | all | 7% |
+| RealFuels alone, on board | 193 K | 1.1% (25 kg) | 24 kg | 0.2% (28 kg) | 27 kg |
+| RealFuels alone, away once | 221 K | 20% (438 kg) | 38 kg | 14% (2458 kg) | 46 kg |
+| RealFuels alone, away three times | 221 K | 1.0% (23 kg) | 38 kg | 0.6% (98 kg) | 46 kg |
+| corrected, away once | 221 K | 1.7% (38 kg) | 38 kg | 0.3% (46 kg) | 46 kg |
+| corrected, away for a year | 222 K | 7.2% (158 kg) | 158 kg | 1.1% (189 kg) | 189 kg |
+| a year on board | 193 K | 4.6% (100 kg) | 97 kg | 0.7% (114 kg) | 110 kg |
 
-This is so for every ship with hydrogen, methane or oxygen that nobody flies for months, not only for the base, and in RO without RP-AXE too.
-Staying with the ship during time warp avoids it. Only the 20 days are flown, the rest is the formula. Open: correct it in RP-AXE, or report
-it to RealFuels and live with it until then.
+RealFuels alone leaves the tanks at 4 K, far colder than what is in them, so the next absence costs nothing: that is why three short ones look
+harmless. The skin is KSP's own: it takes the temperature at the return for the whole absence, here 221 K instead of the 193 K on board. A
+base at a pole of the Moon can come back by night, or in the half year when the Sun doesn't rise there, and lose next to nothing.
+
+The base's plant now makes 103 kg of fuel a day while the player is at the Space Center (live test `moonaway`), it was 89.
 
 The farm grows all the food for its two people, and their oxygen stays where it
 is.
