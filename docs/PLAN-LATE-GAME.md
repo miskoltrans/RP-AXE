@@ -1,8 +1,8 @@
 # Plan: late lines that lead somewhere
 
 **You are here (2026-12-27): steps 1 and 2 are released in 0.9.13. Steps 3 to 6 are built on the branch `electric` and come together as
-0.9.14. Everything is built first, then it is tested in KSP, then the user tries it, then it is released. Open: whether to build the
-mission "six people for a year".**
+0.9.14. They have run in KSP. Now the user tries them, and then they are released. Not tried: this version on the Sol install,
+Principia itself, and other electric engines than Dawn's in flight. Open: whether to build the mission "six people for a year".**
 
 One step at a time: agree, build on a branch, test offline, look in KSP, release, next step. No step starts without a go.
 
@@ -21,9 +21,9 @@ One step at a time: agree, build on a branch, test offline, look in KSP, release
 | 1 | Three late lines: Mini-Mag Orion, late solar arrays, laser network. Plus what each comms level is good for | released in 0.9.13 |
 | 2 | Space stations: three ways to build one, a science field for each module, bigger labs | released in 0.9.13 |
 | 3 | Test electric engines that burn in time warp | flown on 2026-12-27, Background Thrust works |
-| 4 | Release them, with 100 times the thrust as a difficulty switch, off by default, and engines that live with the power they get. A hot radiator at tier 16 for the late nuclear engines | built; the last two parts still have to fly in KSP |
-| 5 | Moon base: greenhouses that feed people at tier 15, fuel from Moon ice at tier 16 | built, still has to run in KSP |
-| 6 | Burn helper: exact burns at tier 14, small burns without you at tier 16 | built, still has to fly in KSP |
+| 4 | Release them, with 100 times the thrust as a difficulty switch, off by default, and engines that live with the power they get. A hot radiator at tier 16 for the late nuclear engines | built, flown in KSP on 2026-12-27 |
+| 5 | Moon base: greenhouses that feed people at tier 15, fuel from Moon ice at tier 16 | built, ran in KSP on 2026-12-27 |
+| 6 | Burn helper: exact burns at tier 14, small burns without you at tier 16 | built, flown in KSP on 2026-12-27 |
 
 ## Step 1, as built
 
@@ -179,6 +179,15 @@ Offline: suite `power` in `tools/offline_test.py`, 80 checks with the real code 
 reactors, nights, a flight away from the Sun, warp changes, every warp speed up to 6,000,000. In flight: `FarOut`, `StepUp`, `ReactorFeeds`
 and `Shadow` in `-axe-autotest-electric`.
 
+**Seen in KSP** (2026-12-27, the mods of the RSS install). `-axe-autotest-electric`, 78 of 81 checks. What failed there passed in a live
+test afterwards: twice the test itself was wrong, once it was the exhaust of the late engines (below). Two and a half times as far from
+the Sun as Earth the arrays had power for 32 to 36% of the push. Push, xenon and the electricity paid were that share at every speed from
+100 to 6,000,000 times, and the battery never fell below 25.0%. With two of four arrays folded in, 1.6 times as far out, the push went
+from 100 to 62% and came back with them (live test `probe`). The menu says so while time warp is on. Right after it the last long tick
+leaves a surplus, so the engine runs at full power for some minutes. 800 km above Earth it burns through every night on the bus's own
+battery (100.0% of the push); with a small one it fades and is back every morning (69.5%). The switch for Principia players pushes 100.3
+times as hard.
+
 ## Found on the way: late nuclear engines overheat
 
 Flown on 2026-12-27 in the RSS mod list, each engine alone in space with endless propellant (`LateEngines` in
@@ -230,6 +239,21 @@ engine).
   incoherent above 1,000x and ends time warp, and these engines have to burn for months. The afterburning one had two of them, 150 and
   500 kW, now it has RealismOverhaul's. Suite `power` has KSP's and ours on Kerbalism's own code.
 
+**Seen in KSP** (same run). With 11 / 7 / 11 panels the three engines (fission fragment, salt water, afterburning) run from normal time to
+1,000,000 times speed, at up to 1,350 / 1,600 / 1,200 K. With one panel fewer each of them goes out. A ship of 202 t (the first engine,
+its 11 panels, 538 l of fission fragments, a Deep-Space Bus and a dish) gains 18.5 m/s a day on its own fuel and its own power, at every
+speed up to 1,000,000 (live test `nuclear`). With the engine off its unfolded panels take 17.6 kW and would empty its battery in 36
+minutes.
+
+**The ship pushed itself back.** On its first flight only 39% of the push arrived at 1,000,000 times speed, while the fuel was used up as
+always. KSP looks for what stands in the exhaust of an engine and pushes that away. Above 100,000 times it finds the ship itself there, in
+about six of ten steps, and the two forces cancel. Upstream has that off for ion and Hall thrusters (`exhaustDamage = False`). Now it is
+off as well for the nine others that burn for months: pulsed inductive, MPD, VASIMR and the two fission-fragment engines
+(`design/Parts/AxeElectricEngines.cfg`). Measured afterwards: the full push in every step, up to 6,000,000 times.
+
+**A launcher's guidance can't hold prograde in deep space.** That is our own rule. The first test ship only had Saturn's instrument ring
+and drifted off its direction. A Deep-Space Bus on top solved it.
+
 ## Step 5, as built
 
 `design/Parts/AxeMoonBase.cfg`. New parts, copies of parts we have, so nothing changes on a base that is already flying.
@@ -257,6 +281,15 @@ engine).
 
 Offline: suite `moonbase`, 56 checks in Kerbalism's own books at 1,000 to 6,000,000 times speed. In KSP: `-axe-autotest-moon`, a base for two
 of seven parts: core, farm, plant, two RAPID-L reactors and two tanks with 50 layers.
+
+**Seen in KSP** (2026-12-27, 47 of 48). The base stands at -80.6, -150.0, upright, with 3.2% ice in the ground, and unfolding the drill
+doesn't move it. 88 kg of fuel a day at 1,000 times speed, 87 at 10,000, 99 at 100,000 and 104 after coming back. The check that failed:
+while the player was at the Space Center for 20 days it was 89 kg a day, a tenth less. The missing part is hydrogen, so it is probably
+RealFuels' boil-off for the time away; that isn't settled. The farm grows all the food for its two people, and their oxygen stays where it
+is.
+
+**A base still needs nitrogen.** Air always leaks out of it. This one lost 222 units (0.28 kg) a day, so its 15,000 units last 68 days,
+and a year takes about 100 kg. Kerbalism's rule, nothing of ours. The three farms and their node say so now.
 
 ## Step 6, as built
 
@@ -289,6 +322,19 @@ every part that can command a ship.
 - **Principia:** Principia rules out mods that change orbits in time warp, so there the helper works for the ship on screen. Time warp ends ten
   seconds before, the burn is flown in normal time, and Principia's own plan stays as it is. Never tried with Principia itself.
 
-Offline: suite `burns`, 81 checks. In KSP: the last ship of `-axe-autotest-career`, alone with `-axe-autotest-burns`.
+Offline: suite `burns`, 81 checks. In KSP: the live tests `menu`, `hand`, `mechjeb`, `switch`, `small`, `warp`, `warp6`, `toobig`, `principia` and `away`
+(`-axe-live`), or the last ship of `-axe-autotest-career`, alone with `-axe-autotest-burns`.
+
+**Seen in KSP** (2026-12-27, a copy of the user's career, the probe Veles 3 with 7.4 t; the live tests `menu` to `away`, all passed). A
+burn of 40 m/s by hand, one by MechJeb and small ones by the ship itself in normal time, at 10,000 and at 1,000,000 times speed: never
+more than 0.009 m/s off the plan. A burn stopped in the middle was finished from the Space Center with what was left, the next marker was
+flown there, the one after that in the Tracking Station. A marker that is too big ends time warp 98 s before on screen and 15 minutes
+before far away. Principia's way, without Principia: time warp ends 11 s before, and the burn is flown in normal time.
+
+**What the first run showed.** After a burn by hand MechJeb's Smart A.S.S. lets go when the marker is gone, in the middle of a turn, and
+the ship went on turning (4.4 degrees a second). The helper takes that away now, within a second.
+
+**Not the helper:** Kerbalism ends time warp when any ship runs out of something. In this career "Mirmir Ferry" does at 1,000,000 times
+speed.
 
 The changelog of 0.9.14 is in `CHANGELOG.md` and, shorter, in `RP-AXE-Changelog.cfg`.
