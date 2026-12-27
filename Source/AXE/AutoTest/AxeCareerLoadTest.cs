@@ -287,6 +287,9 @@ namespace RPAxe.AutoTest
                       p.partInfo.title + ": one power system, " + string.Join(", ", now.Select(c => c.title + (c.IsRunning() ? " runs" : " is off")).ToArray()) + " as saved, " + (p.mass * 1000f).ToString("N0") + " kg dry");
             }
             Debug.Log(Tag + "   power: " + Power(v));
+            // Kerbalism stops time warp with each of its messages. Those about power and supplies may do that, they are what this is about.
+            VesselData messages = v.KerbalismData();
+            messages.cfg_signal = messages.cfg_storm = messages.cfg_malfunction = false;
             foreach (float rate in new[] { 100f, 10000f, 100000f })
             {
                 TimeWarp.SetRate(Array.FindIndex(TimeWarp.fetch.warpRates, r => r > 0.99f * rate), true);
