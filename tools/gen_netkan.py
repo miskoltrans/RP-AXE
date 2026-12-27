@@ -140,9 +140,10 @@ DESCRIPTION = (
     "RP-AXE is a career for the Realism Overhaul stack that replaces RP-1's career plugin: a tech tree of about "
     "500 nodes built from scratch and organised by engineering discipline, science as the only gate, no build "
     "times, facility upkeep, tooling or crew training. It conflicts with RP-1; install one or the other.\n\n"
-    "INSTALLING. The easy path is an RP-AXE Express preset (RSS-High, RSS-Low, or Sol; on the GitHub release page "
-    "until the presets reach the CKAN registry): it carries the recommended tools and a graphics set as hard "
-    "dependencies. Install the preset first, then RP-AXE. Every mod the tree places parts from is a hard "
+    "INSTALLING. The easy path is to tick RP-AXE Express (RSS, High graphics) or RP-AXE Express (RSS, Low graphics) "
+    "instead of this entry: it installs RP-AXE, the recommended tools and a graphics set together. To play on the Sol "
+    "planet pack, use the RP-AXE-Express-Sol.ckan file from the GitHub release page. Every mod the tree places parts "
+    "from is a hard "
     "dependency of RP-AXE, so nothing in the recommendations CKAN offers afterwards is needed: those come from "
     "the dependencies themselves (ModularLaunchPads recommends Bluedog Design Bureau, RSS recommends Parallax, "
     "the capsule mods recommend IVAs) and the tree places nothing from them. Untick them and continue unless "
@@ -154,8 +155,9 @@ RSS_TEXTURE_CHOICE = (
     "(0.4 GB), 8K (1.0 GB) or 16K (1.9 GB); one size covers every planet. "
 )
 EXPRESS_DESCRIPTION = (
-    "Install this preset FIRST, then RP-AXE-<version>.ckan, both from the RP-AXE release page until RP-AXE is on "
-    "the CKAN registry (CKAN -> File -> Install from .ckan file, one file per install). Everything RP-AXE needs is "
+    "This preset is also in CKAN's own mod list, where one tick installs it together with RP-AXE: prefer that. To "
+    "install from files instead, install this preset FIRST, then RP-AXE-<version>.ckan, both from the RP-AXE release "
+    "page (CKAN -> File -> Install from .ckan file, one file per install). Everything RP-AXE needs is "
     "a hard dependency of the preset or of the mod. " + RSS_TEXTURE_CHOICE + "The other recommendations CKAN "
     "offers come from the dependencies themselves (Bluedog Design Bureau via ModularLaunchPads, Parallax via RSS, "
     "IVA mods via the capsules) and the tree places nothing from them: untick them and press Continue. Do not "
@@ -321,7 +323,7 @@ def main():
         "Parallax, RSSVE-HR with Scatterer, DistantObject, PlanetShine, CanaveralPads, Pood's Milky Way skybox) "
         "as one hard set, and the RSS texture pack of your choice: 16K is offered ticked, untick it to choose "
         "another size. About 8 GB more than RSS-Low. CKAN -> File -> Install from .ckan file, together with "
-        "RP-AXE-<ver>.ckan until RP-AXE is on the registry; decline the other recommendations CKAN offers.",
+        "RP-AXE-<ver>.ckan; decline the other recommendations CKAN offers.",
         express + GRAPHICS_HIGH,
         [EXPRESS_LOW, EXPRESS_SOL, "Sol-Core"], recommends=[RSS_TEXTURES_HIGH]))
     dump(os.path.join(REPO, EXPRESS_LOW + ".ckan"), meta(
