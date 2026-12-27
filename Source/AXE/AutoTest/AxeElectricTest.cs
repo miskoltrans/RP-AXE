@@ -883,11 +883,18 @@ namespace RPAxe.AutoTest
             Func<int> ignitions = () => Convert.ToInt32(Get(e, "ignitions") ?? -1);
             object fuelState = Get(e, "ullageSet");
             Quiet(v);
-            v.ActionGroups.SetGroup(KSPActionGroup.SAS, true);
+            // As a player does it. What the ship's MechJeb was told before the save still holds: Veles 3 is on "kill rotation" and turns back to its old direction
+            // as soon as the engine gives it the strength to, in normal time and in time warp.
+            v.ActionGroups.SetGroup(KSPActionGroup.SAS, false);
+            v.ActionGroups.SetGroup(KSPActionGroup.RCS, true);
+            bool pilot = SmartAss(v, "PROGRADE", say);
+            if (!pilot) yield return SasHold(v, VesselAutopilot.AutopilotMode.Prograde);
             v.SetRotation(Quaternion.FromToRotation(v.ReferenceTransform.up, v.obt_velocity) * v.transform.rotation);
             foreach (Part p in v.Parts) if (p.Rigidbody != null) p.Rigidbody.angularVelocity = Vector3.zero;
+            Func<double> angle = () => Vector3d.Angle(v.ReferenceTransform.up, v.obt_velocity);
+            Func<string> nose = () => angle().ToString("0.0") + " degrees off prograde";
             Dictionary<string, double> sizes = Sizes(v);
-            say("   " + e.part.partInfo.title + ", " + ignitions() + " ignitions, in control: " + v.IsControllable + ", helper: " + e.part.Modules.Cast<PartModule>().Any(m => m.moduleName.StartsWith("BackgroundEngine")));
+            say("   " + e.part.partInfo.title + ", " + ignitions() + " ignitions, in control: " + v.IsControllable + ", helper: " + e.part.Modules.Cast<PartModule>().Any(m => m.moduleName.StartsWith("Background")) + ", " + v.obt_speed.ToString("0") + " m/s, " + nose());
             for (int go = 1; go <= 5 && e.finalThrust < 0.5f * e.maxThrust; go++)
             {
                 Throttle(v, 0f);
@@ -899,10 +906,11 @@ namespace RPAxe.AutoTest
                 yield return Ticks(4f);
                 say("   start " + go + ": " + e.finalThrust.ToString("0.00") + " of " + e.maxThrust.ToString("0.00") + " kN, " + e.status + " " + e.statusL2);
             }
+            yield return Steady(angle);
             State a = Now(v);
             yield return Ticks(8f);
             State b = Now(v);
-            double push = e.finalThrust, flow = (a.mass - b.mass) / (b.ut - a.ut);
+            double push = e.finalThrust, flow = push / (e.realIsp * G0), all = (a.mass - b.mass) / (b.ut - a.ut);      // the engine alone; "all" has the small thrusters in it
             if (push <= 0.0 || flow <= 0.0) { check(false, "the engine starts"); yield break; }
             int left = ignitions();
             double fuel = 0.0;
@@ -912,9 +920,19 @@ namespace RPAxe.AutoTest
                 fuel += amount * q.resourceDef.density;
             }
             double burn = 0.25 * fuel / flow;
-            say("   normal time: " + push.ToString("0.00") + " kN, Isp " + (push / flow / G0).ToString("0") + " s, " + (flow * 1000.0).ToString("0.00") + " kg/s, " + b.mass.ToString("0.00") + " t");
+            say("   normal time: " + push.ToString("0.00") + " kN, Isp " + (push / flow / G0).ToString("0") + " s, " + (flow * 1000.0).ToString("0.00") + " kg/s, with the small thrusters " + (all * 1000.0).ToString("0.00") + ", " + b.mass.ToString("0.00") + " t, " + nose());
             foreach (float rate in new[] { 10f, 100f, 1000f })
             {
+                if (pilot && rate == 1000f)          // so far MechJeb held the direction, now the game's own autopilot does
+                {
+                    TimeWarp.SetRate(0, true);
+                    float wait = Time.realtimeSinceStartup + 20f;
+                    while ((v.packed || TimeWarp.CurrentRate > 1.01f) && Time.realtimeSinceStartup < wait) yield return null;
+                    SmartAss(v, "OFF", say);
+                    yield return Ticks(0.5f);
+                    yield return SasHold(v, VesselAutopilot.AutopilotMode.Prograde);
+                    yield return Steady(angle);
+                }
                 TimeWarp.SetRate(Math.Max(0, System.Array.FindIndex(TimeWarp.fetch.warpRates, r => r > 0.99f * rate)), true);
                 float deadline = Time.realtimeSinceStartup + 10f;
                 while (TimeWarp.CurrentRate < 0.99f * rate && Time.realtimeSinceStartup < deadline) yield return null;
@@ -928,7 +946,7 @@ namespace RPAxe.AutoTest
                 }
                 b = Now(v);
                 double dt = b.ut - a.ut, speed = (b.energy - a.energy) / (Reckon(v.mainBody.gravParameter, a, dt, push, flow) - a.energy), used = (a.mass - b.mass) / (flow * dt);
-                say("   " + TimeWarp.CurrentRate.ToString("N0") + "x for " + dt.ToString("0") + " s: +" + Flown(a, b).ToString("0.0") + " m/s = " + Pct(speed) + ", fuel " + Pct(used) + ", without thrust " + off + " of " + n + " ticks, " + Get(e, "propellantStatus"));
+                say("   " + TimeWarp.CurrentRate.ToString("N0") + "x for " + dt.ToString("0") + " s: +" + Flown(a, b).ToString("0.0") + " m/s = " + Pct(speed) + ", fuel " + Pct(used) + ", without thrust " + off + " of " + n + " ticks, " + Get(e, "propellantStatus") + ", " + (v.ActionGroups[KSPActionGroup.SAS] ? "SAS " + v.Autopilot.Mode : "MechJeb") + ", " + nose());
                 check(TimeWarp.CurrentRate > 0.99f * rate && Math.Abs(speed - 1.0) < 0.03 && Math.Abs(used - 1.0) < 0.03, "an ordinary engine burns at " + rate.ToString("N0") + " times speed: " + Pct(speed) + " of the speed, " + Pct(used) + " of the fuel");
             }
             TimeWarp.SetRate(0, true);
@@ -940,6 +958,35 @@ namespace RPAxe.AutoTest
             check(wrong.Length == 0 && !v.packed, "its tanks are as big as before" + (wrong.Length > 0 ? ", not: " + string.Join(", ", wrong) : ""));
             Throttle(v, 0f);
             yield return Ticks(2f);
+        }
+
+        /// <summary>Sets MechJeb's Smart A.S.S., as its window does. False if the ship has no MechJeb.</summary>
+        private static bool SmartAss(Vessel v, string mode, Action<string> say)
+        {
+            try
+            {
+                PartModule any = v.Parts.SelectMany(p => p.Modules.Cast<PartModule>()).FirstOrDefault(m => m.moduleName == "MechJebCore");
+                if (any == null) return false;
+                object core = any.GetType().Assembly.GetType("MuMech.VesselExtensions").GetMethod("GetMasterMechJeb", Any).Invoke(null, new object[] { v });
+                object ass = core.GetType().GetMethod("GetComputerModule", new[] { typeof(string) }).Invoke(core, new object[] { "MechJebModuleSmartASS" });
+                FieldInfo target = ass.GetType().GetField("target", Any);
+                say("   MechJeb's Smart A.S.S.: " + target.GetValue(ass) + " -> " + mode);
+                target.SetValue(ass, Enum.Parse(target.FieldType, mode));
+                ass.GetType().GetMethod("Engage", Any).Invoke(ass, new object[] { true });
+                return true;
+            }
+            catch (Exception x) { say("MechJeb: " + x); return false; }
+        }
+
+        /// <summary>Waits until the ship points where it should and has stopped turning, half a minute at most.</summary>
+        private static IEnumerator Steady(Func<double> angle)
+        {
+            float deadline = Time.realtimeSinceStartup + 30f, good = 0f;
+            while (good < 2f && Time.realtimeSinceStartup < deadline)
+            {
+                yield return new WaitForFixedUpdate();
+                good = angle() < 0.5 ? good + Time.fixedDeltaTime : 0f;
+            }
         }
 
         /// <summary>
@@ -958,6 +1005,7 @@ namespace RPAxe.AutoTest
                 object core = helpers.GetMethod("GetMasterMechJeb", Any).Invoke(null, new object[] { v });
                 pilot = core.GetType().GetMethod("GetComputerModule", new[] { typeof(string) }).Invoke(core, new object[] { "MechJebModuleNodeExecutor" });
                 v.ActionGroups.SetGroup(KSPActionGroup.SAS, false);
+                v.ActionGroups.SetGroup(KSPActionGroup.RCS, true);
                 node = v.patchedConicSolver.AddManeuverNode(Planetarium.GetUniversalTime() + 1500.0);
                 node.OnGizmoUpdated(new Vector3d(0.0, 0.0, want), node.UT);
             }
@@ -966,12 +1014,20 @@ namespace RPAxe.AutoTest
             yield return Ticks(1f);
             State a = Now(v);
             double left = want, fastest = 1.0, burned = 0.0, warped = 0.0;
-            float deadline = Time.realtimeSinceStartup + 240f;
+            // MechJeb warps to ten minutes before the burn and turns the ship in normal time from there. A heavy ship with small thrusters may need all of them.
+            float deadline = Time.realtimeSinceStartup + 690f, tell = 0f;
             try { pilot.GetType().GetMethod("ExecuteOneNode", Any).Invoke(pilot, new[] { user }); }
             catch (Exception x) { say("MechJeb: " + x); }
             while (v.patchedConicSolver.maneuverNodes.Contains(node) && Time.realtimeSinceStartup < deadline)
             {
-                left = node.GetBurnVector(v.orbit).magnitude;
+                Vector3d burn = node.GetBurnVector(v.orbit);
+                left = burn.magnitude;
+                if (Time.realtimeSinceStartup > tell)
+                {
+                    tell = Time.realtimeSinceStartup + 15f;
+                    say("      " + (Planetarium.GetUniversalTime() - a.ut).ToString("0") + " s: " + Get(pilot, "State") + ", " + TimeWarp.CurrentRate.ToString("0") + "x, " + Vector3d.Angle(v.ReferenceTransform.up, burn).ToString("0.0")
+                        + " degrees off the marker, turns " + (v.angularVelocity.magnitude * Mathf.Rad2Deg).ToString("0.00") + " degrees/s, small thrusters " + (v.ActionGroups[KSPActionGroup.RCS] ? "on" : "off") + ", " + left.ToString("0.0") + " m/s left");
+                }
                 fastest = Math.Max(fastest, TimeWarp.CurrentRate);
                 double thrust = v.FindPartModulesImplementing<ModuleEngines>().Sum(m => m.finalThrust);
                 if (thrust > 0.0 && v.packed) warped += TimeWarp.fixedDeltaTime;

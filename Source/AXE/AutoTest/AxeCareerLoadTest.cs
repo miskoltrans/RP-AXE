@@ -287,16 +287,35 @@ namespace RPAxe.AutoTest
                       p.partInfo.title + ": one power system, " + string.Join(", ", now.Select(c => c.title + (c.IsRunning() ? " runs" : " is off")).ToArray()) + " as saved, " + (p.mass * 1000f).ToString("N0") + " kg dry");
             }
             Debug.Log(Tag + "   power: " + Power(v));
-            // Kerbalism stops time warp with each of its messages. Those about power and supplies may do that, they are what this is about.
-            VesselData messages = v.KerbalismData();
-            messages.cfg_signal = messages.cfg_storm = messages.cfg_malfunction = false;
+            // A base whose uranium is used up has been dark since long before this version. Nothing to compare there.
+            bool alive = parts.SelectMany(p => p.GetNodes("RESOURCE")).Where(r => r.GetValue("name") == "ElectricCharge").Sum(r => Num(r, "amount")) > 1.0;
+            if (!alive) Debug.Log(Tag + "   it had no power in the save already, uranium left: " + parts.SelectMany(p => p.GetNodes("RESOURCE")).Where(r => r.GetValue("name") == "EnrichedUranium").Sum(r => Num(r, "amount")).ToString("0.000"));
+            // Kerbalism stops time warp with each of its warnings, also with those of all the other ships in the career. On this ship the ones about
+            // power and supplies may do that, they are what this is about. The ones about a stressed crew can't be switched off: they are the career's own, and named here.
+            foreach (Vessel other in FlightGlobals.Vessels)
+            {
+                VesselData d = other.KerbalismData();
+                if (d == null) continue;
+                d.cfg_signal = d.cfg_storm = d.cfg_malfunction = false;
+                if (other != v) d.cfg_ec = d.cfg_supply = d.cfg_highlights = false;
+            }
             foreach (float rate in new[] { 100f, 10000f, 100000f })
             {
+                var said = new HashSet<Message.MessageObject>(Message.all_logs ?? new List<Message.MessageObject>());
+                double from = Planetarium.GetUniversalTime();
                 TimeWarp.SetRate(Array.FindIndex(TimeWarp.fetch.warpRates, r => r > 0.99f * rate), true);
                 yield return AutoTestUtil.Dwell(8f);
-                Debug.Log(Tag + "   at " + TimeWarp.CurrentRate.ToString("N0") + "x: " + Power(v));
-                Check(TimeWarp.CurrentRate > 0.99f * rate, "time goes " + rate.ToString("N0") + " times as fast when asked");
-                Check(KERBALISM.ResourceCache.GetResource(v, "ElectricCharge").Level > 0.2 && v.GetCrewCount() == crew, "there is power, and the crew of " + v.GetCrewCount() + " is well");
+                Debug.Log(Tag + "   at " + TimeWarp.CurrentRate.ToString("N0") + "x, " + ((Planetarium.GetUniversalTime() - from) / 86400.0).ToString("0.00") + " days: " + Power(v));
+                string stop = null;
+                foreach (Message.MessageObject m in (Message.all_logs ?? new List<Message.MessageObject>()).Where(m => !said.Contains(m)))
+                {
+                    string text = System.Text.RegularExpressions.Regex.Replace((m.title + " " + m.msg).Replace("\n", " "), "<[^>]+>", "").Trim();
+                    Debug.Log(Tag + "   message: " + text);
+                    if (!string.IsNullOrEmpty(m.title) && stop == null) stop = text;
+                }
+                bool power = stop != null && (stop.IndexOf("battery", StringComparison.OrdinalIgnoreCase) >= 0 || stop.IndexOf("charge", StringComparison.OrdinalIgnoreCase) >= 0 || stop.IndexOf("reactor", StringComparison.OrdinalIgnoreCase) >= 0);
+                Check(TimeWarp.CurrentRate > 0.99f * rate || stop != null && !power, "time goes " + rate.ToString("N0") + " times as fast when asked" + (TimeWarp.CurrentRate > 0.99f * rate ? "" : ", until Kerbalism stops it: " + stop));
+                if (alive) Check(KERBALISM.ResourceCache.GetResource(v, "ElectricCharge").Level > 0.2 && v.GetCrewCount() == crew, "there is power, and the crew of " + v.GetCrewCount() + " is well");
             }
             TimeWarp.SetRate(0, true);
             yield return AutoTestUtil.Dwell(3f);
