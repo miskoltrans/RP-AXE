@@ -19,12 +19,12 @@ Design rationale lives in the docs each section links to; this file is the inven
 | Area | Status | One line |
 |---|---|---|
 | Build times (KCT), tooling, maintenance, leaders, crew training, reliability data grind | REMOVED | Timewarp is free; the launch is the only gate |
-| Tech tree | REPLACED | 534 discipline-based breakthrough nodes, science-gated, ~300k science total |
+| Tech tree | REPLACED | 503 discipline-based breakthrough nodes, science-gated, ~300k science total |
 | Avionics | REPLACED | Box-sized steerable-mass capacity; overload corrupts control instead of locking |
 | Funds economy | REPLACED | 40M lifetime, paid by missions (capstones + program completion) and Administration |
 | Programs | REPLACED | Charter contracts, an onboarding DAG, earned conclusion; no funding curves |
 | Contracts | PORTED | RP-1's ~395 contract types on AXE's own ContractConfigurator types |
-| Science | PORTED + NEW | RP-1's instrument suite + crewed science; KerbalismLab (65) integrated; Orbital Geochemistry added |
+| Science | PORTED + NEW | RP-1's instrument suite + crewed science; KerbalismLab (65) integrated, plus two station experiments of its own; Orbital Geochemistry added |
 | Facilities | CHANGED | Launchpad mass ladder, 11-level DSN, 8-level R&D science cap; VAB/SPH uncapped |
 | Simulator, airlaunch, launch-site switching | REPLACED / PORTED / KEPT | Free sim; airlaunch re-authored; KSCSwitcher free |
 | Dependencies | CHANGED | RP-1 Express's part set minus RP-1, plus 21 curated part mods; graphics are a Low/High preset choice |
@@ -76,7 +76,7 @@ All of these lived in RP0.dll / KCT and are **REMOVED** with it (`docs/RESTART.m
   back to the stock strategies (rescaled, §7). Program confidence is gone with it.
 - **Crew**: training courses, proficiency, retirement, training times, Astronaut Complex gating.
   **Cut for good.** Kerbal XP still accumulates in stock fashion and still gates Kerbalism
-  experiments that ask for a Scientist level (36 of the 71 KerbalismLab experiments do).
+  experiments that ask for a Scientist level (most KerbalismLab experiments do).
 - **TestFlight data grind — CHANGED, not removed.** `AxeAlwaysMaxData` forces "parts always have
   maximum flight data", so reliability sits at each config's rated ceiling from unlock. Failures,
   rated burn time, rated ignitions and per-config ceilings are untouched; reliability improves by
@@ -93,7 +93,7 @@ All of these lived in RP0.dll / KCT and are **REMOVED** with it (`docs/RESTART.m
 
 ## 3. Tech tree — REPLACED (`docs/TREE.md`, `tree/nodes.yaml`)
 
-- **534 nodes in 21 lanes** (20 engineering disciplines + a Systems Integration convergence lane),
+- **503 nodes in 21 lanes** (20 engineering disciplines + a Systems Integration convergence lane),
   tiers 0–16, compiled from `tree/nodes.yaml` by `tools/build_tree.py`. RP-1's era/function nodes
   and `RP0TechTree.cfg` are not shipped.
 - **Nodes are breakthroughs, not eras**: research-paper names ("Stellar Attitude Determination",
@@ -196,6 +196,10 @@ All of these lived in RP0.dll / KCT and are **REMOVED** with it (`docs/RESTART.m
   minimal Kerbalism ScienceRework lab framework it needs, techs remapped. Balance pass: payouts
   actually read `scienceCap` (so the author's 10–500 curve is live, 13.07M → 1.47M theoretical), the
   6 base lab experiments defined, single-body experiments ×10 so a LEO station banks ~28k, not ~4k.
+- **NEW — stations by size and field.** A crewed lab runs 2, 4, 6 or 10 experiments, depending on its size (the fork gives every
+  lab 2), and stores at least ten samples. Each of Mir's five modules opens one field: Kvant-1 the stars, Spektr cosmic rays,
+  Kristall materials, Priroda the Earth, Kvant-2 life. AXE adds Semiconductor Crystals and Quail Life Cycle, worth 3,000 science
+  each. Mir's and the TKS's rooms have life support, which RO and Kerbalism leave out.
 - **CHANGED — home-planet science below 40 km is near-zero** (`EarthScienceRemoval.cfg`, follows
   LRTR). RP-1 leaves landed / splashed / flying-low Earth at 1×. Above 40 km, orbit and recovery keep
   RP-1's values; the ocean-only lab experiments are therefore dead by policy.
