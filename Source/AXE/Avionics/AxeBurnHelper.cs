@@ -47,6 +47,10 @@ namespace RPAxe
         private static Vessel _pilot;
         private static double _begun;
 
+        // The ship that has just ended a burn, for the next second.
+        private static Vessel _ended;
+        private static int _endTicks;
+
         // The halves of a ship that a decoupler has just parted.
         private Vessel _stays, _leaves;
         private float _parted;
@@ -146,6 +150,7 @@ namespace RPAxe
             {
                 Begin(shown);
                 _exact.Step(shown, now);
+                Settle(shown);
             }
             catch (Exception e)
             {
@@ -422,6 +427,34 @@ namespace RPAxe
             Say(w.Ship, $"{Name(w.Ship)}: burn of {AxeBurnMath.Speed(dv)} done with {AxeBurnMath.Kilograms(fuel)} of propellant.", true);
             w.Push = null;
             if (Principia) w.Over = true; else RemoveMarker(w.Ship, node, w.UT);
+            Ended(w.Ship);
+        }
+
+        private static void Ended(Vessel v)
+        {
+            _ended = v;
+            _endTicks = 0;
+        }
+
+        /// <summary>MechJeb's Smart A.S.S. points a ship along its marker down to the last centimetre per second, and that can lead anywhere.
+        /// When the marker is gone it lets go, in the middle of the turn, and the ship would tumble on. So the small thrusters stop it.
+        /// A ship that really spins goes on spinning, and nothing happens while somebody steers.</summary>
+        private static void Settle(Vessel shown)
+        {
+            Vessel v = _ended;
+            if (v == null) return;
+            if (v != shown || v.packed || v.rootPart.rb == null || ++_endTicks > 60) { _ended = null; return; }
+            if (_endTicks < 5) return;             // time for MechJeb to see that the marker is gone
+            FlightCtrlState c = v.ctrlState;
+            Vector3 turn = v.rootPart.rb.angularVelocity, middle = v.CoM;
+            if (Math.Abs(c.pitch) + Math.Abs(c.yaw) + Math.Abs(c.roll) > 0.01 || turn.magnitude > 0.1f) { _ended = null; return; }
+            turn *= 0.15f;
+            foreach (Part p in v.parts)
+                if (p.rb != null)
+                {
+                    p.rb.velocity -= Vector3.Cross(turn, p.rb.worldCenterOfMass - middle);
+                    p.rb.angularVelocity -= turn;
+                }
         }
 
         /// <summary>What a marker still asks for, as KSP shows it: world axes, m/s.</summary>
@@ -1049,6 +1082,7 @@ namespace RPAxe
             {
                 Say(_ship, $"Burn of {AxeBurnMath.Speed(_size)} done, exact to {AxeBurnMath.Speed(Math.Max(size, Good))}.", false);
                 if (!Principia && Marker(_ship, out _, out _, out ManeuverNode node) && node == _node) RemoveMarker(_ship, node, _ut);
+                Ended(_ship);
                 Rest();
             }
         }
