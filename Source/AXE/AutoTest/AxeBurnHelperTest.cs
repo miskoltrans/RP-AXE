@@ -18,7 +18,7 @@ namespace RPAxe.AutoTest
     internal static class AxeBurnHelperTest
     {
         internal const string Exact = "shd_softwareDefinedFlightControl", Small = "shd_commercialOffTheShelfAvionics";
-        internal static bool Away, CenterDone, StationDone, Back;
+        internal static bool Away, CenterDone, OnTheWay, StationDone, Back;
 
         private static Action<bool, string> _check;
         private static Action<string> _say;
@@ -324,6 +324,7 @@ namespace RPAxe.AutoTest
             yield return Past(_first, 10000f);
             _check(Markers(v) == 1 && AxeBurnHelper.Said.Contains("burn of 6.4 m/s done") && Letters() > _letters, "it flies the first one while the player is at the Space Center, " + (Letters() - _letters) + " letter(s) tell about it. It says: " + AxeBurnHelper.Said);
             GamePersistence.SaveGame("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
+            OnTheWay = true;
             HighLogic.LoadScene(GameScenes.TRACKSTATION);
         }
 
@@ -372,7 +373,7 @@ namespace RPAxe.AutoTest
     {
         private void Start()
         {
-            if (AxeBurnHelperTest.Away && !AxeBurnHelperTest.CenterDone) StartCoroutine(AxeCareerLoadTest.HelperStep(AxeBurnHelperTest.Center(), () => HighLogic.LoadedScene != GameScenes.SPACECENTER || !AxeBurnHelperTest.StationDone));
+            if (AxeBurnHelperTest.Away && !AxeBurnHelperTest.CenterDone) StartCoroutine(AxeCareerLoadTest.HelperStep(AxeBurnHelperTest.Center(), () => AxeBurnHelperTest.OnTheWay));
         }
     }
 
@@ -381,7 +382,7 @@ namespace RPAxe.AutoTest
     {
         private void Start()
         {
-            if (AxeBurnHelperTest.Away && AxeBurnHelperTest.CenterDone && !AxeBurnHelperTest.StationDone) StartCoroutine(AxeCareerLoadTest.HelperStep(AxeBurnHelperTest.Station(), () => AxeBurnHelperTest.Back));
+            if (AxeBurnHelperTest.OnTheWay && !AxeBurnHelperTest.StationDone) StartCoroutine(AxeCareerLoadTest.HelperStep(AxeBurnHelperTest.Station(), () => AxeBurnHelperTest.Back));
         }
     }
 }
