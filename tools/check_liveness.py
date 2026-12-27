@@ -26,8 +26,11 @@ Checks
                                    Every check above asks whether a string RESOLVES; this asks
                                    whether the NUMBER LANDED, which is how a cost patch can bind
                                    to nothing and change nothing while every other gate passes.
+  F  facility gates             -- a part or contract behind a facility level that can't be reached
+  G  docking latch              -- a NewVessel parameter that docking un-satisfies
+  H  exhaust                    -- an engine for months of burning that pushes its own ship back in time warp
 
-Exit code is non-zero if 0, A, B, C, T or E found anything. D is advisory: RP-AXE deliberately
+Exit code is non-zero if anything but D found something. D is advisory: RP-AXE deliberately
 carries RP-1's patches for optional mods (FASA, SSTU, ALCOR...) that this install does not have.
 
 Check 0 exists because every other verdict here is a lie without it. The cache and the log are
@@ -505,6 +508,48 @@ def check_docking_latch(cache):
     return (1 if bad else 0), bad
 
 
+# Engines that make their thrust from electricity but burn for minutes, not for months: their exhaust may hit things.
+SHORT_BURNS = {}
+
+
+def check_exhaust(cache):
+    """Check H -- an engine that burns for months in time warp and pushes its own ship back.
+
+    With `exhaustDamage = True` KSP (SolverEngines for RealFuels' engines) looks for what stands in the exhaust and pushes it away
+    with the full thrust. From 1,000,000x on it finds the ship itself there in about six of ten ticks, and the two forces cancel,
+    while the propellant is used as always. Flown on 2026-12-27: 39% of the push left, 100% with the flag off. Upstream has it off
+    for ion and Hall thrusters; AxeElectricEngines.cfg does it for the others. A new engine from upstream would bring it back.
+
+    Whoever takes electricity or fission fragments as a propellant burns for months.
+    """
+    text = open(cache, encoding="utf-8", errors="replace").read()
+    bad, total = [], 0
+    for blk in text.split("\nUrlConfig\n{\n"):
+        m = re.match(r"\tparentUrl = (.+)\n\tPART\n\t\{\n", blk)
+        if not m or not re.search(r"\bname = (?:ElectricCharge|FissionParticles)\b", blk):
+            continue
+        body = blk[m.end():]
+        name = re.search(r"^\t\tname = (.+)$", body, re.M).group(1).strip()
+        mods = [k for typ, k in child_nodes(body, 2) if typ == "MODULE"]
+        kind = lambda k: (re.search(r"^\t\t\tname = (\S+)", k, re.M) or [None, ""])[1]
+        # propellants of the engine itself and of the configs it can be switched to
+        burns = [p for k in mods if kind(k).startswith("ModuleEngine") or "EngineConfigs" in kind(k)
+                 for p in re.findall(r"PROPELLANT\n\s*\{\n\s*name = (\S+)", k)]
+        if not {"ElectricCharge", "FissionParticles"} & set(burns):
+            continue
+        total += 1
+        if name not in SHORT_BURNS and any(kind(k).startswith("ModuleEngines") and re.search(r"^\t\t\texhaustDamage = true$", k, re.M | re.I) for k in mods):
+            bad.append((name, m.group(1)))
+
+    print(f"=== H. engines for months that push their own ship back in time warp ({len(bad)} of {total}) ===")
+    for name, url in bad:
+        print(f"  PUSHES BACK  {name}: exhaustDamage = True")
+        print(f"      {url}")
+    if not bad:
+        print(f"  all {total} electric and fission-fragment engines leave their own ship alone")
+    return (1 if bad else 0), bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--instance", default=os.path.join(os.path.dirname(REPO), "Instance"),
@@ -670,8 +715,11 @@ def main():
     print()
     gfail, _ = check_docking_latch(cache)
     fail = fail or gfail
+    print()
+    hfail, _ = check_exhaust(cache)
+    fail = fail or hfail
 
-    print("\n" + ("FAIL -- see 0/A/B/C/T/E/F/G above." if fail
+    print("\n" + ("FAIL -- see 0/A/B/C/T/E/F/G/H above." if fail
                   else "OK -- everything RP-AXE ships binds to something, and its values landed."))
     return fail
 
