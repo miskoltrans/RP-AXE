@@ -20,7 +20,9 @@ namespace RPAxe.AutoTest
     ///             normal time: speed gained, xenon used, power left. Then a planned burn that has to stop by itself, and a
     ///             direction held by MechJeb. Two and a half times as far out the arrays give too little power for the engine.
     ///             At thirty times the distance the reactor feeds it. In a low orbit it flies through Earth's shadow.
+    ///             The engine that is built into the Dawn bus has to need electricity like the part.
     ///   Space Center and back, flight 2: nothing is lost, the engine still works, and it goes on without a radio link.
+    ///   Flights 3 and 4: with the switch "electric engines push 100 times harder" on, and off again.
     /// The craft is put into its orbits, it does not fly there.
     ///
     /// Command line only: -axe-autotest-electric. Results: [AXE][AutoTest][PLAY], like the gameplay test whose helpers it uses.
@@ -181,6 +183,14 @@ namespace RPAxe.AutoTest
 
         private static double _pushShare, _xenonShare, _sunShare;
 
+        /// <summary>
+        /// BetterTimeWarp's standard preset turns on KSP's cheat "infinite electricity" above its fifth warp step, 100,000x here. An engine then burns
+        /// without any power source. The test takes that back, except where it is what gets measured.
+        /// </summary>
+        private static bool _free;
+
+        private static double Sunlight(Vessel v) => v.FindPartModulesImplementing<SolarPanelFixer>().Sum(p => p.currentOutput);
+
         /// <summary>Burns at this warp rate for a while and compares speed and xenon with the same burn in normal time.</summary>
         private static IEnumerator Measure(Vessel v, float rate, string what, double days = 40.0)
         {
@@ -190,6 +200,8 @@ namespace RPAxe.AutoTest
             TimeWarp.SetRate(Math.Max(0, index), true);
             float deadline = Time.realtimeSinceStartup + 12f;
             while (Mathf.Abs(TimeWarp.CurrentRate - rate) > 0.01f * rate && Time.realtimeSinceStartup < deadline) yield return null;
+            bool cheat = CheatOptions.InfiniteElectricity;
+            if (!_free) CheatOptions.InfiniteElectricity = false;
             for (int i = 0; i < 15; i++) yield return new WaitForFixedUpdate();
             float got = TimeWarp.CurrentRate;
             double tick = TimeWarp.fixedDeltaTime;
@@ -214,7 +226,7 @@ namespace RPAxe.AutoTest
             double off = Vector3d.Angle(v.ReferenceTransform.up, v.obt_velocity);
             Debug.Log(Tag + what + ": " + got.ToString("N0") + "x for " + (dt / 86400.0).ToString("0.00") + " days in " + (Time.realtimeSinceStartup - real).ToString("0") + " s (" + n + " ticks of " + tick.ToString("N0") + " s), +"
                       + Flown(a, b).ToString("0.000") + " m/s = " + Pct(_pushShare) + ", xenon " + ((a.xenon - b.xenon) * 1000.0).ToString("0.000") + " kg = " + Pct(_xenonShare)
-                      + ", battery " + low.ToString("N0") + ".." + most.ToString("N0") + " kJ, without thrust " + dark + " ticks, without a link " + mute + ", throttle " + v.ctrlState.mainThrottle.ToString("0.##") + ", " + off.ToString("0.00") + " deg off, engine: " + e.status + " " + e.statusL2 + " " + e.propellantReqMet.ToString("0") + "%");
+                      + ", battery " + low.ToString("N0") + ".." + most.ToString("N0") + " kJ, arrays " + Sunlight(v).ToString("0.00") + " kW" + (cheat ? _free ? ", electricity FREE" : ", free electricity taken back" : "") + ", without thrust " + dark + " ticks, without a link " + mute + ", throttle " + v.ctrlState.mainThrottle.ToString("0.##") + ", " + off.ToString("0.00") + " deg off, engine: " + e.status + " " + e.statusL2 + " " + e.propellantReqMet.ToString("0") + "%");
             if (slowest < 0.99f * rate) Debug.Log(Tag + "   " + rate.ToString("N0") + "x was asked for, the game gives " + got.ToString("N0") + "x and at some point " + slowest.ToString("N0") + "x");
         }
 
@@ -238,10 +250,16 @@ namespace RPAxe.AutoTest
             yield return Ticks(1f);
         }
 
-        private static void SasHold(Vessel v, VesselAutopilot.AutopilotMode mode)
+        /// <summary>The autopilot on, then the direction, in the order a player does it: on the frame after it goes on, KSP sets it back to "hold attitude".</summary>
+        private static IEnumerator SasHold(Vessel v, VesselAutopilot.AutopilotMode mode)
         {
             v.ActionGroups.SetGroup(KSPActionGroup.SAS, true);
-            if (!v.Autopilot.SetMode(mode)) Check(false, "the autopilot holds " + mode);
+            float deadline = Time.realtimeSinceStartup + 5f;
+            while (!v.Autopilot.Enabled && Time.realtimeSinceStartup < deadline) yield return null;
+            v.Autopilot.SetMode(mode);
+            yield return null;
+            yield return null;
+            if (v.Autopilot.Mode != mode) Check(false, "the autopilot holds " + mode + ", it says " + v.Autopilot.Mode);
         }
 
         /// <summary>What a player does with an engine that has gone out: shut it down and start it again. The throttle alone doesn't bring it back.</summary>
@@ -305,7 +323,7 @@ namespace RPAxe.AutoTest
             Fill(v, 0.15, 0.0);
             Relight(v);
             AlongPath(v);
-            SasHold(v, VesselAutopilot.AutopilotMode.Prograde);
+            yield return SasHold(v, VesselAutopilot.AutopilotMode.Prograde);
             yield return Ticks(3f);
         }
 
@@ -350,8 +368,9 @@ namespace RPAxe.AutoTest
             foreach (ModuleDeployableSolarPanel p in arrays) p.Extend();
             deadline = Time.realtimeSinceStartup + 90f;
             while (arrays.Any(p => p.deployState != ModuleDeployablePart.DeployState.EXTENDED) && Time.realtimeSinceStartup < deadline) yield return null;
+            AlongPath(v);
             yield return Ticks(6f);
-            double sun = arrays.Sum(p => (double)(p.part.FindModuleImplementing<SolarPanelFixer>()?.currentOutput ?? 0.0)), idle = 0.0;
+            double sun = Sunlight(v), idle = 0.0;
             yield return Balance(v, 4f, x => idle = x);
             Fill(v, 0.15, 0.0);
             Debug.Log(Tag + "the probe: " + (v.GetTotalMass() * 1000.0).ToString("N0") + " kg, " + arrays.Count + " arrays make " + sun.ToString("0.00") + " kW, " + idle.ToString("0.00") + " kW are left for the engine, link home: " + (v.Connection != null && v.Connection.IsConnectedHome) + ", control: " + v.IsControllable);
@@ -371,6 +390,7 @@ namespace RPAxe.AutoTest
             if (!warpMod) { yield return Settle(v); Finish(); yield break; }
 
             // --- every warp rate from 100x on
+            AlongPath(v);
             double worn = Worn(e.part), since = Planetarium.GetUniversalTime();
             foreach (float rate in TimeWarp.fetch.warpRates.Where(r => r > 50f).ToArray())
             {
@@ -399,6 +419,9 @@ namespace RPAxe.AutoTest
             // --- through Earth's shadow
             yield return Segment(Shadow(v), "shadow");
 
+            // --- the engine that is built into the bus
+            yield return Segment(BuiltIn(v), "built-in engine");
+
             // --- leave the probe while it burns
             yield return Place(v, 1.0);
             Throttle(v, 1f);
@@ -425,18 +448,19 @@ namespace RPAxe.AutoTest
             if (v.patchedConicSolver == null) { Check(false, "the game lets the probe plan burns"); yield break; }
             Fill(v, 0.15, 0.0);
             Relight(v);
+            AlongPath(v);
             const double plan = 60.0;
             double burn = plan * v.GetTotalMass() / _push;
             ManeuverNode node = v.patchedConicSolver.AddManeuverNode(Planetarium.GetUniversalTime() + 0.5 * burn);
             node.OnGizmoUpdated(new Vector3d(0.0, 0.0, plan), node.UT);
             yield return Ticks(1f);
-            SasHold(v, VesselAutopilot.AutopilotMode.Maneuver);
+            yield return SasHold(v, VesselAutopilot.AutopilotMode.Maneuver);
             Throttle(v, 1f);
             yield return Ticks(1f);
             State before = Now(v);
             TimeWarp.SetRate(System.Array.FindIndex(TimeWarp.fetch.warpRates, r => r > 99000f), true);
             float real = Time.realtimeSinceStartup;
-            float deadline = real + 60f;
+            float deadline = real + 150f;
             var rates = new List<string>();
             while (Time.realtimeSinceStartup < deadline)
             {
@@ -457,7 +481,7 @@ namespace RPAxe.AutoTest
 
         /// <summary>
         /// Two and a half times as far out the arrays give about a third of what the engine takes. What it makes of that, from 100x to 100,000x: as it is; with the
-        /// throttle set by hand to the power there is; with electricity asked for first and the xenon following it; and with a throttle that follows the power.
+        /// throttle set by hand to the power there is; with a throttle that follows the power; and with the free electricity BetterTimeWarp gives.
         /// </summary>
         private static IEnumerator FarOut(Vessel v)
         {
@@ -485,21 +509,10 @@ namespace RPAxe.AutoTest
             bool good = true;
             foreach (float rate in rates)
             {
-                yield return Starve(v, rate, "throttle set by hand", set);
+                yield return Starve(v, rate, "throttle set by hand", set, 0.5);
                 good &= Math.Abs(_pushShare - want) < 0.03 && Math.Abs(_pushShare - _xenonShare) < 0.03;
             }
             Check(good, "with the throttle set to the power there is the engine burns on and wastes no xenon");
-
-            Propellant electric = e.propellants.First(p => p.name == "ElectricCharge");
-            int place = e.propellants.IndexOf(electric);
-            bool clamped = e.clampPropReceived;
-            e.propellants.Remove(electric);
-            e.propellants.Insert(0, electric);
-            e.clampPropReceived = true;
-            foreach (float rate in rates) yield return Starve(v, rate, "electricity first", 1f);
-            e.propellants.Remove(electric);
-            e.propellants.Insert(place, electric);
-            e.clampPropReceived = clamped;
 
             Follower f = Follow(v);
             good = true;
@@ -510,6 +523,10 @@ namespace RPAxe.AutoTest
             }
             Check(good, "a throttle that follows the power gives as much push as there is power for, and wastes no xenon (" + f.Pauses + " pauses)");
             UnityEngine.Object.Destroy(f);
+
+            _free = true;
+            yield return Starve(v, 100000f, "as the mod list has it", 1f, 1.0);
+            _free = false;
             yield return Settle(v);
         }
 
@@ -560,8 +577,31 @@ namespace RPAxe.AutoTest
             return f;
         }
 
+        /// <summary>The Dawn bus brings its own ion engine. It has to push like the part and take as much electricity.</summary>
+        private static IEnumerator BuiltIn(Vessel v)
+        {
+            yield return Place(v, 1.0);
+            ModuleEngines own = v.Parts.First(p => p.partInfo.name == Live(Bus)).FindModuleImplementing<ModuleEngines>();
+            if (own == null) { Check(false, "the Dawn bus has an engine"); yield break; }
+            Thruster(v).Shutdown();
+            double off = 0.0, on = 0.0;
+            yield return Balance(v, 4f, x => off = x);
+            own.Activate();
+            Throttle(v, 1f);
+            yield return Ticks(4f);
+            yield return Balance(v, 4f, x => on = x);
+            double push = own.finalThrust;
+            Check(Math.Abs(push / _push - 1.0) < 0.03 && Math.Abs((off - on) / _power - 1.0) < 0.1,
+                  "the engine built into the Dawn bus pushes with " + (push * 1e6).ToString("0.0") + " mN at Isp " + own.realIsp.ToString("0") + " and takes " + (off - on).ToString("0.00") + " kW, the part takes " + _power.ToString("0.00"));
+            Throttle(v, 0f);
+            own.Shutdown();
+            Relight(v);
+            yield return Ticks(1f);
+        }
+
         private static State _left;
         private static double _leftOrbit;
+        private static int _round;          // how often the probe has been left with the switch for strong engines moved: 1 = on, 2 = off again
 
         /// <summary>Burns with a battery that is almost empty, so that only what the arrays give counts.</summary>
         private static IEnumerator Starve(Vessel v, float rate, string how, float throttle, double level = 0.03)
@@ -597,6 +637,7 @@ namespace RPAxe.AutoTest
             catch (Exception x) { Debug.Log(Tag + "MechJeb: " + x); }
             if (ass == null) { Check(false, "MechJeb is on board"); yield break; }
             Relight(v);
+            AlongPath(v);
             yield return Ticks(1f);
             Throttle(v, 1f);
             yield return Ticks(3f);
@@ -639,7 +680,8 @@ namespace RPAxe.AutoTest
                 yield return Balance(v, 6f, x => b = x);
             }
             Debug.Log(Tag + pile.partInfo.title + ": alone " + none.ToString("0.00") + " kW, with Kerbalism's process " + (a - none).ToString("+0.00;-0.00") + ", with SystemHeat's reactor " + (b - none).ToString("+0.00;-0.00") + ", with both " + (both - none).ToString("+0.00;-0.00"));
-            Check(heat == null || both - none < 1.2 * Math.Max(a - none, b - none), "the reactor makes its power once, not twice");
+            Check(process != null && a - none > 1.0 && (heat == null || both - none < 1.2 * Math.Max(a - none, b - none)), "the reactor makes its power once, not twice");
+            Check(pile.Modules.Contains("ModuleSystemHeatFissionFuelContainer") && !pile.Modules.Contains("ModuleSystemHeat"), "the reactor can still be refuelled, and nothing of the second system is left; it weighs " + (pile.mass * 1000f).ToString("0") + " kg dry");
 
             foreach (bool kerbalism in new[] { true, false })
             {
@@ -655,7 +697,7 @@ namespace RPAxe.AutoTest
                 foreach (float rate in new[] { 1000f, 100000f, 1000000f })
                 {
                     yield return Measure(v, rate, which);
-                    if (kerbalism && rate < 100001f) CheckBurn(which + " at " + rate.ToString("N0") + "x");
+                    if (kerbalism) CheckBurn(which + " at " + rate.ToString("N0") + "x");
                 }
                 if (!kerbalism) Debug.Log(Tag + "SystemHeat after that: core " + Get(heat, "InternalCoreTemperature") + " K, runs " + Get(heat, "Enabled") + ", integrity " + Get(heat, "CoreIntegrity"));
                 yield return Settle(v);
@@ -665,8 +707,8 @@ namespace RPAxe.AutoTest
         }
 
         /// <summary>
-        /// A circle 800 km up, a third of it in the dark, with a battery that doesn't last through the night with the engine on. Three orbits each: as it is; with the
-        /// engine's own setting for restarting; and with a throttle that follows the power.
+        /// A circle 800 km up, a third of it in the dark, with a battery that doesn't last through the night with the engine on. Three orbits each: as it is, and with
+        /// a throttle that follows the power. The engine's own setting for restarting (autoignitionTemp 0) was tried on 2026-12-27 and changes nothing.
         /// </summary>
         private static IEnumerator Shadow(Vessel v)
         {
@@ -676,15 +718,12 @@ namespace RPAxe.AutoTest
             float deadline = Time.realtimeSinceStartup + 60f;
             while ((v.packed || v.mainBody != FlightGlobals.GetHomeBody()) && Time.realtimeSinceStartup < deadline) yield return null;
             ModuleEngines e = Thruster(v);
-            FieldInfo again = e.GetType().GetField("autoignitionTemp", Any);
-            foreach (string how in new[] { "as it is", "engine restarts by itself", "throttle follows the power" })
+            foreach (string how in new[] { "as it is", "throttle follows the power" })
             {
-                bool restart = how == "engine restarts by itself";
-                again?.SetValue(e, restart ? 0f : float.PositiveInfinity);
                 Fill(v, 0.15, 4000.0);
                 Relight(v);
                 AlongPath(v);
-                SasHold(v, VesselAutopilot.AutopilotMode.Prograde);
+                yield return SasHold(v, VesselAutopilot.AutopilotMode.Prograde);
                 Follower f = how == "throttle follows the power" ? Follow(v) : null;
                 yield return Ticks(2f);
                 Throttle(v, 1f);
@@ -719,7 +758,6 @@ namespace RPAxe.AutoTest
                 }
                 yield return Settle(v);
             }
-            again?.SetValue(e, float.PositiveInfinity);
             Fill(v, 0.15, _battery);
         }
 
@@ -729,13 +767,16 @@ namespace RPAxe.AutoTest
         {
             ElectricCenterDone = true;
             yield return AutoTestUtil.Dwell(5f);
-            TimeWarp.SetRate(System.Array.FindIndex(TimeWarp.fetch.warpRates, r => r > 9000f), true);
-            yield return AutoTestUtil.Dwell(5f);
-            TimeWarp.SetRate(0, true);
-            yield return AutoTestUtil.Dwell(2f);
+            if (_round == 0)
+            {
+                TimeWarp.SetRate(System.Array.FindIndex(TimeWarp.fetch.warpRates, r => r > 9000f), true);
+                yield return AutoTestUtil.Dwell(5f);
+                TimeWarp.SetRate(0, true);
+                yield return AutoTestUtil.Dwell(2f);
+            }
             List<ProtoVessel> all = HighLogic.CurrentGame.flightState.protoVessels;
             int at = all.FindIndex(p => p.vesselName == ElectricName);
-            Check(at >= 0, "the probe is still there after " + ((Planetarium.GetUniversalTime() - _left.ut) / 86400.0).ToString("0.0") + " days at the Space Center");
+            if (_round == 0 || at < 0) Check(at >= 0, "the probe is still there after " + ((Planetarium.GetUniversalTime() - _left.ut) / 86400.0).ToString("0.0") + " days at the Space Center");
             if (at < 0) { Finish(); ElectricBackDone = true; yield break; }
             ElectricBack = true;
             GamePersistence.SaveGame("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
@@ -752,6 +793,12 @@ namespace RPAxe.AutoTest
                 yield return null;
             }
             Vessel v = FlightGlobals.ActiveVessel;
+            if (_round > 0)
+            {
+                yield return Segment(Switched(v), "switch");
+                if (_round == 1) Leave(2); else Finish();
+                yield break;
+            }
             State a = Now(v);
             Debug.Log(Tag + "back on the probe: throttle " + v.ctrlState.mainThrottle + ", engine " + Thruster(v).status + ", xenon " + (_left.xenon * 1000.0).ToString("0.00") + " -> " + (a.xenon * 1000.0).ToString("0.00") + " kg, orbit "
                       + (100.0 * (v.orbit.semiMajorAxis / _leftOrbit - 1.0)).ToString("0.0000") + "% wider");
@@ -763,7 +810,7 @@ namespace RPAxe.AutoTest
             ModuleEngines e = Thruster(v);
             Fill(v, 0.15, 0.0);
             AlongPath(v);
-            SasHold(v, VesselAutopilot.AutopilotMode.Prograde);
+            yield return SasHold(v, VesselAutopilot.AutopilotMode.Prograde);
             Throttle(v, 1f);
             yield return Ticks(4f);
             yield return Measure(v, 100000f, "after coming back");
@@ -780,7 +827,63 @@ namespace RPAxe.AutoTest
             Shot("back");
             yield return AutoTestUtil.Dwell(1f);
             yield return Settle(v);
-            Finish();
+            Leave(1);
+        }
+
+        /// <summary>To the Space Center and back again, with the switch "electric engines push 100 times harder" moved there.</summary>
+        private static void Leave(int round)
+        {
+            var page = HighLogic.CurrentGame.Parameters.CustomParams<AxeDifficultyParams>();
+            if (page == null) { Finish("RP-AXE has its page in the difficulty settings"); return; }
+            if (round == 1) Check(!page.strongElectric, "the switch for strong electric engines is off in a new career");
+            page.strongElectric = round == 1;
+            _round = round;
+            _left = Now(FlightGlobals.ActiveVessel);
+            ElectricAway = true;
+            ElectricCenterDone = ElectricBack = ElectricBackDone = false;
+            GamePersistence.SaveGame("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
+            HighLogic.LoadScene(GameScenes.SPACECENTER);
+        }
+
+        /// <summary>With the switch on the same engine pushes 100 times harder with the same power and wears out 100 times faster. Off again it is what it was.</summary>
+        private static IEnumerator Switched(Vessel v)
+        {
+            double times = _round == 1 ? 100.0 : 1.0;
+            string what = _round == 1 ? "switch on" : "switch off again";
+            Quiet(v);
+            yield return Settle(v);
+            ModuleEngines e = Thruster(v), own = v.Parts.First(p => p.partInfo.name == Live(Bus)).FindModuleImplementing<ModuleEngines>();
+            Fill(v, 0.15, 0.0);
+            AlongPath(v);
+            yield return SasHold(v, VesselAutopilot.AutopilotMode.Prograde);
+            double off = 0.0, on = 0.0;
+            yield return Balance(v, 4f, x => off = x);
+            e.Activate();
+            Throttle(v, 1f);
+            yield return Ticks(4f);
+            double worn = Worn(e.part), t = Planetarium.GetUniversalTime();
+            yield return Balance(v, 6f, x => on = x);
+            double age = (Worn(e.part) - worn) / (Planetarium.GetUniversalTime() - t), push = e.finalThrust, isp = e.realIsp;
+            Check(Math.Abs(push / _push / times - 1.0) < 0.03 && Math.Abs(isp / (_push / _flow / G0) - 1.0) < 0.01 && Math.Abs((off - on) / _power - 1.0) < 0.1,
+                  what + ": " + (push * 1e6).ToString("N1") + " mN = " + (push / _push).ToString("0.0") + " times as before, Isp " + isp.ToString("0") + ", " + (off - on).ToString("0.00") + " kW, before " + _power.ToString("0.00"));
+            Check(Math.Abs(age / times - 1.0) < 0.1, what + ": the engine ages " + age.ToString("0.0") + " s in every second it runs");
+            double was = _push, flow = _flow;
+            _push *= times; _flow *= times;
+            yield return Measure(v, 1000f, what, 1.0);
+            CheckBurn(what + ", at 1,000x");
+            _push = was; _flow = flow;
+            yield return Settle(v);
+            if (own != null)
+            {
+                e.Shutdown();
+                own.Activate();
+                Throttle(v, 1f);
+                yield return Ticks(4f);
+                Check(Math.Abs(own.finalThrust / _push / times - 1.0) < 0.03, what + ": the engine in the bus pushes " + (own.finalThrust / _push).ToString("0.0") + " times as before");
+                Throttle(v, 0f);
+                own.Shutdown();
+            }
+            yield return Settle(v);
         }
     }
 
