@@ -311,7 +311,7 @@ namespace RPAxe.AutoTest
 
         private IEnumerator Run()
         {
-            yield return AxeGameplayTest.RunLateEditor();
+            yield return AutoTestUtil.Guard(AxeGameplayTest.RunLateEditor(), AxeGameplayTest.Failed);
             if (AxeGameplayTest.LateLaunched || !AutoTestConfig.QuitWhenDone) yield break;
             yield return AutoTestUtil.Dwell(AutoTestConfig.QuitDelaySeconds);
             AutoTestUtil.HardQuit();
@@ -328,8 +328,8 @@ namespace RPAxe.AutoTest
 
         private IEnumerator Run()
         {
-            yield return AxeGameplayTest.RunLateFlight();
-            if (AxeGameplayTest.StationsRequested) { AxeGameplayTest.LaunchStation(); yield break; }
+            yield return AutoTestUtil.Guard(AxeGameplayTest.RunLateFlight(), AxeGameplayTest.Failed);
+            if (AxeGameplayTest.StationsRequested && AxeGameplayTest.LaunchStation()) yield break;
             if (!AutoTestConfig.QuitWhenDone) yield break;
             yield return AutoTestUtil.Dwell(AutoTestConfig.QuitDelaySeconds);
             AutoTestUtil.HardQuit();

@@ -52,7 +52,7 @@ namespace RPAxe.AutoTest
             if (ok) Debug.Log(Tag + "PASS " + what); else Debug.LogError(Tag + "FAIL " + what);
         }
 
-        private static void Finish(string why = null)
+        internal static void Finish(string why = null)
         {
             if (why != null) Check(false, why);
             Debug.Log(Tag + "RESULT " + (_fail == 0 ? "PASS" : "FAIL") + " (" + _pass + " passed, " + _fail + " failed)");

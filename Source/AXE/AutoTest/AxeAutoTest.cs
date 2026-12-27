@@ -348,6 +348,30 @@ AXE_AUTOTEST
         }
 
         /// <summary>
+        /// Runs a test. An exception in it counts as a failed check and ends it, instead of stopping it silently and
+        /// leaving KSP open with all its memory until somebody looks.
+        /// </summary>
+        public static IEnumerator Guard(IEnumerator test, Action<Exception> failed)
+        {
+            var stack = new Stack<IEnumerator>();
+            stack.Push(test);
+            while (stack.Count > 0)
+            {
+                object next = null;
+                bool more;
+                try
+                {
+                    more = stack.Peek().MoveNext();
+                    if (more) next = stack.Peek().Current;
+                }
+                catch (Exception e) { failed(e); yield break; }
+                if (!more) stack.Pop();
+                else if (next is IEnumerator inner) stack.Push(inner);
+                else yield return next;
+            }
+        }
+
+        /// <summary>
         /// Wait <paramref name="seconds"/> of REAL time. Unlike <c>WaitForSeconds</c> (scaled game
         /// time, which never advances while the game is paused — e.g. inside facility screens or under
         /// a modal popup), this counts unscaled time, so dwells elapse even when timeScale is 0.

@@ -14,7 +14,8 @@ namespace RPAxe.AutoTest
     /// AutoTest phase for the space stations (docs/PLAN-LATE-GAME.md, step 2), through the game's own paths:
     ///   Space Center: the station nodes are researched, and the parts that moved sit on the nodes they moved to.
     ///   VAB:          one tower of every lab, room and core: racks, empty racks, storage, air, water, rooms, steering.
-    ///                 Then a small station: VA capsule, TKS, Kristall's lab, Mir's core, the 9 m lab, an outside platform.
+    ///                 Then a small station: VA capsule, TKS, Kristall's lab, Mir's core, Spektr's cone, a greenhouse, the 9 m
+    ///                 lab, an outside platform and a radio telescope.
     ///   Flight:       six scientists live in it for two days far above Earth. The air stays good, 14 experiments run at once,
     ///                 the crystals grow at the promised rate and stay a sample, the quail eat for one more crew member.
     /// The craft is put into its orbit, it does not fly there.
@@ -71,10 +72,23 @@ namespace RPAxe.AutoTest
         };
 
         // top to bottom
-        private static readonly string[] Station = { "MK2VApod", "aquila_control_s2_1", "ro_TKS_crew_s1p5_2", "aquila_crew_s1p5_2", "eridani_crew_s1p5_1", "eridani_crew_s2_1", "sspx-lab-5-1", "sspx-lab-pallet-1" };
+        private static readonly string[] Station =
+        {
+            "AntennaRadioLab", "MK2VApod", "aquila_control_s2_1", "ro_TKS_crew_s1p5_2", "aquila_crew_s1p5_2", "eridani_crew_s1p5_1", "eridani_crew_s2_1",
+            "aquila_structural_cone_s1p5_1", "sspx-greenhouse-25-1", "sspx-lab-5-1", "sspx-lab-pallet-1"
+        };
+
+        /// <summary>
+        /// Ten that work this far out, for the ten racks of the 9 m lab. Each needs something another part brings: Spektr's cone is
+        /// the particle detector, the platform the telescope, the greenhouse the plants, the radio telescope the radio.
+        /// </summary>
+        private static readonly string[] Ten = { "Platan", "Tanpopo", "HaloSat", "CALET", "AMS-02", "BTN-Neutron", "PWM-4", "ADVASC", "CXBN-2", "MAXI" };
         private const int Crew = 6, Days = 2;
 
         private static string StationCraft => CraftPath("AxeStation.craft");
+        private static bool _stationReady;
+
+        internal static void Failed(Exception e) => Check(false, "the test itself stopped: " + e);
 
         /// <summary>KSP turns _ into . in part names, craft files included.</summary>
         private static string Live(string part) => part.Replace('_', '.');
@@ -163,18 +177,13 @@ namespace RPAxe.AutoTest
             yield return AutoTestUtil.Dwell(1f);
             Check(Math.Abs(kristall.GetModuleMass(kristall.mass) - empty - 3.5f) < 0.2f, "crystals and quail add " + (kristall.GetModuleMass(kristall.mass) - empty).ToString("0.##") + " t to Kristall's lab");
             Fill(pallet, "NICER", "ASTERIA");
-            // ten that need nothing but the lab itself
-            Fill(big, Menu(big, Lab).GetUnlockedSetups().Where(s => s.name != Crystals && s.name != Quail && Plain(big, s)).Take(10).Select(s => s.name).ToArray());
+            string[] locked = Ten.Where(t => !Menu(big, Lab).GetUnlockedSetups().Any(s => s.name == t)).ToArray();
+            Check(locked.Length == 0, "the ten experiments for the 9 m lab are unlocked" + (locked.Length > 0 ? ", except " + string.Join(", ", locked) : ""));
+            Fill(big, Ten);
             yield return AutoTestUtil.Dwell(2f);
             EditorLogic.fetch.ship.SaveShip().Save(StationCraft);
+            _stationReady = true;
             Debug.Log(Tag + "station saved, " + EditorLogic.fetch.ship.GetTotalMass().ToString("0.0") + " t");
-        }
-
-        /// <summary>A setup that needs no instrument besides the lab's own, and no crew above level 5.</summary>
-        private static bool Plain(Part lab, ConfigureSetup s)
-        {
-            Experiment e = Experiments(lab, s.name).FirstOrDefault();
-            return e != null && (e.requires == "Module:MaterialsLabExperimentPackage" || e.requires == "Module:BiologyLabExperimentPackage") && e.crew_operate.StartsWith("Scientist") && string.IsNullOrEmpty(e.resources);
         }
 
         /// <summary>The experiment modules behind one entry of a part's lab menu.</summary>
@@ -220,10 +229,13 @@ namespace RPAxe.AutoTest
             yield return AutoTestUtil.Dwell(4f);
         }
 
-        internal static void LaunchStation()
+        /// <summary>False if the VAB has not built one: then there is nothing to fly and the test ends here.</summary>
+        internal static bool LaunchStation()
         {
+            if (!_stationReady) { Finish("a station to launch"); return false; }
             StationsLaunched = true;
             FlightDriver.StartWithNewLaunch(StationCraft, "Squad/Flags/default", "LaunchPad", VesselCrewManifest.FromConfigNode(ConfigNode.Load(StationCraft)));
+            return true;
         }
 
         // ------------------------------------------------------------------ Flight
@@ -277,7 +289,7 @@ namespace RPAxe.AutoTest
             foreach (Experiment e in running) if (!e.Running) e.Toggle();
             yield return Ticks(6f);
             foreach (Experiment e in running) Debug.Log(Tag + "   " + e.experiment_id + ": " + e.State + ", " + e.Status + (e.issue.Length > 0 ? " (" + e.issue + ")" : "") + " on " + e.part.partInfo.title);
-            Check(running.Count == 14 && running.All(e => e.Running && e.issue.Length == 0), running.Count(e => e.Running && e.issue.Length == 0) + " of " + running.Count + " experiments run at once");
+            Check(running.Count == Ten.Length + 4 && running.All(e => e.Running && e.issue.Length == 0), running.Count(e => e.Running && e.issue.Length == 0) + " of " + running.Count + " experiments run at once");
 
             // --- two days of that
             string[] stores = { "Food", "Water", "Oxygen", "Nitrogen", "WasteAtmosphere", "CarbonDioxide" };
@@ -347,10 +359,12 @@ namespace RPAxe.AutoTest
 
         private IEnumerator Run()
         {
-            yield return AxeGameplayTest.RunStationsEditor();
+            yield return AutoTestUtil.Guard(AxeGameplayTest.RunStationsEditor(), AxeGameplayTest.Failed);
             // together with the late lines: those build and fly next, and hand over to the station when they are done
-            if (AxeGameplayTest.LateRequested) yield return AxeGameplayTest.RunLateEditor();
-            else AxeGameplayTest.LaunchStation();
+            if (AxeGameplayTest.LateRequested) yield return AutoTestUtil.Guard(AxeGameplayTest.RunLateEditor(), AxeGameplayTest.Failed);
+            if (AxeGameplayTest.LateLaunched || AxeGameplayTest.LaunchStation() || !AutoTestConfig.QuitWhenDone) yield break;
+            yield return AutoTestUtil.Dwell(AutoTestConfig.QuitDelaySeconds);
+            AutoTestUtil.HardQuit();
         }
     }
 
@@ -364,7 +378,7 @@ namespace RPAxe.AutoTest
 
         private IEnumerator Run()
         {
-            yield return AxeGameplayTest.RunStationsFlight();
+            yield return AutoTestUtil.Guard(AxeGameplayTest.RunStationsFlight(), e => { AxeGameplayTest.Failed(e); AxeGameplayTest.Finish(); });
             if (!AutoTestConfig.QuitWhenDone) yield break;
             yield return AutoTestUtil.Dwell(AutoTestConfig.QuitDelaySeconds);
             AutoTestUtil.HardQuit();

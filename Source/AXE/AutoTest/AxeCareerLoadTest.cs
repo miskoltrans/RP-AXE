@@ -157,12 +157,14 @@ namespace RPAxe.AutoTest
 
         private const string Lab = "Laboratory Experiments";
         internal static bool Boarding, Boarded;
+        internal static void Failed(Exception e) => Check(false, "the test itself stopped: " + e);
 
         private static bool IsLab(ProtoPartSnapshot p) => p.partInfo?.partPrefab != null && p.partInfo.partPrefab.FindModulesImplementing<Configure>().Any(c => c.title == Lab);
 
         /// <summary>Leaves for the station with the most laboratories. False if the career has none.</summary>
         internal static bool Board()
         {
+            if (HighLogic.SaveFolder != AutoTestConfig.CareerSave) { Check(false, "still in the save " + AutoTestConfig.CareerSave); return false; }
             List<ProtoVessel> all = HighLogic.CurrentGame.flightState.protoVessels;
             int best = -1, most = 0;
             for (int i = 0; i < all.Count; i++)
@@ -195,7 +197,7 @@ namespace RPAxe.AutoTest
             Check(v.GetCrewCount() == parts.Sum(p => p.GetValues("crew").Length), "with its crew of " + v.GetCrewCount());
             foreach (Part p in v.Parts.Where(p => p.FindModulesImplementing<Configure>().Any(c => c.title == Lab)))
             {
-                ConfigNode saved = parts.First(n => n.GetValue("persistentId") == p.persistentId.ToString());
+                ConfigNode saved = parts.FirstOrDefault(n => n.GetValue("persistentId") == p.persistentId.ToString()) ?? parts[v.Parts.IndexOf(p)];
                 string[] menusWere = saved.GetNodes("MODULE").Where(m => m.GetValue("name") == "Configure").Select(m => m.GetValue("cfg")).ToArray();
                 List<Configure> menus = p.FindModulesImplementing<Configure>();
                 Check(menusWere.Length <= menus.Count && menusWere.Select((c, i) => menus[i].cfg == c).All(x => x),
@@ -203,8 +205,9 @@ namespace RPAxe.AutoTest
                 // by order, the way KSP itself hands the states back
                 string[] stateWas = saved.GetNodes("MODULE").Where(m => m.GetValue("name") == "Experiment").Select(m => m.GetValue("expState")).ToArray();
                 List<Experiment> now = p.FindModulesImplementing<Experiment>();
-                Check(stateWas.Length <= now.Count && stateWas.Select((x, i) => x == null || x == now[i].State.ToString()).All(x => x),
-                      "  " + now.Count + " experiments, the first " + stateWas.Length + " in the state they were saved in; running: "
+                string[] differ = stateWas.Take(now.Count).Select((x, i) => x == null || x == now[i].State.ToString() ? null : now[i].experiment_id + " was " + x + ", is " + now[i].State).Where(x => x != null).ToArray();
+                Check(stateWas.Length <= now.Count && differ.Length == 0,
+                      "  " + (differ.Length > 0 ? string.Join("; ", differ) + "; " : "") + now.Count + " experiments, the first " + stateWas.Length + " in the state they were saved in; running: "
                       + string.Join(", ", now.Where(e => e.isEnabled && e.Running).Select(e => e.experiment_id + " (" + e.Status + (string.IsNullOrEmpty(e.issue) ? "" : ", " + e.issue) + ")").ToArray()));
                 HardDrive d = p.FindModuleImplementing<HardDrive>();
                 Check(d != null && d.effectiveSampleCapacity >= 10 && d.effectiveSampleCapacity < 100, "  it stores " + (d == null ? 0 : d.effectiveSampleCapacity) + " samples now");
@@ -223,7 +226,7 @@ namespace RPAxe.AutoTest
 
         private IEnumerator Run()
         {
-            yield return AxeCareerLoadTest.RunAboard();
+            yield return AutoTestUtil.Guard(AxeCareerLoadTest.RunAboard(), AxeCareerLoadTest.Failed);
             if (!AutoTestConfig.QuitWhenDone) yield break;
             yield return AutoTestUtil.Dwell(AutoTestConfig.QuitDelaySeconds);
             AutoTestUtil.HardQuit();
