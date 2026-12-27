@@ -431,6 +431,14 @@ static partial class Suites
             Is(part > 2 && part < 4 && live && g.Marks == 0 && Off_(g, want, 200) < 0.02 && Near((100 - g.Left(0, "Hydrazine")) * 1.004, AxeBurnMath.Fuel(5.94, 0.6004, 220) * 1000, 0.02),
                (leave ? "left for another ship" : "saved") + " with " + part.ToString("0.0") + " of 5.9 m/s to go: far away it flies just those, " + Off_(g, want, 200).ToString("0.000") + " m/s off");
         }
+        foreach (bool exact in new[] { true, false })
+        {
+            // The player stops a burn by hand and saves.
+            Clock.time = 0; Flyer f = Ship(1); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); f.Switch.smallBurns = false; f.Switch.exactBurns = exact; ManeuverNode n = Point(f, 300, 60, 0); Until(h, 280); Throttle(1); Until(h, 295); Throttle(0); Until(h, 297);
+            var save = Raw_<ProtoVessel>(); save.vesselRef = f.V; save.flightPlan = new ConfigNode("FLIGHTPLAN"); f.Map.Save(save.flightPlan); Call(h, "OnSaved", new GameEvents.FromToAction<ProtoVessel, ConfigNode>(save, null));
+            double left = n.GetBurnVector(f.O).magnitude, saved = KSPUtil.ParseVector3d(save.flightPlan.GetNode("MANEUVER").GetValue("dV")).magnitude;
+            Is(left > 30 && left < 40 && Near(saved, exact ? left : 60, 1e-6), "a burn by hand, stopped with " + left.ToString("0") + " of 60 m/s to go, is saved with " + saved.ToString("0") + " when exact burns are " + (exact ? "on" : "off"));
+        }
         {
             // A marker that is days away stays as the player made it, even if the ship is a bit off by now.
             Clock.time = 0; Flyer f = Ship(); Scene(GameScenes.FLIGHT, f); f.Node(40000, new Vector3d(0, 0, 3)); AxeBurnHelper.Kick(f.V, f.O, 0, f.O.getOrbitalVelocityAtUT(0).normalized * 0.5);

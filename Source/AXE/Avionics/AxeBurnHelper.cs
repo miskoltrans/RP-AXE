@@ -382,7 +382,7 @@ namespace RPAxe
             AxeBurnMath.ToMarker(v.orbit.getRelativePositionAtUT(ut), v.orbit.getOrbitalVelocityAtUT(ut), world.xzy);
 
         // KSP saves a marker as it was planned, even in the middle of its burn. A ship that flies markers by itself would then fly
-        // the first half again, so its save gets what is left.
+        // the first half again, and so would a player who trusts the marker. The save gets what is left.
         private void OnSaved(GameEvents.FromToAction<ProtoVessel, ConfigNode> e)
         {
             if (e.to != null || e.from == null) return;                            // it comes a second time when the file is written
@@ -404,7 +404,9 @@ namespace RPAxe
         {
             node = null;
             left = Vector3d.zero;
-            if (Principia || v == null || !v.loaded || !InSpace(v) || !Wanted(v, out _)) return false;
+            if (Principia || v == null || !v.loaded || !InSpace(v)) return false;
+            ModuleAxeBurnHelper h = ModuleAxeBurnHelper.Of(v);
+            if (h == null || !h.Small && !h.Exact) return false;
             if (!Marker(v, out double ut, out Vector3d dv, out node) || node == null || !SameBody(node, v)) return false;
             // Long before a marker a ship that is a little ahead of the plan would look like one that is much too fast.
             if (ut - Planetarium.GetUniversalTime() > Longest(v, ut)) return false;
