@@ -46,17 +46,21 @@ REMAP = {
     "miniaturization":        "life_mirCore",                # T10
     "advUnmanned":            "life_mirCore",                # T10
     "heavyLanding":           "life_isru",                   # T10 (TRAPPED ground base)
-    "specializedScienceTech": "life_largeObservationDome",   # T11
+    "specializedScienceTech": "life_largeStationModule",     # T11
     "hydroponics":            "life_bioregenerativeECLSS",   # T11 (greenhouse)
     "experimentalScience":    "life_largeStationModule",     # T11
-    "longTermScienceTech":    "life_largeScaleHabitat",      # T12
+    "longTermScienceTech":    "life_largeStationModule",     # T11
 }
 
 # ---- Kvant/Mir marquee overrides: experiment (fork filename stem) -> thematic module node (T11) ----
+# One field of science per module (2026-12-27, docs/PLAN-LATE-GAME.md step 2): the stars, cosmic rays, materials, the Earth,
+# life. Before, five of the six big ones sat on Kvant-1 and Spektr had none. The two space telescopes that really hang on the
+# outside of the ISS open the outside platforms. Crystals and quail are ours: design/Science/KerbalismLab/StationExperiments.cfg.
 MARQUEE = {
-    # Kvant-1 Astrophysics Module
-    "HaloSat": "int_kvant1Module", "NICER": "int_kvant1Module", "CALET": "int_kvant1Module",
-    "ASTERIA": "int_kvant1Module", "AMS-02": "int_kvant1Module",  # space telescope / particle astrophysics
+    # Kvant-1 Astrophysics Module (T11), then External Payload Platforms (T12)
+    "HaloSat": "int_kvant1Module", "NICER": "life_externalStowage", "ASTERIA": "life_externalStowage",
+    # Spektr Cosmic-Ray Module
+    "CALET": "int_spektrModule", "AMS-02": "int_spektrModule",
     # Kristall Materials-Processing Module
     "SODI-Colloid": "int_kristallModule", "Platan": "int_kristallModule", "TPSMMO": "int_kristallModule",
     # Priroda Earth-Observation Module
@@ -141,11 +145,19 @@ REQ_REPOINT = {
     "Part:VisualLabExperimentPackage": "Module:VisualLabExperimentPackage",
 }
 
+# Same idea for ONE experiment: (experiment, requirement upstream) -> requirement here. CALET and AMS-02 count particles, they
+# do not look through a telescope, and AXE's probe-era particle counters carry the HighEnergy tag (InstrumentTagging.cfg).
+REQ_FOR = {
+    ("CALET",  "Module:TelescopeLabExperimentPackage"): "Module:HighEnergyLabExperimentPackage",
+    ("AMS-02", "Module:TelescopeLabExperimentPackage"): "Module:HighEnergyLabExperimentPackage",
+}
+
 REQ_FIELD = re.compile(r'(?m)^(\s*requirements\s*=\s*)(.*?)(\s*(?://.*)?)$')
 
-def repoint_requirements(text, hits):
-    """Rewrite comma-separated `requirements =` tokens through REQ_REPOINT. `hits` is a Counter-ish dict
-    so main() can fail the build if a key stops matching (an upstream rename would otherwise be silent)."""
+def repoint_requirements(text, hits, stem=None):
+    """Rewrite comma-separated `requirements =` tokens through REQ_REPOINT, then REQ_FOR for experiment `stem`.
+    `hits` is a Counter-ish dict so main() can fail the build if a key stops matching (an upstream rename would
+    otherwise be silent)."""
     def sub(m):
         head, body, tail = m.group(1), m.group(2), m.group(3)
         if not body.strip():
@@ -155,6 +167,10 @@ def repoint_requirements(text, hits):
         for a, b in zip(toks, new):
             if a != b:
                 hits[a] = hits.get(a, 0) + 1
+        for k, t in enumerate(new):
+            if (stem, t) in REQ_FOR:
+                hits[(stem, t)] = hits.get((stem, t), 0) + 1
+                new[k] = REQ_FOR[stem, t]
         return f"{head}{','.join(new)}{tail}"
     return REQ_FIELD.sub(sub, text)
 
@@ -234,7 +250,7 @@ def main():
         elif how == "dead": dead_names.append(stem)
         mn = MARQUEE.get(stem)
         out, unk = remap_text(text, marquee_node=mn)
-        out = repoint_requirements(out, reqhits)
+        out = repoint_requirements(out, reqhits, stem)
         allunknown |= unk
         if mn: nmarquee += 1
         open(os.path.join(OUT, "Experiments", fn), "w", encoding="utf-8").write(out)
@@ -243,12 +259,13 @@ def main():
     print(f"experiments vendored: {n}  (marquee Mir/Kvant gates: {nmarquee}, baseValue/scienceCap fixes: {nsan})")
     print(f"single-body-locked value x{HOME_LOCKED_SCALE}: {nscaled} -> {chr(44).join(sorted(scaled_names))}")
     if dead_names: print(f"Earth-locked but zeroed by EarthScienceRemoval (left alone, dead content): {chr(44).join(sorted(dead_names))}")
-    print("requirement re-points: " + (", ".join(f"{k}->{REQ_REPOINT[k]} x{v}" for k, v in sorted(reqhits.items())) or "none"))
-    dead = [k for k in REQ_REPOINT if k not in reqhits]
+    both = {**REQ_REPOINT, **REQ_FOR}
+    print("requirement re-points: " + (", ".join(f"{k}->{both[k]} x{v}" for k, v in sorted(reqhits.items(), key=str)) or "none"))
+    dead = [k for k in both if k not in reqhits]
     if dead:
         # a key that stops matching means upstream renamed the requirement and the re-point silently
         # stopped applying -- exactly the failure this table exists to fix. Fail loudly instead.
-        print("!! REQ_REPOINT key matched nothing upstream (stale table?):", dead); sys.exit(2)
+        print("!! REQ_REPOINT / REQ_FOR key matched nothing upstream (stale table?):", dead); sys.exit(2)
     if allunknown:
         print("!! UNMAPPED tech tokens (add to REMAP):", sorted(allunknown)); sys.exit(2)
     print("all tech references mapped OK ->", OUT)
