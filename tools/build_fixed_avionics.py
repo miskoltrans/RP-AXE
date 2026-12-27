@@ -59,6 +59,14 @@ AXE_AUTHORED: dict[str, dict] = {
     # Saturn IB/V Instrument Unit [6.6 m]. Same gap, same reasoning. 3000 t = the Saturn V's launch
     # mass; the Saturn I's 500 would leave the BIGGER ring unable to steer its own rocket.
     "restock-drone-core-375-1": {"capacity": 3000.0, "allowAxial": True, "interplanetary": False},
+    # Station cores (2026-12-27). RP-1 rates three of the five SSPX cores (2.25 m 35 t, 4.5 m 60 t, 6.75 m 160 t) and leaves
+    # out the other two, Mir and Skylab, so "station cores" that carry a ModuleCommand could not turn the station.
+    "sspx-core-1875-1": {"capacity": 45.0, "allowAxial": True, "interplanetary": False},    # 3.38 m, between its neighbours
+    "sspx-core-5-1": {"capacity": 300.0, "allowAxial": True, "interplanetary": False},      # 9 m: RP-1's 160 t for 6.75 m, by core mass (22.9 t against 12.6 t)
+    "eridani_crew_s1p5_1": {"capacity": 130.0, "allowAxial": True, "interplanetary": False},  # Mir core: all of Mir weighed 130 t at the end
+    "SXTISSHabISK30": {"capacity": 90.0, "allowAxial": True, "interplanetary": False},      # Skylab with an Apollo docked weighed 91 t
+    # FGB block of the TKS and of Mir's modules: a full TKS of 20 t that is docked to a station of its own size, as at Salyut 7
+    "aquila_control_s2_1": {"capacity": 40.0, "allowAxial": True, "interplanetary": False},
 }
 AXE_CACHE = REPO.parent / "Instance" / "GameData" / "ModuleManager.ConfigCache"
 OUT = REPO / "GameData" / "RP-AXE" / "design" / "Parts" / "AxeFixedAvionics.cfg"
@@ -143,7 +151,52 @@ def parse_table() -> dict[str, dict]:
     return out
 
 
+def add_authored(entries: list[dict], blanket: list[str], axe_names: set[str]) -> tuple[list[dict], list[str]]:
+    """The AXE_AUTHORED addendum. It overrides whatever the two RP-1 passes concluded -- in practice a blanket-zero -- so a
+    part RP-1 forgot is not silently dumb forever. Dropped from `blanket` too, so the run report keeps counting the fallback
+    honestly."""
+    axe_authored = []
+    for name, entry in sorted(AXE_AUTHORED.items()):
+        if name not in axe_names:
+            continue
+        entries = [e for e in entries if e["name"] != name]
+        if name in blanket:
+            blanket.remove(name)
+        axe_authored.append(name)
+        entries.append(
+            {
+                "name": name,
+                "capacity": entry["capacity"],
+                "allowAxial": entry["allowAxial"],
+                "shielded": entry["interplanetary"] and entry["capacity"] > 0.0,
+                "installed": True,
+                "axe": True,
+            }
+        )
+    return entries, axe_authored
+
+
+def from_output() -> list[dict]:
+    """RP-1's numbers read back out of the generated file, for machines without an RP-1 install to read them from.
+    The port itself is done; what still changes is AXE_AUTHORED, and that must not need a second game folder."""
+    out = []
+    for m in re.finditer(r"^((?://[^\n]*\n)+)@PART\[([^\]]+)\]:LAST\[RP-AXE\]\n\{(.*?)\n\}", OUT.read_text(encoding="utf-8"), re.S | re.M):
+        if "AXE-authored" in m.group(1):
+            continue
+        val = lambda k: re.search(rf"\t{k} = (\S+)", m.group(3)).group(1)
+        for name in m.group(2).split("|"):
+            out.append({"name": name, "capacity": float(val("capacityTons")), "allowAxial": val("allowAxial") == "true",
+                        "shielded": val("shielded") == "true", "installed": True, "axe": False})
+    return out
+
+
 def collect() -> tuple[list[dict], list[str], list[str], list[str]]:
+    if not RP1_CACHE.exists():
+        axe_names = {name for name, _ in iter_parts(AXE_CACHE.read_text(encoding="utf-8", errors="replace"))}
+        entries, axe_authored = add_authored(from_output(), [], axe_names)
+        entries.sort(key=lambda e: (-e["capacity"], e["name"]))
+        return entries, [], [], axe_authored
+
     rp1 = RP1_CACHE.read_text(encoding="utf-8", errors="replace")
     axe_names = {name for name, _ in iter_parts(AXE_CACHE.read_text(encoding="utf-8", errors="replace"))}
     table = parse_table()
@@ -202,28 +255,7 @@ def collect() -> tuple[list[dict], list[str], list[str], list[str]]:
             }
         )
 
-    # AXE-authored addendum. These override whatever the two RP-1 passes concluded -- in practice a
-    # blanket-zero -- so a part RP-1 forgot is not silently dumb forever. Dropped from `blanket` too,
-    # so the run report keeps counting the fallback honestly.
-    axe_authored = []
-    for name, entry in sorted(AXE_AUTHORED.items()):
-        if name not in axe_names:
-            continue
-        entries = [e for e in entries if e["name"] != name]
-        if name in blanket:
-            blanket.remove(name)
-        axe_authored.append(name)
-        entries.append(
-            {
-                "name": name,
-                "capacity": entry["capacity"],
-                "allowAxial": entry["allowAxial"],
-                "shielded": entry["interplanetary"] and entry["capacity"] > 0.0,
-                "installed": True,
-                "axe": True,
-            }
-        )
-
+    entries, axe_authored = add_authored(entries, blanket, axe_names)
     entries.sort(key=lambda e: (-e["capacity"], e["name"]))
     return entries, sorted(blanket), table_only, axe_authored
 
