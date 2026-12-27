@@ -557,7 +557,7 @@ namespace RPAxe.AutoTest
         {
             yield return Place(v, 2.5);
             ModuleEngines e = Thruster(v);
-            Level(v, 0.255);
+            Level(v, 0.2501);                      // what is above the reserve of a quarter it uses up first, at full power
             Throttle(v, 1f);
             yield return Ticks(8f);
             Books(v, out double spare, out double paid);
@@ -570,7 +570,7 @@ namespace RPAxe.AutoTest
             {
                 yield return Settle(v);
                 Fill(v, 0.15, 0.0);
-                Level(v, 0.255);
+                Level(v, 0.2501);
                 Throttle(v, 1f);
                 yield return Ticks(1f);
                 yield return Measure(v, rate, "far from the Sun");
