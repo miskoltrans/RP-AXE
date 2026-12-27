@@ -27,6 +27,7 @@ static partial class Suites
         readonly double _around;
         internal double Heat;                           // kJ that came in through the insulation
         internal double Coldest = double.MaxValue;
+        internal double Warmer;                         // kelvin that RealFuels takes the wall to be warmer than the first liquid, in the last tick
         static readonly MethodInfo _wrap = typeof(ModuleFuelTanks).GetMethod("CalculateInsulation", Members);
 
         internal double Lost(int which = 0) => 1 - _in[which].liquid.amount / _in[which].liquid.maxAmount;
@@ -75,6 +76,9 @@ static partial class Suites
             Tank.SetAnalyticTemperature(_fi, _around, UtilMath.LerpUnclamped(_part.temperature, _around, Math.Min(1, rate * seconds)), UtilMath.LerpUnclamped(_part.skinTemperature, _around, skin));
             _part.temperature = Tank.GetInternalTemperature(out _);
             _part.skinTemperature = Tank.GetSkinTemperature(out _);
+            var flux = (List<double>)Get(Tank, "fluxInfo");
+            FuelTank first = ((List<FuelTank>)Get(Tank, "cryoTanks"))[0];
+            if (flux.Count > 0) Warmer = flux[0] * 1000 / first.totalArea * (first.wallThickness / first.wallConduction + first.insulationThickness / first.insulationConduction + 0.01 / first.resourceConductivity);
             Coldest = Math.Min(Coldest, _in.Min(l => l.liquid.amount));
             return this;
         }
@@ -116,7 +120,7 @@ static partial class Suites
             ColdTank fly = make(50, 1).Fly(90), once = make(50, 1).Away(90), thrice = make(50, 1).Away(30, 30, 30);
             flown[what] = fly.Lost();
             Is(Near(fly.Boiled, fly.Heat, 0.02), $"{what}, 90 days on board: {Pct(fly.Lost())} gone, with as much heat as the insulation lets in ({fly.Boiled / 1000:0} of {fly.Heat / 1000:0} MJ)");
-            Is(once.Boiled > 10 * fly.Heat && thrice.Lost() < 0.2 * once.Lost(), $"{what}, RealFuels alone: away for 90 days in one go {Pct(once.Lost())} is gone ({once.Boiled / 1000:0} MJ), away three times 30 days {Pct(thrice.Lost())}. That's the bug");
+            Is(once.Boiled > 10 * fly.Heat && thrice.Lost() < 0.2 * once.Lost(), $"{what}, RealFuels alone: away for 90 days in one go {Pct(once.Lost())} is gone ({once.Boiled / 1000:0} MJ), away three times 30 days {Pct(thrice.Lost())}. That's the bug: it takes the wall to be {make(50, 1).Tick(90 * 86400).Warmer:0.0} K warmer than the {what} for 90 days, and really it is {fly.Warmer:0.00} K");
         }
 
         // ---- and with ours

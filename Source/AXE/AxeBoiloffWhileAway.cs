@@ -12,9 +12,9 @@ namespace RPAxe
     /// the insulation boils some of it away, and the gas takes that heat along. RealFuels works this out tick by tick while you fly.
     ///
     /// When a ship loads after an absence, RealFuels does the whole time as ONE tick. For that tick it first lets all the heat of 90 days into
-    /// the empty tank, with nothing boiling, and so the tank counts as nearly as warm as its surroundings. Then it lets the hydrogen boil in
-    /// that warm tank for 90 days. A full tank that loses 4% while you stay with it is empty when you come back, with 25 times more heat than
-    /// the insulation let in. The loss grows with the third power of the absence: 30 days are harmless, 90 are the end.
+    /// the empty tank, with nothing boiling. On paper its wall is then 6.5 degrees warmer than the hydrogen instead of 0.2, and in that tank the
+    /// hydrogen boils for 90 days. A full tank that loses 3% while you stay with it comes back almost empty, and the gas has taken along 30
+    /// times more heat than the insulation let in. The extra loss grows with the third power of the absence: 30 days cost 3 times too much, 90 days 30 times.
     ///
     /// So RealFuels gets the absence from us in hours instead of in one piece. Its own code does the rest, and the ship loses what it would
     /// have lost with you on board. Normally RP-AXE does not patch another mod's bugs. This one is a decision of the maintainer (2026-12-27),

@@ -64,6 +64,8 @@ namespace RPAxe.AutoTest
             Say("   at the start: " + string.Join(", ", ColdLiquids.Select(l => l + " " + Store(v.Parts, l).temperature.ToString("0.00") + " K, skin " + Store(v.Parts, l).skinTemperature.ToString("0.0") + " K").ToArray()));
             GamePersistence.SaveGame("live-boil", HighLogic.SaveFolder, SaveMode.OVERWRITE);
 
+            TenYears(v);
+
             // ---- RealFuels alone
             var patch = new Harmony(AxeHarmony.HarmonyId);
             var method = AccessTools.Method(typeof(ModuleFuelTanks), "SetAnalyticTemperature");
@@ -89,6 +91,46 @@ namespace RPAxe.AutoTest
                 Check(Math.Abs(fixedOnce.kg[i] / stay.kg[i] - 1.0) < 0.1, what + ", corrected: " + Pct(fixedOnce.share[i]) + " gone after 90 days away, " + Pct(stay.share[i]) + " on board");
                 Check(Math.Abs(fixedYear.kg[i] / stayYear.kg[i] - 1.0) < 0.1, what + ", corrected: " + Pct(fixedYear.share[i]) + " gone after a year away, " + Pct(stayYear.share[i]) + " on board");
             }
+        }
+
+        /// <summary>How long a very long absence takes to work out, for a tank whose gas somebody asks for.</summary>
+        private static void TenYears(Vessel v)
+        {
+            Part p = Store(v.Parts, ColdLiquids[1]);
+            var tank = p.FindModuleImplementing<ModuleFuelTanks>();
+            FlightIntegrator fi = v.vesselModules.OfType<FlightIntegrator>().First();
+            double tick = fi.timeSinceLastUpdate, amount = p.Resources[ColdLiquids[1]].amount, inside = p.temperature, skin = p.skinTemperature;
+            fi.timeSinceLastUpdate = 3650.0 * 86400.0;
+            var clock = Stopwatch.StartNew();
+            tank.SetAnalyticTemperature(fi, skin, inside, skin);
+            clock.Stop();
+            Check(clock.ElapsedMilliseconds < 1000 && fi.timeSinceLastUpdate == 3650.0 * 86400.0, "ten years away take " + clock.ElapsedMilliseconds + " ms for a tank, " + Pct(1.0 - p.Resources[ColdLiquids[1]].amount / amount) + " of its oxygen is gone");
+            fi.timeSinceLastUpdate = tick;
+            p.Resources[ColdLiquids[1]].amount = amount;
+            p.temperature = inside;
+            p.skinTemperature = skin;
+        }
+
+        /// <summary>The Moon base makes fuel for 20 days while the player is at the Space Center. With RealFuels alone it was a tenth less than with somebody there.</summary>
+        private static IEnumerator LiveMoonAway()
+        {
+            const string save = "Moon base";
+            // the base test put it there right from the launch pad, so KSP still thinks it waits for its launch
+            File.WriteAllText(SavePath("live-moon"), File.ReadAllText(Path.Combine(Path.Combine(Path.Combine(KSPUtil.ApplicationRootPath, "saves"), save), "persistent.sfs")).Replace("sit = PRELAUNCH", "sit = LANDED"));
+            Vessel v = null;
+            yield return Aboard(TestSave, "live-moon", MoonName, x => v = x, true);
+            if (v == null) yield break;
+            Quiet(v);
+            KeepWell(v);
+            _ice = Abundance(v.latitude, v.longitude);
+            yield return Ticks(3f);
+            Dictionary<string, double> stored = MoonStores.ToDictionary(s => s, s => Amount(v, s));
+            double t = Planetarium.GetUniversalTime();
+            yield return Gone(20.0, x => v = x);
+            if (v == null) yield break;
+            Judge(v, stored, (Planetarium.GetUniversalTime() - t) / 86400.0, "while nobody looked, corrected", true);
+            Say("   the base is " + v.situation + ", mission time " + (v.missionTime / 86400.0).ToString("0.0") + " days, " + Leans(v).ToString("0.0") + " degrees off, " + v.Parts.Count + " parts");
+            KerbalismCheck(v);
         }
 
         /// <summary>From the same save each time: some absences, or some days on board.</summary>

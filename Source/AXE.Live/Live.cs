@@ -48,6 +48,7 @@ namespace RPAxe.AutoTest
                 case "principia": return OnBurnShip(AxeBurnHelperTest.PrincipiasWay);
                 case "away": return OnBurnShip(LiveAway);
                 case "boil": return LiveBoil();
+                case "moonaway": return LiveMoonAway();
                 default: return null;
             }
         }
