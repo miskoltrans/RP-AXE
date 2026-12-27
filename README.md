@@ -267,6 +267,25 @@ RP-AXE, and the presets bring it.
   *RP-AXE* with a switch for that: electric engines push 100 times harder, for the same power and
   the same propellant. It is off by default.
 
+### Letting a ship fly its small burns
+
+A probe to Neptune needs a handful of small burns, each a year or two apart. Late avionics take them off
+your hands. The two switches are in the right-click menu of every part that can command a ship, and what
+you set on one counts for the whole ship.
+
+- **Exact burns** (tier 14, on by default). Burn along a maneuver marker, and the engine stops by itself
+  at the right moment. The small thrusters (RCS) correct what is left, up to 2 m/s. After MechJeb's burns
+  they do that too.
+- **Fly small burns by itself** (tier 16, off by default). Set a marker of up to 100 m/s, by hand or with
+  MechJeb, and go on with something else. The small thrusters fly it on time: on screen, in time warp and
+  while you fly another ship. The menu says whether the ship can do it.
+- **It needs** small thrusters with enough propellant, electricity, and avionics that can steer the ship.
+  A radio link isn't needed. Close to a planet a burn must be short, 4 minutes in low Earth orbit.
+- **If it can't,** time warp ends one minute before the burn, and you are told why. So it also wakes you
+  up for the big burns, which stay yours.
+- **With Principia** it works for the ship on screen. Time warp ends ten seconds before the burn, and the
+  thrusters fly it in normal time.
+
 ## Known issues
 
 - DynamicBatteryStorage (a dependency of the Near Future mods) logs one `NullReferenceException`

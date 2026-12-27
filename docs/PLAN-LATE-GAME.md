@@ -263,21 +263,4 @@ every part that can command a ship.
 
 Offline: suite `burns`, 47 checks. In KSP: the last ship of `-axe-autotest-career`, alone with `-axe-autotest-burns`.
 
-## Draft for the changelog of 0.9.14
-
-- **Electric engines burn in time warp,** with the mod Background Thrust, which CKAN now recommends. A burn of two weeks takes a
-  minute and a half. Only the ship you're flying burns. **Ordinary engines burn in time warp too, so close the throttle first.**
-- **Electric engines live with the power they get.** Far from the Sun or at night they push less instead of going out, and in the
-  morning they go on by themselves. Life support comes first.
-- **Reactors make their power once.** They used to make it twice. **A base that runs on a reactor has half the power after this update,
-  so check it before you update.**
-- **Dawn's and Deep Space 1's built-in ion engine needs electricity now,** like the same engine as a part.
-- **New difficulty setting:** electric engines push 100 times harder. It's meant for Principia, where they can't burn in time warp.
-- **New at tier 16: High-Temperature Radiators.** They glow orange and make the fission-fragment and salt water rockets practical: 7 to 11
-  of them instead of several hundred. The three engines weigh 10 to 35 tonnes more, because they cool their own magnets now.
-- **New at tier 15: Space Farming.** Three farms for 2, 4 and 8 people grow all the food and oxygen their crew needs.
-- **New at tier 16: Fuel from Lunar Ice.** One plant at a pole of the Moon makes up to 5 tonnes of hydrogen and oxygen a month.
-- **Burn helper, exact burns:** with "Deep-Space Bus — Software-Defined" (tier 14) your engine stops exactly at the end of a maneuver.
-- **Burn helper, small burns:** with "Deep-Space Bus — Commercial" (tier 16) a ship flies maneuvers of up to 100 m/s by itself, even
-  while you do something else. Switch it on in the menu of its avionics.
-- **Electric engines and reactors** say in the tree what each one is good for.
+The changelog of 0.9.14 is in `CHANGELOG.md` and, shorter, in `RP-AXE-Changelog.cfg`.

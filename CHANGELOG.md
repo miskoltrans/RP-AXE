@@ -3,8 +3,22 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
-## 0.9.14 — electric engines worth flying
+## 0.9.14 — electric engines, a Moon base and ships that fly their small burns
 
+- **Ships fly their small burns by themselves.** From tier 16 on (Deep-Space Bus, Commercial) every part that can command a ship has
+  a switch for it. Turn it on, set a maneuver marker of up to 100 m/s and forget about it. The small thrusters fly it on time, also
+  in time warp and while you fly another ship. If a ship can't do it, time warp ends one minute before the burn and tells you why.
+- **Burns come out exact.** From tier 14 on (Deep-Space Bus, Software-Defined) the engine stops by itself when you burn along a
+  maneuver marker, and the small thrusters correct what is left, up to 2 m/s. That works after MechJeb's burns too. Both switches
+  also show up on ships that are flying already.
+- **Space Farming, new at tier 15.** Three farms, for 2, 4 or 8 people, make all the food and oxygen of their crew and nearly all its
+  water. They take 36 kW for each person, so bring a reactor. The old greenhouses stay as they are, and their texts no longer promise
+  to feed a crew.
+- **Fuel from Lunar Ice, new at tier 16.** One plant at a pole of the Moon makes up to 5 tonnes of liquid hydrogen and oxygen a month.
+  Only the Moon has ice.
+- **High-Temperature Radiators, new at tier 16.** The fission-fragment and salt water rockets make hundreds of megawatts of heat and
+  went out after seconds. Eleven of the new radiators keep one of them running, or seven for the salt water rocket. The three engines
+  weigh 10 to 35 t more, because the cooling of their magnets is built in now.
 - **Ion, Hall and plasma engines can burn in time warp.** RP-AXE recommends the mod Background Thrust for that now. Point the
   ship, start the engine, speed up time: a month of thrust takes half a minute at 100,000 times speed. A planned burn stops by
   itself. Only the ship you are flying burns. Ordinary engines can do it too. The README has a short guide.
