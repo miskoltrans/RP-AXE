@@ -261,8 +261,8 @@ down, in the **requirement strings** themselves, and three were live:
 
 Marker membership is by **mechanism, read out of the merged cache**: the 5 SSPX parts carrying a
 `ProcessController` with `resource = _algae` — `sspx-greenhouse-25-1` (T11 `life_bioregenerativeECLSS`),
-`sspx-greenhouse-375-1`, `sspx-greenhouse-5-1`, `sspx-aquaculture-375-1` (T12 `life_aquacultureModule`),
-`sspx-dome-greenhouse-5-1` (T12 `life_largeGreenhouseDome`). `sspx-cupola-greenhouse-125-1` is excluded:
+`sspx-greenhouse-375-1`, `sspx-greenhouse-5-1`, `sspx-aquaculture-375-1` and
+`sspx-dome-greenhouse-5-1` (T12 `life_aquacultureModule`). `sspx-cupola-greenhouse-125-1` is excluded:
 despite the name it is a window dome with no food process. The earliest carrier lands on exactly the node
 where ADVASC / PWM-4 / ORZS-3 unlock, so there is no dead menu window.
 

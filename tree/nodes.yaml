@@ -3757,8 +3757,8 @@ nodes:
     tier: 8
     parents: [int_voskhodCabin]
     flavor: "The Eastern-bloc answer to a manned Moon shot: a descent module, a mission module for the crew to live in, and a service module — a whole spacecraft rather than a scaled-up capsule."
-    parts: [ROC-D2CM, ROC-D2MissionModule1, ROC-D2MissionModule2, MK2VApod]
-    # King D-2 descent module. MK2VApod (TKS VA) = a Soviet crew-return capsule ride-along of the same era.
+    parts: [ROC-D2CM, ROC-D2MissionModule1, ROC-D2MissionModule2]
+    # King D-2 descent module. MK2VApod (TKS VA) moved to int_tksFerry on 2026-12-27: it is that ship's own capsule.
   - id: life_stationHabitation
     title: "Long-Duration Habitation Module"
     discipline: LifeSupport
@@ -3785,8 +3785,9 @@ nodes:
     discipline: SystemsIntegration
     tier: 9
     parents: [life_stationHabitation]
-    flavor: "A cargo-and-crew ferry built around a reusable habitation module in front and a small, separately-landable descent capsule behind it — the same real hardware that resupplied the early Soviet stations and, unlike its American cargo-Gemini counterpart, actually flew."
-    parts: [aquila_control_s2_1, ro_TKS_crew_s1p5_2, alnair_les_s0_2]
+    flavor: "A ferry that can stay. Three people ride up in the small VA capsule, and the ship behind it docks as one more room for your station, with its own air, power and steering. When the crew leaves, only the capsule flies home. It is also the way to Mir's core. Real ones carried cargo to Salyut 7, and the last of them stayed docked there until the end."
+    parts: [aquila_control_s2_1, ro_TKS_crew_s1p5_2, alnair_les_s0_2, MK2VApod]
+    # 2026-12-27 (docs/PLAN-LATE-GAME.md, step 2): + MK2VApod, the TKS's own capsule (from int_d2LunarCraft), and its control block can steer.
     # 2026-07 (Tantares placement pass): real TKS/VA hardware (Salyut/Almaz resupply, 1970s), own node
     # matching int_bigGeminiLogistics's treatment of the same era's parallel American concept - except this
     # one flew. Decoupler/adapters split to their generic catalogs (str_staging/str_stationStructures).
@@ -3795,7 +3796,7 @@ nodes:
     discipline: StructuresMechanisms
     tier: 8
     parents: [str_equipmentBays]
-    flavor: "The plumbing of an orbital outpost — pressurised passage tubes, diameter adapters and storage volumes that let separate modules dock into one continuous habitable structure."
+    flavor: "The plumbing of an orbital outpost: pressurised passage tubes, adapters between diameters and storage volumes that let separate modules dock into one continuous habitable structure. The outer rooms of the TKS and of Mir's modules are here as well."
     parts: [proceduralCrewTube, sspx-tube-125-2, sspx-tube-125-3, sspx-tube-1875-2, sspx-tube-1875-3, sspx-adapter-0625-125-1, sspx-adapter-125-25-1, sspx-adapter-125-25-2, sspx-adapter-1875-0625-1, sspx-adapter-1875-125-1, sspx-adapter-1875-125-2, sspx-adapter-25-1875-1, sspx-cargo-125-1, sspx-tube-125-1, sspx-tube-1875-1, sspx-cargo-container-25-3, sspx-adapter-25-375-1, sspx-adapter-25-375-2, eridani_node_adapter_s1p5_s0p5_1, acamar_adapter_s2_s0p5_1, ro_kvant-2_adapter_s2_s0p5_1, ro_kvant-2_adapter_s2_s1p5_1, aquila_adapter_s2_s0p5_1, aquila_adapter_s2_s1p5_1, aquila_adapter_s1p5_1, ro_spektr_adapter_s2_s0p5_1, ro_spektr_adapter_s2_s1p5_1, ro_priroda_adapter_s2_s0p5_1, ro_priroda_adapter_s2_s1p5_1, ro_TKS_adapter_s2_s0p5_1, ro_TKS_adapter_s2_s1p5_1]
     # +13 Tantares diameter adapters (2026-07, Tantares placement pass): the same real function (diameter
     # transitions between docked modules) as the SSPX catalog already here, just Mir/Kvant/Kristall/Spektr/
@@ -3809,7 +3810,7 @@ nodes:
     discipline: SystemsIntegration
     tier: 9
     parents: [life_stationHabitation]
-    flavor: "A module built not to live in but to work in — a crewed laboratory where astronauts process experiments and samples by hand, turning a station from a place to survive into a place to do science."
+    flavor: "Your first laboratories. The experiments in here take days, months or even years, and a scientist on board has to look after them. The small Station Science Module holds one at a time, the Mobile Processing Lab two, and Skylab's node doubles that. Pick them in the editor. Many also need an instrument on the station, like a camera, a magnetometer or a telescope."
     parts: [Large_Crewed_Lab, L25mSci]
     # King mobile processing lab (the crewed-science multiplier). Re-parented onto life_stationHabitation
     # (build the habitat, THEN add the lab) - also trims the life_openLoopECLSS fan-out from 6 to 5.
@@ -4421,7 +4422,7 @@ nodes:
     discipline: LifeSupport
     tier: 9
     parents: [life_stationHabitation]
-    flavor: "Build the station module out of a spent launch-vehicle stage's own tooling and diameter instead of designing a bespoke pressure vessel from scratch — decks and stowage where the tankage used to be. Skylab flew fitted-out on the ground rather than converted in orbit as first planned, but the trick is the same: a station's worth of volume for the price of hardware already proven to fly."
+    flavor: "One launch, one huge room. Skylab's workshop has 270 m³ for eight people in a hull 6.6 m wide, and it is a laboratory too. This node also doubles the racks in all your labs: a small one now runs two experiments at once, the Mobile Processing Lab and Skylab's workshop four. With your first lab it leads to the big station. The real Skylab was a rocket stage, fitted out on the ground."
     parts: [SXTISSHabISK30, SXTSPKTRCabin, sspx-airlock-125-1, sspx-adjusting-stairs-1]
     upgrades: [Lab-Upgrade1]   # lab +1 experiment slot; = Framework-2-LabGroup.cfg UpgradeTech (advScienceTech)
     # sspx-adjusting-stairs-1 added (2026-07, power+science pass): station access hardware, same theme as
@@ -4434,8 +4435,9 @@ nodes:
     discipline: LifeSupport
     tier: 9
     parents: [life_stationHabitation]
-    flavor: "The same pressurised-module family, in more sizes and roles — habitation decks and utility bays scaled to whatever the mission needs, off the same shelf the core module came from."
-    parts: [sspx-habitation-125-1, sspx-habitation-1875-1, sspx-utility-125-1, sspx-utility-1875-1]
+    flavor: "More rooms for your first station, and all the storage it will ever need. Habitats and utility modules come in two sizes, cargo modules and containers in every size from a small box on the hull to 9 m wide. You need them for long stays: three people eat and drink three tonnes in half a year."
+    parts: [sspx-habitation-125-1, sspx-habitation-1875-1, sspx-utility-125-1, sspx-utility-1875-1, sspx-cargo-25-1, sspx-cargo-25-2, sspx-cargo-container-25-2, sspx-cargo-container-375-3, sspx-cargo-container-radial-small-1, sspx-cargo-container-radial-small-2, sspx-cargo-container-radial-small-3, sspx-cargo-container-radial-medium-1, sspx-cargo-container-radial-medium-2, sspx-cargo-container-radial-medium-3, sspx-cargo-container-25-1, sspx-cargo-container-375-1, sspx-cargo-container-375-2, sspx-cargo-container-radial-huge-1, sspx-cargo-container-radial-huge-2, sspx-logistics-5-1, sspx-logistics-5-2]
+    # 2026-12-27 (docs/PLAN-LATE-GAME.md, step 2): life_stationLogistics (17 storage modules, led only to the outside platforms) folded in.
     # Procedural stays default; this is the named-hardware size/role catalog, same shape as
     # gnc_fixedRcsCatalog/pc_apogeeKickCatalog. Kept separate from life_convertedStageStation so Skylab
     # keeps its own spotlight rather than sharing a node with generic catalog parts.
@@ -4445,9 +4447,11 @@ nodes:
     title: "Mir Core Module"
     discipline: LifeSupport
     tier: 10
-    parents: [life_habitatModuleCatalog]
-    flavor: "The first module of the first station meant to be added to, not just launched whole — a working/living core section, a transfer compartment and a docking front end, built from day one expecting company."
+    parents: [int_tksFerry]
+    flavor: "A complete station core: three rooms for seven people, with air, water recycling and exercise. Its tanks hold six times the supplies of the 4.5 m core and habitat. It opens all five science modules. The 4.5 m habitat does that too, so you only need one of the two. The real core went up in 1986 as the first station built to grow, and people lived aboard for more than twelve years."
     parts: [eridani_crew_s2_1, eridani_crew_s2_s1p5_1, eridani_crew_s1p5_1]
+    # 2026-12-27 (docs/PLAN-LATE-GAME.md, step 2): child of the TKS (its own ferry), no longer of the SSPX catalog. Mir and the 4.5 m habitat are two equal second
+    # stations: either one opens the five science modules (anyToUnlock there). Life support of all Mir and TKS rooms: design/Parts/AxeStations.cfg.
     # King Mir base block (1986) - the real headline of this whole lane, own dedicated node rather than
     # folded into the generic SSPX catalog above (same "own spotlight" treatment as Skylab gets in
     # life_convertedStageStation). Docking node/adapter split out to str_stationHubs/str_stationStructures
@@ -4456,41 +4460,48 @@ nodes:
     title: "Kvant-1 Astrophysics Module"
     discipline: SystemsIntegration
     tier: 11
-    parents: [life_mirCore]
-    flavor: "The station's first add-on: a small module built around an X-ray/UV observatory, bolted to a permanent outpost instead of flown as its own standalone mission."
+    parents: [life_mirCore, life_modularHabitat]
+    anyToUnlock: true
+    flavor: "Point your station at the stars. HaloSat maps the hot gas around our galaxy: it counts for two and a half years, needs a level 5 scientist and is worth 5,000 science. It runs in any lab, with a telescope on board. Kvant-1's laboratory is both, and the Telescope Dome from Observation Cupola works too. Together with trusses it leads to telescopes on the outside. The real Kvant-1 brought X-ray telescopes to Mir in 1987."
     parts: [acamar_crew_s2_1, acamar_science_processor_s2_1]
     # 1987 addition. Own node (real, distinct mission from the core) rather than folded into life_mirCore.
   - id: int_kvant2Module
     title: "Kvant-2 EVA and Biology Module"
     discipline: SystemsIntegration
     tier: 11
-    parents: [life_mirCore]
-    flavor: "A dedicated airlock and a biological-research bay in one add-on — the module that gave the station its own independent way outside, instead of relying on whatever happened to be docked."
+    parents: [life_mirCore, life_modularHabitat]
+    anyToUnlock: true
+    flavor: "Raise the first birds in space. Quail Life Cycle goes from egg to egg in three months, in any lab. It needs a level 3 scientist and is worth 3,000 science. The flock eats and drinks as much as one more crew member, so bring extra supplies. Kvant-2 has a small lab of its own, and an airlock for spacewalks. In 1990 the first quail chick hatched aboard Mir."
     parts: [ro_kvant-2_crew_s1p5_2, aquila_crew_s1_3, aquila_lab_s1_1]
     # 1989 addition.
   - id: int_kristallModule
     title: "Kristall Materials-Processing Module"
     discipline: SystemsIntegration
     tier: 11
-    parents: [life_mirCore]
-    flavor: "A furnace bay for growing crystals and processing alloys in freefall, on a module built with androgynous docking hardware flexible enough to one day catch a visitor nobody designed it for."
+    parents: [life_mirCore, life_modularHabitat]
+    anyToUnlock: true
+    flavor: "Grow crystals that the ground can't. Semiconductor Crystals runs a furnace for half a year, in any lab with 3 kW to spare and a level 4 scientist. The crystals only count once they are home, and then they are worth 3,000 science, so send a capsule with ten free sample slots. Kristall's largest room is a lab of its own. The real one melted gallium arsenide and zinc oxide in its furnaces."
     parts: [aquila_crew_s1p5_2, aquila_crew_s1_1]
     # 1990 addition (later modified to host the Shuttle - the androgynous port's real payoff).
   - id: int_spektrModule
-    title: "Spektr Remote-Sensing Module"
+    title: "Spektr Cosmic-Ray Module"
     discipline: SystemsIntegration
     tier: 11
-    parents: [life_mirCore]
-    flavor: "An Earth-observation and remote-sensing add-on, its own solar wings feeding a bay of imaging instruments pointed at the ground instead of the sky."
+    parents: [life_mirCore, life_modularHabitat]
+    anyToUnlock: true
+    flavor: "Catch cosmic rays. CALET counts electrons and atomic nuclei from deep space for a year, needs a level 5 scientist and is worth 3,500 science. AMS-02 looks for antimatter from a high orbit. Both run in any lab, with a particle detector on board: Spektr's top cone is one, and the Geiger and scintillation counters from your probes work too. The real Spektr mostly watched the Earth, but it measured radiation as well."
     parts: [ro_spektr_crew_s1p5_2, aquila_structural_cone_s1p5_1, aquila_lab_s1p5_1]
+    # 2026-12-27 (docs/PLAN-LATE-GAME.md, step 2): was Spektr Remote-Sensing Module. The Earth is Priroda's field, so Spektr takes the cosmic rays: CALET and AMS-02 moved here
+    # from int_kvant1Module and need a particle detector instead of a telescope.
     # 1995 addition. Its own SAR-radar instrument is deliberately NOT here - remapped to the standalone
     # `experimental` side-node per the original T1 curation call (redundant with the main science backbone).
   - id: int_prirodaModule
     title: "Priroda Earth-Observation Module"
     discipline: SystemsIntegration
     tier: 11
-    parents: [life_mirCore]
-    flavor: "The station's last add-on: a dedicated Earth-sciences module, an experiment rack and laboratory turned toward agriculture, oceanography and environmental monitoring from orbit."
+    parents: [life_mirCore, life_modularHabitat]
+    anyToUnlock: true
+    flavor: "Look down. ECOSTRESS measures how plants sweat, GEDI maps forests with a laser, and BeaverCube takes pictures of the oceans. Each needs about a day over every kind of ground, so a steep low orbit gets them all: some 3,800 science together. They run in any lab, with the right cameras on board, and Priroda's experiment platform carries those. The real Priroda was Mir's last module, in 1996."
     parts: [ro_priroda_crew_s1p5_2, aquila_experiment_rack_s1p5_1, aquila_lab_s1p5_2]
     # 1996 addition, completing the real Mir complex. Its own visible-light telescope is deliberately NOT
     # here - remapped to the standalone `experimental` side-node, same call as Spektr's SAR radar above.
@@ -4507,25 +4518,17 @@ nodes:
     # from str_stationStructures' pressurised tubes/adapters). Adjustable base frames/cradles (mounting
     # hardware) and radial pressurised attachment points (berthing, not axial docking) ride along - same
     # "station assembly hardware" theme. Fixed catalog, cap-exempt, matching its str_stationStructures parent.
-  - id: str_soforaTruss
-    title: "EVA-Assembled External Truss"
-    discipline: StructuresMechanisms
-    tier: 10
-    parents: [str_externalTrussStructure]
-    flavor: "A lattice tower built piece by piece by a spacewalking crew instead of arriving pre-built on a single launch — the first truss put together by hand in orbit, proving a station's own structure could grow past whatever fit under one payload fairing."
-    parts: [rana_mount_srf_1, rana_truss_srf_1, rana_truss_srf_2]
-    # 2026-07 (Tantares placement pass): Mir's Sofora truss (1991) - a genuine first (EVA-assembled, not
-    # launched whole) distinct enough from the pre-fabricated Hexa-Girder/octo/spinal/circular truss
-    # families already in this tree to earn its own node.
 
   # ---- Lane 3: station docking/berthing generation + attitude-control size classes ----
   - id: gnc_stationBerthing
-    title: "Station Berthing Adapters"
+    title: "Androgynous Docking Ports"
     discipline: GuidanceControl
     tier: 9
     parents: [gnc_rendezvousDocking]
-    flavor: "A new generation of station-joining hardware built for a permanent outpost instead of a single rendezvous — a dedicated berthing adapter for mating two different national programmes' hardware, androgynous ports that don't care which side is active, and the instruments riding along on the join itself."
-    parts: [ROC-ApolloAPAS75BDB, ROC-ApolloASTPAdapterBDB, ROC-ApolloASTPUVXBDB, ROC-ApolloASTPVHFBDB, ROC-BigGeminiMOLPort, mk2DockingPort]
+    flavor: "Ports with two equal sides, so any two ships with the same port can dock. The APAS-75 from Apollo-Soyuz weighs 60 kg, a fifth of Apollo's port, and holds just as well. All the later ones are here too: the Shuttle's APAS-89/95, the NASA Docking System and wide berths for station modules. They are heavier and no stronger, so take the one that your other ships already use."
+    parts: [ROC-ApolloAPAS75BDB, ROC-ApolloASTPAdapterBDB, ROC-ApolloASTPUVXBDB, ROC-ApolloASTPVHFBDB, ROC-BigGeminiMOLPort, mk2DockingPort, APAS89-95, ROC-APAS8995Av2, ROC-APAS8995Pv2, ROC-ApolloCADSActive, ROC-ApolloCADSPassive, dockingPortLarge, docking-linear-1, docking-linear-2, ROC-CSTNDSActive, ROC-CSTNDSPassive, dockingPort1, dockingPort2, dockingPortLateral, sspx-docking-125-1]
+    # 2026-12-27 (docs/PLAN-LATE-GAME.md, step 2): was Station Berthing Adapters. gnc_androgynousDocking T10 and gnc_nasaDockingSystem T11 folded in: every one of those
+    # ports is heavier than the APAS-75 here and none holds more (breakingForce 250 throughout), so the later nodes sold nothing.
     # King APAS-75 (androgynous, the design lineage that outlives every program-specific port before it) +
     # the ASTP docking module. Its UV experiment/VHF antenna ride along (mission-specific bolt-ons on the
     # same docking module, not separate science/comms breakthroughs). MOL port + Mk2 Clamp-O-Tron = the
@@ -4625,8 +4628,8 @@ nodes:
     # vehicle, and nobody picks this dish on capability; it exists to make a Block V CSM look right.
     # Contrast ROC-ApolloSolarBlockV, which stays scattered on elec_stationClassSolarArrays: that one is
     # a generic TL6 array any craft can use. Tier unchanged (T10), so nothing cascades; node 2 -> 3 parts.
-    # Single parent by design (crossovers sparingly): gnc_androgynousDocking is the obvious second edge
-    # for the widened berthing node, but it is also T10, so it would be a same-tier non-forward edge.
+    # Single parent by design (crossovers sparingly): the androgynous ports (gnc_stationBerthing T9) are the
+    # obvious second edge for the widened berthing node, but nothing here needs them first.
 
   # ---- Lane 2: Gemini's other fork (station logistics, never flown) ----
   - id: int_bigGeminiLogistics
@@ -5762,47 +5765,29 @@ nodes:
     discipline: LifeSupport
     tier: 10
     parents: [life_habitatModuleCatalog]
-    flavor: "The station stops being a converted rocket stage and becomes a purpose-built module you launch, dock and inhabit. A rigid pressurised core with dedicated habitation and science modules — the Mir/ISS way of building a station out of standardised, connectable rooms."
-    parts: [sspx-core-1875-1, sspx-habitation-25-1, sspx-habitation-375-2, sspx-science-1875-1, STXCANIOT]
-  - id: life_largeScaleHabitat
-    title: "Large-Diameter Habitat Modules"
-    discipline: LifeSupport
-    tier: 12
-    parents: [life_modularHabitat]
-    flavor: "The same rigid pressurised module family, in the largest diameter anyone builds — a 9-metre-class hull, room enough for a real neighbourhood instead of a corridor of rooms."
-    parts: [sspx-dome-5-1, sspx-dome-habitation-5-1]
-    # 2026-07 (colonization-scaffold pass): same catalog logic as life_habitatModuleCatalog, one size class
-    # further out - RP-1's own last real hardware batch before the tree goes pure scaffold.
+    flavor: "Everything for a station of 4.5 m modules: a core, rooms for six, a lab, crew tubes, an airlock and mounting frames. It leads on to inflatable rooms, greenhouses and spin gravity, and it opens all five science modules. Mir's core does that too, so you only need one of the two. The International Space Station was built this way, out of modules launched one by one."
+    parts: [sspx-core-25-1, sspx-core-1875-1, sspx-habitation-25-1, sspx-habitation-375-2, sspx-science-1875-1, STXCANIOT, sspx-tube-25-2, sspx-tube-25-3, sspx-tube-375-3, sspx-tube-1875-angled-1, sspx-extendable-tube-25-1, sspx-tube-25-1, sspx-tube-375-1, sspx-tube-375-2, sspx-airlock-25-1, sspx-adjusting-base-375-1, sspx-adjusting-base-cradle-375-1, sspx-attach-25-1, sspx-attach-375-1, sspx-adapter-375-5-1, sspx-adapter-375-5-2]
+    # 2026-12-27 (docs/PLAN-LATE-GAME.md, step 2): one node holds a whole 4.5 m station. The core came down from life_largeStationModule T11; tubes, airlock and mounting
+    # bases folded in (life_pressurizedCrewTubes, life_stationAirlock, str_stationMountingBases): three nodes that led nowhere.
   - id: life_artificialGravityCentrifuge
     title: "Artificial-Gravity Centrifuge Habitat"
     discipline: LifeSupport
-    tier: 12
-    parents: [life_modularHabitat]
-    flavor: "Spin a section of the station and simulated weight comes back — the one countermeasure to long-duration weightlessness that doesn't need a treadmill, a drug, or a trip home. Never flown at station scale, drawn more than once."
+    tier: 13
+    parents: [life_centrifugeHabitat, life_largeStationModule]
+    flavor: "Weight for a whole crew. These two rings are 43 m across and take 14 or 16 people, where the small spin rooms take 4 to 10. With weight under their feet a crew stays calm much longer, and with Indefinite-Duration Habitability it can stay for good. The rings weigh 51 and 71 tonnes, so they need your biggest rocket. Nobody has flown one yet, though it has been drawn since the 1920s."
     parts: [sspx-expandable-centrifuge-375-1, sspx-expandable-centrifuge-5-1]
+    # 2026-12-27 (docs/PLAN-LATE-GAME.md, step 2): T12 -> T13, below the small spin rooms and the big station: first small rooms, then big rings.
     # 2026-07 (colonization-scaffold pass): a genuinely new mechanism (rotation for gravity, not just more
     # pressurised volume) - own node rather than folded into the plain habitat-module size catalog above.
-  - id: life_pressurizedCrewTubes
-    title: "Pressurised Crew Tubes"
-    discipline: LifeSupport
-    tier: 10
-    parents: [life_habitatModuleCatalog]
-    flavor: "Pressurised passageways that let a crew move between modules without an EVA — straight, angled and extendable crew tubes that turn a cluster of docked modules into one shirtsleeve interior."
-    parts: [sspx-tube-25-2, sspx-tube-25-3, sspx-tube-375-3, sspx-tube-1875-angled-1, sspx-extendable-tube-25-1, sspx-tube-25-1, sspx-tube-375-1, sspx-tube-375-2]
-  - id: life_stationLogistics
-    title: "Station Logistics Modules"
-    discipline: LifeSupport
-    tier: 10
-    parents: [life_habitatModuleCatalog]
-    flavor: "Keeping a station supplied: pressurised stores, cargo containers and radial logistics modules for the water, air, food and spares that a permanent crew consumes faster than any single launch can carry."
-    parts: [sspx-cargo-25-1, sspx-cargo-25-2, sspx-cargo-container-25-2, sspx-cargo-container-375-3, sspx-cargo-container-radial-small-1, sspx-cargo-container-radial-small-2, sspx-cargo-container-radial-small-3, sspx-cargo-container-radial-medium-1, sspx-cargo-container-radial-medium-2, sspx-cargo-container-radial-medium-3, sspx-cargo-container-25-1, sspx-cargo-container-375-1, sspx-cargo-container-375-2, sspx-cargo-container-radial-huge-1, sspx-cargo-container-radial-huge-2, sspx-logistics-5-1, sspx-logistics-5-2]
   - id: life_externalStowage
-    title: "External Stowage Platforms"
+    title: "External Payload Platforms"
     discipline: LifeSupport
-    tier: 11
-    parents: [life_stationLogistics]
-    flavor: "Not everything needs to be kept warm and pressurised. External stowage pallets bolt spares, experiments and replacement units to the outside of the station, exposed to vacuum and reachable by arm or spacewalk."
+    tier: 12
+    parents: [int_kvant1Module, str_modularTrussSystem]
+    flavor: "Telescopes on the outside of your station. NICER times neutron stars for two years, and ASTERIA watches nearby stars for planets for half a year. Each is worth 3,000 science and needs a level 4 scientist on board. The platforms bring their own telescope. Pick the experiment in the editor, only those that belong outside fit, and bolt the platform to a truss. The real NICER has worked on the outside of the ISS since 2017."
     parts: [sspx-lab-pallet-1, sspx-lab-pallet-2]
+    # 2026-12-27 (docs/PLAN-LATE-GAME.md, step 2): was External Stowage Platforms T11 below the storage modules. Now the outside end of the astronomy line: NICER and
+    # ASTERIA open here (tools/build_kerbalismlab.py MARQUEE), and the platforms take only experiments that belong outside (design/Science/KerbalismLab/Framework-7-Stations.cfg).
     # 2026-07-07 story thread: + life_crewedExperimentBay co-parent. Habitat + hand-run biology
     # experiments -> grow living things to close the loop. Completes the bio_cultures life-sciences arc.
   - id: life_bioregenerativeECLSS
@@ -5822,37 +5807,13 @@ nodes:
     # elec_fuelCellPower. Note the processes ladder independently of the part: every Configure SETUP
     # carries its own `tech =`, spread over life_openLoopECLSS/stationHabitation/convertedStageStation/
     # isru/bioregenerativeECLSS, so the node grants the chassis and the menu fills in as tech lands.
-  - id: life_largeGreenhouseDome
-    title: "Large-Scale Greenhouse Dome"
-    discipline: LifeSupport
-    tier: 12
-    parents: [life_bioregenerativeECLSS]
-    flavor: "Scale the greenhouse from a growth-trial rack to a walkable dome — real crop area instead of a proof of concept, the difference between supplementing a diet and actually growing a meaningful share of it."
-    parts: [sspx-dome-greenhouse-5-1]
-    # 2026-07 (colonization-scaffold pass): RP-1 stops modeling real hardware past the present day - this
-    # is the one real curated batch (largeScaleHabitats) in an otherwise-empty post-2051 scaffold.
   - id: life_observationCupola
     title: "Observation Cupola"
     discipline: LifeSupport
     tier: 10
     parents: [life_habitatModuleCatalog]
-    flavor: "A windowed dome that gives the crew a direct, wide-angle eye on the vehicle and the world below — the cupola from which an arm operator berths an incoming module, or a crew simply watches the Earth turn. A telescope dome shares the pressure-vessel design."
+    flavor: "Windows, and a telescope. A cupola with a view keeps the crew calm on long stays, and somebody can watch a ship come in. The Telescope Dome is an instrument: with it on board, any lab on your station can run HaloSat, once you have Kvant-1's node. It is far lighter than Kvant-1 itself."
     parts: [sspx-cupola-1875-1, sspx-cupola-125-1, sspx-cupola-telescope-125-1, cupola, sspx-cupola-375-1, sspx-observation-25-1]
-  - id: life_largeObservationDome
-    title: "Large-Scale Observation Dome"
-    discipline: LifeSupport
-    tier: 11
-    parents: [life_observationCupola]
-    flavor: "The same windowed pressure vessel, big enough to hold more than a couple of crew at once — a shared viewing deck rather than a one-person porthole."
-    parts: [sspx-dome-cupola-5-1]
-    # 2026-07 (colonization-scaffold pass): parent node at its 6-part cap, genuine size-class continuation.
-  - id: life_stationAirlock
-    title: "Station Service Airlock"
-    discipline: LifeSupport
-    tier: 10
-    parents: [life_habitatModuleCatalog]
-    flavor: "A dedicated way out. A service airlock lets the crew step into vacuum and back without depressurising the whole station — the front door for every spacewalk, assembly task and external repair."
-    parts: [sspx-airlock-25-1]
   - id: life_isru
     title: "In-Situ Resource Utilisation"
     discipline: LifeSupport
@@ -5867,15 +5828,10 @@ nodes:
     discipline: StructuresMechanisms
     tier: 10
     parents: [str_externalTrussStructure]
-    flavor: "The backbone you assemble in orbit. A kit of standardised girder segments, angled connectors, hubs and pressurised passages — plus the free-flying guidance unit that flies each segment into place — that bolt together into an arbitrarily large truss, the structural skeleton of a modular station built one launch at a time."
-    parts: [truss-octo-01, truss-octo-02, truss-octo-03, truss-octo-04, truss-octo-adapter-crew-01, truss-octo-angled-01, truss-octo-angled-crew-01, truss-octo-crew-01, truss-octo-crew-02, truss-octo-crew-03, truss-octo-docking-octo, truss-octo-hub-01, truss-octo-hub-crew-01, truss-octo-attach-01, truss-octo-drone-01]
-  - id: str_spinalTruss
-    title: "Spinal Truss Keel"
-    discipline: StructuresMechanisms
-    tier: 10
-    parents: [str_externalTrussStructure]
-    flavor: "A single load-bearing spine down the length of a large vehicle or station, with its own adapters and docking connector — the central keel that everything else hangs off."
-    parts: [truss-spinal-01, truss-spinal-02, truss-spinal-03, truss-spinal-adapter-01, truss-spinal-adapter-02, truss-spinal-docking-01]
+    flavor: "Every other truss in one kit: eight-sided girders with corners, hubs and crew passages, a straight spine for long ships, rings, heavy girders, and the light tower that spacewalkers put together by hand on Mir. Use them to hold solar arrays and radiators away from your station, or to join ships into one. With Kvant-1 they lead to telescopes on the outside."
+    parts: [truss-octo-01, truss-octo-02, truss-octo-03, truss-octo-04, truss-octo-adapter-crew-01, truss-octo-angled-01, truss-octo-angled-crew-01, truss-octo-crew-01, truss-octo-crew-02, truss-octo-crew-03, truss-octo-docking-octo, truss-octo-hub-01, truss-octo-hub-crew-01, truss-octo-attach-01, truss-octo-drone-01, truss-spinal-01, truss-spinal-02, truss-spinal-03, truss-spinal-adapter-01, truss-spinal-adapter-02, truss-spinal-docking-01, rana_mount_srf_1, rana_truss_srf_1, rana_truss_srf_2, truss-circular-01, truss-circular-02, truss-circular-03, truss-circular-04, truss-circular-adapter-01, truss-circular-adapter-02, truss-circular-docking-01, SXTMTVGirder, SXTMTVGirderBasic, SXTMTVGirderOpen, SXTMTVGirderOpenMedium, SXTMTVGirderOpenSmall]
+    # 2026-12-27 (docs/PLAN-LATE-GAME.md, step 2): str_spinalTruss, str_soforaTruss, str_annularTruss and str_strongbackTruss folded in. Trusses only differ in looks
+    # and size, and all four led nowhere.
   - id: str_stationHubs
     title: "Station Multi-Point Hubs"
     discipline: StructuresMechanisms
@@ -5885,13 +5841,6 @@ nodes:
     parts: [stationHubLarge, stationHub, sspx-hub-125-1, sspx-hub-1875-1, sspx-hub-25-1, aquila_node_s0p5_1, aquila_node_s0p5_2, aquila_node_adapter_s1_1]
     # +3 Tantares multi-port docking nodes (2026-07, Tantares placement pass): Mir's own front node +
     # Kristall's docking node/adapter - same junction-box function as the SSPX hubs already here.
-  - id: str_stationMountingBases
-    title: "Station Mounting Bases"
-    discipline: StructuresMechanisms
-    tier: 10
-    parents: [str_stationStructures]
-    flavor: "Adjustable base frames, cradles and radial attachment points that mount a module, a payload or a whole vehicle onto a station or a launch stack at any angle it's needed."
-    parts: [sspx-adjusting-base-375-1, sspx-adjusting-base-cradle-375-1, sspx-attach-25-1, sspx-attach-375-1, sspx-adapter-375-5-1, sspx-adapter-375-5-2]
   - id: str_heavyTransportAirframe
     title: "Heavy Transport Airframe"
     discipline: StructuresMechanisms
@@ -5901,13 +5850,6 @@ nodes:
     parts: [SXTOsualHullLarge, SXTOsaulNoseCockpitAn225, SXTOsaulTail, SXTOsualRadCockpit, SXTOsualRadHull, SXTOsualRadHullEnd, MK1IntakeFuselage]
 
   # ---- GuidanceControl: androgynous docking + modern buses ----
-  - id: gnc_androgynousDocking
-    title: "Androgynous Docking Mechanism"
-    discipline: GuidanceControl
-    tier: 10
-    parents: [gnc_stationBerthing]
-    flavor: "Two identical ports that can each play either role, so any two vehicles can mate — the androgynous docking mechanism that let the Shuttle meet Mir and built the International Space Station, past the gendered probe-and-drogue of the first rendezvous era."
-    parts: [APAS89-95, ROC-APAS8995Av2, ROC-APAS8995Pv2, ROC-ApolloCADSActive, ROC-ApolloCADSPassive, dockingPortLarge, docking-linear-1, docking-linear-2]
   - id: gnc_flagshipProbeBus
     title: "Flagship Deep-Space Bus"
     discipline: GuidanceControl
@@ -6032,16 +5974,19 @@ nodes:
     title: "Large Station Module"
     discipline: LifeSupport
     tier: 11
-    parents: [life_modularHabitat]
-    flavor: "The heavy station module class — nine-metre cores, habitation blocks and science labs that dwarf the early ISS parts, the pressurised volume of a permanent orbital or surface base built for a large crew."
-    parts: [sspx-core-25-1, sspx-core-375-1, sspx-core-5-1, sspx-habitation-375-1, sspx-habitation-375-3, sspx-habitation-5-1, sspx-habitation-5-2, sspx-lab-375-1, sspx-lab-5-1]
+    parents: [life_convertedStageStation, int_orbitalLab]
+    flavor: "Build big. The 6.75 m lab runs six experiments at once and the 9 m lab ten, where a small lab runs two. Cores, rooms and domes come just as wide, so bring a wide rocket. They give more room per tonne than small modules do. Together with the small spin rooms they lead to the big spin rings."
+    parts: [sspx-core-375-1, sspx-core-5-1, sspx-habitation-375-1, sspx-habitation-375-3, sspx-habitation-5-1, sspx-habitation-5-2, sspx-lab-375-1, sspx-lab-5-1, sspx-dome-cupola-5-1, sspx-dome-5-1, sspx-dome-habitation-5-1]
+    # 2026-12-27 (docs/PLAN-LATE-GAME.md, step 2): the big station is its own way up now, from Skylab and the first lab. life_largeObservationDome and
+    # life_largeScaleHabitat (one and two 9 m domes) folded in.
   - id: life_aquacultureModule
     title: "Closed-Loop Food Modules"
     discipline: LifeSupport
     tier: 12
     parents: [life_bioregenerativeECLSS]
-    flavor: "Grow protein, not just greens. Aquaculture and full-scale greenhouse modules extend bioregenerative life support from air and vegetables to a fuller closed food chain — the ecosystem a base needs to feed itself for years."
-    parts: [sspx-aquaculture-375-1, sspx-greenhouse-375-1, sspx-greenhouse-5-1]
+    flavor: "Grow real food. The 9 m greenhouse feeds one person in full, the fish tanks almost one, and each makes enough oxygen for a whole crew. Your first greenhouse only feeds a fifth of a person. They are heavy and the big one takes 8 kW, so they pay off where no supply ship comes for years: on bases far from home."
+    parts: [sspx-aquaculture-375-1, sspx-greenhouse-375-1, sspx-greenhouse-5-1, sspx-dome-greenhouse-5-1]
+    # 2026-12-27 (docs/PLAN-LATE-GAME.md, step 2): life_largeGreenhouseDome (one part) folded in.
   # ---- LifeSupport capstone: the limit stops being the hardware and becomes the person ----
   - id: life_permanentHabitation
     title: "Indefinite-Duration Habitability"
@@ -6061,20 +6006,6 @@ nodes:
     # permanent habitation from merely long. Nothing else in the tree carries this upgrade.
 
   # ---- StructuresMechanisms: annular / strongback trusses + reusable landing leg ----
-  - id: str_annularTruss
-    title: "Annular Truss Structure"
-    discipline: StructuresMechanisms
-    tier: 11
-    parents: [str_modularTrussSystem]
-    flavor: "A ring rather than a beam. Annular truss segments close a structure back on itself — the circular backbone for a rotating habitat, a large aperture or a torus station."
-    parts: [truss-circular-01, truss-circular-02, truss-circular-03, truss-circular-04, truss-circular-adapter-01, truss-circular-adapter-02, truss-circular-docking-01]
-  - id: str_strongbackTruss
-    title: "Strongback Truss"
-    discipline: StructuresMechanisms
-    tier: 11
-    parents: [str_modularTrussSystem]
-    flavor: "The strongback — a heavy closed or open girder that carries the primary loads of a large integrated vehicle or launch stack, in a family of lengths sized to the payload."
-    parts: [SXTMTVGirder, SXTMTVGirderBasic, SXTMTVGirderOpen, SXTMTVGirderOpenMedium, SXTMTVGirderOpenSmall]
   - id: str_reusableLandingLeg
     title: "Reusable Booster Landing Leg"
     discipline: StructuresMechanisms
@@ -6084,13 +6015,6 @@ nodes:
     parts: [largeLandingLeg]
 
   # ---- GuidanceControl: NASA Docking System ----
-  - id: gnc_nasaDockingSystem
-    title: "NASA Docking System"
-    discipline: GuidanceControl
-    tier: 11
-    parents: [gnc_androgynousDocking]
-    flavor: "The modern international standard: the NASA Docking System and its IDSS-compatible ports, a low-impact androgynous mechanism that any commercial-crew vehicle can use to berth at the station — docking as an interface everyone builds to."
-    parts: [ROC-CSTNDSActive, ROC-CSTNDSPassive, dockingPort1, dockingPort2, dockingPortLateral, sspx-docking-125-1]
 
   # ---- SystemsIntegration: commercial crew capsule ----
   - id: int_commercialCrewCapsule

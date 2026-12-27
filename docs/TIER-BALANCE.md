@@ -728,7 +728,7 @@ continuous ladder look like a lane that starts late.
 Counting **part INSTANCES** flags 67 nodes and is mostly noise. Rule 8 is about how many distinct
 things a node asks the player to understand, so the honest count is **part FAMILIES** -- titles
 normalised by stripping sizes, dimensions and length qualifiers. `str_adjustableGear` holds 8 parts
-that are *one* undercarriage in eight sizes; `life_stationLogistics` holds 17 that are *three*
+that are *one* undercarriage in eight sizes; `life_habitatModuleCatalog` holds 17 that are *three*
 storage modules in every length. Neither is a rule-8 violation.
 
 `tools/check_node_sizing.py` implements that, plus two exemption classes beyond the ids the rubric

@@ -356,11 +356,10 @@ digraph AXE {
   "int_kvant1Module" [label="Kvant-1 Astrophysics Module\nSystemsIntegration T11 · 1044",fillcolor="#ededed",fontcolor="#111111"];
   "int_kvant2Module" [label="Kvant-2 EVA and Biology Module\nSystemsIntegration T11 · 1044",fillcolor="#ededed",fontcolor="#111111"];
   "int_kristallModule" [label="Kristall Materials-Processing Module\nSystemsIntegration T11 · 1044",fillcolor="#ededed",fontcolor="#111111"];
-  "int_spektrModule" [label="Spektr Remote-Sensing Module\nSystemsIntegration T11 · 1044",fillcolor="#ededed",fontcolor="#111111"];
+  "int_spektrModule" [label="Spektr Cosmic-Ray Module\nSystemsIntegration T11 · 1044",fillcolor="#ededed",fontcolor="#111111"];
   "int_prirodaModule" [label="Priroda Earth-Observation Module\nSystemsIntegration T11 · 1044",fillcolor="#ededed",fontcolor="#111111"];
   "str_externalTrussStructure" [label="External Truss Structure\nStructuresMechanisms T9 · 504",fillcolor="#bfb08d",fontcolor="#111111"];
-  "str_soforaTruss" [label="EVA-Assembled External Truss\nStructuresMechanisms T10 · 720",fillcolor="#bfb08d",fontcolor="#111111"];
-  "gnc_stationBerthing" [label="Station Berthing Adapters\nGuidanceControl T9 · 504",fillcolor="#8a5cd6",fontcolor="#111111"];
+  "gnc_stationBerthing" [label="Androgynous Docking Ports\nGuidanceControl T9 · 504",fillcolor="#8a5cd6",fontcolor="#111111"];
   "gnc_largeReactionWheels" [label="Gimballed Momentum Exchange\nGuidanceControl T9 · 504",fillcolor="#8a5cd6",fontcolor="#111111"];
   "gnc_kilowattCMG" [label="Kilowatt-Class Momentum Exchange\nGuidanceControl T11 · 1044",fillcolor="#8a5cd6",fontcolor="#111111"];
   "rob_grappleEndEffector" [label="Robotic Grapple End-Effector\nRobotics T9 · 504",fillcolor="#d98c2b",fontcolor="#111111"];
@@ -459,23 +458,14 @@ digraph AXE {
   "cryo_toroidalAerospikeNozzle" [label="Toroidal Aerospike Nozzle\nCryogenics T9 · 504",fillcolor="#37c6e8",fontcolor="#111111"];
   "pc_fluorineOxidizerChemistry" [label="Pump-Fed Fluorine Combustion\nPropellantChemistry T10 · 720",fillcolor="#e5533b",fontcolor="#111111"];
   "life_modularHabitat" [label="Modular Station Habitat\nLifeSupport T10 · 720",fillcolor="#f0508a",fontcolor="#111111"];
-  "life_largeScaleHabitat" [label="Large-Diameter Habitat Modules\nLifeSupport T12 · 1440",fillcolor="#f0508a",fontcolor="#111111"];
-  "life_artificialGravityCentrifuge" [label="Artificial-Gravity Centrifuge Habitat\nLifeSupport T12 · 1440",fillcolor="#f0508a",fontcolor="#111111"];
-  "life_pressurizedCrewTubes" [label="Pressurised Crew Tubes\nLifeSupport T10 · 720",fillcolor="#f0508a",fontcolor="#111111"];
-  "life_stationLogistics" [label="Station Logistics Modules\nLifeSupport T10 · 720",fillcolor="#f0508a",fontcolor="#111111"];
-  "life_externalStowage" [label="External Stowage Platforms\nLifeSupport T11 · 1044",fillcolor="#f0508a",fontcolor="#111111"];
+  "life_artificialGravityCentrifuge" [label="Artificial-Gravity Centrifuge Habitat\nLifeSupport T13 · 1908",fillcolor="#f0508a",fontcolor="#111111"];
+  "life_externalStowage" [label="External Payload Platforms\nLifeSupport T12 · 1440",fillcolor="#f0508a",fontcolor="#111111"];
   "life_bioregenerativeECLSS" [label="Bioregenerative Life Support\nLifeSupport T11 · 1044",fillcolor="#f0508a",fontcolor="#111111"];
-  "life_largeGreenhouseDome" [label="Large-Scale Greenhouse Dome\nLifeSupport T12 · 1440",fillcolor="#f0508a",fontcolor="#111111"];
   "life_observationCupola" [label="Observation Cupola\nLifeSupport T10 · 720",fillcolor="#f0508a",fontcolor="#111111"];
-  "life_largeObservationDome" [label="Large-Scale Observation Dome\nLifeSupport T11 · 1044",fillcolor="#f0508a",fontcolor="#111111"];
-  "life_stationAirlock" [label="Station Service Airlock\nLifeSupport T10 · 720",fillcolor="#f0508a",fontcolor="#111111"];
   "life_isru" [label="In-Situ Resource Utilisation\nLifeSupport T10 · 720",fillcolor="#f0508a",fontcolor="#111111"];
   "str_modularTrussSystem" [label="Modular Truss Assembly System\nStructuresMechanisms T10 · 720",fillcolor="#bfb08d",fontcolor="#111111"];
-  "str_spinalTruss" [label="Spinal Truss Keel\nStructuresMechanisms T10 · 720",fillcolor="#bfb08d",fontcolor="#111111"];
   "str_stationHubs" [label="Station Multi-Point Hubs\nStructuresMechanisms T10 · 720",fillcolor="#bfb08d",fontcolor="#111111"];
-  "str_stationMountingBases" [label="Station Mounting Bases\nStructuresMechanisms T10 · 720",fillcolor="#bfb08d",fontcolor="#111111"];
   "str_heavyTransportAirframe" [label="Heavy Transport Airframe\nStructuresMechanisms T8 · 324",fillcolor="#bfb08d",fontcolor="#111111"];
-  "gnc_androgynousDocking" [label="Androgynous Docking Mechanism\nGuidanceControl T10 · 720",fillcolor="#8a5cd6",fontcolor="#111111"];
   "gnc_flagshipProbeBus" [label="Flagship Deep-Space Bus\nGuidanceControl T10 · 720",fillcolor="#8a5cd6",fontcolor="#111111"];
   "gnc_commercialComsatBus" [label="Commercial Comsat Bus\nGuidanceControl T10 · 720",fillcolor="#8a5cd6",fontcolor="#111111"];
   "nuc_thermionicReactor" [label="Thermionic Space Reactor\nNuclearEngineering T9 · 504",fillcolor="#83c341",fontcolor="#111111"];
@@ -491,10 +481,7 @@ digraph AXE {
   "life_largeStationModule" [label="Large Station Module\nLifeSupport T11 · 1044",fillcolor="#f0508a",fontcolor="#111111"];
   "life_aquacultureModule" [label="Closed-Loop Food Modules\nLifeSupport T12 · 1440",fillcolor="#f0508a",fontcolor="#111111"];
   "life_permanentHabitation" [label="Indefinite-Duration Habitability\nLifeSupport T13 · 1908",fillcolor="#f0508a",fontcolor="#111111"];
-  "str_annularTruss" [label="Annular Truss Structure\nStructuresMechanisms T11 · 1044",fillcolor="#bfb08d",fontcolor="#111111"];
-  "str_strongbackTruss" [label="Strongback Truss\nStructuresMechanisms T11 · 1044",fillcolor="#bfb08d",fontcolor="#111111"];
   "str_reusableLandingLeg" [label="Reusable Booster Landing Leg\nStructuresMechanisms T11 · 1044",fillcolor="#bfb08d",fontcolor="#111111"];
-  "gnc_nasaDockingSystem" [label="NASA Docking System\nGuidanceControl T11 · 1044",fillcolor="#8a5cd6",fontcolor="#111111"];
   "int_commercialCrewCapsule" [label="Commercial Crew Capsule\nSystemsIntegration T11 · 1044",fillcolor="#ededed",fontcolor="#111111"];
   "cmp_inflatableDecelerator" [label="Inflatable Aerodynamic Decelerator\nCompositeMaterials T11 · 1044",fillcolor="#9caf6a",fontcolor="#111111"];
   "nuc_modernFissionReactor" [label="Compact Fission Power Reactor\nNuclearEngineering T11 · 1044",fillcolor="#83c341",fontcolor="#111111"];
@@ -529,10 +516,10 @@ digraph AXE {
   { rank=same; "jpl_lunarPlanetaryRecon" "okb_lunaLanders" "met_aluminiumCopperTankage" "str_fixedLanderLegs" "str_tankedServiceCore" "life_crewedExperimentBay" "fd_clusteredThrustGrowth" "fd_ammoniaCombustionRefinement" "fd_titanStorableConversion" "pc_hdaOxidiser" "pc_juno_ClF3" "int_geminiCapsule" "int_voskhodCabin" "gnc_smallRcsCatalog" "fd_continuousThrottleDescent" "cmp_airbagTouchdown" "gnc_threeAxisStabilizedBus" "fd_propellantUllage" "pc_strapOnMarkII" "pc_allSolidStaging" "pc_segmentedCasting" "pc_apogeeKickStage" "pc_storableVernierFamily" "tel_deployableHighGainDish" "tel_antennaCatalog" "elec_deployablePanelII" "elec_fuelCellPower" "opt_radarAltimetry" "mic_quadrupoleMassSpec" "opt_multiSpectralImaging" "rob_heavyRotorActuation" "rob_hingeActuation" "rob_linearActuation" "rob_precisionRotationServo" "rob_sequencedControl" "rob_surfaceMobility" "rob_trackDrive" "rob_screwDrive" "str_fuelCrossfeed" "tel_realAntennaTelemetry" "av_mach2Turbojet" "av_dedicatedLiftJet" "int_compactCrewPod" "cryo_refinedExpander" "gnc_interplanetaryAvionics" "elec_integratedCircuit" "av_highBypassTurbofan" "av_lowBypassTurbofan" "int_heavyLaunchEscape" "aero_liftingReentry" "th_netSpacedFilm" "elec_dopedCoverglass" }
   { rank=same; "jpl_outerPlanetPrecursors" "elec_violetCell" "gs_saturnPad" "nuc_xrayFluorescence" "str_largeServiceCore" "fd_gasGeneratorCeiling" "pc_orscDebut" "str_evaAccessLadder" "str_deployableAccessLadder" "gnc_rendezvousDocking" "gnc_fixedRcsCatalog" "fd_pressureFedRestart" "pc_apogeeKickCatalog" "int_surveyorLanderBus" "mic_soilAnalysis" "int_surveyorOrbiter" "tel_compactHighGainAntenna" "tel_phasedArrayRelay" "elec_refinedSolarSimulation" "mic_boomMagnetometryII" "gnc_orbitalGravimetry" "rob_heavyWheelDrive" "rob_heavyTrackDrive" "cmp_lunarReturnAblator" "nuc_isotopePowerII" "gnc_reactionWheelAttitude" "cryo_extendedBurnExpander" "cryo_gasGeneratorHydrolox" "pc_protonStagedCombustion" "shd_interplanetaryAvionics" "comp_digitalGuidanceComputer" "av_advancedJetEngines" "av_advancedHighSpeedTurbojets" "pc_largeSegmentedBooster" "pc_storableRcsPropellants" "fd_advancedSpacecraftPropulsion" "nuc_fissionReactor" "int_apolloCSM" "int_d2LunarCraft" "life_stationHabitation" "str_stationStructures" "mic_plasmaWave" "pc_scoutMarkIII" "elec_busArrayCatalog" "str_heavyTransportAirframe" }
   { rank=same; "jpl_grandTour" "pc_mmh" "rob_foldingRoverChassis" "cmp_lunarLandingAblator" "int_lk700Lander" "fd_deepThrottleLanding" "fd_gasGeneratorApex" "fd_matureKeroloxClusterUprating" "cryo_largeHydrolox" "pc_closedCycleUpper" "pc_n1ClosedCycle" "pc_refinedStorableORSC" "nuc_nuclearThermalRocket" "nuc_nuclearRamjet" "shd_digitalGuidanceComputer" "comp_realTimeFlightComputer" "int_tksFerry" "int_orbitalLab" "mic_solarWindSpectrometry" "cryo_deepThrottleHydrolox" "pc_shuttleSRB" "pc_apogeeKickCatalogII" "pc_solidUpperStage" "fd_restartableUpperMaturation" "str_pusherPlate" "ep_hallEffectThruster" "gnc_bipropAttitudeThrust" "av_secondGenTurbofan" "av_secondGenAfterburner" "th_extendedMLIWrapping" "th_pumpedLoopRadiators" "met_aluminiumCopperBalloonTank" "elec_thinSeparatorCells" "cmp_compositeFairingShells" "life_convertedStageStation" "life_habitatModuleCatalog" "str_externalTrussStructure" "gnc_stationBerthing" "gnc_largeReactionWheels" "rob_grappleEndEffector" "int_apolloBlockIII" "int_bigGeminiLogistics" "int_shuttleOrbiter" "cmp_venusEntryAeroshell" "res_regolithExtraction" "gnc_sovietProbeBusFamily" "gnc_usProbeBusFamily" "elec_stationClassSolarArrays" "elec_probeBusSolarWings" "elec_backSurfaceField" "elec_multiHundredWattRTG" "tel_blockCoding" "tel_deepSpaceProbeAntennas" "tel_largeApertureReflectors" "mic_gasChromatographMassSpec" "opt_digitalImaging" "fd_reusableOMSEngine" "cryo_toroidalAerospikeNozzle" "nuc_thermionicReactor" "opt_syntheticApertureRadar" }
-  { rank=same; "jpl_shuttleFlagships" "okb_modernComsats" "gs_shuttlePad" "nuc_neutronSpectrometry" "pc_mon" "fd_lunarSurfaceMobility" "pc_rg1" "shd_realTimeFlightComputer" "comp_networkedAvionics" "pc_cryogenicRcsFeed" "mic_dipoleWaveSpectrometry" "cryo_uprateRestartableHydrolox" "cryo_matureGasGeneratorHydrolox" "pc_stagedCombustionCeiling" "pc_zenitKerolox" "pc_refinedStorableORSCII" "pc_apogeeKickCatalogIII" "nuc_fullScaleNTRTesting" "nuc_pulsePropulsion" "ep_higherPowerHallThruster" "met_isogridShells" "life_mirCore" "str_soforaTruss" "int_apolloBlockIV" "fd_keroloxClusterCeiling" "pc_filamentWoundSolid" "av_vtolVectoredTurbofan" "av_fourthGenFighterTurbofan" "cmp_extremeAtmosphericEntry" "res_oreStorageTankage" "res_largeRegolithExtraction" "elec_matureSolarArrays" "elec_thinSiliconCell" "elec_gphsRTGGeneration" "tel_convolutionalCoding" "pc_fluorineOxidizerChemistry" "life_modularHabitat" "life_pressurizedCrewTubes" "life_stationLogistics" "life_observationCupola" "life_stationAirlock" "life_isru" "str_modularTrussSystem" "str_spinalTruss" "str_stationHubs" "str_stationMountingBases" "gnc_androgynousDocking" "gnc_flagshipProbeBus" "gnc_commercialComsatBus" "opt_hyperspectralImaging" "opt_thermalMappingSpectrometry" "opt_highResolutionImager" "opt_orbitalResourceScanning" "tel_deepSpaceParabolic" "int_atmosphericEntryProbe" }
-  { rank=same; "jpl_discoveryEra" "gs_modernComplexes" "pc_rg1Uprating" "shd_networkedAvionics" "comp_multiplyRedundantFlightComputer" "cryo_ssme" "nuc_flightRatedNTR" "met_aluminiumLithiumTankage" "cmp_monocoqueFairings" "th_advancedMLI" "gnc_longLifeRCS" "int_kvant1Module" "int_kvant2Module" "int_kristallModule" "int_spektrModule" "int_prirodaModule" "gnc_kilowattCMG" "cryo_deployableNozzleExpander" "cryo_operationalHydroloxUpper" "cryo_boosterGasGenHydrolox" "pc_multiChamberORSC" "pc_operationalStorableORSC" "fd_multiRestartStorableUpper" "fd_keroloxClusterApex" "fd_terminalGasGenKerolox" "fd_advancedGasGenKerolox" "pc_gemStrapOnCatalog" "ep_operationalHall" "ep_kilowattPPU" "nuc_ammoniaWorkingFluid" "gnc_deepSpaceApogeeEngine" "cmp_extremeEntryParachutes" "elec_galliumArsenideCell" "tel_xBandDownlink" "life_externalStowage" "life_bioregenerativeECLSS" "life_largeObservationDome" "life_inflatableHabitat" "life_largeStationModule" "str_annularTruss" "str_strongbackTruss" "str_reusableLandingLeg" "gnc_nasaDockingSystem" "int_commercialCrewCapsule" "cmp_inflatableDecelerator" "nuc_modernFissionReactor" }
-  { rank=same; "jpl_modernRobotic" "fd_longLifeStorableUpper" "pc_restartableClosedCycle" "pc_syntin" "shd_multiplyRedundantFlightComputer" "comp_distributedAvionicsBus" "cmp_advancedCompositeFairings" "cryo_deepThrottleExpander" "cryo_extendedBellExpander" "cryo_operationalHydroloxUpperII" "cryo_expanderBleedUpper" "cryo_operationalFRSC" "cryo_seaLevelHydroloxNozzle" "cryo_tripropellant" "cryo_methaloxStagedCombustion" "pc_modularORSC" "fd_multiRestartStorableUpperII" "ep_highPowerHall" "ep_griddedIon" "ep_pulsedInductive" "ep_multiKilowattPPU" "nuc_methaneWorkingFluid" "nuc_flightDesignNTR" "nuc_particleBedNTR" "av_fifthGenFighterTurbofan" "gnc_dualModePropulsion" "elec_tripleJunctionCell" "tel_antennaArraying" "life_largeScaleHabitat" "life_artificialGravityCentrifuge" "life_largeGreenhouseDome" "life_centrifugeHabitat" "life_aquacultureModule" "nuc_fissilePropellantMagazine" "cryo_combustionTapOff" "cryo_highThrustExpander" "cryo_smallScaleMethalox" "fd_reusableGasGenKerolox" "gnc_deepThrottlingAbortLandingEngine" "ep_electricPumpFeed" }
-  { rank=same; "shd_distributedAvionicsBus" "comp_digitalEngineControl" "comp_softwareDefinedFlightControl" "met_stirWeldedTankage" "th_bondedBlanketAttachment" "cryo_highExpansionNozzle" "cryo_boosterHydroloxCeiling" "cryo_reusableEngineUprating" "pc_modularORSCII" "ep_kryptonFeed" "ep_fiftyKilowattPPU" "nuc_blendedWorkingFluid" "nuc_advancedCoreNTR" "av_combinedCycleSSTO" "elec_deployableBlanketArray" "elec_metamorphicMultijunction" "tel_kaBandDownlink" "life_permanentHabitation" "cryo_expanderBoosterScale" "cryo_fullFlowMethalox" "fd_densifiedPropellantKerolox" "ep_nextGenGriddedIon" "ep_nasaHighPowerHall" "ep_magnetoplasmadynamic" }
+  { rank=same; "jpl_shuttleFlagships" "okb_modernComsats" "gs_shuttlePad" "nuc_neutronSpectrometry" "pc_mon" "fd_lunarSurfaceMobility" "pc_rg1" "shd_realTimeFlightComputer" "comp_networkedAvionics" "pc_cryogenicRcsFeed" "mic_dipoleWaveSpectrometry" "cryo_uprateRestartableHydrolox" "cryo_matureGasGeneratorHydrolox" "pc_stagedCombustionCeiling" "pc_zenitKerolox" "pc_refinedStorableORSCII" "pc_apogeeKickCatalogIII" "nuc_fullScaleNTRTesting" "nuc_pulsePropulsion" "ep_higherPowerHallThruster" "met_isogridShells" "life_mirCore" "int_apolloBlockIV" "fd_keroloxClusterCeiling" "pc_filamentWoundSolid" "av_vtolVectoredTurbofan" "av_fourthGenFighterTurbofan" "cmp_extremeAtmosphericEntry" "res_oreStorageTankage" "res_largeRegolithExtraction" "elec_matureSolarArrays" "elec_thinSiliconCell" "elec_gphsRTGGeneration" "tel_convolutionalCoding" "pc_fluorineOxidizerChemistry" "life_modularHabitat" "life_observationCupola" "life_isru" "str_modularTrussSystem" "str_stationHubs" "gnc_flagshipProbeBus" "gnc_commercialComsatBus" "opt_hyperspectralImaging" "opt_thermalMappingSpectrometry" "opt_highResolutionImager" "opt_orbitalResourceScanning" "tel_deepSpaceParabolic" "int_atmosphericEntryProbe" }
+  { rank=same; "jpl_discoveryEra" "gs_modernComplexes" "pc_rg1Uprating" "shd_networkedAvionics" "comp_multiplyRedundantFlightComputer" "cryo_ssme" "nuc_flightRatedNTR" "met_aluminiumLithiumTankage" "cmp_monocoqueFairings" "th_advancedMLI" "gnc_longLifeRCS" "int_kvant1Module" "int_kvant2Module" "int_kristallModule" "int_spektrModule" "int_prirodaModule" "gnc_kilowattCMG" "cryo_deployableNozzleExpander" "cryo_operationalHydroloxUpper" "cryo_boosterGasGenHydrolox" "pc_multiChamberORSC" "pc_operationalStorableORSC" "fd_multiRestartStorableUpper" "fd_keroloxClusterApex" "fd_terminalGasGenKerolox" "fd_advancedGasGenKerolox" "pc_gemStrapOnCatalog" "ep_operationalHall" "ep_kilowattPPU" "nuc_ammoniaWorkingFluid" "gnc_deepSpaceApogeeEngine" "cmp_extremeEntryParachutes" "elec_galliumArsenideCell" "tel_xBandDownlink" "life_bioregenerativeECLSS" "life_inflatableHabitat" "life_largeStationModule" "str_reusableLandingLeg" "int_commercialCrewCapsule" "cmp_inflatableDecelerator" "nuc_modernFissionReactor" }
+  { rank=same; "jpl_modernRobotic" "fd_longLifeStorableUpper" "pc_restartableClosedCycle" "pc_syntin" "shd_multiplyRedundantFlightComputer" "comp_distributedAvionicsBus" "cmp_advancedCompositeFairings" "cryo_deepThrottleExpander" "cryo_extendedBellExpander" "cryo_operationalHydroloxUpperII" "cryo_expanderBleedUpper" "cryo_operationalFRSC" "cryo_seaLevelHydroloxNozzle" "cryo_tripropellant" "cryo_methaloxStagedCombustion" "pc_modularORSC" "fd_multiRestartStorableUpperII" "ep_highPowerHall" "ep_griddedIon" "ep_pulsedInductive" "ep_multiKilowattPPU" "nuc_methaneWorkingFluid" "nuc_flightDesignNTR" "nuc_particleBedNTR" "av_fifthGenFighterTurbofan" "gnc_dualModePropulsion" "elec_tripleJunctionCell" "tel_antennaArraying" "life_externalStowage" "life_centrifugeHabitat" "life_aquacultureModule" "nuc_fissilePropellantMagazine" "cryo_combustionTapOff" "cryo_highThrustExpander" "cryo_smallScaleMethalox" "fd_reusableGasGenKerolox" "gnc_deepThrottlingAbortLandingEngine" "ep_electricPumpFeed" }
+  { rank=same; "shd_distributedAvionicsBus" "comp_digitalEngineControl" "comp_softwareDefinedFlightControl" "met_stirWeldedTankage" "th_bondedBlanketAttachment" "cryo_highExpansionNozzle" "cryo_boosterHydroloxCeiling" "cryo_reusableEngineUprating" "pc_modularORSCII" "ep_kryptonFeed" "ep_fiftyKilowattPPU" "nuc_blendedWorkingFluid" "nuc_advancedCoreNTR" "av_combinedCycleSSTO" "elec_deployableBlanketArray" "elec_metamorphicMultijunction" "tel_kaBandDownlink" "life_artificialGravityCentrifuge" "life_permanentHabitation" "cryo_expanderBoosterScale" "cryo_fullFlowMethalox" "fd_densifiedPropellantKerolox" "ep_nextGenGriddedIon" "ep_nasaHighPowerHall" "ep_magnetoplasmadynamic" }
   { rank=same; "shd_softwareDefinedFlightControl" "comp_interoperableAvionicsStandard" "cmp_compositeNozzleExtension" "cryo_extendibleNozzleDeployment" "cryo_reusableTurbopumpUprating" "ep_hundredKilowattPPU" "tel_opticalDownlink" "cryo_fullFlowMethaloxII" "fd_densifiedPropellantKeroloxII" "ep_variableSpecificImpulsePlasma" "nuc_bimodalNTR" }
   { rank=same; "shd_interoperableAvionicsStandard" "comp_commercialOffTheShelfAvionics" "met_stainlessSteelTankage" "cryo_longLifeRestartExpander" "cryo_reusableChamberPressureCeiling" "ep_megawattPPU" "ep_kryptonHighPower" "tel_deepSpaceLaserNetwork" "fd_rapidReuseKerolox" "nuc_fissionFragmentRocket" }
   { rank=same; "shd_commercialOffTheShelfAvionics" "cryo_extremeRestartExpander" "nuc_magneticFusionPulsePropulsion" "nuc_nuclearSaltWaterRocket" }
@@ -954,14 +941,18 @@ digraph AXE {
   "cmp_compositeFairingShells" -> "met_isogridShells" [style=solid];
   "life_stationHabitation" -> "life_convertedStageStation" [style=solid];
   "life_stationHabitation" -> "life_habitatModuleCatalog" [style=solid];
-  "life_habitatModuleCatalog" -> "life_mirCore" [style=solid];
-  "life_mirCore" -> "int_kvant1Module" [style=solid];
-  "life_mirCore" -> "int_kvant2Module" [style=solid];
-  "life_mirCore" -> "int_kristallModule" [style=solid];
-  "life_mirCore" -> "int_spektrModule" [style=solid];
-  "life_mirCore" -> "int_prirodaModule" [style=solid];
+  "int_tksFerry" -> "life_mirCore" [style=solid];
+  "life_mirCore" -> "int_kvant1Module" [style=dashed,color="#f4d35e"];
+  "life_modularHabitat" -> "int_kvant1Module" [style=dashed,color="#f4d35e"];
+  "life_mirCore" -> "int_kvant2Module" [style=dashed,color="#f4d35e"];
+  "life_modularHabitat" -> "int_kvant2Module" [style=dashed,color="#f4d35e"];
+  "life_mirCore" -> "int_kristallModule" [style=dashed,color="#f4d35e"];
+  "life_modularHabitat" -> "int_kristallModule" [style=dashed,color="#f4d35e"];
+  "life_mirCore" -> "int_spektrModule" [style=dashed,color="#f4d35e"];
+  "life_modularHabitat" -> "int_spektrModule" [style=dashed,color="#f4d35e"];
+  "life_mirCore" -> "int_prirodaModule" [style=dashed,color="#f4d35e"];
+  "life_modularHabitat" -> "int_prirodaModule" [style=dashed,color="#f4d35e"];
   "str_stationStructures" -> "str_externalTrussStructure" [style=solid];
-  "str_externalTrussStructure" -> "str_soforaTruss" [style=solid];
   "gnc_rendezvousDocking" -> "gnc_stationBerthing" [style=solid];
   "gnc_reactionWheelAttitude" -> "gnc_largeReactionWheels" [style=solid];
   "gnc_largeReactionWheels" -> "gnc_kilowattCMG" [style=solid];
@@ -1084,24 +1075,17 @@ digraph AXE {
   "cryo_gasGeneratorHydrolox" -> "cryo_toroidalAerospikeNozzle" [style=solid];
   "pc_juno_ClF3" -> "pc_fluorineOxidizerChemistry" [style=solid];
   "life_habitatModuleCatalog" -> "life_modularHabitat" [style=solid];
-  "life_modularHabitat" -> "life_largeScaleHabitat" [style=solid];
-  "life_modularHabitat" -> "life_artificialGravityCentrifuge" [style=solid];
-  "life_habitatModuleCatalog" -> "life_pressurizedCrewTubes" [style=solid];
-  "life_habitatModuleCatalog" -> "life_stationLogistics" [style=solid];
-  "life_stationLogistics" -> "life_externalStowage" [style=solid];
+  "life_centrifugeHabitat" -> "life_artificialGravityCentrifuge" [style=solid];
+  "life_largeStationModule" -> "life_artificialGravityCentrifuge" [style=solid];
+  "int_kvant1Module" -> "life_externalStowage" [style=solid];
+  "str_modularTrussSystem" -> "life_externalStowage" [style=solid];
   "life_modularHabitat" -> "life_bioregenerativeECLSS" [style=solid];
   "life_crewedExperimentBay" -> "life_bioregenerativeECLSS" [style=solid];
-  "life_bioregenerativeECLSS" -> "life_largeGreenhouseDome" [style=solid];
   "life_habitatModuleCatalog" -> "life_observationCupola" [style=solid];
-  "life_observationCupola" -> "life_largeObservationDome" [style=solid];
-  "life_habitatModuleCatalog" -> "life_stationAirlock" [style=solid];
   "life_openLoopECLSS" -> "life_isru" [style=solid];
   "str_externalTrussStructure" -> "str_modularTrussSystem" [style=solid];
-  "str_externalTrussStructure" -> "str_spinalTruss" [style=solid];
   "str_stationStructures" -> "str_stationHubs" [style=solid];
-  "str_stationStructures" -> "str_stationMountingBases" [style=solid];
   "str_aircraftAirframe" -> "str_heavyTransportAirframe" [style=solid];
-  "gnc_stationBerthing" -> "gnc_androgynousDocking" [style=solid];
   "gnc_usProbeBusFamily" -> "gnc_flagshipProbeBus" [style=solid];
   "gnc_threeAxisStabilizedBus" -> "gnc_commercialComsatBus" [style=solid];
   "nuc_fissionReactor" -> "nuc_thermionicReactor" [style=solid];
@@ -1114,14 +1098,12 @@ digraph AXE {
   "int_surveyorLanderBus" -> "int_atmosphericEntryProbe" [style=solid];
   "life_modularHabitat" -> "life_inflatableHabitat" [style=solid];
   "life_inflatableHabitat" -> "life_centrifugeHabitat" [style=solid];
-  "life_modularHabitat" -> "life_largeStationModule" [style=solid];
+  "life_convertedStageStation" -> "life_largeStationModule" [style=solid];
+  "int_orbitalLab" -> "life_largeStationModule" [style=solid];
   "life_bioregenerativeECLSS" -> "life_aquacultureModule" [style=solid];
   "life_aquacultureModule" -> "life_permanentHabitation" [style=solid];
   "life_centrifugeHabitat" -> "life_permanentHabitation" [style=solid];
-  "str_modularTrussSystem" -> "str_annularTruss" [style=solid];
-  "str_modularTrussSystem" -> "str_strongbackTruss" [style=solid];
   "str_fixedLanderLegs" -> "str_reusableLandingLeg" [style=solid];
-  "gnc_androgynousDocking" -> "gnc_nasaDockingSystem" [style=solid];
   "int_apolloBlockIII" -> "int_commercialCrewCapsule" [style=solid];
   "cmp_extremeAtmosphericEntry" -> "cmp_inflatableDecelerator" [style=solid];
   "nuc_thermionicReactor" -> "nuc_modernFissionReactor" [style=solid];

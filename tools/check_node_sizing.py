@@ -2,7 +2,7 @@
 """check_node_sizing — design rule 8 (<=6 parts/node, one clear king), measured honestly.
 
 Counting PART INSTANCES flags 47 nodes and is mostly noise: `str_adjustableGear` holds 8 parts
-that are one undercarriage in eight sizes, and `life_stationLogistics` holds 17 that are three
+that are one undercarriage in eight sizes, and `life_habitatModuleCatalog` holds 17 that are three
 storage modules in every length. Rule 8 is about how many DISTINCT THINGS a node asks the player
 to understand, so this counts part FAMILIES -- titles normalised by stripping sizes, dimensions
 and length qualifiers.
@@ -37,8 +37,10 @@ COMMODITY = {
     # airframes and cockpits -- per-airframe fuselage/cabin sets
     "str_aircraftAirframe", "str_heavyTransportAirframe", "life_pilotedCockpits",
     "life_spaceplaneCockpit",
-    # docking hardware -- probe/drogue halves, once per programme
-    "gnc_rendezvousDocking", "gnc_androgynousDocking",
+    # docking hardware -- probe/drogue halves, once per programme; every later port in one node
+    "gnc_rendezvousDocking", "gnc_stationBerthing",
+    # the 4.5 m station as one kit (2026-12-27): the core is the king; tubes, frames and the airlock are its fittings
+    "life_modularHabitat",
     # recovery and TPS -- drogue + main + shield, once per capsule
     "edl_crewedRecovery", "cmp_lunarReturnAblator", "int_crewedRetroPack",
     # aero surfaces, lighting, piston engines -- commodity fit-out
