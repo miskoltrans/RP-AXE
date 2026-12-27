@@ -293,7 +293,7 @@ tank, with nothing boiling, and in the warm tank the liquid then boils for the w
 absence. It hits every ship with hydrogen, methane or oxygen that nobody flies for months, in RO without RP-AXE too.
 
 **Corrected in RP-AXE** (`Source/AXE/AxeBoiloffWhileAway.cs`, the maintainer's decision, 2026-12-27). It hands RealFuels the absence in small
-steps, an hour under good insulation and minutes for a bare tank, and RealFuels does the rest. A tank takes 2 ms for 90 days and about 50 ms for
+steps, an hour under good insulation and minutes for a bare tank, and RealFuels does the rest. In KSP a tank takes 1 to 6 ms for 90 days, and about 50 ms for
 ten years, once, when the ship loads. On the launch pad the pump keeps the tanks full, so there the fix leaves everything to RealFuels (its first
 version did not, and would have emptied every tank on the pad).
 
