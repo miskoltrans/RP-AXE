@@ -72,6 +72,7 @@ namespace RPAxe
             internal Push Push;
             internal double Size;
             internal Vector3d Left;                // of the burn under way, in a frame that doesn't turn
+            internal Orbit Target, Drawn;          // the path that burn leads to, and the one that KSP draws for it
         }
 
         private void Awake()
@@ -234,6 +235,8 @@ namespace RPAxe
                 if (now < start || clock - w.Since < Quiet) return;
                 w.Push = new Push(v, w.Plan.Drive);
                 w.Left = Steady(rest);
+                w.Drawn = node == null || Principia ? null : node.nextPatch;
+                w.Target = w.Drawn == null ? null : new Orbit(w.Drawn);
                 Say(v, $"Small burn: {AxeBurnMath.Speed(size)} with the small thrusters, {AxeBurnMath.Span(w.Plan.Seconds)}.", false);
                 return;
             }
@@ -263,9 +266,18 @@ namespace RPAxe
                 return;
             }
             if (!real && Principia) return;
-            // KSP measures what is left for the ship on the map. For others the helper keeps count.
-            Vector3d rest = node != null && !Principia && SameBody(node, v) ? node.GetBurnVector(v.orbit) : World(w.Left);
+            // On the map the path shows what is left. For other ships the helper keeps count.
+            Vector3d rest = w.Target != null && w.Target.referenceBody == v.orbit.referenceBody
+                ? (w.Target.getOrbitalVelocityAtUT(w.UT) - v.orbit.getOrbitalVelocityAtUT(w.UT)).xzy : World(w.Left);
             w.Left = Steady(rest);
+            if (node != null && w.Drawn != null && node.nextPatch != w.Drawn)
+            {
+                // KSP worked all paths out anew, for example because the player placed another marker. It took this one at its full
+                // size for that, and what is flown already would come on top.
+                w.Marker = node.DeltaV = ToMarker(v, w.UT, rest);
+                node.solver.UpdateFlightPlan();
+                w.Drawn = node.nextPatch;
+            }
             double size = rest.magnitude;
             if (!real)
             {

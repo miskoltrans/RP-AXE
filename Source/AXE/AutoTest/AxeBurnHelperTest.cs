@@ -11,7 +11,8 @@ namespace RPAxe.AutoTest
     /// AutoTest: the burn helper (Avionics/AxeBurnHelper.cs) on a ship of a real career, after the burns of <see cref="AxeCareerLoadTest"/>.
     ///   On screen:       a burn by hand along a marker ends exactly; so does MechJeb's. Small burns fly themselves, in normal time and
     ///                    at two warp rates. One that is too big ends time warp a minute before. Then the same in Principia's way.
-    ///   Space Center:    the ship flies a marker while nobody looks, and a letter tells about it.
+    ///   Leaving:         half of a small burn is flown when the player places two more markers and goes to the Space Center.
+    ///   Space Center:    the ship flies the other half and the next marker while nobody looks, and a letter tells about it.
     ///   Tracking Station the next one, with the ship selected on the map.
     ///   Back on board:   the path is the planned one, the switches are as they were.
     /// </summary>
@@ -24,7 +25,7 @@ namespace RPAxe.AutoTest
         private static Action<string> _say;
         private static uint _ship;
         private static Orbit _target;
-        private static double _first, _second, _mass, _burned;
+        private static double _first, _second, _mass, _burned, _half;
         private static int _parts, _letters;
 
         private static string F(double x, string f = "0.000") => x.ToString(f);
@@ -280,18 +281,31 @@ namespace RPAxe.AutoTest
 
         // ------------------------------------------------------------------ far away
 
-        /// <summary>Two markers, and off to the Space Center.</summary>
+        /// <summary>In the middle of a small burn the player places two more markers and goes to the Space Center. KSP works its paths
+        /// out from the full size of the first marker, and that size is also what it saves.</summary>
         internal static IEnumerator Leave(Vessel v)
         {
             yield return Normal(v);
+            double soon = Now + 40.0;
+            AxeBurnHelper.Plan p = AxeBurnHelper.Make(v, 0.5, soon, 100.0);
+            double dv = p.Drive == null ? 1.0 : Math.Min(6.0, 40.0 * p.Drive.Thrust / v.GetTotalMass());
+            ManeuverNode half = Put(v, soon, new Vector3d(-0.3, 0.6, 0.74).normalized * dv);
+            float deadline = Time.realtimeSinceStartup + 120f;
+            while (half.GetBurnVector(v.orbit).magnitude > 0.5 * dv && Time.realtimeSinceStartup < deadline) yield return new WaitForFixedUpdate();
+            double before = half.GetBurnVector(v.orbit).magnitude;
             _first = Now + 2.0 * 86400.0;
             _second = Now + 6.0 * 86400.0;
             Put(v, _first, new Vector3d(2.0, 1.0, 6.0));
+            double full = half.GetBurnVector(v.orbit).magnitude;
             ManeuverNode n = Put(v, _second, new Vector3d(-1.0, 3.0, -4.0));
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            _half = half.GetBurnVector(v.orbit).magnitude;
+            _check(There(v, half) && before < 0.51 * dv && _half <= before && _half > 0.5 * before,
+                   "two more markers with " + F(before, "0.00") + " of " + F(dv, "0.00") + " m/s to go: KSP says " + F(full, "0.00") + " again, the helper goes on with " + F(_half, "0.00"));
             _target = new Orbit(n.nextPatch);
             _mass = v.GetTotalMass();
-            AxeBurnHelper.Plan p = AxeBurnHelper.Make(v, 5.0, _first, 100.0);
-            _burned = p.Drive == null ? 0.0 : AxeBurnMath.Fuel(Math.Sqrt(41.0) + Math.Sqrt(26.0), _mass, p.Drive.Isp);
+            _burned = p.Drive == null ? 0.0 : AxeBurnMath.Fuel(_half + Math.Sqrt(41.0) + Math.Sqrt(26.0), _mass, p.Drive.Isp);
             _ship = v.persistentId;
             _parts = v.Parts.Count;
             _letters = Letters();
@@ -325,7 +339,8 @@ namespace RPAxe.AutoTest
             CenterDone = true;
             yield return AutoTestUtil.Dwell(6f);
             Vessel v = Ship;
-            _check(v != null && !v.loaded && Markers(v) == 2, "at the Space Center the ship still has its two markers: " + (v == null ? "no ship" : Markers(v).ToString()));
+            _check(v != null && !v.loaded && Markers(v) == 2 && AxeBurnHelper.Said.Contains("burn of " + AxeBurnMath.Speed(_half) + " done"),
+                   "at the Space Center the ship flies the " + F(_half, "0.00") + " m/s that were left and has its two markers: " + (v == null ? "no ship" : Markers(v) + ". It says: " + AxeBurnHelper.Said));
             if (v == null) yield break;
             AxeBurnHelper.Said = "";
             yield return Past(_first, 10000f);

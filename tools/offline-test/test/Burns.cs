@@ -143,7 +143,7 @@ static partial class Suites
             Main.thrustTransforms = new List<Transform> { Raw<Transform>() }; Main.thrustTransformMultipliers = new List<float> { 1 }; Main.EngineIgnited = true; Set(Main, "isEnabled", true);
             WithModules(Hull, Switch, Main); Switch.part = Hull; Main.part = Hull;
             V.parts = new List<Part> { Hull }; V.rootPart = Hull; Fg.activeVessel = V; FlightGlobals.ready = true;
-            Map = Raw<PatchedConicSolver>(); Map.obtDriver = V.orbitDriver; Map.maneuverNodes = new List<ManeuverNode>(); Map.patches = new List<Orbit> { O }; Map.flightPlan = new List<Orbit>();
+            Map = Raw<PatchedConicSolver>(); Map.obtDriver = V.orbitDriver; Map.maneuverNodes = new List<ManeuverNode>(); Map.patches = new List<Orbit> { O, new Orbit(), new Orbit() }; Map.flightPlan = new List<Orbit>();
             Set(Map, "parameters", new PatchedConics.SolverParameters()); Set(Map, "patchLimit", 2); V.patchedConicSolver = Map;
             return this;
         }
@@ -397,6 +397,15 @@ static partial class Suites
         {
             Clock.time = 0; Flyer f = Ship(); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); double ut = 5e6; Orbit want = new Orbit(f.Node(ut, new Vector3d(0, 0, 3)).nextPatch); f.V.packed = true; Warp(7); Until(h, ut + 5 * _tick);
             Is(f.Marks == 0 && Apart(f.O, want, ut) < 100 && _stops.Count == 0, "time warp past the marker at 100,000x: flown, " + Apart(f.O, want, ut).ToString("0") + " m off after a day");
+        }
+
+        // --- another marker, placed in the middle of a burn: KSP works all paths out anew, from the full size of the first
+        {
+            Clock.time = 0; Flyer f = Ship(); AxeBurnHelper h = Scene(GameScenes.FLIGHT, f); ManeuverNode n = f.Node(200, new Vector3d(1, 2, -5.5)); Orbit want = new Orbit(n.nextPatch); Until(h, 210); double part = Off_(f, want, 200);
+            ManeuverNode next = f.Node(30000, new Vector3d(0, 0, 7)); double full = n.GetBurnVector(f.O).magnitude; f.Step(h); double shown = n.GetBurnVector(f.O).magnitude; Orbit then = After(want, 30000, new Vector3d(0, 0, 7));
+            bool plan = Apart(next.nextPatch, then, 30000) < 2000; Until(h, 600);
+            Is(part > 2 && part < 4 && full > 5.9 && Near(shown, part, 0.02) && plan && f.Marks == 1 && Off_(f, want, 200) < 0.02 && _said.Count == 2,
+               "the player places another marker with " + part.ToString("0.0") + " of 5.9 m/s to go: KSP says " + full.ToString("0.0") + " again, a tick later " + shown.ToString("0.0") + ", then " + Off_(f, want, 200).ToString("0.000") + " m/s off");
         }
 
         // --- saved, or left for another ship, in the middle of a burn. KSP writes the marker at its full size
