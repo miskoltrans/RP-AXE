@@ -1,8 +1,8 @@
 # Plan: late lines that lead somewhere
 
 **You are here (2026-12-27): steps 1 and 2 are released in 0.9.13. Step 3 is flown: electric engines burn in time warp. Step 4 is
-built on the branch `electric`, not released. Open: whether engines should follow the power there is, what to do about late nuclear
-engines that overheat, and whether to build the mission "six people for a year".**
+built on the branch `electric`, not released: engines that live with the power they get came last and still have to fly in KSP. Open:
+what to do about late nuclear engines that overheat, and whether to build the mission "six people for a year".**
 
 One step at a time: agree, build on a branch, test offline, look in KSP, release, next step. No step starts without a go.
 
@@ -153,8 +153,29 @@ before the game's own autopilot, also when it was left on an old direction.
 Offline: suite `electric` in `tools/offline_test.py`, 30 checks. `tools/check_saved_modules.py` knows the two modules that are gone on
 purpose.
 
-**Proposed, not built:** engines that take only the power there is, at every warp rate, and go on by themselves after a night. The
-flight test has a prototype (`Follower`): 35% push with 35% of the power, no flame-out.
+### Engines that live with the power they get
+
+The user said "build it" on 2026-12-27. `Source/AXE/AxeElectricPower.cs`; no config, nothing in the save.
+
+RealFuels treats electricity as a propellant in a tank: below 0.8% of the battery the engine goes out and stays out, and in time warp
+one tick burns more than a battery holds. So these engines (electricity among the propellants, vacuum Isp above 800 s) no longer draw
+from the battery:
+
+- **They pay in Kerbalism's books,** where a tick's production and use are added up before the battery is touched. They pay last of all,
+  out of what everything else leaves over, so they can't take what the crew needs, not even when the Sun goes down during a tick that is
+  an hour long.
+- **The push is the share of the power they can have:** what was left over in the last tick, what reactors and fuel cells hold back behind
+  a full battery, and what the battery holds above its reserve. The share goes into RealFuels' `flowMult`; gauge and plume follow.
+- **The reserve** is a quarter of the battery, or more if the rest of the ship needs more to get through the longest night of this orbit.
+- **They never quite stop** (0.01% glows on): to TestFlight every start is a new ignition that can fail.
+- **Free electricity changes nothing for them.** Kerbalism doesn't know that cheat.
+- **Background Thrust's hidden tank for electricity is off for these engines.** In fast time warp it is many times bigger than the ship's
+  battery and empty.
+- If Kerbalism's books ever look different, the engines go back to RealFuels' way and the log says so once.
+
+Offline: suite `power` in `tools/offline_test.py`, 71 checks with the real code of RealFuels and Kerbalism: panels for a third of the power,
+reactors, nights, a flight away from the Sun, warp changes, every warp speed up to 6,000,000. In flight: `FarOut`, `StepUp`, `ReactorFeeds`
+and `Shadow` in `-axe-autotest-electric`.
 
 ## Found on the way: late nuclear engines overheat
 

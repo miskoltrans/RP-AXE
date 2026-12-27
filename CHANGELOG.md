@@ -8,8 +8,11 @@ The in-game copy (shown once per new version by KerbalChangelog) is
 - **Ion, Hall and plasma engines can burn in time warp.** RP-AXE recommends the mod Background Thrust for that now. Point the
   ship, start the engine, speed up time: a month of thrust takes half a minute at 100,000 times speed. A planned burn stops by
   itself. Only the ship you are flying burns. Ordinary engines can do it too. The README has a short guide.
-- **Mind the power.** Far from the Sun, or at night with a small battery, an electric engine drains the battery and goes out.
-  Throttle down to the power you have, or bring a reactor.
+- **They live with the power they get.** With too little power an electric engine used to drain the battery and go out, and you
+  had to start it again by hand. Now it pushes with what the rest of the ship leaves over, waits through the night if the battery
+  is too small, and goes on by itself. Its menu says how much power it has.
+- **Fast time warp gives them nothing for free any more.** BetterTimeWarp hands out free electricity from 100,000 times speed on,
+  and an ion engine far from the Sun ran at full power on it. Now a big ship out there needs a reactor.
 - **Reactors made twice the power they should.** Each one had two power systems, and with both switched on a 10 kW reactor made
   20 kW. Now it has one. **A base or ship that runs on both has half the power after this update, so check it before you
   update.**

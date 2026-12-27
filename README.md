@@ -257,9 +257,12 @@ RP-AXE, and the presets bring it.
 - **Ordinary engines burn in time warp too,** which shortens the long burn of a weak upper stage. If
   you don't want that, close the throttle before you speed up time. MechJeb's "execute next node"
   flies such burns in normal time, as always.
-- **Mind the power.** The engine always asks for the power that goes with its throttle. Far from the
-  Sun, or in a planet's shadow with a small battery, the battery runs empty and the engine goes out.
-  Start it again by hand, and throttle down until the battery holds.
+- **It lives with the power it gets.** With half the power it pushes half as hard, and its menu says
+  "power for 50%". At night it runs on the battery, but leaves the rest of the ship enough to reach the
+  morning. Then it waits, and goes on by itself when the Sun is back. That holds at every warp speed,
+  so far from the Sun a big ship needs a reactor.
+- **Burn times are for full power.** MechJeb and the game don't know how much power there will be. With
+  half of it a burn takes twice as long, so start earlier.
 - **With Principia** no engine can run in fast time warp. The difficulty settings have a page
   *RP-AXE* with a switch for that: electric engines push 100 times harder, for the same power and
   the same propellant. It is off by default.

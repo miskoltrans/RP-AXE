@@ -330,7 +330,9 @@ All of these lived in RP0.dll / KCT and are **REMOVED** with it (`docs/RESTART.m
 - **NEW — electric engines worth flying**: Background Thrust is a recommended mod (burns in time warp, tested
   in flight 2026-12-27). The ion engines built into Dawn and Deep Space 1 need electricity
   (`AxeElectricEngines.cfg`). A switch in the difficulty settings makes electric engines push 100 times
-  harder, for Principia players, off by default (`AxeElectricThrust.cs`).
+  harder, for Principia players, off by default (`AxeElectricThrust.cs`). They push with the power the rest of
+  the ship leaves over, at every warp speed, instead of draining the battery and going out
+  (`AxeElectricPower.cs`).
 - **CHANGED — reactors carry one power system, not two** (`AxeReactors.cfg`): Kerbalism's stays, SystemHeat's
   goes, and RealismOverhaul's radiator masses are back in the reactors.
 - **KEPT — Kerbalism**: radiation, comfort, storms, habitat, the RO life-support profile and
