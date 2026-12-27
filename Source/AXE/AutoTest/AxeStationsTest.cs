@@ -172,10 +172,11 @@ namespace RPAxe.AutoTest
             parts = EditorLogic.fetch.ship.parts;
             Check(parts.Count == Station.Length, "the station loads in the VAB (" + parts.Count + " of " + Station.Length + " parts)");
             Part big = Named(parts, "sspx-lab-5-1").First(), kristall = Named(parts, "aquila_crew_s1p5_2").First(), pallet = Named(parts, "sspx-lab-pallet-1").First();
-            float empty = kristall.GetModuleMass(kristall.mass);
+            // always the same mass to start from: RealFuels answers with its own minus the one it is given
+            float bare = kristall.partInfo.partPrefab.mass, empty = kristall.GetModuleMass(bare);
             Fill(kristall, Crystals, Quail);
             yield return AutoTestUtil.Dwell(1f);
-            Check(Math.Abs(kristall.GetModuleMass(kristall.mass) - empty - 3.5f) < 0.2f, "crystals and quail add " + (kristall.GetModuleMass(kristall.mass) - empty).ToString("0.##") + " t to Kristall's lab");
+            Check(Math.Abs(kristall.GetModuleMass(bare) - empty - 3.5f) < 0.2f, "crystals and quail add " + (kristall.GetModuleMass(bare) - empty).ToString("0.##") + " t to Kristall's lab");
             Fill(pallet, "NICER", "ASTERIA");
             string[] locked = Ten.Where(t => !Menu(big, Lab).GetUnlockedSetups().Any(s => s.name == t)).ToArray();
             Check(locked.Length == 0, "the ten experiments for the 9 m lab are unlocked" + (locked.Length > 0 ? ", except " + string.Join(", ", locked) : ""));
@@ -256,24 +257,26 @@ namespace RPAxe.AutoTest
                 foreach (PartModule m in p.Modules.Cast<PartModule>().Where(m => m.moduleName == "Reliability").ToList()) p.RemoveModule(m);
 
             // --- six scientists of level 5, as many as the seats of the rooms take
+            // (without kerbal experience everybody counts as level 5; a level set by hand is lost on the way to orbit,
+            // because KSP works levels out anew from the flight log whenever the situation changes)
+            HighLogic.CurrentGame.Parameters.CustomParams<GameParameters.AdvancedParams>().EnableKerbalExperience = false;
             int aboard = 0;
             foreach (Part p in v.Parts)
                 while (aboard < Crew && p.CrewCapacity > p.protoModuleCrew.Count)
                 {
                     ProtoCrewMember k = HighLogic.CurrentGame.CrewRoster.GetNewKerbal(ProtoCrewMember.KerbalType.Crew);
                     KerbalRoster.SetExperienceTrait(k, "Scientist");
-                    k.experienceLevel = 5;
+                    k.UpdateExperience();
                     k.rosterStatus = ProtoCrewMember.RosterStatus.Assigned;
                     p.AddCrewmember(k);
                     aboard++;
                 }
             v.SpawnCrew();
-            v.CrewListSetDirty();
-            GameEvents.onVesselCrewWasModified.Fire(v);
-            Check(v.GetCrewCount() == Crew, v.GetCrewCount() + " scientists are on board");
+            Vessel.CrewWasModified(v);
+            Check(v.GetCrewCount() == Crew && v.GetVesselCrew().All(k => k.trait == "Scientist" && k.experienceLevel == 5), v.GetCrewCount() + " scientists are on board, levels " + string.Join(", ", v.GetVesselCrew().Select(k => k.experienceLevel.ToString()).ToArray()));
 
-            // --- outside the radiation belts, where time can run fast
-            FlightGlobals.fetch.SetShipOrbit(FlightGlobals.GetHomeBodyIndex(), 0.0, FlightGlobals.GetHomeBody().Radius + 1e8, 0.0, 0.0, 0.0, 0.0, 0.0);
+            // --- where all fourteen work: above 35,786 km (AMS-02, MAXI), inside the magnetic field (BTN-Neutron), beyond the outer belt
+            FlightGlobals.fetch.SetShipOrbit(FlightGlobals.GetHomeBodyIndex(), 0.0, FlightGlobals.GetHomeBody().Radius + 4.5e7, 0.0, 0.0, 0.0, 0.0, 0.0);
             yield return Ticks(1f);
             deadline = Time.realtimeSinceStartup + 60f;
             while ((v.packed || v.situation != Vessel.Situations.ORBITING) && Time.realtimeSinceStartup < deadline) yield return null;
@@ -284,10 +287,12 @@ namespace RPAxe.AutoTest
             Check(v.situation == Vessel.Situations.ORBITING && AxeAvionicsController.Instance.Level == AxeControlLockerUtils.LockLevel.Unlocked, "Mir's core steers the whole station, " + mass.ToString("0") + " t (" + AxeAvionicsController.Instance.Level + ")");
             Debug.Log(Tag + "habitat: " + vd.Volume.ToString("0") + " m3, " + vd.Surface.ToString("0") + " m2, living space " + vd.LivingSpace.ToString("0.00") + ", pressure " + vd.Pressure.ToString("0.000") + ", exercise " + vd.Comforts.exercise);
 
-            // --- all fourteen experiments at once
+            // --- all fourteen experiments at once, with room for all their data: a real station sends it home, this one has no dish
+            foreach (Drive d in Drive.GetDrives(v, true)) d.dataCapacity = -1.0;
             List<Experiment> running = v.FindPartModulesImplementing<Experiment>().Where(e => e.isEnabled && e.experiment_id != "crewReport" && !e.experiment_id.StartsWith("RP0")).ToList();
             foreach (Experiment e in running) if (!e.Running) e.Toggle();
             yield return Ticks(6f);
+            Debug.Log(Tag + "levels: " + string.Join(", ", v.GetVesselCrew().Select(k => k.trait + " " + k.experienceLevel).ToArray()) + "; magnetic field " + vd.EnvMagnetosphere + ", belts " + (vd.EnvInnerBelt || vd.EnvOuterBelt));
             foreach (Experiment e in running) Debug.Log(Tag + "   " + e.experiment_id + ": " + e.State + ", " + e.Status + (e.issue.Length > 0 ? " (" + e.issue + ")" : "") + " on " + e.part.partInfo.title);
             Check(running.Count == Ten.Length + 4 && running.All(e => e.Running && e.issue.Length == 0), running.Count(e => e.Running && e.issue.Length == 0) + " of " + running.Count + " experiments run at once");
 
@@ -310,7 +315,8 @@ namespace RPAxe.AutoTest
             Debug.Log(Tag + days.ToString("0.00") + " days at " + reached.ToString("0") + "x: " + string.Join(", ", stores.Select(s => s + " " + before[s].ToString("0.#") + " -> " + Amount(v, s).ToString("0.#")).ToArray()));
             Check(days > Days - 0.1, days.ToString("0.0") + " days have passed");
             Check(v.GetCrewCount() == Crew && vd.Poisoning < 0.005 && vd.Pressure > 0.95, "all " + v.GetCrewCount() + " breathe: carbon dioxide " + (vd.Poisoning * 100.0).ToString("0.000") + "%, pressure " + (vd.Pressure * 100.0).ToString("0.0") + "%");
-            Check(before["Nitrogen"] > Amount(v, "Nitrogen") && before["Oxygen"] > Amount(v, "Oxygen"), "nitrogen makes up for the leaks and oxygen is used");
+            Check(before["Nitrogen"] > Amount(v, "Nitrogen") && Amount(v, "Oxygen") > 0.98 * before["Oxygen"], "nitrogen makes up for the leaks, and the greenhouse keeps the oxygen up");
+            foreach (Experiment e in running) if (e.issue.Length > 0) Debug.Log(Tag + "   after that " + e.experiment_id + ": " + e.Status + " (" + e.issue + ")");
 
             (double size, double mass, bool there) sample = Grown(v, Crystals);
             double want = 10000.0 / 7864560.0 / 2.0 * days * 86400.0;
