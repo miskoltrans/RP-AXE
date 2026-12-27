@@ -508,6 +508,7 @@ AXE_AUTOTEST
         private IEnumerator RunSequence()
         {
             yield return RunSteps();
+            if (AxeGameplayTest.ElectricRequested || AutoTestConfig.CareerSave.Length > 0) yield return AxeGameplayTest.SettingsPage();
 
             // Avionics flight test: launch the probe; its flight-scene driver measures, reports and quits.
             if (AxeAvionicsFlightTest.FlightPhaseRequested)

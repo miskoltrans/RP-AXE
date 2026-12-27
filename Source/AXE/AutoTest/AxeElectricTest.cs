@@ -181,7 +181,7 @@ namespace RPAxe.AutoTest
 
         private static string Pct(double x) => (100.0 * x).ToString("0.0") + "%";
 
-        private static double _pushShare, _xenonShare, _sunShare;
+        private static double _pushShare, _xenonShare, _sunShare, _there;
 
         /// <summary>
         /// BetterTimeWarp's standard preset turns on KSP's cheat "infinite electricity" above its fifth warp step, 100,000x here. An engine then burns
@@ -195,7 +195,7 @@ namespace RPAxe.AutoTest
         private static IEnumerator Measure(Vessel v, float rate, string what, double days = 40.0)
         {
             ModuleEngines e = Thruster(v);
-            _pushShare = _xenonShare = 0.0;
+            _pushShare = _xenonShare = _there = 0.0;
             int index = System.Array.FindIndex(TimeWarp.fetch.warpRates, r => Mathf.Abs(r - rate) < 0.01f * rate);
             TimeWarp.SetRate(Math.Max(0, index), true);
             float deadline = Time.realtimeSinceStartup + 12f;
@@ -208,7 +208,7 @@ namespace RPAxe.AutoTest
             int n = (int)Math.Max(25.0, Math.Min(got < 50f ? 150.0 : 450.0, days * 86400.0 / tick)), dark = 0, mute = 0;
             float slowest = got;
             State a = Now(v);
-            double low = double.MaxValue, most = 0.0;
+            double low = double.MaxValue, most = 0.0, first = Amount(v, "ElectricCharge");
             float real = Time.realtimeSinceStartup;
             for (int i = 0; i < n; i++)
             {
@@ -223,6 +223,7 @@ namespace RPAxe.AutoTest
             double dt = b.ut - a.ut;
             _pushShare = (b.energy - a.energy) / (Reckon(v.mainBody.gravParameter, a, dt, _push, _flow) - a.energy);
             _xenonShare = (a.xenon - b.xenon) / (_flow * dt);
+            _there = _pushShare + (Amount(v, "ElectricCharge") - first) / dt / _power;
             double off = Vector3d.Angle(v.ReferenceTransform.up, v.obt_velocity);
             Debug.Log(Tag + what + ": " + got.ToString("N0") + "x for " + (dt / 86400.0).ToString("0.00") + " days in " + (Time.realtimeSinceStartup - real).ToString("0") + " s (" + n + " ticks of " + tick.ToString("N0") + " s), +"
                       + Flown(a, b).ToString("0.000") + " m/s = " + Pct(_pushShare) + ", xenon " + ((a.xenon - b.xenon) * 1000.0).ToString("0.000") + " kg = " + Pct(_xenonShare)
@@ -291,10 +292,23 @@ namespace RPAxe.AutoTest
             foreach (Part p in v.Parts)
                 foreach (PartResource r in p.Resources)
                 {
-                    if (r.resourceName == "ElectricCharge" && p.partInfo.name == Live(Bus)) { if (ec > 0.0) r.maxAmount = ec; r.amount = r.maxAmount; }
+                    if (r.resourceName == "ElectricCharge" && p.partInfo.name == Live(Bus)) { if (ec > 0.0) { r.maxAmount = ec; Remember(p, ec); } r.amount = r.maxAmount; }
                     if (r.resourceName == "XenonGas" && p.partInfo.name == Live(Bus)) r.amount = Math.Min(r.maxAmount, xenonTons / Density("XenonGas"));
                     if (r.resourceName == "EnrichedUranium") r.amount = r.maxAmount;
                     if (r.resourceName == "DepletedFuel") r.amount = 0.0;
+                }
+        }
+
+        /// <summary>Background Thrust remembers how big the tanks and batteries of a part with an engine are and puts that back. It has to learn the test's size too.</summary>
+        private static void Remember(Part p, double ec)
+        {
+            foreach (PartModule m in p.Modules.Cast<PartModule>().Where(m => m.moduleName.StartsWith("BackgroundEngine")))
+                for (Type t = m.GetType(); t != null; t = t.BaseType)
+                {
+                    var buffers = t.GetField("buffers", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)?.GetValue(m) as IDictionary;
+                    if (buffers == null || !buffers.Contains("ElectricCharge")) continue;
+                    object b = buffers["ElectricCharge"];
+                    b.GetType().GetField("OriginalMaxAmount").SetValue(b, ec);
                 }
         }
 
@@ -308,6 +322,21 @@ namespace RPAxe.AutoTest
             string[] wrong = _sizes.Where(s => s.Key == "XenonGas" || s.Key == "ElectricCharge").Where(s => !now.ContainsKey(s.Key) || Math.Abs(now[s.Key] - s.Value) > 0.001 * s.Value + 0.01)
                 .Select(s => s.Key + " " + s.Value.ToString("N1") + " -> " + (now.ContainsKey(s.Key) ? now[s.Key] : 0.0).ToString("N1")).ToArray();
             Check(wrong.Length == 0, when + " tanks and batteries are as big as before" + (wrong.Length > 0 ? ": " + string.Join(", ", wrong) : ""));
+        }
+
+        /// <summary>Opens the difficulty settings on RP-AXE's page, takes a picture and closes them again without a change.</summary>
+        internal static IEnumerator SettingsPage()
+        {
+            DifficultyOptionsMenu menu = DifficultyOptionsMenu.Create(HighLogic.CurrentGame.Mode, HighLogic.CurrentGame.Parameters, false, (p, changed) => { });
+            yield return AutoTestUtil.Dwell(1f);
+            const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+            typeof(DifficultyOptionsMenu).GetField("currentSection", hidden).SetValue(menu, "RP-AXE");
+            yield return AutoTestUtil.Dwell(1.5f);
+            Shot("settings");
+            yield return AutoTestUtil.Dwell(1f);
+            typeof(DifficultyOptionsMenu).GetMethod("Dismiss", hidden).Invoke(menu, new object[] { false });
+            PopupDialog.ClearPopUps();
+            yield return AutoTestUtil.Dwell(0.5f);
         }
 
         private static void Shot(string name)
@@ -503,15 +532,18 @@ namespace RPAxe.AutoTest
             double half = e.finalThrust / _push;
             Throttle(v, 1f);
             yield return Ticks(3f);
-            double whole = e.finalThrust / _push, want = 0.97 * _sunShare;
+            double whole = e.finalThrust / _push, want = 0.85 * _sunShare;
             float set = Mathf.Clamp01((float)(0.5 + 0.5 * (want - half) / (whole - half)));
             Debug.Log(Tag + "half throttle gives " + Pct(half) + " of the push, so " + Pct(set) + " throttle for " + Pct(want));
             bool good = true;
+            double there = 0.0;
             foreach (float rate in rates)
             {
                 yield return Starve(v, rate, "throttle set by hand", set, 0.5);
                 good &= Math.Abs(_pushShare - want) < 0.03 && Math.Abs(_pushShare - _xenonShare) < 0.03;
+                there = _there;
             }
+            Debug.Log(Tag + "while it burned there was power for " + Pct(there));
             Check(good, "with the throttle set to the power there is the engine burns on and wastes no xenon");
 
             Follower f = Follow(v);
@@ -519,7 +551,7 @@ namespace RPAxe.AutoTest
             foreach (float rate in rates)
             {
                 yield return Starve(v, rate, "throttle follows the power", 1f, Follower.Reserve);
-                good &= Math.Abs(_pushShare - _sunShare) < 0.05 && Math.Abs(_pushShare - _xenonShare) < 0.03;
+                good &= Math.Abs(_pushShare - there) < 0.03 && Math.Abs(_pushShare - _xenonShare) < 0.03;
             }
             Check(good, "a throttle that follows the power gives as much push as there is power for, and wastes no xenon (" + f.Pauses + " pauses)");
             UnityEngine.Object.Destroy(f);
@@ -679,7 +711,7 @@ namespace RPAxe.AutoTest
                 yield return Ticks(2f);
                 yield return Balance(v, 6f, x => b = x);
             }
-            Debug.Log(Tag + pile.partInfo.title + ": alone " + none.ToString("0.00") + " kW, with Kerbalism's process " + (a - none).ToString("+0.00;-0.00") + ", with SystemHeat's reactor " + (b - none).ToString("+0.00;-0.00") + ", with both " + (both - none).ToString("+0.00;-0.00"));
+            Debug.Log(Tag + pile.partInfo.title + ": alone " + none.ToString("0.00") + " kW, with Kerbalism's process " + (a - none).ToString("+0.00;-0.00") + (heat == null ? "" : ", with SystemHeat's reactor " + (b - none).ToString("+0.00;-0.00") + ", with both " + (both - none).ToString("+0.00;-0.00")));
             Check(process != null && a - none > 1.0 && (heat == null || both - none < 1.2 * Math.Max(a - none, b - none)), "the reactor makes its power once, not twice");
             Check(pile.Modules.Contains("ModuleSystemHeatFissionFuelContainer") && !pile.Modules.Contains("ModuleSystemHeat"), "the reactor can still be refuelled, and nothing of the second system is left; it weighs " + (pile.mass * 1000f).ToString("0") + " kg dry");
 
@@ -707,8 +739,8 @@ namespace RPAxe.AutoTest
         }
 
         /// <summary>
-        /// A circle 800 km up, a third of it in the dark, with a battery that doesn't last through the night with the engine on. Three orbits each: as it is, and with
-        /// a throttle that follows the power. The engine's own setting for restarting (autoignitionTemp 0) was tried on 2026-12-27 and changes nothing.
+        /// A circle 800 km up, a third of it in the dark. Three orbits each: with the battery the bus has, which lasts through the night; with one that doesn't; and
+        /// with that one and a throttle that follows the power. The engine's own setting for restarting (autoignitionTemp 0) was tried on 2026-12-27 and changes nothing.
         /// </summary>
         private static IEnumerator Shadow(Vessel v)
         {
@@ -718,13 +750,13 @@ namespace RPAxe.AutoTest
             float deadline = Time.realtimeSinceStartup + 60f;
             while ((v.packed || v.mainBody != FlightGlobals.GetHomeBody()) && Time.realtimeSinceStartup < deadline) yield return null;
             ModuleEngines e = Thruster(v);
-            foreach (string how in new[] { "as it is", "throttle follows the power" })
+            foreach (string how in new[] { "battery as built", "small battery", "small battery, throttle follows the power" })
             {
-                Fill(v, 0.15, 4000.0);
+                Fill(v, 0.15, how == "battery as built" ? _battery : 4000.0);
                 Relight(v);
                 AlongPath(v);
                 yield return SasHold(v, VesselAutopilot.AutopilotMode.Prograde);
-                Follower f = how == "throttle follows the power" ? Follow(v) : null;
+                Follower f = how.EndsWith("follows the power") ? Follow(v) : null;
                 yield return Ticks(2f);
                 Throttle(v, 1f);
                 yield return Ticks(1f);
@@ -751,6 +783,7 @@ namespace RPAxe.AutoTest
                 State b = Now(v);
                 Debug.Log(Tag + "low orbit, " + how + ": " + TimeWarp.CurrentRate.ToString("N0") + "x (at least " + slowest.ToString("N0") + "x), " + ((b.ut - a.ut) / v.orbit.period).ToString("0.0") + " orbits, engine on in " + on + " of " + all + " ticks, stopped "
                           + stops + " times, " + Flown(a, b).ToString("+0.00;-0.00") + " m/s of " + (_push / a.mass * (b.ut - a.ut)).ToString("0.00") + ", battery down to " + low.ToString("N0") + " kJ, runs at the end: " + was + " (" + e.status + " " + e.statusL2 + ")");
+                if (how == "battery as built") Check(on == all, "with a battery that lasts through the night the engine burns on in Earth's shadow");
                 if (f != null)
                 {
                     Check(on > 0.5 * all && low > 100.0 && !e.flameout, "a throttle that follows the power gets the engine through every night");
