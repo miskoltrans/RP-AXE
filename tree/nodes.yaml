@@ -5329,11 +5329,11 @@ nodes:
     title: "Fuel from Lunar Ice"
     discipline: ResourceEngineering
     tier: 16
-    parents: [res_largeRegolithExtraction, life_isru, life_spaceFarming]
+    parents: [res_largeRegolithExtraction, life_isru]
     flavor: "Fill up on the Moon. One plant digs up ice at a pole, fills your base's water tanks and turns the rest into liquid hydrogen and oxygen, up to 5 tonnes a month. That is enough to fly a 10-tonne lander back up to orbit. It takes 100 kW, so land a reactor with it, and tanks for both. There is ice only at the Moon's two poles."
     parts: [AXE-lunar-ice-plant]
-    # ADDED 2026-12-27 (docs/PLAN-LATE-GAME.md, step 5), tier by the user, and only for the Moon. The two old parents are the drill
-    # and the chemistry, the farm is the people who live there: a mine needs a base. The part: design/Parts/AxeMoonBase.cfg.
+    # ADDED 2026-12-27 (docs/PLAN-LATE-GAME.md, step 5), tier by the user, and only for the Moon. The parents are the drill and the
+    # chemistry. It doesn't need life_spaceFarming: the user wants the two apart. The part: design/Parts/AxeMoonBase.cfg.
 
   # ---- Lane 4: probe bus families (generic, non-Mariner-branded, split US/Soviet) ----
   - id: gnc_sovietProbeBusFamily

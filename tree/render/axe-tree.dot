@@ -1049,7 +1049,6 @@ digraph AXE {
   "res_regolithExtraction" -> "res_largeRegolithExtraction" [style=solid];
   "res_largeRegolithExtraction" -> "res_lunarIceFuel" [style=solid];
   "life_isru" -> "res_lunarIceFuel" [style=solid];
-  "life_spaceFarming" -> "res_lunarIceFuel" [style=solid];
   "gnc_reactionWheelAttitude" -> "gnc_sovietProbeBusFamily" [style=solid];
   "gnc_reactionWheelAttitude" -> "gnc_usProbeBusFamily" [style=solid];
   "elec_refinedSolarSimulation" -> "elec_stationClassSolarArrays" [style=solid];

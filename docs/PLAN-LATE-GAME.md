@@ -229,7 +229,7 @@ engine).
 | Node | Part | What it does |
 |---|---|---|
 | `life_spaceFarming`, T15 (parent: permanent habitation) | farms for 2, 4 and 8 people: 14, 18.7 and 40 t | all food and oxygen for that crew, and all but 0.12 l of the water each of them needs a day. 36 kW for each person |
-| `res_lunarIceFuel`, T16 (parents: large regolith extraction, ISRU, space farming) | ice plant, 7 t, 100 kW | 172 kg of fuel a day at 5% ice, 69 kg at 2%. It fills the water tanks on the side |
+| `res_lunarIceFuel`, T16 (parents: large regolith extraction, ISRU; not the farm, the user wants the two apart) | ice plant, 7 t, 100 kW | 172 kg of fuel a day at 5% ice, 69 kg at 2%. It fills the water tanks on the side |
 
 - **The farm closes the loop** with exactly what its crew leaves: breath through a scrubber, waste, waste water. Mass in is mass out. A
   smaller crew leaves less, so the farm makes less and takes less power.
