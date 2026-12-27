@@ -3,7 +3,7 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
-## 0.9.13 — stations worth building, and late lines that lead somewhere
+## 0.9.13 — stations worth building, and a better late game
 
 - **Three ways to build a station.** Mir, or the 4.5 m station with inflatables and greenhouses: either one opens all five
   science modules. Or the big one, from Skylab to 9 m modules with the biggest labs and spin rings.
