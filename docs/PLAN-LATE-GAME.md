@@ -284,8 +284,26 @@ of seven parts: core, farm, plant, two RAPID-L reactors and two tanks with 50 la
 
 **Seen in KSP** (2026-12-27, 47 of 48). The base stands at -80.6, -150.0, upright, with 3.2% ice in the ground, and unfolding the drill
 doesn't move it. 88 kg of fuel a day at 1,000 times speed, 87 at 10,000, 99 at 100,000 and 104 after coming back. The check that failed:
-while the player was at the Space Center for 20 days it was 89 kg a day, a tenth less. The missing part is hydrogen, so it is probably
-RealFuels' boil-off for the time away; that isn't settled. The farm grows all the food for its two people, and their oxygen stays where it
+while the player was at the Space Center for 20 days it was 89 kg a day, a tenth less. The plant works just as well alone: Kerbalism's
+own steps, calculated outside the game, give the same amount either way. The fuel is lost when the base loads again.
+
+**Why, and why it matters more than it looks:** RealFuels works out the boil-off of the whole absence in one step, with the empty tank's heat
+capacity (it removes the liquid's own on purpose, `ResourceHsps.cfg`), so the tank wall seems to warm up while nobody looks. The extra loss
+grows with the third power of the time. Its formula gives 47 kg of hydrogen and 172 kg of oxygen for the 20 days, the base lost 44 and 158;
+18 and 24 would really boil away. Calculated for longer absences, for a full tank on the Moon (31,000 l of hydrogen, 15,100 l of oxygen):
+
+| away | hydrogen, 50 layers | hydrogen, 100 layers | oxygen, 50 layers | oxygen, 100 layers | hydrogen really, 50 layers |
+|---|---|---|---|---|---|
+| 30 days | 6% | 2% | 3% | 1% | 1% |
+| 60 days | 38% | 11% | 24% | 6% | 2% |
+| 90 days | all | 34% | 79% | 20% | 4% |
+| 180 days | all | all | all | all | 7% |
+
+This is so for every ship with hydrogen, methane or oxygen that nobody flies for months, not only for the base, and in RO without RP-AXE too.
+Staying with the ship during time warp avoids it. Only the 20 days are flown, the rest is the formula. Open: correct it in RP-AXE, or report
+it to RealFuels and live with it until then.
+
+The farm grows all the food for its two people, and their oxygen stays where it
 is.
 
 **A base still needs nitrogen.** Air always leaks out of it. This one lost 222 units (0.28 kg) a day, so its 15,000 units last 68 days,
