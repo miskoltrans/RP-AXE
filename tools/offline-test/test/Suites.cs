@@ -541,6 +541,10 @@ static partial class Suites
             Is(Burns(c, "ElectricCharge").GetValue("minResToLeave") == Burns(real, "ElectricCharge").GetValue("minResToLeave") && c.GetNodes("PROPELLANT").Length == 2, "  and leaves as much in the battery");
         }
 
+        // --- RealFuels counts electricity as a propellant, and wants all propellants of a pressure-fed engine in pressurized tanks. A battery is none
+        string[] fed = after.SelectMany(p => Configs(p).Where(c => Burns(c, "ElectricCharge") != null && "true".Equals(c.GetValue("pressureFed"), StringComparison.OrdinalIgnoreCase)).Select(c => p.GetValue("name") + " " + c.GetValue("name"))).ToArray();
+        Is(fed.Length == 0, "no engine that takes electricity is pressure-fed, so all of them run on batteries " + string.Join(", ", fed));
+
         // --- the switch, with the mod's own code on every engine there is
         var settings = Raw<RealFuels.RFSettings>();
         settings.engineConfigs = after.GroupBy(p => p.GetValue("name")).ToDictionary(g => g.Key, g => g.SelectMany(Configs).ToList());
