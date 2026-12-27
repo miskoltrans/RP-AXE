@@ -29,6 +29,9 @@
             "name": "BDAnimationModules"
         },
         {
+            "name": "BackgroundThrust"
+        },
+        {
             "name": "BetterTimeWarpCont"
         },
         {

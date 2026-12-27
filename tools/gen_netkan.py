@@ -59,7 +59,10 @@ DEPENDS = [
 ]
 RECOMMENDS = [
     "MechJeb2", "TestFlight", "KerbalAlarmClock", "StockAlarmClockDisabler", "TransferWindowPlannerFork",
-    "TargetInterceptPlanner", "BetterTimeWarpCont", "RSSDateTimeFormatter", "KerbalRenamer", "TextureReplacer",
+    "TargetInterceptPlanner", "BetterTimeWarpCont",
+    # Burns in time warp. Without it an ion engine needs months at physics warp, so nobody flies one (tested 2026-12-27, 0.6.12).
+    "BackgroundThrust",
+    "RSSDateTimeFormatter", "KerbalRenamer", "TextureReplacer",
     "AtmosphereAutopilot", "RCSBuildAid", "EditorExtensionsRedux", "HangerExtenderExtended", "Waterfall",
     "TexturesUnlimited", "Shabby", "Resurfaced", "Firefly", "ZTheme", "ROLoadingImages",
     "KSPTextureLoader",

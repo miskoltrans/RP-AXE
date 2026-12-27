@@ -131,7 +131,7 @@ orbit in the save would point at the wrong body).
 pack and `RP-AXE-<version>.ckan`. Install them one after the other, preset first, with
 *CKAN → File → Install from .ckan file* (CKAN takes one file per install). The Express file is the
 preset that goes with the mod: its recommended tools (MechJeb, TestFlight, alarm clock, transfer
-planners, editor helpers) and a graphics set. Its **planet textures** come as recommendations, ticked
+planners, burns in time warp, editor helpers) and a graphics set. Its **planet textures** come as recommendations, ticked
 at the preset's size: keep them, or untick one and CKAN asks which size you want (see RSS and Sol
 below). The other recommendations come from the dependencies themselves (ModularLaunchPads recommends
 Bluedog Design Bureau, RSS recommends Parallax, and so on) — **decline them** unless you want them;
@@ -240,6 +240,26 @@ doesn't get you to orbit, or doesn't give your next mission the hardware it need
 with no way to earn the science to dig back out. Before you spend, look a few nodes ahead in the
 [standalone viewer](https://miskoltrans.github.io/RP-AXE/) and check that the path reaches what you
 want to fly next. Keep a save from before big research decisions.
+
+### Flying an electric engine
+
+The ion engine of the Dawn probe pushes as hard as two sheets of paper weigh, so its burns last weeks
+or months. With [Background Thrust](https://github.com/Phantomical/BackgroundThrust) it burns in time
+warp: at 100,000 times speed a month passes in half a minute. CKAN recommends the mod together with
+RP-AXE, and the presets bring it.
+
+- **Point, start, speed up.** Hold prograde or any other direction with SAS or MechJeb's Smart
+  A.S.S., start the engine, then raise the time warp. The ship keeps following that direction.
+- **A planned burn stops by itself.** Hold the maneuver marker and start half the burn time before
+  it. Time slows down near the end, and the engine stops when the marker is used up. MechJeb's
+  "execute next node" [doesn't work in time warp yet](https://github.com/Phantomical/BackgroundThrust/issues/9).
+- **Only the ship you are flying burns.**
+- **Mind the power.** The engine always asks for the power that goes with its throttle. Far from the
+  Sun, or in a planet's shadow with a small battery, the battery runs empty and the engine goes out.
+  Start it again by hand, and throttle down until the battery holds.
+- **With Principia** no engine can run in fast time warp. The difficulty settings have a page
+  *RP-AXE* with a switch for that: electric engines push 100 times harder, for the same power and
+  the same propellant. It is off by default.
 
 ## Known issues
 

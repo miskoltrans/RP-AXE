@@ -378,7 +378,7 @@ so a player's install cannot silently differ from the one the tree was built aga
 | list | rule | count |
 |---|---|---|
 | `depends` | the stack AXE's configs and plugin bind to directly (RO, RSS, Kerbalism + RO config, Contract Configurator, CustomBarnKit, RealAntennas, KSCSwitcher, Skopos; ROUtils, Harmony, MFI for `AXE.dll`) **plus every mod the tree places parts from** (`manifest/curated-parts.tsv`), plus an `any_of` over the four RSS texture packs, light one first. The tree is balanced against exactly that part set; a missing one leaves nodes you pay science for and get nothing from. | 52 + 1 |
-| `recommends` | tools AXE integrates with when present and runs without: MechJeb, TestFlight, alarm clock, transfer planners, editor QoL, visual polish. CKAN installs them by default, untickable. | 22 |
+| `recommends` | tools AXE integrates with when present and runs without: MechJeb, TestFlight, alarm clock, transfer planners, burns in time warp (Background Thrust), editor QoL, visual polish. CKAN installs them by default, untickable. | 23 |
 | `suggests` | the author's graphics preset (RP-1 Express High, Scatterer included: it only works on RSS through RSSVE) and the two DLCs, which CKAN cannot install. Breaking Ground matters: 28 robotics parts are placed. | 12 |
 | `conflicts` | what RP-AXE replaces: RP-1 / RP-0 / RONoCareer (career layer), KCT, CommunityTechTree and HideEmptyTechNodes (tree), KRASH (simulator), NFE-DecayingRTGs (RTG model), MechJebForAll, CrowdSourcedScience; and the full VenStockRevamp, which ReStock conflicts with and VenStockRevamp-Core recommends. | 11 |
 

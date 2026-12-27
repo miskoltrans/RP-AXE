@@ -35,6 +35,9 @@
             "name": "BetterTimeWarpCont"
         },
         {
+            "name": "BackgroundThrust"
+        },
+        {
             "name": "RSSDateTimeFormatter"
         },
         {
