@@ -356,6 +356,44 @@ namespace RPAxe.AutoTest
             Check(v.Parts.Count == ElectricParts.Count, "the probe is whole after time warp (" + v.Parts.Count + " parts)");
 
             // --- a planned burn has to stop by itself
+            yield return Segment(PlannedBurn(v), "planned burn");
+
+            // --- MechJeb holds the direction instead of SAS
+            yield return Segment(MechJebHolds(v), "MechJeb");
+
+            // --- two and a half times as far from the Sun: a sixth of the light
+            yield return Segment(FarOut(v), "far from the Sun");
+
+            // --- thirty times as far: only the reactor
+            yield return Segment(ReactorFeeds(v), "reactor");
+
+            // --- through Earth's shadow
+            yield return Segment(Shadow(v), "shadow");
+
+            // --- leave the probe while it burns
+            yield return Place(v, 1.0);
+            Throttle(v, 1f);
+            yield return Ticks(2f);
+            yield return Measure(v, 10000f, "before leaving", 5.0);
+            TimeWarp.SetRate(0, true);
+            deadline = Time.realtimeSinceStartup + 20f;
+            while (v.packed && Time.realtimeSinceStartup < deadline) yield return null;
+            yield return Ticks(1f);
+            Debug.Log(Tag + "leaving with the throttle at " + v.ctrlState.mainThrottle + ", the game says: " + FlightGlobals.ClearToSave());
+            _left = Now(v);
+            _leftOrbit = v.orbit.semiMajorAxis;
+            ElectricAway = true;
+            GamePersistence.SaveGame("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
+            HighLogic.LoadScene(GameScenes.SPACECENTER);
+        }
+
+        /// <summary>One part of the flight: when it throws, that counts as a failed check, and the next part flies all the same.</summary>
+        private static IEnumerator Segment(IEnumerator test, string name) =>
+            AutoTestUtil.Guard(test, e => { Debug.LogException(e); Check(false, name + ": " + e.GetType().Name + " " + e.Message); });
+
+        private static IEnumerator PlannedBurn(Vessel v)
+        {
+            if (v.patchedConicSolver == null) { Check(false, "the game lets the probe plan burns"); yield break; }
             Fill(v, 0.15, 0.0);
             const double plan = 60.0;
             double burn = plan * v.GetTotalMass() / _push;
@@ -368,7 +406,7 @@ namespace RPAxe.AutoTest
             State before = Now(v);
             TimeWarp.SetRate(System.Array.FindIndex(TimeWarp.fetch.warpRates, r => r > 99000f), true);
             float real = Time.realtimeSinceStartup;
-            deadline = real + 150f;
+            float deadline = real + 150f;
             var rates = new List<string>();
             while (Time.realtimeSinceStartup < deadline)
             {
@@ -385,11 +423,12 @@ namespace RPAxe.AutoTest
             Check(v.ctrlState.mainThrottle <= 0f && TimeWarp.CurrentRate < 1.01f && left >= 0.0 && left < 0.01 * plan, "a planned burn of " + plan + " m/s stops by itself, " + left.ToString("0.00") + " m/s off");
             if (v.patchedConicSolver.maneuverNodes.Count > 0) node.RemoveSelf();
             yield return Settle(v);
+        }
 
-            // --- MechJeb holds the direction instead of SAS
-            yield return MechJebHolds(v);
-
-            // --- two and a half times as far from the Sun: a sixth of the light
+        private static IEnumerator FarOut(Vessel v)
+        {
+            ModuleEngines e = Thruster(v);
+            double idle = 0.0;
             yield return Place(v, 2.5);
             yield return Ticks(4f);
             yield return Balance(v, 4f, x => idle = x);
@@ -408,28 +447,6 @@ namespace RPAxe.AutoTest
             e.propellants.Remove(electric);
             e.propellants.Insert(place, electric);
             e.clampPropReceived = clamped;
-
-            // --- thirty times as far: only the reactor
-            yield return ReactorFeeds(v);
-
-            // --- through Earth's shadow
-            yield return Shadow(v);
-
-            // --- leave the probe while it burns
-            yield return Place(v, 1.0);
-            Throttle(v, 1f);
-            yield return Ticks(2f);
-            yield return Measure(v, 10000f, "before leaving", 5.0);
-            TimeWarp.SetRate(0, true);
-            deadline = Time.realtimeSinceStartup + 20f;
-            while (v.packed && Time.realtimeSinceStartup < deadline) yield return null;
-            yield return Ticks(1f);
-            Debug.Log(Tag + "leaving with the throttle at " + v.ctrlState.mainThrottle + ", the game says: " + FlightGlobals.ClearToSave());
-            _left = Now(v);
-            _leftOrbit = v.orbit.semiMajorAxis;
-            ElectricAway = true;
-            GamePersistence.SaveGame("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
-            HighLogic.LoadScene(GameScenes.SPACECENTER);
         }
 
         private static State _left;
