@@ -72,6 +72,11 @@ def is_procedural(row):
     return PROC_NAMES.search(row["name"]) or any(m in (row.get("modules") or "") for m in PROC_MODULES)
 
 
+# AXE's own parts (design/Parts/AxeHotRadiator.cfg, AxeMoonBase.cfg). RP-1 never saw them and the category median is no judgement:
+# they are copies, so their price is the original's, times two or three where the part does more.
+AXE = {"AXE-hot-radiator": 15000.0, "AXE-farm-4m": 15000.0, "AXE-farm-dome": 30000.0, "AXE-farm-9m": 50000.0, "AXE-lunar-ice-plant": 40000.0}
+
+
 def main():
     rp1 = rp1_costs()
     rows = list(csv.DictReader(open(CAPS, encoding="utf-8", errors="replace"), delimiter="\t"))
@@ -109,7 +114,9 @@ def main():
         except (TypeError, ValueError):
             mass = 0.0
         cc = cats[name]
-        if name in rp1:
+        if name in AXE:
+            out.append((name, AXE[name], "axe", cc, mass)); counts["axe"] = counts.get("axe", 0) + 1
+        elif name in rp1:
             # RP-1's own judgement wins wherever it expressed one -- INCLUDING its zeroes. It prices
             # every procedural part at 0 precisely because that part's modules compute the cost from
             # dimensions; restoring the 0 is correct, not a gap.

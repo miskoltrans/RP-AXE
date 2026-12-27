@@ -336,6 +336,7 @@ digraph AXE {
   "th_netSpacedFilm" [label="Net-Spaced Aluminised Film\nThermodynamics T7 · 216",fillcolor="#f4813a",fontcolor="#111111"];
   "th_extendedMLIWrapping" [label="Extended Multi-Layer Insulation\nThermodynamics T9 · 504",fillcolor="#f4813a",fontcolor="#111111"];
   "th_pumpedLoopRadiators" [label="Pumped-Loop Radiator Panels\nThermodynamics T9 · 504",fillcolor="#f4813a",fontcolor="#111111"];
+  "th_highTemperatureRadiator" [label="High-Temperature Radiators\nThermodynamics T16 · 2520",fillcolor="#f4813a",fontcolor="#111111"];
   "met_aluminiumCopperBalloonTank" [label="Aluminium-Copper Balloon Tankage\nMetallurgy T9 · 504",fillcolor="#8dadcc",fontcolor="#111111"];
   "met_aluminiumLithiumTankage" [label="Aluminium-Lithium Alloy Tankage\nMetallurgy T11 · 1044",fillcolor="#8dadcc",fontcolor="#111111"];
   "met_stirWeldedTankage" [label="Friction-Stir-Welded Tankage\nMetallurgy T13 · 1908",fillcolor="#8dadcc",fontcolor="#111111"];
@@ -427,6 +428,7 @@ digraph AXE {
   "res_regolithExtraction" [label="Regolith Extraction\nResourceEngineering T9 · 504",fillcolor="#b0763a",fontcolor="#111111"];
   "res_oreStorageTankage" [label="Ore Storage Tankage\nResourceEngineering T10 · 720",fillcolor="#b0763a",fontcolor="#111111"];
   "res_largeRegolithExtraction" [label="Large-Scale Regolith Extraction\nResourceEngineering T10 · 720",fillcolor="#b0763a",fontcolor="#111111"];
+  "res_lunarIceFuel" [label="Fuel from Lunar Ice\nResourceEngineering T16 · 2520",fillcolor="#b0763a",fontcolor="#111111"];
   "gnc_sovietProbeBusFamily" [label="Soviet Interplanetary Bus Family\nGuidanceControl T9 · 504",fillcolor="#8a5cd6",fontcolor="#111111"];
   "gnc_usProbeBusFamily" [label="US Deep-Space Probe Bus Family\nGuidanceControl T9 · 504",fillcolor="#8a5cd6",fontcolor="#111111"];
   "elec_stationClassSolarArrays" [label="Station-Class Solar Arrays\nElectricalPower T9 · 504",fillcolor="#ffd23f",fontcolor="#111111"];
@@ -481,6 +483,7 @@ digraph AXE {
   "life_largeStationModule" [label="Large Station Module\nLifeSupport T11 · 1044",fillcolor="#f0508a",fontcolor="#111111"];
   "life_aquacultureModule" [label="Closed-Loop Food Modules\nLifeSupport T12 · 1440",fillcolor="#f0508a",fontcolor="#111111"];
   "life_permanentHabitation" [label="Indefinite-Duration Habitability\nLifeSupport T13 · 1908",fillcolor="#f0508a",fontcolor="#111111"];
+  "life_spaceFarming" [label="Space Farming\nLifeSupport T15 · 2304",fillcolor="#f0508a",fontcolor="#111111"];
   "str_reusableLandingLeg" [label="Reusable Booster Landing Leg\nStructuresMechanisms T11 · 1044",fillcolor="#bfb08d",fontcolor="#111111"];
   "int_commercialCrewCapsule" [label="Commercial Crew Capsule\nSystemsIntegration T11 · 1044",fillcolor="#ededed",fontcolor="#111111"];
   "cmp_inflatableDecelerator" [label="Inflatable Aerodynamic Decelerator\nCompositeMaterials T11 · 1044",fillcolor="#9caf6a",fontcolor="#111111"];
@@ -521,8 +524,8 @@ digraph AXE {
   { rank=same; "jpl_modernRobotic" "fd_longLifeStorableUpper" "pc_restartableClosedCycle" "pc_syntin" "shd_multiplyRedundantFlightComputer" "comp_distributedAvionicsBus" "cmp_advancedCompositeFairings" "cryo_deepThrottleExpander" "cryo_extendedBellExpander" "cryo_operationalHydroloxUpperII" "cryo_expanderBleedUpper" "cryo_operationalFRSC" "cryo_seaLevelHydroloxNozzle" "cryo_tripropellant" "cryo_methaloxStagedCombustion" "pc_modularORSC" "fd_multiRestartStorableUpperII" "ep_highPowerHall" "ep_griddedIon" "ep_pulsedInductive" "ep_multiKilowattPPU" "nuc_methaneWorkingFluid" "nuc_flightDesignNTR" "nuc_particleBedNTR" "av_fifthGenFighterTurbofan" "gnc_dualModePropulsion" "elec_tripleJunctionCell" "tel_antennaArraying" "life_externalStowage" "life_centrifugeHabitat" "life_aquacultureModule" "nuc_fissilePropellantMagazine" "cryo_combustionTapOff" "cryo_highThrustExpander" "cryo_smallScaleMethalox" "fd_reusableGasGenKerolox" "gnc_deepThrottlingAbortLandingEngine" "ep_electricPumpFeed" }
   { rank=same; "shd_distributedAvionicsBus" "comp_digitalEngineControl" "comp_softwareDefinedFlightControl" "met_stirWeldedTankage" "th_bondedBlanketAttachment" "cryo_highExpansionNozzle" "cryo_boosterHydroloxCeiling" "cryo_reusableEngineUprating" "pc_modularORSCII" "ep_kryptonFeed" "ep_fiftyKilowattPPU" "nuc_blendedWorkingFluid" "nuc_advancedCoreNTR" "av_combinedCycleSSTO" "elec_deployableBlanketArray" "elec_metamorphicMultijunction" "tel_kaBandDownlink" "life_artificialGravityCentrifuge" "life_permanentHabitation" "cryo_expanderBoosterScale" "cryo_fullFlowMethalox" "fd_densifiedPropellantKerolox" "ep_nextGenGriddedIon" "ep_nasaHighPowerHall" "ep_magnetoplasmadynamic" }
   { rank=same; "shd_softwareDefinedFlightControl" "comp_interoperableAvionicsStandard" "cmp_compositeNozzleExtension" "cryo_extendibleNozzleDeployment" "cryo_reusableTurbopumpUprating" "ep_hundredKilowattPPU" "tel_opticalDownlink" "cryo_fullFlowMethaloxII" "fd_densifiedPropellantKeroloxII" "ep_variableSpecificImpulsePlasma" "nuc_bimodalNTR" }
-  { rank=same; "shd_interoperableAvionicsStandard" "comp_commercialOffTheShelfAvionics" "met_stainlessSteelTankage" "cryo_longLifeRestartExpander" "cryo_reusableChamberPressureCeiling" "ep_megawattPPU" "ep_kryptonHighPower" "tel_deepSpaceLaserNetwork" "fd_rapidReuseKerolox" "nuc_fissionFragmentRocket" }
-  { rank=same; "shd_commercialOffTheShelfAvionics" "cryo_extremeRestartExpander" "nuc_magneticFusionPulsePropulsion" "nuc_nuclearSaltWaterRocket" }
+  { rank=same; "shd_interoperableAvionicsStandard" "comp_commercialOffTheShelfAvionics" "met_stainlessSteelTankage" "cryo_longLifeRestartExpander" "cryo_reusableChamberPressureCeiling" "ep_megawattPPU" "ep_kryptonHighPower" "tel_deepSpaceLaserNetwork" "life_spaceFarming" "fd_rapidReuseKerolox" "nuc_fissionFragmentRocket" }
+  { rank=same; "shd_commercialOffTheShelfAvionics" "th_highTemperatureRadiator" "cryo_extremeRestartExpander" "res_lunarIceFuel" "nuc_magneticFusionPulsePropulsion" "nuc_nuclearSaltWaterRocket" }
   "hire_JPL" -> "jpl_firstSats" [style=solid];
   "jpl_firstSats" -> "jpl_appSats" [style=solid];
   "jpl_appSats" -> "jpl_firstMariner" [style=solid];
@@ -921,6 +924,8 @@ digraph AXE {
   "th_hermeticBus" -> "th_netSpacedFilm" [style=solid];
   "th_netSpacedFilm" -> "th_extendedMLIWrapping" [style=solid];
   "th_activeLouvers" -> "th_pumpedLoopRadiators" [style=solid];
+  "th_pumpedLoopRadiators" -> "th_highTemperatureRadiator" [style=solid];
+  "nuc_fissionFragmentRocket" -> "th_highTemperatureRadiator" [style=solid];
   "str_balloonTank" -> "met_aluminiumCopperBalloonTank" [style=solid];
   "met_aluminiumCopperTankage" -> "met_aluminiumCopperBalloonTank" [style=solid];
   "met_aluminiumCopperBalloonTank" -> "met_aluminiumLithiumTankage" [style=solid];
@@ -1042,6 +1047,9 @@ digraph AXE {
   "rob_surfaceMobility" -> "res_regolithExtraction" [style=solid];
   "res_regolithExtraction" -> "res_oreStorageTankage" [style=solid];
   "res_regolithExtraction" -> "res_largeRegolithExtraction" [style=solid];
+  "res_largeRegolithExtraction" -> "res_lunarIceFuel" [style=solid];
+  "life_isru" -> "res_lunarIceFuel" [style=solid];
+  "life_spaceFarming" -> "res_lunarIceFuel" [style=solid];
   "gnc_reactionWheelAttitude" -> "gnc_sovietProbeBusFamily" [style=solid];
   "gnc_reactionWheelAttitude" -> "gnc_usProbeBusFamily" [style=solid];
   "elec_refinedSolarSimulation" -> "elec_stationClassSolarArrays" [style=solid];
@@ -1103,6 +1111,7 @@ digraph AXE {
   "life_bioregenerativeECLSS" -> "life_aquacultureModule" [style=solid];
   "life_aquacultureModule" -> "life_permanentHabitation" [style=solid];
   "life_centrifugeHabitat" -> "life_permanentHabitation" [style=solid];
+  "life_permanentHabitation" -> "life_spaceFarming" [style=solid];
   "str_fixedLanderLegs" -> "str_reusableLandingLeg" [style=solid];
   "int_apolloBlockIII" -> "int_commercialCrewCapsule" [style=solid];
   "cmp_extremeAtmosphericEntry" -> "cmp_inflatableDecelerator" [style=solid];

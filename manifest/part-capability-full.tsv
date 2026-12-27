@@ -210,6 +210,7 @@ sspx-core-375-1	crewpod	life_largeStationModule	11	LifeSupport	12.57	6.75m Stati
 sspx-core-5-1	crewpod	life_largeStationModule	11	LifeSupport	22.912	9m Station Core	StationPartsExpansionRedux								4.71369	108000		1.5		0.00128337	29.4045			773.15			5
 sspx-dome-cupola-5-1	crewpod	life_largeObservationDome	11	LifeSupport	16.715	9m Observation Dome	StationPartsExpansionRedux									0		1.5						773.15			2
 sspx-greenhouse-25-1	crewpod	life_bioregenerativeECLSS	11	LifeSupport	14.0	4.5m Greenhouse Module	StationPartsExpansionRedux									0								773.15			2
+AXE-farm-4m	crewpod	life_spaceFarming	15	LifeSupport	14.0	4.5m Farm Module	RP-AXE									0								773.15			2
 sspx-habitation-375-1	crewpod	life_largeStationModule	11	LifeSupport	19.249	6.75m Habitation Module (Large)	StationPartsExpansionRedux								6.73282	129600								773.15			12
 sspx-habitation-375-3	crewpod	life_largeStationModule	11	LifeSupport	7.061	6.75m Habitation Module (Shielded)	StationPartsExpansionRedux								18.4606	130350								773.15			6
 sspx-habitation-5-1	crewpod	life_largeStationModule	11	LifeSupport	16.371	9m Habitation Module (Large)	StationPartsExpansionRedux								6.62757	108500								773.15			14
@@ -223,12 +224,14 @@ sspx-lab-375-1	crewpod	life_largeStationModule	11	LifeSupport	16.873	6.75m Stati
 sspx-lab-5-1	crewpod	life_largeStationModule	11	LifeSupport	30.0	9m Station Science Lab	StationPartsExpansionRedux									0								773.15			4
 sspx-aquaculture-375-1	crewpod	life_aquacultureModule	12	LifeSupport	21.0	6.75m Aquaculture Module	StationPartsExpansionRedux									0								773.15			3
 sspx-dome-greenhouse-5-1	crewpod	life_largeGreenhouseDome	12	LifeSupport	18.715	9m Greenhouse Dome	StationPartsExpansionRedux									0								773.15			2
+AXE-farm-dome	crewpod	life_spaceFarming	15	LifeSupport	18.715	9m Farm Dome	RP-AXE									0								773.15			2
 sspx-dome-habitation-5-1	crewpod	life_largeScaleHabitat	12	LifeSupport	19.715	9m Habitation Dome	StationPartsExpansionRedux								5.47806	108000								773.15			6
 sspx-expandable-centrifuge-375-1	crewpod	life_artificialGravityCentrifuge	12	LifeSupport	51.03	6.75m Expandable Centrifuge (43m Diameter)	StationPartsExpansionRedux									0								773.15			14
 sspx-expandable-centrifuge-375-2	crewpod	life_centrifugeHabitat	12	LifeSupport	36.45	6.75m Expandable Centrifuge (36m Diameter)	StationPartsExpansionRedux									0								773.15			10
 sspx-expandable-centrifuge-5-1	crewpod	life_artificialGravityCentrifuge	12	LifeSupport	71.0	9m Extendable Centrifuge (43m Diameter)	StationPartsExpansionRedux									0								773.15			16
 sspx-greenhouse-375-1	crewpod	life_aquacultureModule	12	LifeSupport	17.0	6.75m Greenhouse Module	StationPartsExpansionRedux									0								773.15			3
 sspx-greenhouse-5-1	crewpod	life_aquacultureModule	12	LifeSupport	40.0	9m Greenhouse	StationPartsExpansionRedux									0								773.15			4
+AXE-farm-9m	crewpod	life_spaceFarming	15	LifeSupport	40.0	9m Farm Module	RP-AXE									0								773.15			4
 sspx-inflatable-centrifuge-125-1	crewpod	life_centrifugeHabitat	12	LifeSupport	16.0	2.25m Inflatable Centrifuge (16m Diameter)	StationPartsExpansionRedux									0								773.15			6
 sspx-inflatable-centrifuge-125-2	crewpod	life_centrifugeHabitat	12	LifeSupport	6.0	2.25m Inflatable Centrifuge (13m Diameter)	StationPartsExpansionRedux									0								773.15			4
 sspx-inflatable-centrifuge-25-1	crewpod	life_centrifugeHabitat	12	LifeSupport	25.0	4.5m Inflatable Centrifuge (25m Diameter)	StationPartsExpansionRedux									0								773.15			8
@@ -1523,6 +1526,7 @@ ROC-BigGeminiNose	structural	int_bigGeminiLogistics	9	SystemsIntegration	0.08657
 ca_vor_dish	structural	tel_deepSpaceProbeAntennas	9	Telecommunications	0.02	4MV-1 Spacecraft Bus Parabolic Antenna	CoatlAerospace									0								873.15			0
 dish_L	structural	tel_deepSpaceProbeAntennas	9	Telecommunications	0.053	Voyager 1 & 2 Parabolic Antenna	CoatlAerospace									0								873.15			0
 foldingRadLarge	structural	th_pumpedLoopRadiators	9	Thermodynamics	3.788	EATCS Retractable Radiator (Large)	Squad									0								448			0
+AXE-hot-radiator	structural	th_highTemperatureRadiator	16	Thermodynamics	3.788	High-Temperature Folding Radiator	RP-AXE									0								1700			0
 foldingRadMed	structural	th_pumpedLoopRadiators	9	Thermodynamics	1.263	EATCS Retractable Radiator (Medium)	Squad									0								448			0
 foldingRadSmall	structural	th_pumpedLoopRadiators	9	Thermodynamics	1.109	EATCS Retractable Radiator (Small)	Squad									0								448			0
 groundAnchor	structural	res_regolithExtraction	9	ResourceEngineering	0.05	Stamp-O-Tron Ground Anchor	Squad									0								698			0
@@ -1590,6 +1594,7 @@ gdish_intended	structural	jpl_shuttleFlagships	10	SystemsIntegration	0.05	Galile
 kerbalism-ISRU	structural	life_isru	10	LifeSupport	0.8	ISRU	KerbalismConfig									0								1073.15			0
 kerbalism-chemicalplant	structural	life_isru	10	LifeSupport	0.04	Chemical Plant	KerbalismConfig									0								1073.15			0
 kerbalism-large-drill	structural	res_largeRegolithExtraction	10	ResourceEngineering	0.04	Large Regolith Harvester	Squad									0								1073.15			0
+AXE-lunar-ice-plant	structural	res_lunarIceFuel	16	ResourceEngineering	7.0	Lunar Ice Fuel Plant	RP-AXE									0								1073.15			0
 kerbalism-miniISRU	structural	life_isru	10	LifeSupport	0.2	Mini ISRU	KerbalismConfig									0								1073.15			0
 mer_dish	structural	tel_deepSpaceParabolic	10	Telecommunications	0.11	Cassini Parabolic Antenna	CoatlAerospace									0								873.15			0
 rana_mount_srf_1	structural	str_soforaTruss	10	StructuresMechanisms	0.01	Sofora / Rapana Girder Mount	Tantares									0								1073.15			0

@@ -1443,6 +1443,7 @@ Squad	evaCylinder	EVA Fuel Cylinders
 Squad	evaJetpack	EVA Jetpack
 Squad	flag	
 Squad	foldingRadLarge	EATCS Retractable Radiator (Large)
+RP-AXE	AXE-hot-radiator	High-Temperature Folding Radiator
 Squad	foldingRadMed	EATCS Retractable Radiator (Medium)
 Squad	foldingRadSmall	EATCS Retractable Radiator (Small)
 Squad	fuelLine	FTX-2 External Fuel Duct
@@ -1452,6 +1453,7 @@ Squad	groundLight2	Work Lamp (Stand)
 Squad	ionEngine	NSTAR Gridded Ion Thruster
 Squad	kerbalism-drill	Regolith Harvester
 Squad	kerbalism-large-drill	Large Regolith Harvester
+RP-AXE	AXE-lunar-ice-plant	Lunar Ice Fuel Plant
 Squad	ladder1	Pegasus I Mobility Enhancer
 Squad	landerCabinMedium	Mk1 Lander Can Advanced
 Squad	landerCabinSmall	Mk1 Lander Can
@@ -1652,6 +1654,7 @@ StationPartsExpansionRedux	sspx-docking-125-1	Extendable NASA Docking System
 StationPartsExpansionRedux	sspx-dome-5-1	9m Dome
 StationPartsExpansionRedux	sspx-dome-cupola-5-1	9m Observation Dome
 StationPartsExpansionRedux	sspx-dome-greenhouse-5-1	9m Greenhouse Dome
+RP-AXE	AXE-farm-dome	9m Farm Dome
 StationPartsExpansionRedux	sspx-dome-habitation-5-1	9m Habitation Dome
 StationPartsExpansionRedux	sspx-expandable-centrifuge-375-1	6.75m Expandable Centrifuge (43m Diameter)
 StationPartsExpansionRedux	sspx-expandable-centrifuge-375-2	6.75m Expandable Centrifuge (36m Diameter)
@@ -1659,8 +1662,10 @@ StationPartsExpansionRedux	sspx-expandable-centrifuge-5-1	9m Extendable Centrifu
 StationPartsExpansionRedux	sspx-extendable-tube-125-1	2.25m Extendable Crew Tube
 StationPartsExpansionRedux	sspx-extendable-tube-25-1	4.5m Extendable Crew Tube
 StationPartsExpansionRedux	sspx-greenhouse-25-1	4.5m Greenhouse Module
+RP-AXE	AXE-farm-4m	4.5m Farm Module
 StationPartsExpansionRedux	sspx-greenhouse-375-1	6.75m Greenhouse Module
 StationPartsExpansionRedux	sspx-greenhouse-5-1	9m Greenhouse
+RP-AXE	AXE-farm-9m	9m Farm Module
 StationPartsExpansionRedux	sspx-habitation-125-1	2.25m Habitation Module
 StationPartsExpansionRedux	sspx-habitation-1875-1	3.38m Habitation Module (Long)
 StationPartsExpansionRedux	sspx-habitation-1875-2	3.38m Habitation Module (Short)

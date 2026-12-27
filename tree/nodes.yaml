@@ -4233,12 +4233,21 @@ nodes:
     discipline: Thermodynamics
     tier: 9
     parents: [th_activeLouvers]
-    flavor: "Pump a ship's heat out into panels that radiate it away. Crew cabins, stations and power reactors bring their own cooling, so they don't need these. The Mini-Mag Orion at tier 16 does: three of the big folding panels keep it running. Take this node when you build one."
+    flavor: "Pump a ship's heat out into panels that radiate it away. Crew cabins, stations and power reactors bring their own cooling, so they don't need these. The Mini-Mag Orion at tier 16 does: three of the big folding panels keep it running. Take this node when you build one, or on the way to the hot radiators for the fission-fragment rocket."
     parts: [radPanelLg, radPanelSm, radPanelEdge, foldingRadLarge, foldingRadMed, foldingRadSmall]
     # King EATCS radiator panels (the Shuttle orbiter's own payload-bay radiators). Continues
     # th_activeLouvers' ACTIVE heat-rejection side (th_hermeticBus's passive side continues separately in
     # th_extendedMLIWrapping, above) - scaled from a probe's small adjustable louvers to a pumped-coolant-
     # loop panel array sized for station/Shuttle-class waste heat.
+  - id: th_highTemperatureRadiator
+    title: "High-Temperature Radiators"
+    discipline: Thermodynamics
+    tier: 16
+    parents: [th_pumpedLoopRadiators, nuc_fissionFragmentRocket]
+    flavor: "The missing piece for the fission-fragment and salt water rockets. Each of them makes hundreds of megawatts of heat, and with the old panels you need 300 to 500 of them. These glow orange and get rid of 50 times as much, so 11 are enough, or 7 for the salt water rocket. Power reactors don't need them, they bring their own cooling."
+    parts: [AXE-hot-radiator]
+    # ADDED 2026-12-27 (docs/PLAN-LATE-GAME.md, step 4). The user's pick: the engine stays at tier 15, where it runs at a price, and
+    # the future makes it usable. So the engine is a parent of its own radiator. The part: design/Parts/AxeHotRadiator.cfg.
   - id: met_aluminiumCopperBalloonTank
     title: "Aluminium-Copper Balloon Tankage"
     discipline: Metallurgy
@@ -5316,6 +5325,15 @@ nodes:
     parents: [res_regolithExtraction]
     flavor: "The same drill, scaled up for a real mining rate instead of a proof of concept — the difference between sampling a world and living off it."
     parts: [kerbalism-large-drill]
+  - id: res_lunarIceFuel
+    title: "Fuel from Lunar Ice"
+    discipline: ResourceEngineering
+    tier: 16
+    parents: [res_largeRegolithExtraction, life_isru, life_spaceFarming]
+    flavor: "Fill up on the Moon. One plant digs up ice at a pole, fills your base's water tanks and turns the rest into liquid hydrogen and oxygen, up to 5 tonnes a month. That is enough to fly a 10-tonne lander back up to orbit. It takes 100 kW, so land a reactor with it, and tanks for both. There is ice only at the Moon's two poles."
+    parts: [AXE-lunar-ice-plant]
+    # ADDED 2026-12-27 (docs/PLAN-LATE-GAME.md, step 5), tier by the user, and only for the Moon. The two old parents are the drill
+    # and the chemistry, the farm is the people who live there: a mine needs a base. The part: design/Parts/AxeMoonBase.cfg.
 
   # ---- Lane 4: probe bus families (generic, non-Mariner-branded, split US/Soviet) ----
   - id: gnc_sovietProbeBusFamily
@@ -5795,7 +5813,7 @@ nodes:
     discipline: LifeSupport
     tier: 11
     parents: [life_modularHabitat, life_crewedExperimentBay]
-    flavor: "Close the loop with living things: a greenhouse that grows food and scrubs carbon dioxide back into oxygen, turning the open-loop consumables chain toward a self-sustaining one. The first bioregenerative step for missions too long to resupply."
+    flavor: "A greenhouse that turns the crew's breath back into oxygen. The 4.5 m module does it for seven people and saves a third of their water, as long as your scrubber keeps the carbon dioxide. Fresh food is only a treat, about 4% of what they eat, so keep packing supplies. The Sabatier reactor and the Elektron do the same job with machines."
     parts: [sspx-greenhouse-25-1, sspx-cupola-greenhouse-125-1, USSabatier, USElektron]
     upgrades: [AXE-US2-ChemPlant-Slots]   # US2 chemical-plant +1 slot; = AxeKerbalismTechRemap longTermLifeSupport
     # USSabatier + USElektron ADDED 2026-08-27 (US2 sandbox promotion), for the same reason: both are
@@ -5984,7 +6002,7 @@ nodes:
     discipline: LifeSupport
     tier: 12
     parents: [life_bioregenerativeECLSS]
-    flavor: "Grow real food. The 9 m greenhouse feeds one person in full, the fish tanks almost one, and each makes enough oxygen for a whole crew. Your first greenhouse only feeds a fifth of a person. They are heavy and the big one takes 8 kW, so they pay off where no supply ship comes for years: on bases far from home."
+    flavor: "Bigger greenhouses and fish tanks for big crews: each makes the oxygen for ten people or more, if your scrubber keeps the carbon dioxide. Fresh food is still only a treat, about 4% of what the crew eats. They lead to bases where people can stay for good at tier 13, and to farms that really feed them at tier 15."
     parts: [sspx-aquaculture-375-1, sspx-greenhouse-375-1, sspx-greenhouse-5-1, sspx-dome-greenhouse-5-1]
     # 2026-12-27 (docs/PLAN-LATE-GAME.md, step 2): life_largeGreenhouseDome (one part) folded in.
   # ---- LifeSupport capstone: the limit stops being the hardware and becomes the person ----
@@ -6004,6 +6022,14 @@ nodes:
     # GravityRing centrifuges at 150 W + 5 L. It reaches 40 landed habitat parts and all 6 centrifuges,
     # which is why both lines are parents: a closed food loop and artificial gravity are what separate
     # permanent habitation from merely long. Nothing else in the tree carries this upgrade.
+  - id: life_spaceFarming
+    title: "Space Farming"
+    discipline: LifeSupport
+    tier: 15
+    parents: [life_permanentHabitation]
+    flavor: "The first greenhouses that feed a whole crew. There is a module for two people, a dome for four and a big module for eight. Out of the crew's breath, waste and waste water they make all its food and oxygen and nearly all its water, so a base no longer waits for supply ships. They are heavy and take 36 kW per person: bring a reactor, and a scrubber that keeps the carbon dioxide."
+    parts: [AXE-farm-4m, AXE-farm-dome, AXE-farm-9m]
+    # ADDED 2026-12-27 (docs/PLAN-LATE-GAME.md, step 5), tier by the user. The parts: design/Parts/AxeMoonBase.cfg.
 
   # ---- StructuresMechanisms: annular / strongback trusses + reusable landing leg ----
   - id: str_reusableLandingLeg
@@ -6277,7 +6303,7 @@ nodes:
     discipline: NuclearEngineering
     tier: 15
     parents: [nuc_bimodalNTR]
-    flavor: "Let the fission fragments themselves be the exhaust — no propellant to heat, no working fluid at all, just the reaction products flying straight out at a meaningful fraction of the speed of light. The highest specific impulse anything in this tree will ever reach."
+    flavor: "Let the split atoms themselves be the exhaust. No other engine gets so much speed out of its fuel, but it pushes gently and burns for months in time warp. The bigger one adds hydrogen for a hundred times the push, enough to bring a crew to Jupiter in months instead of years. The catch is heat: you need 300 to 500 of today's panels, so it flies at a price until the hot radiators at tier 16. It also leads to the Mini-Mag Orion and the salt water rocket."
     parts: [RO-fftdustyplasmaffre, fft-ffre-plasma-1]
     upgrades: [RFTech-nuclear-tltech7]    # class-N tech level: fission-fragment generation
     # King Dusty Plasma FFRE; the "Afterburning" mark (fft-ffre-plasma-1, one tech tier later) injects
@@ -6299,7 +6325,7 @@ nodes:
     discipline: NuclearEngineering
     tier: 16
     parents: [nuc_fissionFragmentRocket]
-    flavor: "Dissolve fissile salts in water and let the mixture go critical continuously as it streams through the chamber — the reactor doesn't heat the propellant, the reactor IS the propellant. The wildest, most engineering-fiction concept in the curated set."
+    flavor: "An engine for people in a hurry. Uranium salts in water start to split as they stream through the chamber, so the fuel is its own reactor. It pushes a thousand-tonne ship at almost 1 g and still gets 18 times as much out of its fuel as a hydrogen engine. It needs seven of the hot radiators at tier 16, or over 400 of the old ones. Don't fire it near anything you like."
     parts: [fft-nswr-2]
     upgrades: [RFTech-nuclear-tltech8]    # class-N top rung. RealFuels defines TLTECH0..8 but ONLY for class N
                                           # (every other class stops at 7), and RP-1 maps only 0..7 — so upstream
