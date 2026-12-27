@@ -10,7 +10,7 @@ using KSP.UI.Screens;
 using UnityEngine;
 using static World;
 
-static class Suites
+static partial class Suites
 {
     static int _pass, _fail;
     static string _root, _repo;
@@ -34,6 +34,7 @@ static class Suites
             case "bus": Bus(a[1]); break;
             case "rcs": Rcs(a[1]); break;
             case "electric": Electric(a[1], a[2]); break;
+            case "power": Power(); break;
             default: throw new ArgumentException(a[0]);
         }
         foreach (string e in Errors.Distinct().Take(5)) Console.WriteLine("LOGGED " + e.Substring(0, Math.Min(400, e.Length)));
