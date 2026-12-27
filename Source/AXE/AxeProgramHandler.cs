@@ -31,6 +31,8 @@ namespace RPAxe
 
         private readonly HashSet<string> _active = new HashSet<string>();
         private readonly HashSet<string> _concluded = new HashSet<string>();
+        // One-time rules of AxeMovedParts this career has had.
+        private readonly HashSet<string> _movedOnce = new HashSet<string>();
 
         public override void OnAwake()
         {
@@ -155,8 +157,8 @@ namespace RPAxe
 
             // Careers that started a program before pads came with it.
             AxeProgramPads.Grant(new HashSet<string>(_active.Concat(_concluded)));
-            // Careers that bought a part before it moved to another node.
-            AxeMovedParts.Apply();
+            // Careers that had something before it moved in the tech tree.
+            AxeMovedParts.Apply(_movedOnce);
 
             // Unconditional, not just when the repair loop changed something: `enabled` is static
             // per KSP session, so a save loaded after another one carries the previous career's
@@ -171,6 +173,8 @@ namespace RPAxe
                 node.AddValue("activeProgram", p);
             foreach (string p in _concluded)
                 node.AddValue("concludedProgram", p);
+            foreach (string rule in _movedOnce)
+                node.AddValue("movedOnce", rule);
         }
 
         public override void OnLoad(ConfigNode node)
@@ -179,6 +183,9 @@ namespace RPAxe
             // no such keys and loads as "nothing concluded yet", which is correct.
             _active.Clear();
             _concluded.Clear();
+            _movedOnce.Clear();
+            foreach (string rule in node.GetValues("movedOnce"))
+                _movedOnce.Add(rule);
             foreach (string p in node.GetValues("activeProgram"))
                 _active.Add(p);
             foreach (string p in node.GetValues("concludedProgram"))

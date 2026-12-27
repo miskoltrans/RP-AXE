@@ -1321,16 +1321,35 @@ def merge_placement(nodes, by):
         if node in by: by[node]["upgrades"].append(up)
     return p2n, u2n
 
-def check_moved_parts(p2n):
-    """design/Tree/AxeMovedParts.cfg (hand-written) lets a career keep a part it bought before the part moved. A line
-    whose `to` is not where the part sits now would do nothing in game, so it fails the build."""
+def check_moved_parts(p2n, by):
+    """design/Tree/AxeMovedParts.cfg (hand-written) lets a career keep what it had before something moved in the tree. A
+    line that does not match the tree would do nothing in game, or hand out the wrong node, so it fails the build."""
     text = re.sub(r"//.*", "", open(os.path.join(OUTD, "AxeMovedParts.cfg"), encoding="utf-8").read())
-    moves = [dict(re.findall(r"(\w+) = (\S+)", b)) for b in re.findall(r"MOVE\s*\{([^}]*)\}", text)]
-    bad = [m for m in moves if p2n.get(m.get("part")) != m.get("to") or m.get("from") == m.get("to")]
+    rules = [(kind, dict(re.findall(r"(\w+) = (.+?)\s*$", body, re.M)))
+             for kind, body in re.findall(r"\b(MOVE|NODE|EXPERIMENTS)\s*\{([^}]*)\}", text)]
+    labs = os.path.join(OUTD, "..", "Science", "KerbalismLab", "Experiments")
+    bad = []
+    for kind, r in rules:
+        old, new = r.get("from"), r.get("to")
+        if new not in by or old == new:
+            bad.append(f"{kind} {old} -> {new}: {new} is not a node to move to")
+        elif kind == "MOVE" and p2n.get(r.get("part")) != new:
+            bad.append(f"{r.get('part')} sits on {p2n.get(r.get('part'))}, not {new}")
+        elif kind == "NODE" and (old in by or not r.get("title")):
+            bad.append(f"NODE {old}: " + ("still in the tree, so every new career would get " + new if old in by else "no title"))
+        elif kind == "EXPERIMENTS":
+            if old not in by:
+                bad.append(f"EXPERIMENTS {old} is gone from the tree, use NODE")
+            for name in re.split(r",\s*", r.get("names", "")):
+                path = os.path.join(labs, name + ".cfg")
+                gate = os.path.exists(path) and re.search(r"UnlockTech = (\S+)", open(path, encoding="utf-8").read())
+                if not gate or gate[1] != new:
+                    bad.append(f"experiment {name} opens with {gate[1] if gate else 'nothing'}, not {new}")
     if bad:
-        die("AxeMovedParts.cfg does not match the tree: " + "; ".join(
-            f"{m.get('part')} sits on {p2n.get(m.get('part'))}, not {m.get('to')}" for m in bad))
-    print(f"moved parts: {len(moves)} kept for careers that bought them, all on their new node")
+        die("AxeMovedParts.cfg does not match the tree: " + "; ".join(bad))
+    n = collections.Counter(kind for kind, _ in rules)
+    print(f"moved parts: {n['MOVE']} parts, {n['NODE']} removed nodes and {n['EXPERIMENTS']} sets of experiments "
+          "kept for careers that had them")
 
 def emit_placement_patch(p2n, u2n, grant2n=None, parking="parking"):
     """@PART/@PARTUPGRADE TechRequired assignment. First PARK every part/upgrade on the parking node,
@@ -2695,7 +2714,7 @@ def main():
     emit_standalone()                              # re-bundle axe-tree-standalone.html so it never lags tree-data.js
     grant2n = {g: n["id"] for n in nodes for g in (n.get("grants") or [])}
     emit_placement_patch(p2n, u2n, grant2n)
-    check_moved_parts(p2n)
+    check_moved_parts(p2n, by)
     print(f"placement: {len(p2n)} parts + {len(u2n)} upgrades + {len(grant2n)} grant tokens homed onto "
           f"{len(set(p2n.values())|set(u2n.values())|set(grant2n.values()))} nodes -> AxePartPlacement.cfg")
     check_unplaced_upgrades(u2n, grant2n)   # inventory: which upgrades fell through to `parking`

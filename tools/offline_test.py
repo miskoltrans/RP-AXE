@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test contracts, launch pads, moved parts, the avionics bus and RCS levels without starting KSP. About 20 seconds, little memory.
+"""Test contracts, launch pads, what moved in the tree, samples, the avionics bus and RCS levels without starting KSP. About 20 seconds, little memory.
 
     python tools/offline_test.py [--ksp C:/git/ksp/Instance] [-v] [suite ...]
 
@@ -36,7 +36,8 @@ def main():
     build("test", env)
     cache = ksp / "GameData" / "ModuleManager.ConfigCache"
     jobs = [["attitude"], ["ignition"], ["spin"], ["landing"], ["text"], ["pads", str(cache)], ["bus", str(cache)], ["rcs", str(cache)],
-            ["moved", str(HERE.parents[1] / "GameData/RP-AXE/design/Tree")]]
+            ["moved", str(HERE.parents[1] / "GameData/RP-AXE/design/Tree")],
+            ["home", str(HERE.parents[1] / "GameData/RP-AXE/design/Science/KerbalismLab/StationExperiments.cfg")]]
     jobs += [["missions", str(cache), str(i), str(SHARDS)] for i in range(SHARDS)]
     if a.suites:
         jobs = [j for j in jobs if j[0] in a.suites]

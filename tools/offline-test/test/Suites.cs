@@ -29,6 +29,7 @@ static class Suites
             case "missions": Missions(a[1], int.Parse(a[2]), int.Parse(a[3]), a.Skip(4).ToArray()); break;
             case "pads": Pads(a[1]); break;
             case "moved": Moved(a[1]); break;
+            case "home": Home(a[1]); break;
             case "text": Text(); break;
             case "bus": Bus(a[1]); break;
             case "rcs": Rcs(a[1]); break;
@@ -247,7 +248,7 @@ static class Suites
         Career(); int count = Grant(list.SelectMany(p => p.GetValues("program")).Distinct().ToArray()).Count; Is(count == list.Count, "a career with all of them gets all " + list.Count + " pads at once");
     }
 
-    // ------------------------------------------------------------------ parts that moved: you keep what you bought
+    // ------------------------------------------------------------------ what moved in the tree: you keep what you had
     static bool MovedNodes(string typeName, ref ConfigNode[] __result) { __result = typeName == "AXE_MOVED_PARTS" ? _padConfig.ToArray() : new ConfigNode[0]; return false; }
     static bool MovedTell(List<string> opened) { Told.AddRange(opened); return false; }
 
@@ -267,10 +268,13 @@ static class Suites
         var loader = Raw<PartLoader>(); Set(null, "Instance", loader, typeof(PartLoader));
         // KSP itself turns _ into . in part names, so the loaded parts are named that way here too.
         loader.loadedParts = moves.Select(m => new AvailablePart { name = m.GetValue("part").Replace('_', '.'), title = m.GetValue("part"), TechRequired = m.GetValue("to") }).ToList();
+        List<ConfigNode> gone = _padConfig.SelectMany(c => c.GetNodes("NODE")).ToList(), labs = _padConfig.SelectMany(c => c.GetNodes("EXPERIMENTS")).ToList();
         ResearchAndDevelopment.Instance = Raw<ResearchAndDevelopment>();
         var tech = new Dictionary<string, ProtoTechNode>(); Set(ResearchAndDevelopment.Instance, "protoTechNodes", tech);
         MethodInfo apply = moved.GetMethod("Apply", Members);
-        List<string> Apply() { Told.Clear(); return (List<string>)apply.Invoke(null, null); }
+        List<string> Apply(HashSet<string> once = null) { Told.Clear(); return (List<string>)apply.Invoke(null, new object[] { once ?? new HashSet<string>() }); }
+        bool Owned(string id) => tech.ContainsKey(id) && tech[id].state == RDTech.State.Available;
+        int Price(string id) => int.Parse(_tree.GetNodes("RDNode").First(n => n.GetValue("id") == id).GetValue("cost"));
         ProtoTechNode Have(string id, params AvailablePart[] p) => tech[id] = new ProtoTechNode { techID = id, state = RDTech.State.Available, partsPurchased = p.ToList() };
         AvailablePart Part(ConfigNode m) => loader.loadedParts.First(p => p.title == m.GetValue("part"));
 
@@ -292,6 +296,78 @@ static class Suites
         }
         tech.Clear(); Have("start"); Have(moves[0].GetValue("from"), Part(moves[0])); Part(moves[0]).TechRequired = "elsewhere";
         Is(Apply().Count == 0 && !tech.ContainsKey(moves[0].GetValue("to")), "a line that no longer matches the part's node gives nothing");
+
+        foreach (ConfigNode g in gone)
+        {
+            string from = g.GetValue("from"), to = g.GetValue("to"), title = g.GetValue("title");
+            var stays = new AvailablePart { name = "stays", title = "stays", TechRequired = to }; var left = new AvailablePart { name = "left", title = "left", TechRequired = "elsewhere" };
+            tech.Clear(); Have("start"); Have(from, stays, left);
+            Is(Apply().Count == 1 && Told.Count == 1 && Told[0].StartsWith(title + ": ") && Owned(to) && tech[to].scienceCost == Price(to) && tech[to].partsPurchased.SequenceEqual(new[] { stays }) && tech[from].partsPurchased.SequenceEqual(new[] { left }),
+                title + ": researched before it went, so " + to + " is researched, with the bought parts that sit there now");
+            Is(Apply().Count == 0 && Told.Count == 0 && tech[to].partsPurchased.Count == 1, "  next load: nothing changes and nothing is said");
+            tech.Clear(); Have("start"); Have(from);
+            Is(Apply().Count == 1 && Owned(to) && tech[to].partsPurchased.Count == 0, "  researched without buying its parts: the node, no parts");
+            tech.Clear(); Have("start"); Have(from, stays); Have(to);
+            Is(Apply().Count == 0 && Told.Count == 0 && tech[to].partsPurchased.SequenceEqual(new[] { stays }), "  new node already researched: the parts stay bought, no message");
+            tech.Clear(); Have("start"); Is(Apply().Count == 0 && tech.Count == 1, "  never researched: nothing happens");
+        }
+        // Several removed nodes that end in one: one node, one line in the message.
+        foreach (var into in gone.GroupBy(g => g.GetValue("to")).Where(q => q.Count() > 1))
+        {
+            tech.Clear(); Have("start"); foreach (ConfigNode g in into) Have(g.GetValue("from"));
+            Is(Apply().Count == 1 && Told.Count == 1 && Owned(into.Key), "all " + into.Count() + " nodes that became " + into.Key + " at once: it is given and named once");
+        }
+
+        foreach (ConfigNode l in labs)
+        {
+            string names = l.GetValue("names"), from = l.GetValue("from"), to = l.GetValue("to");
+            var once = new HashSet<string>(); tech.Clear(); Have("start"); Have(from);
+            Is(Apply(once).Count(t => t.StartsWith(names + ": ")) == 1 && Owned(to) && tech[to].partsPurchased.Count == 0 && tech[to].scienceCost == Price(to), names + ": an old career that owns " + from + " gets " + to + ", its parts still to buy");
+            Is(Apply(once).Count == 0 && Told.Count == 0, "  next load: nothing changes and nothing is said");
+            once.Clear(); tech.Clear(); Have("start"); Apply(once); Have(from);
+            Is(once.Count == labs.Count && Apply(once).Count == 0 && !tech.ContainsKey(to), "  a new career that researches " + from + " later gets nothing extra");
+            once.Clear(); tech.Clear(); Have("start"); Have(from); Have(to); foreach (ConfigNode o in labs) Have(o.GetValue("to"));
+            Is(Apply(once).Count == 0 && Told.Count == 0, "  both owned already: nothing is said");
+        }
+
+        // The one-time rules survive a save: what the program handler writes, it reads back.
+        var handler = Raw<RPAxe.AxeProgramHandler>(); foreach (string f in new[] { "_active", "_concluded", "_movedOnce" }) Set(handler, f, new HashSet<string>());
+        var saved = (HashSet<string>)Get(handler, "_movedOnce"); saved.UnionWith(labs.Select(l => l.GetValue("from") + ">" + l.GetValue("to")));
+        var file = new ConfigNode("SCENARIO"); handler.OnSave(file); file = ConfigNode.Parse(file.ToString()).GetNode("SCENARIO"); var want = saved.OrderBy(x => x).ToList(); saved.Clear();
+        handler.OnLoad(file); Is(want.Count == labs.Count && saved.OrderBy(x => x).SequenceEqual(want), "the save remembers which one-time rules a career has had");
+        handler.OnLoad(new ConfigNode("SCENARIO")); Is(saved.Count == 0, "another career starts without them");
+    }
+
+    // ------------------------------------------------------------------ samples a laboratory cannot turn into data
+    static List<KERBALISM.Drive> _drives;
+    static bool OurDrives(ref List<KERBALISM.Drive> __result) { __result = _drives; return false; }
+
+    static void Home(string file)
+    {
+        List<ConfigNode> ours = ConfigNode.Load(file).nodes.Cast<ConfigNode>().Where(n => n.name.StartsWith("EXPERIMENT_DEFINITION")).ToList();
+        string crystals = ours.Single(n => n.GetValue("labAnalysis") == "false").GetValue("id"), quail = ours.Single(n => !n.HasValue("labAnalysis")).GetValue("id");
+        Is(crystals == "kerbalism_SemiconductorCrystals" && quail == "kerbalism_QuailLifeCycle", "only the crystals have to come home, the quail do not");
+        H.Patch(typeof(KERBALISM.Drive).GetMethod("GetDrives", new[] { typeof(Vessel), typeof(bool) }), Mine("OurDrives", typeof(Suites)));
+        KERBALISM.Sample Make(string experiment, bool analyze)
+        {
+            var info = Raw<KERBALISM.ExperimentInfo>(); Set(info, "ExperimentId", experiment);
+            var subject = Raw<KERBALISM.SubjectData>(); Set(subject, "ExpInfo", info);
+            var sample = Raw<KERBALISM.Sample>(); sample.subjectData = subject; sample.analyze = analyze; return sample;
+        }
+        void Aboard(params KERBALISM.Sample[][] drives) => _drives = drives.Select(l => { var d = Raw<KERBALISM.Drive>(); d.samples = l.ToDictionary(x => x.subjectData); return d; }).ToList();
+        MethodInfo next = typeof(KERBALISM.Laboratory).GetMethod("NextAnalyzableSample", Members), subjectOf = typeof(KERBALISM.Laboratory).GetMethod("NextSample", Members);
+        KERBALISM.Sample Next() => (KERBALISM.Sample)next.Invoke(null, new object[] { null });
+        KERBALISM.Sample c = Make(crystals, true), q = Make(quail, true), idle = Make(quail, false);
+
+        Aboard(new[] { c }); Is(Next() == c, "Kerbalism alone would analyse the crystals on board");
+        MethodInfo install = typeof(RPAxe.AxeSampleComesHome).GetMethod("Install", Members);
+        Is(!(bool)install.Invoke(null, new object[] { new[] { new ConfigNode("EXPERIMENT_DEFINITION") } }) && Next() == c, "no such experiment in the config: nothing is patched");
+        Is((bool)install.Invoke(null, new object[] { ours }), "the patch finds its method in this Kerbalism");
+        Is(Next() == null && subjectOf.Invoke(null, new object[] { null }) == null, "crystals alone: the laboratory has nothing to do");
+        Aboard(new[] { c, q }); Is(Next() == q, "crystals and quail in one store: it takes the quail");
+        Aboard(new[] { c }, new KERBALISM.Sample[0], new[] { idle, q }); Is(Next() == q, "  also when they are in another one");
+        Aboard(new[] { c, idle }); Is(Next() == null, "a sample that is not marked for analysis stays out of it");
+        Aboard(); Is(Next() == null, "no storage on board: no error");
     }
 
     // ------------------------------------------------------------------ the Deep-Space Bus and its Prototype
