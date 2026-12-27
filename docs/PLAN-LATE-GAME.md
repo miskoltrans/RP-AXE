@@ -1,8 +1,8 @@
 # Plan: late lines that lead somewhere
 
-**You are here (2026-12-27): step 1 is built on the branch `late-lines` and passes every offline check. Its first part was seen
-in KSP on 2026-12-26; the two solar nodes and the new texts came after that. It is not merged and not released. Next: one more
-look in KSP when the user says so, then the release, each with the user's go. Then the design of step 2.**
+**You are here (2026-12-27): steps 1 and 2 are built and go out together in one release, as the user wants. Step 1 is on the
+branch `late-lines`, step 2 on `stations`, which contains step 1. Everything for the release is ready except the KSP test: on
+2026-12-27 KSP was stopped twice before a test ran, the second time because the PC was low on memory.**
 
 One step at a time: agree, build on a branch, test offline, look in KSP, release, next step. No step starts without a go.
 
@@ -18,8 +18,8 @@ One step at a time: agree, build on a branch, test offline, look in KSP, release
 
 | Step | What | State |
 |---|---|---|
-| 1 | Three late lines: Mini-Mag Orion, late solar arrays, laser network. Plus what each comms level is good for | built, second look in KSP open |
-| 2 | Space stations, built around their science | design first |
+| 1 | Three late lines: Mini-Mag Orion, late solar arrays, laser network. Plus what each comms level is good for | built, goes out with step 2 |
+| 2 | Space stations: three ways to build one, a science field for each module, bigger labs | built, goes out with step 1 |
 | 3 | Test electric engines that burn in time warp | needs a test plugin and KSP |
 | 4 | Release them, with 100 times the thrust as a difficulty switch, off by default | after step 3 |
 | 5 | Moon base: fuel from ice, greenhouses that feed people | open: which tiers |
@@ -68,6 +68,37 @@ Not seen in KSP:
 - The two solar nodes, the comms texts and the station cards. The test checks them, but this version has not run yet.
 - The texts in the side panel of R&D, and the whole step on the Sol install.
 
+## Step 2, as built
+
+The user flies 4.5 m stations, not Mir, and asked for a design that covers **every** station node. Before, Mir's core was the only
+way to the five science modules, none of Mir's rooms could keep a crew alive, and 27 of the 44 station nodes led nowhere.
+
+| What | Change | Where |
+|---|---|---|
+| The tree | 44 station nodes are 31 now: 13 fold into a neighbour. Mir's core **or** the 4.5 m habitat opens the five science modules. Skylab and the first lab lead to the big station, that leads to the big spin rings. The whole tree has 503 nodes | `tree/nodes.yaml` |
+| Owners keep everything | a node that is gone gives its neighbour, a moved experiment gives the node it moved to, once per career | `design/Tree/AxeMovedParts.cfg`, `AxeMovedParts.cs` |
+| Science fields | Kvant-1 the stars, Spektr cosmic rays, Kristall materials, Priroda the Earth, Kvant-2 life, the outside platforms telescopes | `tools/build_kerbalismlab.py` |
+| Two new experiments | Semiconductor Crystals (Kristall, half a year, only counts once it is home) and Quail Life Cycle (Kvant-2, three months, eats like one more crew member), 3,000 science each | `KerbalismLab/StationExperiments.cfg`, `AxeSampleComesHome.cs` |
+| Racks | 2, 4, 6 and 10 instead of 2 in every lab. Skylab's workshop, the 3.38 m Science Module, Kvant-1's laboratory and Kristall's largest room run lab experiments now. The outside platforms only take what flew on the outside | `KerbalismLab/Framework-4`, `Framework-7` |
+| Samples | every crewed lab stores at least ten. The rule for that ran too early and only reached the Apollo mission module | `HardDriveConfigs.cfg` |
+| Life support | scrubbers, pressure control and nitrogen in the 17 Mir and TKS parts with seats. Mir's core recycles water and has a treadmill. The TKS launches full. The outer compartments are rooms | `design/Parts/AxeStations.cfg` |
+| Steering | the 3.38 m core 45 t, the 9 m core 300 t, Mir's core 130 t, Skylab's workshop 90 t, the TKS control block 40 t | `tools/build_fixed_avionics.py` |
+| Crew science | Mir's core has the menus of the 4.5 m core | `Science/CrewScience/` |
+
+**Order matters on flying parts.** A save knows the menus and experiments of a part only by their order among their own kind, so
+everything new sits behind what a part had before (`KerbalismLab/_README.md`, "Order"). `tools/check_saved_modules.py` compares the
+merged configs of two versions for that; run it before every release.
+
+What an update does to stations in orbit: their labs keep the racks they were launched with, and whatever runs keeps running. Two
+exceptions, both on purpose: an outside platform loses an experiment that belongs inside a lab, and CALET and AMS-02 wait for a
+particle detector.
+
+**Seen in KSP** (2026-12-27, RSS install): only the loading. The plugin of 0.9.13 loads and all 22 of its patches apply. The merge that
+KSP wrote passes `check_saved_modules.py`, `check_tech_refs.py`, `contracts.py check` and `check_solar_wear.py`.
+
+Not seen in KSP yet: everything `-axe-autotest-stations` asks (the lab menus, the stores, a station of 14 experiments in orbit and
+two days in time warp), a copy of the user's career, and the station nodes in R&D.
+
 ## Draft for the changelog
 
 - **Late solar panels no longer make too much power.** The big Near Future arrays of tier 13 made up to 11 times what they
@@ -85,3 +116,16 @@ Not seen in KSP:
 - **New at tier 15: Deep-Space Laser Network.** The same dish sends ten times as much data as with Ka band, once your
   tracking station has its last upgrade. Near Earth, aim a big dish at the ground station itself.
 - **Mini-Mag Orion** has its real name now and needs both Orion and the fission-fragment engine. If you own it, you keep it.
+- **Three ways to build a station.** Mir, or the 4.5 m station with inflatables and greenhouses: either one opens all five science
+  modules. Or the big one, from Skylab to 9 m modules with the biggest labs and spin rings. 13 station nodes are now part of their
+  neighbours. You keep everything you bought.
+- **Mir and the TKS keep a crew alive.** Their rooms clean the air and hold pressure, Mir's core recycles water and has a
+  treadmill, and the TKS launches with full supplies.
+- **Bigger labs run more at once:** 2, 4, 6 or 10 experiments, where every lab used to run 2. This counts for labs you build from
+  now on.
+- **Two new experiments for stations.** Grow semiconductor crystals for half a year and bring them home, or raise quail for three
+  months. They're worth 3,000 science each.
+- **Every crewed lab stores at least ten samples.** Most of them stored none.
+- **More station parts can steer:** Mir's core, the 3.38 m and 9 m cores, Skylab's workshop and the TKS control block.
+- **CALET and AMS-02 now need a particle detector** and open with Spektr. NICER and ASTERIA open with the outside platforms, which
+  only take experiments that belong outside.
