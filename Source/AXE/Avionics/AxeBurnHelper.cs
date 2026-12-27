@@ -16,7 +16,7 @@ namespace RPAxe
     /// * In time warp and far away KSP keeps ships on rails. There the speed changes at the marker, which is what a marker means
     ///   anyway, and the propellant leaves the tanks. A tick of fast warp can be hours long, so the new path is worked out from
     ///   the marker's time and not from the end of the tick.
-    /// * What it can't fly it says a minute before, and it ends time warp for it. Once per marker.
+    /// * What it can't or shouldn't fly (<see cref="Decide"/>) it says in time, and it ends time warp for it. Once per marker.
     /// Main engines are left alone: they would have to turn the ship and could use up an ignition.
     ///
     /// EXACT BURNS (<see cref="ExactBurn"/>). When the player burns along a marker, the engine goes off when the marker is used
@@ -30,14 +30,26 @@ namespace RPAxe
     public class AxeBurnHelper : MonoBehaviour
     {
         private const float Quiet = 5f;            // s of real time that a marker stands still and the engines are off before a ship flies it
-        private const double Notice = 60;          // s before a burn it can't fly
-        private const double Near = 180;           // s before a burn that it starts to look closely
+        private const double Notice = 900;         // s before a burn that somebody else has to fly: time to go there, turn the ship and start
+        private const double OnBoard = 60;         // the same for the ship on screen, before its engines have to start
         private const double Good = 0.01;          // m/s that count as done
 
         private readonly Dictionary<Guid, Watch> _ships = new Dictionary<Guid, Watch>();
         private readonly List<Watch> _turn = new List<Watch>();
         private readonly ExactBurn _exact = new ExactBurn();
+        private Vessel _notExact;                  // exact burns gave up on this ship
         private float _nextLook;
+
+        // Markers that the player has heard about, with the game time of it. Static, or a ship would say the same in every scene again.
+        private static readonly Dictionary<string, double> Heard = new Dictionary<string, double>();
+
+        // The marker that the main engines of the ship on screen have begun to fly.
+        private static Vessel _pilot;
+        private static double _begun;
+
+        // The halves of a ship that a decoupler has just parted.
+        private Vessel _stays, _leaves;
+        private float _parted;
 
         /// <summary>The last thing it said, for the test.</summary>
         internal static string Said = "";
@@ -54,19 +66,23 @@ namespace RPAxe
             set => _principia = value;             // the test plays Principia's part
         }
 
-        /// <summary>A ship with a marker that it is meant to fly by itself.</summary>
+        /// <summary>A ship with a marker and a switch on.</summary>
         private sealed class Watch
         {
             internal Vessel Ship;
+            internal bool Small;                   // it is meant to fly small burns by itself
             internal float Limit;
+            internal bool Shown;
             internal double UT = double.NaN;
             internal Vector3d Marker;
             internal float Since;                  // real time when the marker or an engine last did something
+            internal double Flew = double.NegativeInfinity;       // game time when the main engines last burned
             internal bool Seen;                    // the marker was still ahead when we first saw it
             internal double Last = double.NaN;     // time of the burn before this one, if it was flown in this very stretch of warp
+            internal double Passed = double.NegativeInfinity;     // time of the last marker it has given up on
             internal Orbit Before;                 // the path as it was before the marker's time
-            internal bool Told, Over;              // it can't fly this one and has said so; it has flown it, and Principia still shows it
-            internal bool TooBig;
+            internal bool Told, Over;              // the player knows that it can't fly this one; it has flown it, and Principia still shows it
+            internal bool Broken;
             internal Plan Plan;
             internal float PlanAt;
             internal Push Push;
@@ -77,21 +93,21 @@ namespace RPAxe
 
         private void Awake()
         {
-            GameEvents.onVesselWasModified.Add(OnModified);
-            GameEvents.onVesselLoaded.Add(OnModified);
+            GameEvents.onVesselsUndocking.Add(OnUndocked);
+            GameEvents.onPartDeCoupleNewVesselComplete.Add(OnDecoupled);
+            GameEvents.onVesselChange.Add(OnShown);
             GameEvents.onProtoVesselSave.Add(OnSaved);
             TimingManager.FixedUpdateAdd(TimingManager.TimingStage.FashionablyLate, ShowFlames);
         }
 
         private void OnDestroy()
         {
-            GameEvents.onVesselWasModified.Remove(OnModified);
-            GameEvents.onVesselLoaded.Remove(OnModified);
+            GameEvents.onVesselsUndocking.Remove(OnUndocked);
+            GameEvents.onPartDeCoupleNewVesselComplete.Remove(OnDecoupled);
+            GameEvents.onVesselChange.Remove(OnShown);
             GameEvents.onProtoVesselSave.Remove(OnSaved);
             TimingManager.FixedUpdateRemove(TimingManager.TimingStage.FashionablyLate, ShowFlames);
         }
-
-        private void OnModified(Vessel v) => ModuleAxeBurnHelper.Agree(v);
 
         private static bool Running()
         {
@@ -109,24 +125,36 @@ namespace RPAxe
             if (!Running()) return;
             if (Time.realtimeSinceStartup >= _nextLook) Look();
             double now = Planetarium.GetUniversalTime();
+            Vessel shown = HighLogic.LoadedSceneIsFlight ? FlightGlobals.ActiveVessel : null;
             if (_ships.Count > 0)
             {
                 _turn.Clear();
                 _turn.AddRange(_ships.Values);
                 foreach (Watch w in _turn)
-                    try { Step(w, now); }
-                    catch (Exception e)
-                    {
-                        // One broken ship must not fill the log or stop the others.
-                        Debug.LogError("[AXE] burn helper gave up on " + (w.Ship == null ? "a ship" : w.Ship.vesselName) + ": " + e);
-                        w.Push = null;
-                        w.Told = true;
-                    }
+                    if (!w.Broken)
+                        try { Step(w, now); }
+                        catch (Exception e)
+                        {
+                            // One broken ship must not fill the log or stop the others.
+                            Debug.LogError("[AXE] burn helper gave up on " + (w.Ship == null ? "a ship" : w.Ship.vesselName) + ": " + e);
+                            w.Push = null;
+                            w.Broken = true;
+                        }
             }
-            if (HighLogic.LoadedSceneIsFlight) _exact.Step(FlightGlobals.ActiveVessel, now);
+            if (shown == null || shown == _notExact) return;
+            try
+            {
+                Begin(shown);
+                _exact.Step(shown, now);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("[AXE] exact burns gave up on " + shown.vesselName + ": " + e);
+                _notExact = shown;
+            }
         }
 
-        /// <summary>Finds the ships that have a marker and the switch on. Few ships have a marker, so the save data of the others stays closed.</summary>
+        /// <summary>Finds the ships that have a marker and a switch on. Few ships have a marker, so the save data of the others stays closed.</summary>
         private void Look()
         {
             _nextLook = Time.realtimeSinceStartup + 0.5f;
@@ -135,23 +163,26 @@ namespace RPAxe
             {
                 Vessel v = all[i];
                 if (v == null || !Marker(v, out _, out _, out _)) continue;
-                bool on = Wanted(v, out float limit);
-                if (!on) { _ships.Remove(v.id); continue; }
+                bool small = Wanted(v, out float limit, out bool exact);
+                if (!small && !exact) { _ships.Remove(v.id); continue; }
                 if (!_ships.TryGetValue(v.id, out Watch w)) _ships[v.id] = w = new Watch { Ship = v };
                 w.Ship = v;
+                w.Small = small;
                 w.Limit = limit;
             }
         }
 
-        private static bool Wanted(Vessel v, out float limit)
+        private static bool Wanted(Vessel v, out float limit, out bool exact)
         {
             limit = 0;
+            exact = false;
             if (v.loaded)
             {
                 ModuleAxeBurnHelper m = ModuleAxeBurnHelper.Of(v);
-                if (m == null || !m.Small) return false;
+                if (m == null) return false;
                 limit = m.smallLimit;
-                return true;
+                exact = m.Exact;
+                return m.Small;
             }
             ModuleAxeBurnHelper.Stored s = ModuleAxeBurnHelper.Read(v.protoVessel);
             limit = s.Limit;
@@ -168,6 +199,8 @@ namespace RPAxe
                 foreach (KeyValuePair<Guid, Watch> s in _ships) if (s.Value == w) { _ships.Remove(s.Key); break; }
                 return;
             }
+            bool behind = ut <= w.Passed;          // it has given up on the first one, which is still there
+            if (behind && !Marker(v, out ut, out dv, out node, w.Passed)) return;
             float clock = Time.realtimeSinceStartup;
             // Principia turns its marker a little with every tick; only another time or size is another burn.
             if (!(Math.Abs(ut - w.UT) < 1e-3) || Math.Abs(dv.magnitude - w.Marker.magnitude) > 1e-4 || !Principia && (dv - w.Marker).magnitude > 1e-6)
@@ -176,58 +209,71 @@ namespace RPAxe
                 bool next = ut >= w.Last;
                 w.UT = ut;
                 w.Since = next ? clock - Quiet : clock;
+                w.Flew = double.NegativeInfinity;
                 w.Seen = next;
                 w.Last = double.NaN;
-                w.Told = w.Over = w.TooBig = false;
+                w.Told = Heard.TryGetValue(Key(v, ut), out double heard) && heard <= now;      // not after going back to an older save
+                w.Over = false;
                 w.Before = null;
                 w.Target = w.Drawn = null;
                 w.Plan = null;
                 w.Push = null;
             }
             w.Marker = dv;
-            // A new marker starts at zero, and the player is about to pull it into shape.
-            if (w.Over || !InSpace(v) || w.Push == null && dv.magnitude < Good) return;
+            if (w.Over || !InSpace(v)) return;
             bool shown = HighLogic.LoadedSceneIsFlight && v == FlightGlobals.ActiveVessel, real = v.loaded && !v.packed;
+            if (shown != w.Shown)
+            {
+                w.Shown = shown;
+                w.Since = clock;
+                w.Plan = null;
+            }
             if (Principia && !shown) return;
-            if (node != null && !Principia) KeepPath(w, node, now);
+            if (node != null && !Principia) KeepPath(w, node);
+            if (!w.Small) { w.Push = null; return; }
             if (w.Push != null) { GoOn(w, node, now, shown, real); return; }
 
-            double left = ut - now;
+            double left = ut - now, tick = TimeWarp.fixedDeltaTime;
             if (left > 0) w.Seen = true;
-            if (left > Near + 10 * TimeWarp.fixedDeltaTime) return;
-            if (left > 0) w.Before = new Orbit(v.orbit);
+            if (left > Notice + 10 * tick) return;
+            if (left > 0 && left < 20 * tick) w.Before = new Orbit(v.orbit);
             if (shown && (_exact.Busy || SomebodyFlies(v)))
             {
                 w.Since = clock;
+                w.Flew = now;
                 if (left <= 0) w.Seen = false;
                 return;
             }
 
             Vector3d rest = Left(v, node, ut, dv);
             double size = rest.magnitude;
-            // The main engines may have left a small burn of a big one.
-            if (w.Told && w.TooBig && size <= w.Limit) { w.Told = w.TooBig = false; w.Plan = null; }
-            if (w.Told) return;
-            if (shown && size < 2 * Good) { if (clock - w.Since > Quiet) RemoveMarker(v, node); return; }      // flown by hand already
+            if (shown && size < 2 * Good) { if (clock - w.Since > Quiet) RemoveMarker(v, node, ut); return; }      // flown by hand already
+            // Late is better than never, but not long after the marker, and not when the next one is about to come.
+            double age = now - Math.Max(ut, w.Flew), late = Longest(v, ut);
+            if (Marker(v, out double then, out _, out _, ut)) late = Math.Min(late, (then - ut) / 2);
+            if (age > late && (real || !w.Seen))
+            {
+                if (!w.Told) Tell(w, now, $"{Name(v)} did not fly its burn of {AxeBurnMath.Speed(size)}. The marker is {AxeBurnMath.Span(-left)} old.");
+                w.Passed = ut;
+                return;
+            }
             if (w.Plan == null || clock - w.PlanAt > 1 || Math.Abs(size - w.Size) > Good)
             {
-                w.Plan = Make(v, size, ut, w.Limit);
+                w.Plan = Decide(v, size, ut, w.Limit, behind);
                 w.PlanAt = clock;
                 w.Size = size;
             }
             if (w.Plan.Why != null)
             {
-                if (!SlowDown(left - Notice)) return;
-                w.Told = true;
-                w.TooBig = size > w.Limit;
-                Say(v, left > 0 ? $"{Name(v)} has a burn of {AxeBurnMath.Speed(size)} in {AxeBurnMath.Span(left)}. {w.Plan.Why}"
-                                : $"{Name(v)} did not fly its burn of {AxeBurnMath.Speed(size)}. {w.Plan.Why}", true);
-                return;
-            }
-            if (-left > Longest(v, ut) && (real || !w.Seen))
-            {
-                w.Told = true;
-                Say(v, $"{Name(v)} did not fly its burn of {AxeBurnMath.Speed(size)}. The marker is {AxeBurnMath.Span(-left)} old.", true);
+                if (!w.Told)
+                {
+                    if (!SlowDown(left - (shown ? Math.Min(Notice, OnBoard + MainBurn(v, size) / 2) : Notice)) || shown && clock - w.Since < Quiet) return;
+                    Tell(w, now, left > 0 ? $"{Name(v)} has a burn of {AxeBurnMath.Speed(size)} in {AxeBurnMath.Span(left)}. {w.Plan.Why}"
+                                          : $"{Name(v)} did not fly its burn of {AxeBurnMath.Speed(size)}. {w.Plan.Why}");
+                }
+                if (left > 0 || real) return;
+                // On rails it is now or never: a burn that comes later would move the ship as if it had come in time.
+                if (v.loaded) w.Seen = false; else w.Passed = ut;
                 return;
             }
             if (Principia && !real) { SlowDown(left - 10); return; }
@@ -237,32 +283,60 @@ namespace RPAxe
                 if (now < start || clock - w.Since < Quiet) return;
                 w.Push = new Push(v, w.Plan.Drive);
                 w.Left = Steady(rest);
-                Say(v, $"Small burn: {AxeBurnMath.Speed(size)} with the small thrusters, {AxeBurnMath.Span(w.Plan.Seconds)}.", false);
+                _pilot = v;
+                _begun = ut;
+                Say(v, $"{Name(v)}: small burn of {AxeBurnMath.Speed(size)} with the small thrusters, {AxeBurnMath.Span(w.Plan.Seconds)}.", false);
                 return;
             }
             if (left > 0 || shown && clock - w.Since < 1) return;
 
             // On rails. If the ship also changed to another body in this tick, the marker belongs to the path before or after.
             Orbit path = v.orbit;
-            if (w.Before != null && w.Before.referenceBody != path.referenceBody && ut < path.epoch) path = w.Before;
+            CelestialBody body = path.referenceBody;
+            if (w.Before != null && w.Before.referenceBody != body && ut < path.epoch) path = w.Before;
             Vector3d kick = path == v.orbit ? rest.xzy
                 : AxeBurnMath.FromMarker(path.getRelativePositionAtUT(ut), path.getOrbitalVelocityAtUT(ut), dv);
             double fuel = AxeBurnMath.Fuel(size, v.GetTotalMass(), w.Plan.Drive.Isp);
             Kick(v, path, ut, kick);
+            if (path == w.Before) GoOver(v, body, ut, now);
             Burn(TanksOf(v, w.Plan.Drive), w.Plan.Drive, fuel);
             Finish(w, node, size, fuel);
             w.Last = ut;
         }
 
+        /// <summary>How a ship would fly its marker, or why it won't.</summary>
+        private static Plan Decide(Vessel v, double size, double ut, float limit, bool behind)
+        {
+            Plan p = Make(v, size, ut, limit);
+            if (p.Why != null) return p;
+            return behind ? No("The burn before it was not flown.", "the one before was not flown") : Wait(v, ut) ?? p;
+        }
+
+        /// <summary>A ship never burns by itself where that could hurt somebody: next to the ship or the kerbal on screen, and when the
+        /// marker may have been meant for another ship. Null when nothing speaks against it.</summary>
+        private static Plan Wait(Vessel v, double ut)
+        {
+            if (ModuleAxeBurnHelper.Holds(v, ut))
+                return No("You planned it before the ships separated. Turn the switch off and on if this ship should fly it.", "planned before the ships separated");
+            if (!HighLogic.LoadedSceneIsFlight || !v.loaded) return null;
+            if (v != FlightGlobals.ActiveVessel) return No("It doesn't burn by itself this close to you.", "not this close to you");
+            List<Vessel> near = FlightGlobals.VesselsLoaded;
+            for (int i = 0; i < near.Count; i++)
+                if (near[i] != null && near[i].isEVA) return No("It doesn't burn by itself while somebody is outside.", "somebody is outside");
+            return null;
+        }
+
         private void GoOn(Watch w, ManeuverNode node, double now, bool shown, bool real)
         {
             Vessel v = w.Ship;
-            if (shown && SomebodyFlies(v))
+            // The player takes over, or has gone to another ship or outside. The marker keeps what is left; with Principia only the player knows.
+            bool by = shown && SomebodyFlies(v);
+            if (by || Wait(v, w.UT) != null)
             {
-                // The player takes over. KSP can tell later what is left, Principia can't.
                 w.Push = null;
+                w.Plan = null;
                 w.Since = Time.realtimeSinceStartup;
-                w.Over = Principia;
+                w.Over = by && Principia;
                 return;
             }
             if (!real && Principia) return;
@@ -271,7 +345,7 @@ namespace RPAxe
             double size = rest.magnitude;
             if (!real)
             {
-                // The player went into time warp or to another ship: the rest happens at once.
+                // The player went into time warp: the rest happens at once.
                 double fuel = AxeBurnMath.Fuel(size, v.GetTotalMass(), w.Push.Drive.Isp);
                 Kick(v, v.orbit, now, rest.xzy);
                 Burn(TanksOf(v, w.Push.Drive), w.Push.Drive, fuel);
@@ -291,15 +365,11 @@ namespace RPAxe
             if (stop != null)
             {
                 w.Push = null;
-                w.Told = true;
-                Say(v, $"{Name(v)}: small burn stopped, {AxeBurnMath.Speed(size)} left. {stop}", true);
+                w.Passed = w.UT;
+                Tell(w, now, $"{Name(v)}: small burn stopped, {AxeBurnMath.Speed(size)} left. {stop}");
                 return;
             }
             w.Left -= Steady(w.Push.Last);
-            if (node != null) return;
-            // This ship is next to the one on screen, and its marker is in its save data. There it counts down with the burn.
-            w.Marker = ToMarker(v, w.UT, World(w.Left));
-            v.flightPlanNode.GetNode("MANEUVER").SetValue("dV", KSPUtil.WriteVector(w.Marker));
         }
 
         /// <summary>What a burn under way still lacks. With a map the paths show it, otherwise the helper keeps count.</summary>
@@ -308,15 +378,15 @@ namespace RPAxe
 
         /// <summary>KSP works all paths out anew when the player places another marker, for example. It takes every marker at its full
         /// size for that, so what is flown of this one already would come on top. The marker gets what is left instead.</summary>
-        private static void KeepPath(Watch w, ManeuverNode node, double now)
+        private static void KeepPath(Watch w, ManeuverNode node)
         {
             if (node.nextPatch == w.Drawn) return;
-            // Without a burn under way only near the marker's time, for the same reason as in HalfFlown.
-            if (w.Push != null || w.Target != null && w.Target.referenceBody == w.Ship.orbit.referenceBody && w.UT - now < Longest(w.Ship, w.UT))
+            if (w.Push != null || w.Target != null && w.Target.referenceBody == w.Ship.orbit.referenceBody)
             {
                 Vector3d left = ToMarker(w.Ship, w.UT, Missing(w));
-                if ((left - w.Marker).magnitude > Good)
+                if (Flown(w.Ship, w.UT, w.Marker, left))
                 {
+                    if (left.magnitude < Good) left = w.Marker.normalized * (1.5 * Good);     // nobody would clear an empty one away
                     w.Marker = node.DeltaV = left;
                     node.solver.UpdateFlightPlan();
                 }
@@ -325,11 +395,33 @@ namespace RPAxe
             w.Target = w.Drawn == null ? null : new Orbit(w.Drawn);
         }
 
+        /// <summary>Remembers the marker that the main engines work on. An electric engine takes days for a burn, so that can be long
+        /// before the marker's time and long after.</summary>
+        private static void Begin(Vessel v)
+        {
+            if (v.ctrlState.mainThrottle <= 0f || !Marker(v, out double ut, out _, out ManeuverNode node) || node == null || !SameBody(node, v)) return;
+            if (_pilot == v && Math.Abs(_begun - ut) < 1e-3) return;
+            Vector3d push = EngineThrust(v), rest = node.GetBurnVector(v.orbit);
+            if (push.magnitude <= 0 || Vector3d.Dot(push, rest) < 0.94 * push.magnitude * rest.magnitude) return;
+            _pilot = v;
+            _begun = ut;
+        }
+
+        /// <summary>Has a burn left this of a marker? Far from the marker's time a ship that is a little ahead of the plan looks like one
+        /// that is much too fast. So the engines must have worked on it, or it must be near, and the push must have gone along it.</summary>
+        private static bool Flown(Vessel v, double ut, Vector3d marker, Vector3d left)
+        {
+            Vector3d done = marker - left;
+            bool begun = _pilot == v && Math.Abs(_begun - ut) < 1e-3, near = Math.Abs(ut - Planetarium.GetUniversalTime()) < Longest(v, ut);
+            if (done.magnitude < (begun ? 1e-4 : Good)) return false;              // a tick of thrust too much is kilometres some days later
+            return begun && near || (begun || near) && left.magnitude < marker.magnitude && Vector3d.Dot(done, marker) > 0.9 * done.magnitude * marker.magnitude;
+        }
+
         private void Finish(Watch w, ManeuverNode node, double dv, double fuel)
         {
             Say(w.Ship, $"{Name(w.Ship)}: burn of {AxeBurnMath.Speed(dv)} done with {AxeBurnMath.Kilograms(fuel)} of propellant.", true);
             w.Push = null;
-            if (Principia) w.Over = true; else RemoveMarker(w.Ship, node);
+            if (Principia) w.Over = true; else RemoveMarker(w.Ship, node, w.UT);
         }
 
         /// <summary>What a marker still asks for, as KSP shows it: world axes, m/s.</summary>
@@ -348,32 +440,96 @@ namespace RPAxe
             v.orbit.UpdateFromStateVectors(pos, vel, path.referenceBody, ut);
         }
 
+        /// <summary>The burn came before the ship went over to another body in the same tick. KSP has done that already, on the path without the
+        /// burn, and doesn't do it again for a second, which is days in fast warp. So the ship goes over here, where its new path gets there.</summary>
+        private static void GoOver(Vessel v, CelestialBody to, double from, double now)
+        {
+            Orbit o = v.orbit;
+            CelestialBody old = o.referenceBody;
+            bool leaves = to.HasChild(old);
+            double edge = leaves ? old.sphereOfInfluence : to.sphereOfInfluence;
+            bool There(double t) => (leaves ? o.getRelativePositionAtUT(t) : o.getPositionAtUT(t) - to.getPositionAtUT(t)).magnitude > edge == leaves;
+            v.orbitDriver.frameShift = false;
+            if (!There(now)) return;               // it gets there later, and KSP sees to it
+            for (int i = 0; i < 60; i++)
+            {
+                double half = (from + now) / 2;
+                if (There(half)) now = half; else from = half;
+            }
+            o.UpdateFromOrbitAtUT(o, now, to);
+        }
+
+        // ------------------------------------------------------------------ two ships out of one
+
+        // KSP leaves all markers with the half that has the first part, no matter who they were meant for. A mother ship would fly away on
+        // the burn that the player planned for the lander. So the ship that keeps the markers waits for the player's word.
+        private void OnUndocked(Vessel stays, Vessel leaves) => Separate(stays, leaves);
+
+        // Nobody has to be asked when a spent stage drops off, even if it has avionics. Only if the player goes with the other half.
+        private void OnDecoupled(Vessel stays, Vessel leaves)
+        {
+            _stays = stays;
+            _leaves = leaves;
+            _parted = Time.realtimeSinceStartup;
+        }
+
+        private void OnShown(Vessel v)
+        {
+            if (v != null && v == _leaves && Time.realtimeSinceStartup - _parted < 5) Separate(_stays, _leaves);
+            _stays = _leaves = null;
+        }
+
+        private void Separate(Vessel stays, Vessel leaves)
+        {
+            ModuleAxeBurnHelper h = ModuleAxeBurnHelper.Of(stays);
+            if (h == null || leaves == null || leaves.isEVA || leaves.parts.All(p => p.FindModuleImplementing<ModuleCommand>() == null)) return;
+            var times = new List<double>();
+            for (double ut = double.NegativeInfinity; Marker(stays, out ut, out _, out _, ut);) times.Add(ut);
+            h.Hold(times);
+            if (times.Count == 0 || !h.Small) return;
+            if (_ships.TryGetValue(stays.id, out Watch w)) w.Push = null;
+            Say(stays, $"{Name(stays)} keeps the marker, but you planned it before the ships separated. It won't fly it by itself.", true);
+        }
+
         // ------------------------------------------------------------------ markers
 
-        /// <summary>The next marker of a ship: from the map if KSP draws its path, otherwise from its save data.</summary>
-        internal static bool Marker(Vessel v, out double ut, out Vector3d dv, out ManeuverNode node)
+        /// <summary>The next marker of a ship that asks for a burn: from the map if KSP draws its path, otherwise from its save data.
+        /// Empty ones don't count. Players use them to look at a place on the path, and every new marker starts as one.</summary>
+        internal static bool Marker(Vessel v, out double ut, out Vector3d dv, out ManeuverNode node, double after = double.NegativeInfinity)
         {
             ut = 0;
             dv = Vector3d.zero;
             node = null;
             if (v.patchedConicSolver != null)
             {
-                if (v.patchedConicSolver.maneuverNodes == null || v.patchedConicSolver.maneuverNodes.Count == 0) return false;
-                node = v.patchedConicSolver.maneuverNodes[0];
-                ut = node.UT;
-                dv = node.DeltaV;
-                return true;
+                List<ManeuverNode> all = v.patchedConicSolver.maneuverNodes;
+                for (int i = 0; all != null && i < all.Count; i++)
+                    if (all[i].UT > after && all[i].DeltaV.magnitude >= Good)
+                    {
+                        node = all[i];
+                        ut = node.UT;
+                        dv = node.DeltaV;
+                        return true;
+                    }
+                return false;
             }
-            ConfigNode m = v.flightPlanNode == null || v.flightPlanNode.CountNodes == 0 ? null : v.flightPlanNode.GetNode("MANEUVER");
-            return m != null && double.TryParse(m.GetValue("UT"), NumberStyles.Float, CultureInfo.InvariantCulture, out ut) && m.TryGetValue("dV", ref dv);
+            if (v.flightPlanNode == null || v.flightPlanNode.CountNodes == 0) return false;
+            foreach (ConfigNode m in v.flightPlanNode.GetNodes("MANEUVER"))
+                if (TimeOf(m, out ut) && ut > after && m.TryGetValue("dV", ref dv) && dv.magnitude >= Good) return true;
+            return false;
         }
 
-        internal static void RemoveMarker(Vessel v, ManeuverNode node)
+        private static bool TimeOf(ConfigNode marker, out double ut) => double.TryParse(marker.GetValue("UT"), NumberStyles.Float, CultureInfo.InvariantCulture, out ut);
+
+        /// <summary>A marker in save data.</summary>
+        private static ConfigNode Saved(ConfigNode plan, double ut) => plan?.GetNodes("MANEUVER").FirstOrDefault(m => TimeOf(m, out double t) && Math.Abs(t - ut) < 1e-3);
+
+        internal static void RemoveMarker(Vessel v, ManeuverNode node, double ut)
         {
             if (node != null) { node.RemoveSelf(); return; }
             foreach (ConfigNode plan in new[] { v.flightPlanNode, v.protoVessel?.flightPlan }.Distinct())
             {
-                ConfigNode m = plan?.GetNode("MANEUVER");
+                ConfigNode m = Saved(plan, ut);
                 if (m != null) plan.RemoveNode(m);
             }
         }
@@ -388,7 +544,7 @@ namespace RPAxe
             if (e.to != null || e.from == null) return;                            // it comes a second time when the file is written
             try
             {
-                if (HalfFlown(e.from.vesselRef, out _, out Vector3d left)) e.from.flightPlan?.GetNode("MANEUVER")?.SetValue("dV", KSPUtil.WriteVector(left));
+                if (HalfFlown(e.from.vesselRef, out _, out double ut, out Vector3d left)) Saved(e.from.flightPlan, ut)?.SetValue("dV", KSPUtil.WriteVector(left));
             }
             catch (Exception x) { Debug.LogError("[AXE] burn helper could not write what is left of a burn: " + x); }      // never lose a save over it
         }
@@ -396,22 +552,21 @@ namespace RPAxe
         /// <summary>The player goes to another ship, and KSP is about to put the markers of this one away.</summary>
         internal static void PutAway(Vessel v)
         {
-            if (HalfFlown(v, out ManeuverNode node, out Vector3d left)) node.DeltaV = left;
+            if (HalfFlown(v, out ManeuverNode node, out _, out Vector3d left)) node.DeltaV = left;
         }
 
         /// <summary>What is left of the next marker on the map, if that is not what the marker says.</summary>
-        private static bool HalfFlown(Vessel v, out ManeuverNode node, out Vector3d left)
+        private static bool HalfFlown(Vessel v, out ManeuverNode node, out double ut, out Vector3d left)
         {
             node = null;
+            ut = 0;
             left = Vector3d.zero;
             if (Principia || v == null || !v.loaded || !InSpace(v)) return false;
             ModuleAxeBurnHelper h = ModuleAxeBurnHelper.Of(v);
             if (h == null || !h.Small && !h.Exact) return false;
-            if (!Marker(v, out double ut, out Vector3d dv, out node) || node == null || !SameBody(node, v)) return false;
-            // Long before a marker a ship that is a little ahead of the plan would look like one that is much too fast.
-            if (ut - Planetarium.GetUniversalTime() > Longest(v, ut)) return false;
+            if (!Marker(v, out ut, out Vector3d dv, out node) || node == null || !SameBody(node, v)) return false;
             left = ToMarker(v, ut, node.GetBurnVector(v.orbit));
-            return (left - dv).magnitude > Good;
+            return Flown(v, ut, dv, left);
         }
 
         // ------------------------------------------------------------------ what a ship can do
@@ -483,7 +638,7 @@ namespace RPAxe
             var kinds = new Dictionary<string, List<ModuleRCS>>();
             foreach (ModuleRCS r in v.parts.SelectMany(p => p.FindModulesImplementing<ModuleRCS>()))
             {
-                if (!r.moduleIsEnabled || !r.rcsEnabled || r.isJustForShow || r.thrusterPower <= 0 || r.propellants == null || r.atmosphereCurve == null || r.thrusterTransforms == null) continue;
+                if (!r.isEnabled || !r.moduleIsEnabled || !r.rcsEnabled || r.isJustForShow || r.thrusterPower <= 0 || r.propellants == null || r.atmosphereCurve == null || r.thrusterTransforms == null) continue;
                 if (r.part.ShieldedFromAirstream && !r.shieldedCanThrust) continue;
                 string kind = string.Join("+", r.propellants.Select(p => p.name).ToArray());
                 if (!kinds.TryGetValue(kind, out List<ModuleRCS> list)) kinds[kind] = list = new List<ModuleRCS>();
@@ -678,7 +833,7 @@ namespace RPAxe
                 Vector3 way = ((Vector3)Last).normalized;
                 foreach (Part p in _ship.parts)
                     foreach (PartModule m in p.Modules)
-                        if (m is ModuleRCS r && r.moduleIsEnabled && r.rcsEnabled && r.thrustForces != null)
+                        if (m is ModuleRCS r && r.isEnabled && r.moduleIsEnabled && r.rcsEnabled && r.thrustForces != null)
                             for (int i = 0; i < r.thrustForces.Length && i < r.thrusterTransforms.Count; i++)
                             {
                                 float c = -Vector3.Dot(r.useZaxis ? r.thrusterTransforms[i].forward : r.thrusterTransforms[i].up, way);
@@ -694,15 +849,33 @@ namespace RPAxe
             Push.Lit.Clear();
         }
 
-        /// <summary>The main engines are burning, or MechJeb is about to: the helper keeps its hands off.</summary>
+        /// <summary>The main engines of the ship on screen are burning, or MechJeb is about to: the helper keeps its hands off. Solid motors
+        /// burn with the throttle closed, too.</summary>
         private static bool SomebodyFlies(Vessel v)
         {
             if (AxeAvionicsController.Instance != null && AxeAvionicsController.Instance.MechJebFliesMarker()) return true;
-            if (v.ctrlState.mainThrottle <= 0f && v == FlightGlobals.ActiveVessel) return false;
+            bool open = v.ctrlState.mainThrottle > 0f;
+            if (!open && v.packed) return false;
             foreach (Part p in v.parts)
                 foreach (PartModule m in p.Modules)
-                    if (m is ModuleEngines e && e.EngineIgnited && !e.flameout && e.isOperational) return true;
+                    if (m is ModuleEngines e && (e.finalThrust > 0f || open && e.EngineIgnited && !e.flameout && e.isOperational)) return true;
             return false;
+        }
+
+        /// <summary>How long the main engines that are switched on need for a burn, s. 0 without one.</summary>
+        internal static double MainBurn(Vessel v, double dv)
+        {
+            double thrust = 0, flow = 0;
+            foreach (Part p in v.parts)
+                foreach (PartModule m in p.Modules)
+                    if (m is ModuleEngines e && e.EngineIgnited && !e.flameout && e.atmosphereCurve != null)
+                    {
+                        double kn = e.maxThrust * e.thrustPercentage * 0.01, isp = e.atmosphereCurve.Evaluate(0f);
+                        if (kn <= 0 || isp <= 0) continue;
+                        thrust += kn;
+                        flow += kn / isp;
+                    }
+            return flow > 0 ? AxeBurnMath.Seconds(dv, v.GetTotalMass(), thrust / flow, thrust) : 0;
         }
 
         /// <summary>Thrust of the main engines, world axes, kN.</summary>
@@ -875,7 +1048,7 @@ namespace RPAxe
             private void Finish(double size)
             {
                 Say(_ship, $"Burn of {AxeBurnMath.Speed(_size)} done, exact to {AxeBurnMath.Speed(Math.Max(size, Good))}.", false);
-                if (!Principia && Marker(_ship, out _, out _, out ManeuverNode node) && node == _node) RemoveMarker(_ship, node);
+                if (!Principia && Marker(_ship, out _, out _, out ManeuverNode node) && node == _node) RemoveMarker(_ship, node, _ut);
                 Rest();
             }
         }
@@ -899,6 +1072,16 @@ namespace RPAxe
 
         private static string Name(Vessel v) => KSP.Localization.Localizer.Format(v.vesselName);
 
+        private static string Key(Vessel v, double ut) => v.id + " " + ut.ToString("0.000", CultureInfo.InvariantCulture);
+
+        /// <summary>What the player has to know about a marker. Once is enough.</summary>
+        private static void Tell(Watch w, double now, string text)
+        {
+            w.Told = true;
+            Heard[Key(w.Ship, w.UT)] = now;
+            Say(w.Ship, text, true);
+        }
+
         private static void Say(Vessel v, string text, bool keep)
         {
             Said = text;
@@ -915,7 +1098,7 @@ namespace RPAxe
         {
             if (v == null || !v.loaded || !Marker(v, out double ut, out Vector3d dv, out ManeuverNode node)) return "none";
             double size = node != null && SameBody(node, v) ? node.GetBurnVector(v.orbit).magnitude : dv.magnitude;
-            Plan p = Make(v, size, ut, h.smallLimit);
+            Plan p = Decide(v, size, ut, h.smallLimit, false);
             return AxeBurnMath.Speed(size) + ", " + (p.Why == null ? "can fly itself" : p.Short);
         }
     }

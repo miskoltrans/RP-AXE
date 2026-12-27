@@ -281,8 +281,12 @@ you set on one counts for the whole ship.
   while you fly another ship. The menu says whether the ship can do it.
 - **It needs** small thrusters with enough propellant, electricity, and avionics that can steer the ship.
   A radio link isn't needed. Close to a planet a burn must be short, 4 minutes in low Earth orbit.
-- **If it can't,** time warp ends one minute before the burn, and you are told why. So it also wakes you
-  up for the big burns, which stay yours.
+- **If it can't,** time warp ends 15 minutes before the burn, and you are told why. That leaves time to go
+  there and turn the ship. On the ship you are flying it ends a minute before the engine has to start. So it
+  also wakes you up for the big burns, which stay yours.
+- **It is careful around others.** It doesn't burn while somebody is outside, and a ship next to yours waits
+  until you are aboard. If you plan a burn and then a lander undocks, the marker may have been meant for the
+  other one. So the ship that keeps it waits until you turn the switch off and on.
 - **With Principia** it works for the ship on screen. Time warp ends ten seconds before the burn, and the
   thrusters fly it in normal time.
 

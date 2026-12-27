@@ -60,7 +60,7 @@ namespace RPAxe
         static bool _mjResolved;
         static MethodInfo _getMasterMechJeb;
         static PropertyInfo _mjDeactivate;
-        object _masterMechJeb;
+        PartModule _masterMechJeb;
 
         // Star-tracker consequence for MechJeb (docs/AVIONICS_SPEC.md, Axis 2). MechJeb ignores
         // SASServiceLevel entirely -- no reference to it, AvailableAtLevel, CanEngageSAS or AutopilotSkill
@@ -277,10 +277,21 @@ namespace RPAxe
             return false;
         }
 
+        /// <summary>The MechJeb of the ship on screen. Its part may have been staged away since the last look.</summary>
+        bool FindMechJeb()
+        {
+            if (_masterMechJeb == null || _masterMechJeb.vessel != FlightGlobals.ActiveVessel)
+            {
+                _masterMechJeb = _getMasterMechJeb?.Invoke(null, new object[] { FlightGlobals.ActiveVessel }) as PartModule;
+                _mjClientsAllowed = true;          // another MechJeb starts with its own default
+            }
+            return _masterMechJeb != null;
+        }
+
         /// <summary>MechJeb's node executor is flying a marker right now, or waiting for its time.</summary>
         internal bool MechJebFliesMarker()
         {
-            if (_masterMechJeb == null || _mjGetModule == null || _mjModuleEnabled == null) return false;
+            if (!FindMechJeb() || _mjGetModule == null || _mjModuleEnabled == null) return false;
             object mod = _mjGetModule.Invoke(_masterMechJeb, new object[] { "MechJebModuleNodeExecutor" });
             return mod != null && (bool)_mjModuleEnabled.GetValue(mod, null);
         }
@@ -410,9 +421,7 @@ namespace RPAxe
         void UpdateMechJeb()
         {
             if (_getMasterMechJeb == null || _mjDeactivate == null) return;
-            if (_masterMechJeb == null)
-                _masterMechJeb = _getMasterMechJeb.Invoke(null, new object[] { FlightGlobals.ActiveVessel });
-            if (_masterMechJeb == null) return;
+            if (!FindMechJeb()) return;
             _mjDeactivate.SetValue(_masterMechJeb, _level != AxeControlLockerUtils.LockLevel.Unlocked, null);
             UpdateMechJebAttitudeClients();
         }

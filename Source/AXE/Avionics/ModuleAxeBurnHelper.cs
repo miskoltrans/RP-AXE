@@ -1,11 +1,14 @@
+using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 namespace RPAxe
 {
     /// <summary>
     /// The two switches of the burn helper, on every part that can command a ship. <see cref="AxeBurnHelper"/> does the work.
-    /// The switches belong to the ship: turning one turns it on all parts, and the first part speaks for the ship.
+    /// The switches belong to the ship: turning one turns it on all parts, and the first part speaks for the ship. When two ships dock,
+    /// every part keeps what it had, so that both are as before when they part again.
     ///
     /// Before a ship is put away this module also writes down what its small thrusters can do and whether the avionics can
     /// steer it. KSP keeps only the save data of a ship that is far away, and there is no nozzle in there to measure.
@@ -37,6 +40,8 @@ namespace RPAxe
 
         [KSPField(isPersistant = true)] public string thrusters = "";
         [KSPField(isPersistant = true)] public bool steers = true;
+        /// <summary>Times of the markers that were planned before another ship left this one. They wait for the player's word.</summary>
+        [KSPField(isPersistant = true)] public string held = "";
 
         private float _nextText;
 
@@ -69,7 +74,7 @@ namespace RPAxe
         {
             internal bool Small, Steers;
             internal float Limit;
-            internal string Thrusters;
+            internal string Thrusters, Held;
         }
 
         internal static Stored Read(ProtoVessel pv)
@@ -87,6 +92,7 @@ namespace RPAxe
                 m.moduleValues.TryGetValue(nameof(smallBurns), ref on);
                 m.moduleValues.TryGetValue(nameof(steers), ref s.Steers);
                 m.moduleValues.TryGetValue(nameof(thrusters), ref s.Thrusters);
+                m.moduleValues.TryGetValue(nameof(held), ref s.Held);
                 s.Small = on && Researched(rules.smallTech);
                 s.Limit = rules.smallLimit;
                 return s;
@@ -108,10 +114,15 @@ namespace RPAxe
                 Fields[f].uiControlFlight.onFieldChanged += Switched;
                 Fields[f].uiControlEditor.onFieldChanged += Switched;
             }
+            // A part that came to the ship after the player turned a switch in the editor doesn't know about it yet.
+            if ((state & StartState.PreLaunch) != 0 && Of(vessel) == this) Spread(vessel.parts);
         }
 
-        private void Switched(BaseField field, object before) =>
+        private void Switched(BaseField field, object before)
+        {
+            if (field.name == nameof(smallBurns)) held = "";       // the player's word
             Spread(HighLogic.LoadedSceneIsEditor ? EditorLogic.fetch?.ship?.parts : vessel?.parts);
+        }
 
         private void Spread(List<Part> parts)
         {
@@ -120,14 +131,22 @@ namespace RPAxe
             {
                 m.exactBurns = exactBurns;
                 m.smallBurns = smallBurns;
+                m.held = held;
             }
         }
 
-        /// <summary>After docking two ships may disagree. The part that speaks for the ship decides.</summary>
-        internal static void Agree(Vessel v)
+        /// <summary>The ship doesn't fly the markers of these times by itself until the player turns the switch.</summary>
+        internal void Hold(IEnumerable<double> times)
         {
-            ModuleAxeBurnHelper m = Of(v);
-            if (m != null) m.Spread(v.parts);
+            held = string.Join(";", times.Select(t => t.ToString("R", CultureInfo.InvariantCulture)).ToArray());
+            foreach (ModuleAxeBurnHelper m in vessel.parts.SelectMany(p => p.FindModulesImplementing<ModuleAxeBurnHelper>())) m.held = held;
+        }
+
+        internal static bool Holds(Vessel v, double ut)
+        {
+            string times = v.loaded ? Of(v)?.held : Read(v.protoVessel).Held;
+            return !string.IsNullOrEmpty(times)
+                && times.Split(';').Any(t => double.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out double time) && Math.Abs(time - ut) < 1e-3);
         }
 
         // KSP writes the fields before it calls this, so what was measured just now goes into the node by hand.
@@ -138,11 +157,11 @@ namespace RPAxe
             try
             {
                 thrusters = AxeSmallDrive.Write(AxeBurnHelper.DrivesOf(vessel));
-                steers = AxeBurnHelper.CanSteer(vessel);
+                if (!CheatOptions.InfiniteElectricity) steers = AxeBurnHelper.CanSteer(vessel);      // BetterTimeWarp turns that on in fast warp
                 node.SetValue(nameof(thrusters), thrusters, true);
                 node.SetValue(nameof(steers), steers, true);
             }
-            catch (System.Exception e) { UnityEngine.Debug.LogError("[AXE] burn helper could not measure " + vessel.vesselName + ": " + e); }   // never lose a save over it
+            catch (Exception e) { UnityEngine.Debug.LogError("[AXE] burn helper could not measure " + vessel.vesselName + ": " + e); }   // never lose a save over it
         }
 
         /// <summary>KSP sends this to every part when the player goes to another ship, before it puts the markers away.</summary>
