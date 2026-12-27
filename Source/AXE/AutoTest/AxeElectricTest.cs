@@ -290,6 +290,16 @@ namespace RPAxe.AutoTest
             d.cfg_ec = d.cfg_supply = d.cfg_signal = d.cfg_storm = d.cfg_malfunction = false;
         }
 
+        /// <summary>A game of its own beside the test's, for the user to try the ship in by hand. Kerbalism's warnings are on in there.</summary>
+        internal static void SaveToTry(Vessel v, string name)
+        {
+            VesselData d = v.KerbalismData();
+            d.cfg_ec = d.cfg_supply = d.cfg_signal = d.cfg_storm = d.cfg_malfunction = true;
+            string saved = GamePersistence.SaveGame(name, HighLogic.SaveFolder, SaveMode.OVERWRITE);
+            Quiet(v);
+            Debug.Log(Tag + "a game to try by hand: " + (string.IsNullOrEmpty(saved) ? "NOT saved" : name) + ", " + v.vesselName + ", " + v.situation + " at " + v.mainBody.name);
+        }
+
         /// <summary>Nose along the flight path, the arrays' long axis across the orbit: then they turn after the Sun all the way round.</summary>
         private static void AlongPath(Vessel v)
         {
@@ -432,6 +442,7 @@ namespace RPAxe.AutoTest
             yield return Balance(v, 4f, x => idle = x);
             Fill(v, 0.15, 0.0);
             Debug.Log(Tag + "the probe: " + (v.GetTotalMass() * 1000.0).ToString("N0") + " kg, " + arrays.Count + " arrays make " + sun.ToString("0.00") + " kW, " + idle.ToString("0.00") + " kW are left for the engine, link home: " + (v.Connection != null && v.Connection.IsConnectedHome) + ", control: " + v.IsControllable);
+            SaveToTry(v, "try-electric");
             ModuleEngines e = Thruster(v);
             Debug.Log(Tag + "engine: " + e.GetType().Name + " on " + e.part.partInfo.title + ", propellants " + string.Join(" + ", e.propellants.Select(p => p.name + " " + p.ratio.ToString("0.##")).ToArray()) + ", clamped " + e.clampPropReceived + ", goes out below " + Get(e, "calculatedResiduals") + " of the battery, restarts by itself above " + Get(e, "autoignitionTemp"));
             e.Activate();

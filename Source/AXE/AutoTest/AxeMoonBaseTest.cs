@@ -295,6 +295,8 @@ namespace RPAxe.AutoTest
             yield return LetPass(v, 100000f, 40.0, "pole");
             KerbalismCheck(v);
 
+            SaveToTry(v, "try-moon");
+
             // --- away: the base goes on by itself
             _stored = MoonStores.ToDictionary(s => s, s => Amount(v, s));
             _storedAt = Planetarium.GetUniversalTime();
