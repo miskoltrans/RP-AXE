@@ -73,7 +73,7 @@ namespace RPAxe.AutoTest
         private static bool Researched(string tech) =>
             ResearchAndDevelopment.GetTechnologyState(tech) == RDTech.State.Available;
 
-        private static void Research(params string[] techs)
+        internal static void Research(params string[] techs)
         {
             foreach (string t in techs)
                 if (!Researched(t))
@@ -127,13 +127,13 @@ namespace RPAxe.AutoTest
             ContractSystem.Instance.Contracts.OfType<ConfiguredContract>()
                 .FirstOrDefault(c => c.contractType?.name == name && c.ContractState == Contract.State.Active);
 
-        private static object Get(object o, string name)
+        internal static object Get(object o, string name)
         {
             Type t = o.GetType();
             return t.GetField(name, Any)?.GetValue(o) ?? t.GetProperty(name, Any)?.GetValue(o, null);
         }
 
-        private static IEnumerator Ticks(float seconds)
+        internal static IEnumerator Ticks(float seconds)
         {
             float end = Time.fixedTime + seconds;
             while (Time.fixedTime < end) yield return new WaitForFixedUpdate();

@@ -64,9 +64,13 @@ namespace RPAxe.AutoTest
         public static bool StationsTest = false;
         // Electric engines in time warp, the same way (AxeElectricTest). Command line only; needs the mod Background Thrust.
         public static bool ElectricTest = false;
+        // A Moon base with a farm and the ice plant (AxeMoonBaseTest). Command line only, also after the other tests.
+        public static bool MoonTest = false;
         // Load this save folder instead of starting a new game, and compare it with its file (AxeCareerLoadTest).
         // Command line only: -axe-autotest-career=<folder under saves/>. Always point it at a COPY.
         public static string CareerSave = "";
+        // With it: only the ship for the burns and the burn helper, not the stations and reactors before it.
+        public static bool BurnsOnly = false;
         public const string CareerFlag = "-axe-autotest-career=";
         // Opt-in: scroll the R&D view onto this tech id before its screenshot, so a change far from the
         // start node can be eyeballed (the default view only shows the start area). Command line only:
@@ -132,6 +136,12 @@ namespace RPAxe.AutoTest
                     ElectricTest = true;
                     Debug.Log("[AXE][AutoTest] electric engine test enabled via " + AxeGameplayTest.ElectricFlag + ".");
                 }
+                if (Environment.GetCommandLineArgs().Any(a => string.Equals(a, AxeGameplayTest.MoonFlag, StringComparison.OrdinalIgnoreCase)))
+                {
+                    Enabled = true;
+                    MoonTest = true;
+                    Debug.Log("[AXE][AutoTest] Moon base test enabled via " + AxeGameplayTest.MoonFlag + ".");
+                }
             }
             catch { /* args/env unavailable */ }
             try
@@ -140,6 +150,7 @@ namespace RPAxe.AutoTest
                 if (a != null) RndFocus = a.Substring(RndFocusFlag.Length).Trim();
                 a = Environment.GetCommandLineArgs().FirstOrDefault(x => x.StartsWith(CareerFlag, StringComparison.OrdinalIgnoreCase));
                 if (a != null) { Enabled = true; CareerSave = a.Substring(CareerFlag.Length).Trim(); }
+                BurnsOnly = Environment.GetCommandLineArgs().Any(x => string.Equals(x, "-axe-autotest-burns", StringComparison.OrdinalIgnoreCase));
             }
             catch { /* args unavailable */ }
 
@@ -522,8 +533,10 @@ AXE_AUTOTEST
             if (AutoTestConfig.CareerSave.Length > 0 && (AxeCareerLoadTest.Board() || AxeCareerLoadTest.Visit())) yield break;
 
             // Gameplay test: its VAB and flight drivers carry on from here, and quit.
-            if (AxeGameplayTest.Requested || AxeGameplayTest.LateRequested || AxeGameplayTest.StationsRequested || AxeGameplayTest.ElectricRequested)
+            bool others = AxeGameplayTest.Requested || AxeGameplayTest.LateRequested || AxeGameplayTest.StationsRequested || AxeGameplayTest.ElectricRequested;
+            if (others || AxeGameplayTest.MoonRequested)
             {
+                AxeGameplayTest.MoonTurn = !others;
                 Debug.Log("[AXE][AutoTest] Loading the VAB for the gameplay test...");
                 yield return AutoTestUtil.Dwell(1f);
                 EditorDriver.StartEditor(EditorFacility.VAB);
@@ -628,6 +641,8 @@ AXE_AUTOTEST
                 AxeGameplayTest.RunStationsSpaceCenter();
             if (AutoTestConfig.ElectricTest)
                 yield return AxeGameplayTest.RunElectricSpaceCenter();
+            if (AutoTestConfig.MoonTest)
+                AxeGameplayTest.RunMoonSpaceCenter();
 
             foreach (ScreenDef s in defs)
             {
@@ -645,7 +660,7 @@ AXE_AUTOTEST
 
             // Opt-in: hand off to the VAB for the craft-pricing sweep (economy-pass ground truth). Not together with a
             // gameplay test: the sweep would run in the same VAB and quit KSP under it.
-            if (AutoTestConfig.PriceCraftTest && AutoTestConfig.CareerSave.Length == 0 && !AxeGameplayTest.Requested && !AxeGameplayTest.LateRequested && !AxeGameplayTest.StationsRequested && !AxeGameplayTest.ElectricRequested)
+            if (AutoTestConfig.PriceCraftTest && AutoTestConfig.CareerSave.Length == 0 && !AxeGameplayTest.Requested && !AxeGameplayTest.LateRequested && !AxeGameplayTest.StationsRequested && !AxeGameplayTest.ElectricRequested && !AxeGameplayTest.MoonRequested)
                 AxeCraftPricer.RequestEditorPhase();
 
             // Opt-in: launch a probe and measure the avionics corruption in flight. Takes precedence over

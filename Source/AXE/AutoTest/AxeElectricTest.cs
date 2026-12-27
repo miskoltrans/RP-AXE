@@ -245,7 +245,7 @@ namespace RPAxe.AutoTest
             Check(Math.Abs(_pushShare - 1.0) < 0.03 && Math.Abs(_xenonShare - 1.0) < 0.03 && Math.Abs(_paid - 1.0) < 0.03,
                   what + ": " + Pct(_pushShare) + " of the speed, " + Pct(_xenonShare) + " of the xenon and " + Pct(_paid) + " of the electricity of a burn in normal time");
 
-        private static void Throttle(Vessel v, float to)
+        internal static void Throttle(Vessel v, float to)
         {
             FlightInputHandler.state.mainThrottle = to;
             v.ctrlState.mainThrottle = to;
@@ -284,7 +284,7 @@ namespace RPAxe.AutoTest
         }
 
         /// <summary>Kerbalism stops time warp with each of its messages (battery low, link lost). In here that would only cut the measuring short.</summary>
-        private static void Quiet(Vessel v)
+        internal static void Quiet(Vessel v)
         {
             VesselData d = v.KerbalismData();
             d.cfg_ec = d.cfg_supply = d.cfg_signal = d.cfg_storm = d.cfg_malfunction = false;
@@ -351,7 +351,7 @@ namespace RPAxe.AutoTest
             yield return AutoTestUtil.Dwell(0.5f);
         }
 
-        private static void Shot(string name, float away = 14f)
+        internal static void Shot(string name, float away = 14f)
         {
             if (FlightCamera.fetch != null) FlightCamera.fetch.SetDistance(away);
             ScreenCapture.CaptureScreenshot(CraftPath("electric-" + (++_shots) + "-" + name + ".png"));
@@ -768,16 +768,15 @@ namespace RPAxe.AutoTest
         // ------------------------------------------------------------------ the late nuclear engines and their heat
 
         /// <summary>
-        /// The late nuclear engines and radiators. Each engine hangs in space by itself, with endless propellant and fifty of the biggest radiators in the game. As
-        /// delivered the engine and its magnets share one heat loop; here the magnets have a loop of their own with some of the radiators, as a player can set it.
-        /// Three times: nothing cools the engine; all other radiators cool it; and only a few do, changed in here to work up to 1,400 K like the panels in NASA's
-        /// study of such an engine. The game has no such radiator. Only measured, nothing here passes or fails.
+        /// The late nuclear engines with the hot radiators their descriptions ask for (design/Parts/AxeHotRadiator.cfg). Each engine hangs in space by itself.
+        /// With all panels it has to run, in normal time and at every warp rate. With one panel fewer it goes out once time warp gets fast, and with none
+        /// it goes out anyway. Propellant and electricity are for free in here, this is about the heat.
         /// </summary>
         private static IEnumerator LateEngines()
         {
-            yield return AutoTestUtil.Guard(Cooled("RO-fftdustyplasmaffre", 9, 11), Debug.LogException);
-            yield return AutoTestUtil.Guard(Cooled("fft-nswr-2", 6, 7), Debug.LogException);
-            yield return AutoTestUtil.Guard(Cooled("fft-ffre-plasma-1", 5, 11), Debug.LogException);
+            yield return AutoTestUtil.Guard(Cooled("RO-fftdustyplasmaffre", 11), Failed);
+            yield return AutoTestUtil.Guard(Cooled("fft-nswr-2", 7), Failed);
+            yield return AutoTestUtil.Guard(Cooled("fft-ffre-plasma-1", 11), Failed);
             CheatOptions.InfinitePropellant = CheatOptions.InfiniteElectricity = false;
         }
 
@@ -791,11 +790,11 @@ namespace RPAxe.AutoTest
             pipes.GetType().GetMethod("AddHeatModuleToLoop", Any).Invoke(pipes, new object[] { to, m });
         }
 
-        private static IEnumerator Cooled(string part, int cold, int hot)
+        private static IEnumerator Cooled(string part, int count)
         {
-            const int count = 50;
-            AvailablePart info = Info(part), panel = Info("foldingRadLarge");
-            if (info == null || panel == null) { Debug.Log(Tag + "late engine: " + part + " or the radiator is not in this install"); yield break; }
+            AvailablePart info = Info(part), panel = Info("AXE-hot-radiator");
+            if (info == null || panel == null) { Check(!AssemblyLoader.loadedAssemblies.Any(a => a.name == "SystemHeat") || info == null, "the hot radiator exists"); Debug.Log(Tag + "late engine: " + part + " or the radiator is not in this install"); yield break; }
+            Check(info.description.Contains(count + " High-Temperature"), info.title + " says that it needs " + count + " hot radiators, " + info.partPrefab.mass.ToString("0.#") + " t, on " + info.TechRequired + "; the radiator is on " + panel.TechRequired);
             Vessel from = FlightGlobals.ActiveVessel;
             double t = Planetarium.GetUniversalTime();
             Vector3d at = from.orbit.getRelativePositionAtUT(t), way = from.orbit.getOrbitalVelocityAtUT(t);
@@ -804,9 +803,9 @@ namespace RPAxe.AutoTest
             var pieces = new List<ConfigNode> { ProtoVessel.CreatePartNode(info.name, ShipConstruction.GetUniqueFlightID(HighLogic.CurrentGame.flightState)) };
             for (int i = 0; i < count; i++)
             {
-                Vector3 outward = Quaternion.Euler(0f, 36f * (i % 10), 0f) * Vector3.forward;       // a radiator's mounting face looks along -Z
+                Vector3 outward = Quaternion.Euler(0f, 60f * (i % 6) + 30f * (i / 6), 0f) * Vector3.forward;       // a radiator's mounting face looks along -Z
                 ConfigNode n = ProtoVessel.CreatePartNode(panel.name, ShipConstruction.GetUniqueFlightID(HighLogic.CurrentGame.flightState));
-                n.SetValue("position", KSPUtil.WriteVector(outward * 2.6f + Vector3.up * (1.6f * (i / 10) - 4f)));
+                n.SetValue("position", KSPUtil.WriteVector(outward * 2.6f + Vector3.up * (4f * (i / 6) - 1f)));
                 n.SetValue("rotation", KSPUtil.WriteQuaternion(Quaternion.LookRotation(outward, Vector3.up)));
                 n.SetValue("srfN", "srfAttach, 0");
                 n.AddValue("attm", "1");
@@ -819,6 +818,8 @@ namespace RPAxe.AutoTest
             while ((v.packed || FlightGlobals.ActiveVessel != v) && Time.realtimeSinceStartup < deadline) yield return null;
             if (from.vesselName == "AXE late engine") from.Die();
             yield return Ticks(1f);
+            foreach (Part p in v.Parts)
+                foreach (PartModule m in p.Modules.Cast<PartModule>().Where(m => m.moduleName == "Reliability").ToList()) p.RemoveModule(m);
 
             List<ModuleDeployableRadiator> folded = v.FindPartModulesImplementing<ModuleDeployableRadiator>();
             foreach (ModuleDeployableRadiator r in folded) r.Extend();
@@ -827,26 +828,19 @@ namespace RPAxe.AutoTest
             ModuleActiveRadiator[] cooling = v.FindPartModulesImplementing<ModuleActiveRadiator>().ToArray();
             foreach (ModuleActiveRadiator r in cooling) if (!r.IsCooling) r.Activate();
             PartModule[] systems = v.Parts.SelectMany(p => p.Modules.Cast<PartModule>()).Where(m => m.moduleName == "ModuleSystemHeat").ToArray();
-            PartModule core = systems.First(m => Equals(Get(m, "moduleID"), "engine")), magnets = systems.First(m => Equals(Get(m, "moduleID"), "magnozzle"));
+            PartModule core = systems.First(m => Equals(Get(m, "moduleID"), "engine"));
             PartModule[] panels = systems.Where(m => m.part != core.part).ToArray();
+            PartModule heat = core.part.Modules.Cast<PartModule>().First(m => m.moduleName == "ModuleSystemHeatEngine");
+            double works = Convert.ToDouble(Get(heat, "systemOutletTemperature")), limit = Convert.ToDouble(Get(heat, "shutdownTemperature")), makes = Convert.ToDouble(Get(heat, "systemPower"));
             ModuleEngines e = v.FindPartModulesImplementing<ModuleEngines>().First();
-            Debug.Log(Tag + "late engine: " + info.title + " with " + panels.Length + " radiators, " + folded.Count(r => r.deployState == ModuleDeployablePart.DeployState.EXTENDED) + " unfolded, " + cooling.Count(r => r.IsCooling) + " switched on; "
-                      + v.GetTotalMass().ToString("N0") + " t, the engine alone " + info.partPrefab.mass.ToString("N0") + " t");
-            Loop(magnets, 1);
-            for (int i = 0; i < cold; i++) Loop(panels[i], 1);
+            Check(panels.Length == count && folded.All(r => r.deployState == ModuleDeployablePart.DeployState.EXTENDED) && cooling.Length == count && cooling.All(r => r.IsCooling) && systems.Length == count + 1,
+                  count + " hot radiators are unfolded and switched on, one heat loop for all; " + v.GetTotalMass().ToString("N0") + " t, the engine makes " + (makes / 1000.0).ToString("0") + " MW at " + works.ToString("N0") + " K and goes out at " + limit.ToString("N0") + " K");
             CheatOptions.InfinitePropellant = CheatOptions.InfiniteElectricity = true;
-            foreach (string how in new[] { "nothing cools the engine", panels.Length - cold + " radiators cool the engine", hot + " radiators that glow cool the engine" })
+            object radiator = panels[count - 1].part.Modules.Cast<PartModule>().First(m => m.moduleName == "ModuleSystemHeatRadiator");
+            float[] rates = { 10f, 100f, 1000f, 10000f, 100000f, 1000000f };
+            foreach (int working in new[] { count, count - 1, 0 })
             {
-                bool glow = how.Contains("glow");
-                for (int i = cold; i < panels.Length; i++)
-                {
-                    Loop(panels[i], how.StartsWith("nothing") || (glow && i >= cold + hot) ? 2 : 0);
-                    if (!glow || i >= cold + hot) continue;
-                    var law = new FloatCurve();                         // 398 m2 by the law of radiation, that is what the part's own curve follows up to 500 K
-                    for (float k = 0f; k < 1401f; k += 50f) law.Add(k, (float)(5.67e-8 * 0.92 * 398.0 * Math.Pow(k, 4) / 1000.0));
-                    PartModule r = panels[i].part.Modules.Cast<PartModule>().First(m => m.moduleName == "ModuleSystemHeatRadiator");
-                    r.GetType().GetField("temperatureCurve", Any).SetValue(r, law);
-                }
+                for (int i = 0; i < count; i++) Loop(panels[i], i < working ? 0 : 2);
                 foreach (PartModule m in systems)
                 {
                     object loop = Get(m, "Loop");
@@ -857,31 +851,43 @@ namespace RPAxe.AutoTest
                 e.Activate();
                 e.independentThrottle = true;
                 e.independentThrottlePercentage = 100f;
-                double start = Planetarium.GetUniversalTime(), seconds = 0.0, takes = 0.0, warmth = 0.0, magnet = 0.0;
-                float push = 0f;
-                bool fast = false;
-                object radiator = panels[cold].part.Modules.Cast<PartModule>().First(m => m.moduleName == "ModuleSystemHeatRadiator");
-                deadline = Time.realtimeSinceStartup + (glow ? 60f : 110f);
-                while (e.EngineIgnited && Time.realtimeSinceStartup < deadline)
+                double start = Planetarium.GetUniversalTime(), takes = 0.0, warmth = 0.0;
+                float push = 0f, warp = 1f;
+                string went = null, how = "";
+                // normal time, then each rate for some seconds. At 10x until it is warm: the coolant takes minutes for that.
+                for (int step = -1; step < rates.Length && went == null; step++)
                 {
-                    yield return new WaitForFixedUpdate();
-                    seconds = Planetarium.GetUniversalTime() - start;
-                    push = Mathf.Max(push, e.finalThrust);
-                    takes = Math.Max(takes, -Convert.ToDouble(Get(radiator, "radiativeFlux")));
-                    warmth = Math.Max(warmth, Convert.ToDouble(Get(core, "currentLoopTemperature")));
-                    magnet = Math.Max(magnet, Convert.ToDouble(Get(magnets, "currentLoopTemperature")));
-                    if (fast || seconds < 15.0) continue;
-                    fast = true;
-                    TimeWarp.SetRate(System.Array.FindIndex(TimeWarp.fetch.warpRates, r => r > 9.9f), true);
+                    if (step >= 0) { warp = rates[step]; TimeWarp.SetRate(System.Array.FindIndex(TimeWarp.fetch.warpRates, r => r > 0.99f * warp), true); }
+                    float until = Time.realtimeSinceStartup + (step < 0 ? 10f : 4f), last = Time.realtimeSinceStartup + 75f;
+                    while (went == null && (Time.realtimeSinceStartup < until || step == 0 && warmth < 0.97 * works && Time.realtimeSinceStartup < last))
+                    {
+                        yield return new WaitForFixedUpdate();
+                        push = Mathf.Max(push, e.finalThrust);
+                        takes = Math.Max(takes, -Convert.ToDouble(Get(radiator, "radiativeFlux")));
+                        warmth = Math.Max(warmth, Convert.ToDouble(Get(core, "currentLoopTemperature")));
+                        if (!e.EngineIgnited) went = (warp > 1f ? "at " + warp.ToString("N0") + "x" : "in normal time") + ", " + (Planetarium.GetUniversalTime() - start).ToString("N0") + " s after the start";
+                    }
+                    how += (step < 0 ? "1x " : ", " + warp.ToString("N0") + "x ") + Convert.ToDouble(Get(core, "currentLoopTemperature")).ToString("N0") + " K";
                 }
-                Debug.Log(Tag + "late engine: " + info.title + ", " + how + ": " + (e.EngineIgnited ? "still runs after " : "off after ") + seconds.ToString("0.0") + " s; " + push.ToString("0.000") + " kN, engine up to " + warmth.ToString("N0") + " K, magnets up to "
-                          + magnet.ToString("N0") + " K" + (how.StartsWith("nothing") ? "" : ", one radiator takes up to " + takes.ToString("N0") + " kW"));
-                if (glow) { Shot("cooled", 60f); yield return AutoTestUtil.Dwell(0.6f); }
+                string all = info.title + " with " + working + " hot radiators: ", rest = "; " + push.ToString("0.000") + " kN, up to " + warmth.ToString("N0") + " K" + (working == 0 ? "" : ", one radiator takes " + (takes / 1000.0).ToString("0.0") + " MW") + " (" + how + ")";
+                if (working == count)
+                {
+                    Check(went == null && push > 0f && warmth > 0.97 * works && warmth <= limit, all + (went == null ? "runs from normal time to " + warp.ToString("N0") + "x" : "OFF " + went) + rest);
+                    TimeWarp.SetRate(0, true);
+                    deadline = Time.realtimeSinceStartup + 20f;
+                    while (v.packed && Time.realtimeSinceStartup < deadline) yield return null;
+                    yield return Ticks(3f);
+                    Check(e.EngineIgnited && e.finalThrust > 0.97f * push, "  back in normal time it still runs: " + e.finalThrust.ToString("0.000") + " kN");
+                    Shot("hot-" + part, 55f);
+                    yield return AutoTestUtil.Dwell(0.6f);
+                }
+                else Check(went != null, all + (went == null ? "still runs, that is one too many in the description" : "off " + went) + rest);
                 TimeWarp.SetRate(0, true);
-                deadline = Time.realtimeSinceStartup + 10f;
+                deadline = Time.realtimeSinceStartup + 20f;
                 while (v.packed && Time.realtimeSinceStartup < deadline) yield return null;
                 yield return Ticks(0.5f);
             }
+            e.Shutdown();
         }
 
         // ------------------------------------------------------------------ an ordinary rocket engine, for the career test
@@ -975,7 +981,7 @@ namespace RPAxe.AutoTest
         }
 
         /// <summary>Sets MechJeb's Smart A.S.S., as its window does. False if the ship has no MechJeb.</summary>
-        private static bool SmartAss(Vessel v, string mode, Action<string> say)
+        internal static bool SmartAss(Vessel v, string mode, Action<string> say)
         {
             try
             {
@@ -993,7 +999,7 @@ namespace RPAxe.AutoTest
         }
 
         /// <summary>Waits until the ship points where it should and has stopped turning, half a minute at most.</summary>
-        private static IEnumerator Steady(Func<double> angle)
+        internal static IEnumerator Steady(Func<double> angle)
         {
             float deadline = Time.realtimeSinceStartup + 30f, good = 0f;
             while (good < 2f && Time.realtimeSinceStartup < deadline)
@@ -1214,7 +1220,7 @@ namespace RPAxe.AutoTest
         private IEnumerator Run()
         {
             yield return AutoTestUtil.Guard(AxeGameplayTest.RunElectricCenter(), e => { AxeGameplayTest.Failed(e); AxeGameplayTest.Finish(); });
-            if (AxeGameplayTest.ElectricBack || !AutoTestConfig.QuitWhenDone) yield break;
+            if (AxeGameplayTest.ElectricBack || AxeGameplayTest.GoToMoon() || !AutoTestConfig.QuitWhenDone) yield break;
             yield return AutoTestUtil.Dwell(AutoTestConfig.QuitDelaySeconds);
             AutoTestUtil.HardQuit();
         }
@@ -1233,7 +1239,7 @@ namespace RPAxe.AutoTest
         {
             yield return AutoTestUtil.Guard(test, e => { AxeGameplayTest.Failed(e); AxeGameplayTest.Finish(); AxeGameplayTest.ElectricAway = false; });
             // on the way to the Space Center: the next driver goes on there
-            if ((AxeGameplayTest.ElectricAway && !AxeGameplayTest.ElectricCenterDone) || !AutoTestConfig.QuitWhenDone) yield break;
+            if ((AxeGameplayTest.ElectricAway && !AxeGameplayTest.ElectricCenterDone) || AxeGameplayTest.GoToMoon() || !AutoTestConfig.QuitWhenDone) yield break;
             yield return AutoTestUtil.Dwell(AutoTestConfig.QuitDelaySeconds);
             AutoTestUtil.HardQuit();
         }

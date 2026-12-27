@@ -15,8 +15,9 @@ namespace RPAxe.AutoTest
     /// only be ADDED. What moved in the tech tree has to come along. Then it goes aboard the station with the most
     /// laboratories and compares their menus, experiments and storage with the save. At the end it visits every ship that was saved
     /// with SystemHeat's half of its reactor switched on: does Kerbalism's half alone carry it? With Background Thrust installed it then goes to
-    /// the ship around the Sun with the most fuel and burns its rocket engine in time warp.
-    /// Run it on a copy of a save: -axe-autotest-career=&lt;folder&gt;. Results: [AXE][AutoTest][CAREER].
+    /// the ship around the Sun with the most fuel and burns its rocket engine in time warp, and the same ship then tries out the burn helper
+    /// (<see cref="AxeBurnHelperTest"/>).
+    /// Run it on a copy of a save: -axe-autotest-career=&lt;folder&gt;; with -axe-autotest-burns only that last ship. Results: [AXE][AutoTest][CAREER].
     /// </summary>
     internal static class AxeCareerLoadTest
     {
@@ -167,6 +168,7 @@ namespace RPAxe.AutoTest
         internal static bool Board()
         {
             if (HighLogic.SaveFolder != AutoTestConfig.CareerSave) { Check(false, "still in the save " + AutoTestConfig.CareerSave); return false; }
+            if (AutoTestConfig.BurnsOnly) return false;
             List<ProtoVessel> all = HighLogic.CurrentGame.flightState.protoVessels;
             int best = -1, most = 0;
             for (int i = 0; i < all.Count; i++)
@@ -237,6 +239,7 @@ namespace RPAxe.AutoTest
         internal static bool Visit()
         {
             if (HighLogic.SaveFolder != AutoTestConfig.CareerSave) return false;
+            if (AutoTestConfig.BurnsOnly) _reactors = new List<string>();
             if (_reactors == null)
                 _reactors = _file.GetNode("FLIGHTSTATE").GetNodes("VESSEL")
                     .Where(v => v.GetNodes("PART").Any(p => p.GetNodes("MODULE").Any(m => m.GetValue("name") == OldHalf && m.GetValue("Enabled") == "True")))
@@ -246,6 +249,8 @@ namespace RPAxe.AutoTest
             if (_reactors.Count > 0) { id = _reactors[0]; _reactors.RemoveAt(0); }
             else if (!_burned && AssemblyLoader.loadedAssemblies.Any(a => a.name == "BackgroundThrust")) { _burned = burn = true; id = Burner(); }
             if (id == null) return false;
+            // the last ship tries out the burn helper too: its two nodes, before the ship loads
+            if (burn) AxeGameplayTest.Research(AxeBurnHelperTest.Exact, AxeBurnHelperTest.Small);
             GamePersistence.SaveGame("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
             int at = HighLogic.CurrentGame.flightState.protoVessels.FindIndex(p => p.persistentId.ToString() == id);
             if (at < 0) { Check(false, "the ship with the id " + id + " is still there"); return Visit(); }
@@ -333,8 +338,22 @@ namespace RPAxe.AutoTest
             }
             yield return AutoTestUtil.Dwell(8f);
             yield return AxeGameplayTest.BurnInWarp(FlightGlobals.ActiveVessel, Check, x => Debug.Log(Tag + x));
-            yield return AxeGameplayTest.MechJebBurns(FlightGlobals.ActiveVessel, Check, x => Debug.Log(Tag + x));
-            Debug.Log(Tag + "RESULT " + (_fail == 0 ? "PASS" : "FAIL") + " (" + _pass + " passed, " + _fail + " failed) with " + FlightGlobals.ActiveVessel.vesselName);
+            yield return AxeBurnHelperTest.OnScreen(FlightGlobals.ActiveVessel, Check, x => Debug.Log(Tag + x));
+            Result(" with " + FlightGlobals.ActiveVessel.vesselName);
+            yield return AxeBurnHelperTest.Leave(FlightGlobals.ActiveVessel);
+        }
+
+        private static void Result(string where) => Debug.Log(Tag + "RESULT " + (_fail == 0 ? "PASS" : "FAIL") + " (" + _pass + " passed, " + _fail + " failed)" + where);
+
+        /// <summary>One stop of the burn helper's ship while it is far away. KSP closes when the next one doesn't follow.</summary>
+        internal static IEnumerator HelperStep(IEnumerator test, Func<bool> goesOn)
+        {
+            yield return AutoTestUtil.Guard(test, Failed);
+            if (goesOn()) yield break;
+            Result(" with the burn helper");
+            if (!AutoTestConfig.QuitWhenDone) yield break;
+            yield return AutoTestUtil.Dwell(AutoTestConfig.QuitDelaySeconds);
+            AutoTestUtil.HardQuit();
         }
     }
 
@@ -346,12 +365,13 @@ namespace RPAxe.AutoTest
             if (AxeCareerLoadTest.Boarding && !AxeCareerLoadTest.Boarded) StartCoroutine(Run(AxeCareerLoadTest.RunAboard()));
             else if (AxeCareerLoadTest.Visiting) StartCoroutine(Run(AxeCareerLoadTest.RunReactor()));
             else if (AxeCareerLoadTest.Burning) StartCoroutine(Run(AxeCareerLoadTest.RunBurn()));
+            else if (AxeBurnHelperTest.Back) StartCoroutine(AxeCareerLoadTest.HelperStep(AxeBurnHelperTest.OnBoardAgain(), () => false));
         }
 
         private IEnumerator Run(IEnumerator test)
         {
             yield return AutoTestUtil.Guard(test, AxeCareerLoadTest.Failed);
-            if (AxeCareerLoadTest.Visit() || !AutoTestConfig.QuitWhenDone) yield break;
+            if (AxeBurnHelperTest.Away || AxeCareerLoadTest.Visit() || !AutoTestConfig.QuitWhenDone) yield break;
             yield return AutoTestUtil.Dwell(AutoTestConfig.QuitDelaySeconds);
             AutoTestUtil.HardQuit();
         }
