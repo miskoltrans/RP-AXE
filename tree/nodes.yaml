@@ -3722,7 +3722,7 @@ nodes:
     discipline: NuclearEngineering
     tier: 8
     parents: [nuc_isotopePower, nuc_cosmicRay]
-    flavor: "Sustain a controlled fission chain reaction in a core small enough to launch — kilowatts of steady electrical power that never needs the Sun, and the same reactor physics a nuclear rocket runs hot. The root that nuclear power and nuclear propulsion both grow from."
+    flavor: "Power without the Sun, for a Moon base in its two weeks of night or a heavy probe far out. The SNAP-2 makes 10 kilowatts for a year, the big SNAP-50 makes 300 for two years. They bring their own cooling. Nuclear rockets start here too."
     parts: [RO-reactor-snap10a, RO-reactor-snap2, RO-reactor-snap8, RO-reactor-snap50, RO-reactor-BES5, RO-reactor-snap50-300]
     # RO-reactor-snap50-300 added (2026-07, power+science pass): RP-1 buckets it under "Multi-Hundred Watt
     # RTGs" by era, but it's a 300 kWe uprated SNAP-50 config - a REACTOR, not an RTG. Same king family
@@ -5871,7 +5871,7 @@ nodes:
     discipline: NuclearEngineering
     tier: 9
     parents: [nuc_fissionReactor]
-    flavor: "Convert reactor heat straight to electricity with no moving parts, using the thermionic effect — the TOPAZ space reactor, a kilowatt-class fission power source for payloads no solar array or isotope pellet can feed, the step past thermoelectric SNAP."
+    flavor: "A reactor for long trips. The TOPAZ-II makes 6 kilowatts for four years, where a SNAP-2 is used up after one. It turns heat straight into electricity, with no turbine. A heavy probe can run its instruments and a strong radio on it all the way to the outer planets. The light reactors that big electric engines need come next."
     parts: [RO-reactor-TOPAZII, RO-reactor-TOPAZI]
 
   # ---- OpticsPhotonics: deep-space science instruments (finest curation) ----
@@ -6041,7 +6041,7 @@ nodes:
     discipline: NuclearEngineering
     tier: 11
     parents: [nuc_thermionicReactor]
-    flavor: "Compact fission power for the surface and deep space, sized to the mission — a few to a few hundred kilowatts from a reactor that fits on a lander. Kilopower, SAFE-400 and their kin: the power source a crewed base or a nuclear-electric tug runs on, past what any array or isotope pellet delivers."
+    flavor: "The reactors to build on. Kilopower makes 10 kilowatts for a hundred years and weighs only 700 kilograms, just right for a Moon base. SAFE-400 makes 100 and Prometheus 200 for more than ten years, enough for big electric engines far from the Sun. RAPID-L is as strong as Prometheus and costs less, but it's heavier."
     parts: [RO-reactor-kilopower, RO-reactor-SAFE400, RO-reactor-prometheus, RO-reactor-RAPIDL]
   - id: nuc_fissilePropellantMagazine
     title: "Fissile Propellant Magazine"

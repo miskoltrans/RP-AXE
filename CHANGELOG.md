@@ -17,8 +17,8 @@ The in-game copy (shown once per new version by KerbalChangelog) is
   holds time warp down at 100 times speed.
 - **Dawn and Deep Space 1 need power for their engine.** The ion engine built into them ran on xenon alone. Now it takes 2.3 kW,
   like the same engine as a part. That holds for probes that are already flying.
-- **Every electric engine node says what the engine is good for,** like the comms nodes: a small probe, two asteroids in one
-  trip or a ship of a hundred tons, and how much power it wants. Two old texts promised things that this game doesn't have:
+- **Every electric engine and reactor node says what it is good for,** like the comms nodes: a small probe, two asteroids in one
+  trip, a Moon base at night or a ship of a hundred tons, and how much power it wants or makes. Two old texts promised things that this game doesn't have:
   cheaper krypton, and a plasma rocket that trades thrust for fuel economy in flight.
 - **A switch for Principia players.** In the difficulty settings, page RP-AXE, you can make electric engines push 100 times
   harder for the same power and the same propellant, so a burn takes days instead of years. It is off by default.

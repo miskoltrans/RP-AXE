@@ -137,6 +137,7 @@ A probe on the Dawn bus with an NSTAR: 91.7 mN, Isp 3,096 s, 2.31 kW in normal t
 | Dawn's and Deep Space 1's built-in engine takes 2.3 kW, like the same engine as a part | `design/Parts/AxeElectricEngines.cfg` |
 | Switch "Electric engines push 100 times harder", difficulty settings, page RP-AXE, off by default. In flight: 99.6 times the push, same power, same Isp, ages 100 times faster | `Source/AXE/AxeElectricThrust.cs` |
 | The radiator node says that only late nuclear engines need its panels | `tree/nodes.yaml` |
+| 15 engine nodes and 3 reactor nodes say what each one is good for, every number checked against the merged config | `tree/nodes.yaml` |
 
 Offline: suite `electric` in `tools/offline_test.py`, 30 checks. `tools/check_saved_modules.py` knows the two modules that are gone on
 purpose.
@@ -150,18 +151,19 @@ By the numbers in the merged config and SystemHeat's code, not flown. SystemHeat
 
 | Engine | Heat | Limit | Off after | Our biggest panel, 1.3 MW and 3.8 t |
 |---|---|---|---|---|
-| Dusty plasma fission fragment, T15 | 705 MW | 1,500 K | 7 s | 543 panels, 2,057 t |
-| Afterburning fission fragment, T15 | 450 MW | 1,400 K | 8 min | 347 panels, 1,313 t |
-| Nuclear salt water, T16 | 536 MW | 2,500 K | 1 s | 413 panels, 1,564 t |
-| Mini-Mag Orion, T16, both sizes | 2.6 MW | 473 K | 3 s | 3 panels, 11 t |
+| Dusty plasma fission fragment, T15 | 705 MW | 1,500 K | 8 s | 544 panels, 2,060 t |
+| Afterburning fission fragment, T15 | 450 MW | 1,400 K | 10 min | 337 panels, 1,280 t |
+| Nuclear salt water, T16 | 536 MW | 2,500 K | 1 s | 413 panels, 1,560 t |
+| Mini-Mag Orion, T16, both sizes | 2.6 MW | 473 K | 8 s | 3 panels, 11 t |
 
 Our six panels radiate no more above 500 K. The engines are meant for radiators at 1,200 K and more, which only the mod Heat Control
 has. NASA's study of the dusty plasma engine (Werka, NIAC 2011, `niac_2011_phasei_werka_ffre_tagged.pdf`, pages 11 and 12) gives 113.4 t for
 the engine, the mass ours has, and 64.1 t for its cooling. For the afterburning one it is 179 t of radiators plus 15% for pumps
 (figure 6-4). RealismOverhaul calls the salt-water engine science fiction and cites a paper that says it doesn't work.
 
-Ways out: build the cooling into the engines like in the reactors, with NASA's masses, and move the six panels to a node where they
-are useful; or add Heat Control; or leave it.
+Ways out, to be decided by the user: a hot version of our biggest panel comes with the fission-fragment node (at 1,350 K it radiates 53
+times as much, so 7 to 11 panels of 27 to 42 t are enough, and the cold part of NASA's cooling, 35 t, goes into the first engine); or all
+cooling is built into the engines, like in the reactors; or the mod Heat Control comes in.
 
 ## Draft for the changelog
 
