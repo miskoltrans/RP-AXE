@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The tests of AXE.dll as an assembly of their own, to be loaded into a KSP that is running (AutoTest/AxeLiveHost.cs).
+    Build AXE.dll with -p:AxeLive=true first, then this with -p:Live=<number>, a new number each time. Never shipped.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <Live Condition="'$(Live)' == ''">1</Live>
+    <AxeDll Condition="'$(AxeDll)' == ''">$(MSBuildProjectDirectory)\..\..\GameData\RP-AXE\Plugins\AXE.dll</AxeDll>
+    <AssemblyName>AXE.Live$(Live)</AssemblyName>
+    <RootNamespace>RPAxe</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+    <!-- the test code is in AXE.dll too: the copy that is compiled here wins -->
+    <NoWarn>$(NoWarn);CS0436</NoWarn>
+  </PropertyGroup>
+
+  <Import Project="..\KSP.References.props" />
+
+  <ItemGroup>
+    <Reference Include="AXE">
+      <HintPath>$(AxeDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Compile Include="..\AXE\AutoTest\*.cs" Exclude="..\AXE\AutoTest\AxeLiveHost.cs" />
+  </ItemGroup>
+
+</Project>

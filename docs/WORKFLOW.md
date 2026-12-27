@@ -146,6 +146,7 @@ If `dotnet` resolves the wrong toolchain, mirror RP-1's approach: it pins Roslyn
 
 1. Edit configs in `GameData/RP-AXE/` and/or code in `Source/AXE/`.
 2. If code changed: rebuild (`dotnet build …`).
+   To try something in KSP several times, don't restart it each time: `Source/AXE/AutoTest/README.md`, "Live tests".
 3. Launch KSP (`Instance/KSP_x64.exe`) — or ask the user to, since it's a GUI app:
    suggest they type `! Instance/KSP_x64.exe` in the prompt.
 4. **Run the post-boot gates** — they read the merged cache + the log, which is the only place

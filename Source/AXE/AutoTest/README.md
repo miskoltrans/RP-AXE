@@ -76,6 +76,22 @@ link, and after a visit to the Space Center. Then it switches "Electric engines 
 end it hangs three late nuclear engines in space without a radiator and logs when SystemHeat switches them off (`late engine:`, nothing
 there passes or fails). About 15 minutes after the main menu. Same lines and same `RESULT` as the gameplay test.
 
+**Live tests (`-axe-live`): start with these.** KSP starts once and stays open, and the tests are loaded into it while it runs. Each one is
+short and starts straight from a save, so a test that was wrong is changed and run again within seconds, without a new start of KSP
+and without the tests before it. Only a change to the mod itself needs a new start.
+
+```powershell
+dotnet build Source/AXE/AXE.csproj -c Release -p:AxeLive=true          # once: the mod with the host (AxeLiveHost.cs), never for a release
+KSP_x64.exe -axe-live                                                  # waits in the main menu
+dotnet build Source/AXE.Live/AXE.Live.csproj -c Release -p:Live=2      # the tests, with a new number each time
+```
+
+Then write the path of that `AXE.Live2.dll` and below it the names of the tests, one per line, into `<KSP>/axe_autotest/live/run.txt`.
+`stop` in that file ends the running test, `quit` closes KSP. The tests are in `Source/AXE.Live/Live.cs` and share all helpers with the
+long ones here. Each ends with `LIVE <name> PASS` or `LIVE <name> FAIL`, the whole order with `[LIVE] DONE`.
+A new test should start from a save with the ship already where it is needed, use time warp wherever the time itself is not what is being
+tested, and take no more than a minute or two.
+
 **Screen tokens** (for `screens`, comma-separated, any order, repeats allowed):
 `RND`, `MISSIONCONTROL`, `ADMINISTRATION`, `ASTRONAUTCOMPLEX`. Unknown tokens are skipped with a
 warning. Examples: `screens = MISSIONCONTROL` (just contracts), `screens = RND, ASTRONAUTCOMPLEX, ADMINISTRATION`.

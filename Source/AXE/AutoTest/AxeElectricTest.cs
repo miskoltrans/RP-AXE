@@ -268,9 +268,15 @@ namespace RPAxe.AutoTest
             v.ActionGroups.SetGroup(KSPActionGroup.SAS, true);
             float deadline = Time.realtimeSinceStartup + 5f;
             while (!v.Autopilot.Enabled && Time.realtimeSinceStartup < deadline) yield return null;
-            v.Autopilot.SetMode(mode);
-            yield return null;
-            yield return null;
+            // a player clicks once more when it falls back, so does this
+            int holds = 0;
+            deadline = Time.realtimeSinceStartup + 5f;
+            while (holds < 10 && Time.realtimeSinceStartup < deadline)
+            {
+                if (v.Autopilot.Mode != mode) { v.Autopilot.SetMode(mode); holds = 0; }
+                yield return null;
+                holds++;
+            }
             if (v.Autopilot.Mode != mode) Check(false, "the autopilot holds " + mode + ", it says " + v.Autopilot.Mode);
         }
 
@@ -431,16 +437,10 @@ namespace RPAxe.AutoTest
             bool warpMod = AssemblyLoader.loadedAssemblies.Any(a => a.name == "BackgroundThrust");
             Check(warpMod, "Background Thrust is installed");
 
-            // --- the game for the user to try, as far out as all four arrays are just enough
-            yield return Place(v, HandTest);
-            if (v.packed) { Finish("the probe reaches its orbit around the Sun"); yield break; }
+            // --- the game for the user to try, where all four arrays are more than enough
             List<ModuleDeployableSolarPanel> arrays = v.FindPartModulesImplementing<ModuleDeployableSolarPanel>();
-            yield return Turn(arrays, true);
-            AlongPath(v);
-            yield return Ticks(6f);
-            Fill(v, 0.15, 0.0);
-            Thruster(v).Shutdown();
-            SaveToTry(v, "try-electric");
+            yield return ProbeToTry(v, arrays);
+            if (v.packed) { Finish("the probe reaches its orbit around the Sun"); yield break; }
             v.BackupVessel();
             v.protoVessel.protoPartSnapshots.First(p => p.partName == Live(Dish)).Save(_dish = new ConfigNode("PART"));
             Thruster(v).Activate();
@@ -561,7 +561,20 @@ namespace RPAxe.AutoTest
             yield return Settle(v);
         }
 
-        private const double HandTest = 1.8;
+        private const double HandTest = 1.6;       // four arrays are more than enough, two are good for five eighths of the push
+
+        /// <summary>The game the user gets: far enough out that folding in two arrays makes a difference, everything full, the engine off.</summary>
+        private static IEnumerator ProbeToTry(Vessel v, List<ModuleDeployableSolarPanel> arrays)
+        {
+            yield return Place(v, HandTest);
+            if (v.packed) yield break;
+            yield return Turn(arrays, true);
+            AlongPath(v);
+            yield return Ticks(6f);
+            Fill(v, 0.15, 0.0);
+            Thruster(v).Shutdown();
+            SaveToTry(v, "try-electric");
+        }
 
         private static IEnumerator Turn(IEnumerable<ModuleDeployableSolarPanel> arrays, bool open)
         {
@@ -585,10 +598,12 @@ namespace RPAxe.AutoTest
             yield return Turn(arrays.Take(2), false);
             Throttle(v, 1f);
             yield return Ticks(4f);
-            yield return AutoTestUtil.Guard(PartMenu(Thruster(v).part, "two-arrays"), Failed);
-            string says = Thruster(v).status;
+            yield return Measure(v, 10000f, "two of them folded in, the battery still helps");
             yield return Measure(v, 10000f, "two of them folded in");
             double two = _pushShare, power = _spare, low = _lowest;
+            // read in time warp: back in normal time the last long tick has left enough in the battery for some minutes at full power
+            string says = Thruster(v).status;
+            yield return AutoTestUtil.Guard(PartMenu(Thruster(v).part, "two-arrays"), Failed);
             yield return Settle(v);
             yield return Turn(arrays.Take(2), true);
             Throttle(v, 1f);
@@ -596,7 +611,7 @@ namespace RPAxe.AutoTest
             yield return Measure(v, 10000f, "all four again");
             double again = _pushShare;
             yield return Settle(v);
-            Check(all > 0.97 && two > 0.3 && two < 0.65 && Math.Abs(two - power) < 0.03 && low > 0.2 && again > 0.97 && says.Contains("power for"), HandTest.ToString("0.0") + " times as far from the Sun, at 10,000x: " + Pct(all) + " of the push with four arrays, "
+            Check(all > 0.97 && two > 0.5 && two < 0.75 && Math.Abs(two - power) < 0.03 && low > 0.2 && again > 0.97 && says.Contains("power for"), HandTest.ToString("0.0") + " times as far from the Sun, at 10,000x: " + Pct(all) + " of the push with four arrays, "
                   + Pct(two) + " with two of them (\"" + says + "\"), battery never below " + Pct(low) + ", " + Pct(again) + " with all four again");
         }
 
@@ -941,14 +956,14 @@ namespace RPAxe.AutoTest
 
         /// <summary>
         /// The ship the user gets to try: the first fission-fragment engine with its radiators, a tank of fission fragments, Saturn's instrument ring for avionics
-        /// and battery, and the probe's dish. Nothing is for free here: it has to burn in time warp on its own fuel and its own power.
+        /// and battery, a deep-space probe's core that can hold a direction, and the probe's dish. Nothing is for free here: it has to burn in time warp on its own fuel and its own power.
         /// </summary>
         private static IEnumerator NuclearShip()
         {
             const string fuel = "FissionParticles";
             const double litres = 538.0;                                   // what the tank says in the VAB when it is set to fission fragments
-            AvailablePart engine = Info("RO-fftdustyplasmaffre"), ring = Info("restock-drone-core-375-1"), tank = Info("fft-fueltank-fission-radial-3");
-            if (engine == null || ring == null || tank == null || _dish == null || Info("AXE-hot-radiator") == null) { Debug.Log(Tag + "no nuclear ship to try, a part of it is not in this install"); yield break; }
+            AvailablePart engine = Info("RO-fftdustyplasmaffre"), ring = Info("restock-drone-core-375-1"), tank = Info("fft-fueltank-fission-radial-3"), bus = Info("ca_hera");
+            if (engine == null || ring == null || tank == null || bus == null || _dish == null || Info("AXE-hot-radiator") == null) { Debug.Log(Tag + "no nuclear ship to try, a part of it is not in this install"); yield break; }
             CheatOptions.InfinitePropellant = CheatOptions.InfiniteElectricity = false;
             List<ConfigNode> pieces = Hot(engine, 11);
             float up = Top(pieces, engine, ring) + ring.partPrefab.FindAttachNode("top").position.y;
@@ -961,24 +976,38 @@ namespace RPAxe.AutoTest
             load.AddValue("hideFlow", false); load.AddValue("isVisible", true); load.AddValue("flowMode", "Both");
             Outside(pieces, store, new Vector3(0f, up + 2.5f, 0f), Quaternion.identity);
 
+            // Saturn's ring can steer 3,000 t, but only a Deep-Space Bus knows where prograde is out here
+            Outside(pieces, Piece(bus.name), new Vector3(0f, up + 5f - bus.partPrefab.FindAttachNode("bottom").position.y, 0f), Quaternion.identity);
+            float high = up + 5.1f + bus.partPrefab.FindAttachNode("top").position.y - bus.partPrefab.FindAttachNode("bottom").position.y;
+
             // the dish as the probe has it, with the technology it got in the VAB
             ConfigNode dish = _dish.CreateCopy(), fresh = Piece(Live(Dish));
             foreach (string id in new[] { "uid", "mid", "persistentId", "parent" }) dish.SetValue(id, fresh.GetValue(id), true);
             dish.RemoveValues("attN");
             dish.RemoveValues("sym");
-            Outside(pieces, dish, new Vector3(0f, up + 5.1f, 0f), Quaternion.identity);
+            Outside(pieces, dish, new Vector3(0f, high, 0f), Quaternion.identity);
 
             Vessel v = null;
             yield return Spawn(pieces, x => v = x);
-            v.vesselName = "Nuclear ship";
+            v.vesselName = NuclearName;
             yield return SunOrbit(v, 1.0);
+            yield return FlyNuclear(v);
+        }
+
+        private const string NuclearName = "Nuclear ship";
+
+        private static IEnumerator FlyNuclear(Vessel v)
+        {
+            const string fuel = "FissionParticles";
+            const double litres = 538.0;                                   // what the tank says in the VAB when it is set to fission fragments
+            AvailablePart engine = Info("RO-fftdustyplasmaffre"), tank = Info("fft-fueltank-fission-radial-3");
             yield return Unfold(v.FindPartModulesImplementing<ModuleDeployableRadiator>());
             AlongPath(v);
             yield return SasHold(v, VesselAutopilot.AutopilotMode.Prograde);
             Part stored = v.Parts.First(p => p.partInfo == tank);
             float heard = Time.realtimeSinceStartup + 30f;
             while ((v.Connection == null || !v.Connection.IsConnectedHome) && Time.realtimeSinceStartup < heard) yield return null;
-            Check(v.Parts.Count == 15 && v.Connection != null && v.Connection.IsConnectedHome && v.IsControllable && stored.Resources.Contains(fuel) && stored.Resources.Count == 1 && Math.Abs(stored.Resources[fuel].maxAmount - litres) < 1.0,
+            Check(v.Parts.Count == 16 && v.Autopilot.Mode == VesselAutopilot.AutopilotMode.Prograde && v.Connection != null && v.Connection.IsConnectedHome && v.IsControllable && stored.Resources.Contains(fuel) && stored.Resources.Count == 1 && Math.Abs(stored.Resources[fuel].maxAmount - litres) < 1.0,
                   "a nuclear ship to try by hand: " + v.Parts.Count + " parts, " + v.GetTotalMass().ToString("N0") + " t, in the tank " + string.Join(", ", stored.Resources.Cast<PartResource>().Select(r => r.amount.ToString("N0") + " of " + r.maxAmount.ToString("N0") + " l " + r.resourceName).ToArray())
                   + ", link home: " + (v.Connection != null && v.Connection.IsConnectedHome) + ", control: " + v.IsControllable);
 

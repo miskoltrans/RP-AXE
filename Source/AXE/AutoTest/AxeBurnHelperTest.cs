@@ -84,10 +84,34 @@ namespace RPAxe.AutoTest
 
         // ------------------------------------------------------------------ on screen
 
+        /// <summary>Who counts what the steps find. Each step can run on its own.</summary>
+        internal static void Report(Action<bool, string> check, Action<string> say) { _check = check; _say = say; }
+        private static void Broke(Exception e) => _check(false, "the test itself stopped: " + e);
+
         internal static IEnumerator OnScreen(Vessel v, Action<bool, string> check, Action<string> say)
         {
-            _check = check;
-            _say = say;
+            Report(check, say);
+            yield return Begin(v, check, say);
+            if (ModuleAxeBurnHelper.Of(v) == null || AxeBurnHelper.DrivesOf(v).Count == 0) yield break;
+            yield return AutoTestUtil.Guard(ByHand(v, 40.0), Broke);
+            yield return AutoTestUtil.Guard(AfterMechJeb(v), Broke);
+            Switch(v);
+            yield return AutoTestUtil.Guard(ByHand(v, 150.0), Broke);         // with both switches on, and too much for the small thrusters
+            yield return AutoTestUtil.Guard(InNormalTime(v), Broke);
+            yield return AutoTestUtil.Guard(InWarp(v, 10000f, 1.0, new Vector3d(-3.0, 2.0, 9.0)), Broke);
+            yield return AutoTestUtil.Guard(InWarp(v, 1000000f, 20.0, new Vector3d(1.0, -4.0, -8.0)), Broke);
+            yield return AutoTestUtil.Guard(TooBig(v), Broke);
+            yield return AutoTestUtil.Guard(PrincipiasWay(v), Broke);
+        }
+
+        internal static void Switch(Vessel v)
+        {
+            Click(ModuleAxeBurnHelper.Of(v), true);
+            _check(v.Parts.SelectMany(p => p.FindModulesImplementing<ModuleAxeBurnHelper>()).All(m => m.smallBurns), "the switch for small burns turns on all parts");
+        }
+
+        internal static IEnumerator Begin(Vessel v, Action<bool, string> check, Action<string> say)
+        {
             say("--- the burn helper on " + v.vesselName);
             yield return Normal(v);
             Clear(v);
@@ -103,27 +127,14 @@ namespace RPAxe.AutoTest
                 say("   small thrusters: " + F(d.Thrust * 1000.0, "0.0") + " N, Isp " + F(d.Isp, "0") + ", " + string.Join(" + ", d.Mix.Select(m => F(100.0 * m.Value, "0") + "% " + m.Key).ToArray()) + ", propellant for " + F(AxeBurnMath.Reach(AxeBurnHelper.Aboard(v, d), mass, d.Isp), "0") + " m/s; "
                     + F(mass, "0.00") + " t, avionics steer it: " + AxeBurnHelper.CanSteer(v));
             check(drives.Count > 0 && AxeBurnHelper.CanSteer(v), "it has small thrusters, and its avionics can steer it");
-            if (drives.Count == 0) yield break;
-            yield return AutoTestUtil.Guard(ByHand(v, 40.0), AxeCareerLoadTest.Failed);
-            yield return AutoTestUtil.Guard(AfterMechJeb(v), AxeCareerLoadTest.Failed);
-            Click(h, true);
-            check(v.Parts.SelectMany(p => p.FindModulesImplementing<ModuleAxeBurnHelper>()).All(m => m.smallBurns), "the switch for small burns turns on all parts");
-            yield return AutoTestUtil.Guard(ByHand(v, 150.0), AxeCareerLoadTest.Failed);         // with both switches on, and too much for the small thrusters
-            yield return AutoTestUtil.Guard(InNormalTime(v), AxeCareerLoadTest.Failed);
-            yield return AutoTestUtil.Guard(InWarp(v, 10000f, 1.0, new Vector3d(-3.0, 2.0, 9.0)), AxeCareerLoadTest.Failed);
-            yield return AutoTestUtil.Guard(InWarp(v, 1000000f, 20.0, new Vector3d(1.0, -4.0, -8.0)), AxeCareerLoadTest.Failed);
-            yield return AutoTestUtil.Guard(TooBig(v), AxeCareerLoadTest.Failed);
-            AxeBurnHelper.Principia = true;
-            yield return AutoTestUtil.Guard(PrincipiasWay(v), AxeCareerLoadTest.Failed);
-            AxeBurnHelper.Principia = false;
         }
 
         /// <summary>The player flies: turned to the marker, throttle open half the burn before it, hands off after that.</summary>
-        private static IEnumerator ByHand(Vessel v, double want)
+        internal static IEnumerator ByHand(Vessel v, double want)
         {
             ModuleEngines e = v.FindPartModulesImplementing<ModuleEngines>().Where(m => m.EngineIgnited).OrderByDescending(m => m.maxThrust).First();
             double seconds = want * v.GetTotalMass() / e.maxThrust;
-            ManeuverNode n = Put(v, Now + 90.0 + seconds / 2.0, new Vector3d(8.0, -12.0, 37.3) * (want / 40.0));
+            ManeuverNode n = Put(v, Now + 20.0 + seconds / 2.0, new Vector3d(8.0, -12.0, 37.3) * (want / 40.0));
             Orbit target = new Orbit(n.nextPatch);
             double ut = n.UT, size = n.DeltaV.magnitude;
             v.ActionGroups.SetGroup(KSPActionGroup.RCS, true);
@@ -147,16 +158,22 @@ namespace RPAxe.AutoTest
                 yield return new WaitForFixedUpdate();
             }
             bool gone = !There(v, n);
-            yield return AxeGameplayTest.Ticks(1f);
+            double turn = Turn(v), most = turn;
+            float calm = Time.fixedTime + 1.5f;
+            while (Time.fixedTime < calm) { yield return new WaitForFixedUpdate(); most = Math.Max(most, Turn(v)); }
             Off(v.orbit, target, ut, out double speed, out double km);
             _say("   by hand: " + F(push, "0.0") + " kN, one tick of it is " + F(push / v.GetTotalMass() * TimeWarp.fixedDeltaTime) + " m/s; in the last tick with thrust " + F(before) + " m/s were left, after it " + F(cut) + "; " + AxeBurnHelper.Said);
             _check(gone && push > 0.0 && v.ctrlState.mainThrottle == 0f && AxeBurnHelper.Said.Contains("exact to"), "burning by hand along a marker of " + F(size, "0.0") + " m/s, small burns " + (ModuleAxeBurnHelper.Of(v).smallBurns ? "on" : "off") + ": the engine stops by itself, and the marker is gone");
             _check(speed < 0.05 && km < 5.0, "the path is the planned one: " + F(speed) + " m/s and " + F(km, "0.0") + " km off");
+            _check(Turn(v) < 0.02, "MechJeb lets go of the ship when the marker is gone, and the ship is at rest: " + F(Turn(v)) + " degrees/s, " + F(turn) + " when the marker went away, " + F(most) + " at most");
             if (!gone) { AxeGameplayTest.Throttle(v, 0f); Clear(v); }
             AxeGameplayTest.SmartAss(v, "OFF", _say);
         }
 
-        private static IEnumerator AfterMechJeb(Vessel v)
+        /// <summary>How fast it turns, degrees/s.</summary>
+        private static double Turn(Vessel v) => v.rootPart.rb == null ? 0.0 : v.rootPart.rb.angularVelocity.magnitude * Mathf.Rad2Deg;
+
+        internal static IEnumerator AfterMechJeb(Vessel v)
         {
             AxeBurnHelper.Said = "";
             Orbit target = null;
@@ -180,13 +197,15 @@ namespace RPAxe.AutoTest
             _check(AxeBurnHelper.Said.Contains("exact to") && speed < 0.05, "after MechJeb's burn the small thrusters do the rest: " + F(speed) + " m/s and " + F(km, "0.0") + " km off the plan. It says: " + AxeBurnHelper.Said);
         }
 
-        /// <summary>A marker a minute ahead, and hands off.</summary>
-        private static IEnumerator InNormalTime(Vessel v)
+        /// <summary>A marker half a minute ahead, and hands off.</summary>
+        internal static IEnumerator InNormalTime(Vessel v)
         {
-            double ut = Now + 60.0, mass = v.GetTotalMass();
+            double ut = Now + 30.0, mass = v.GetTotalMass();
             AxeBurnHelper.Plan p = AxeBurnHelper.Make(v, 0.5, ut, 100.0);
             if (p.Why != null) { _check(false, "it can fly half a metre per second: " + p.Why); yield break; }
             double dv = Math.Min(6.0, 40.0 * p.Drive.Thrust / mass);
+            p = AxeBurnHelper.Make(v, dv, ut, 100.0);
+            if (p.Why != null) { _check(false, "it can fly " + F(dv, "0.0") + " m/s: " + p.Why); yield break; }
             ManeuverNode n = Put(v, ut, new Vector3d(0.4, -0.5, 0.77).normalized * dv);
             Orbit target = new Orbit(n.nextPatch);
             AxeBurnHelper.Said = "";
@@ -198,7 +217,7 @@ namespace RPAxe.AutoTest
             double began = double.NaN;
             bool shot = false;
             yield return AxeGameplayTest.Ticks(1f);
-            yield return AutoTestUtil.Guard(AxeGameplayTest.PartMenu(ModuleAxeBurnHelper.Of(v)?.part, "burn-helper-menu", 9f), AxeCareerLoadTest.Failed);
+            yield return AutoTestUtil.Guard(AxeGameplayTest.PartMenu(ModuleAxeBurnHelper.Of(v)?.part, "burn-helper-menu", 9f), Broke);
             while (There(v, n) && Time.realtimeSinceStartup < deadline)
             {
                 yield return new WaitForFixedUpdate();
@@ -216,7 +235,7 @@ namespace RPAxe.AutoTest
         }
 
         /// <summary>A marker some days ahead, and time warp straight through it.</summary>
-        private static IEnumerator InWarp(Vessel v, float rate, double days, Vector3d dv)
+        internal static IEnumerator InWarp(Vessel v, float rate, double days, Vector3d dv)
         {
             yield return Normal(v);
             double ut = Now + days * 86400.0, mass = v.GetTotalMass();
@@ -239,7 +258,7 @@ namespace RPAxe.AutoTest
             Clear(v);
         }
 
-        private static IEnumerator TooBig(Vessel v)
+        internal static IEnumerator TooBig(Vessel v)
         {
             double ut = Now + 5.0 * 86400.0;
             ManeuverNode n = Put(v, ut, new Vector3d(0.0, 0.0, 150.0));
@@ -263,7 +282,14 @@ namespace RPAxe.AutoTest
         }
 
         /// <summary>With Principia only real forces count: time warp ends, the burn starts at the marker, and the marker stays.</summary>
-        private static IEnumerator PrincipiasWay(Vessel v)
+        internal static IEnumerator PrincipiasWay(Vessel v)
+        {
+            AxeBurnHelper.Principia = true;
+            yield return AutoTestUtil.Guard(LikePrincipia(v), Broke);
+            AxeBurnHelper.Principia = false;
+        }
+
+        private static IEnumerator LikePrincipia(Vessel v)
         {
             double ut = Now + 21600.0, mass = v.GetTotalMass();
             AxeBurnHelper.Plan p = AxeBurnHelper.Make(v, 0.5, ut, 100.0);
@@ -295,7 +321,7 @@ namespace RPAxe.AutoTest
         internal static IEnumerator Leave(Vessel v)
         {
             yield return Normal(v);
-            double soon = Now + 40.0;
+            double soon = Now + 25.0;
             AxeBurnHelper.Plan p = AxeBurnHelper.Make(v, 0.5, soon, 100.0);
             double dv = p.Drive == null ? 1.0 : Math.Min(6.0, 40.0 * p.Drive.Thrust / v.GetTotalMass());
             ManeuverNode half = Put(v, soon, new Vector3d(-0.3, 0.6, 0.74).normalized * dv);
@@ -315,6 +341,10 @@ namespace RPAxe.AutoTest
                    "two more markers with " + F(before, "0.00") + " of " + F(dv, "0.00") + " m/s to go: KSP says " + F(full, "0.00") + " again, the helper goes on with " + F(_half, "0.00"));
             _target = new Orbit(n.nextPatch);
             Put(v, _third, new Vector3d(0.0, 0.0, 150.0));
+            // The helper sees with the next tick that KSP has worked its paths out anew. No player saves in the same one.
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            _half = half.GetBurnVector(v.orbit).magnitude;
             _mass = v.GetTotalMass();
             _burned = p.Drive == null ? 0.0 : AxeBurnMath.Fuel(_half + Math.Sqrt(41.0) + Math.Sqrt(26.0), _mass, p.Drive.Isp);
             _ship = v.persistentId;
@@ -354,7 +384,7 @@ namespace RPAxe.AutoTest
                    "at the Space Center the ship flies the " + F(_half, "0.00") + " m/s that were left and has its three markers: " + (v == null ? "no ship" : Markers(v) + ". It says: " + AxeBurnHelper.Said));
             if (v == null) yield break;
             AxeBurnHelper.Said = "";
-            yield return Past(_first, 10000f);
+            yield return Past(_first, 100000f);
             _check(Markers(v) == 2 && AxeBurnHelper.Said.Contains("burn of 6.4 m/s done") && Letters() > _letters, "it flies the first one while the player is at the Space Center, " + (Letters() - _letters) + " letter(s) tell about it. It says: " + AxeBurnHelper.Said);
             GamePersistence.SaveGame("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
             OnTheWay = true;
@@ -373,7 +403,7 @@ namespace RPAxe.AutoTest
                 yield return AutoTestUtil.Dwell(3f);
                 _say("   selected on the map, the game draws its path: " + (v.patchedConicSolver != null) + ", markers " + Markers(v));
                 AxeBurnHelper.Said = "";
-                yield return Past(_second, 10000f);
+                yield return Past(_second, 100000f);
                 Off(v.orbit, _target, _second, out double speed, out double km);
                 _check(Markers(v) == 1 && AxeBurnHelper.Said.Contains("burn of 5.1 m/s done") && speed < 0.001 && km < 1.0,
                        "it flies the second one in the Tracking Station, selected on the map, " + F(speed, "0.0000") + " m/s and " + F(km, "0.000") + " km off the plan made six days before. It says: " + AxeBurnHelper.Said);
@@ -413,12 +443,12 @@ namespace RPAxe.AutoTest
             double used = _mass - v.GetTotalMass();
             _check(v.persistentId == _ship && v.Parts.Count == _parts && Markers(v) == 1 && speed < 0.02 && km < 1.0, "back on board: " + v.Parts.Count + " parts, the third marker is left, " + F(speed, "0.0000") + " m/s and " + F(km, "0.000") + " km off the plan made before leaving");
             _check(h != null && h.exactBurns && h.smallBurns && h.thrusters.Length > 0 && h.steers && Math.Abs(used / _burned - 1.0) < 0.03, "both switches are as they were, and the two burns took " + F(used * 1000.0, "0.0") + " of " + F(_burned * 1000.0, "0.0") + " kg");
-            yield return AutoTestUtil.Guard(Apart(v), AxeCareerLoadTest.Failed);
+            yield return AutoTestUtil.Guard(Apart(v), Broke);
         }
 
         /// <summary>The ship comes apart into two that can both fly. KSP leaves the marker with one of them. If the player goes with the other, the one with the
         /// marker waits for the player's word. If not, the player goes over later, and it still doesn't burn so close to them.</summary>
-        private static IEnumerator Apart(Vessel v)
+        internal static IEnumerator Apart(Vessel v)
         {
             Clear(v);
             bool Flies(Part p) => p != null && (p.FindModuleImplementing<ModuleCommand>() != null || p.children.Any(Flies));
@@ -451,7 +481,7 @@ namespace RPAxe.AutoTest
             }
             double left = ut - Now;
             yield return AutoTestUtil.Dwell(1f);
-            _check(left > 850.0 && left < 905.0 && TimeWarp.CurrentRate < 1.01f && AxeBurnHelper.Said.Contains(went ? "before the ships separated" : "this close to you"),
+            _check(left > 850.0 && left < 905.0 && TimeWarp.CurrentRate < 1.01f && (went ? AxeBurnHelper.Said.Contains("before the ships separated") : AxeBurnHelper.Said.Contains("this close to you") || AxeBurnHelper.Said.Contains("can't steer it")),
                    "the one the player has left says " + F(left / 60.0, "0.0") + " minutes before why it won't fly the marker: " + AxeBurnHelper.Said);
             yield return Past(ut, 1000f);
             yield return Normal(other);

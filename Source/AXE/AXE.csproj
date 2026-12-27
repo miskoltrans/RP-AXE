@@ -24,89 +24,11 @@
       4.8 profile, and 4.8.1 adds no API this uses. Everything AXE touches in Kerbalism exists in 4.8.
     -->
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+    <!-- The host for tests in a running KSP (AutoTest/AxeLiveHost.cs). Never in a release: build with -p:AxeLive=true. -->
+    <DefineConstants Condition="'$(AxeLive)' == 'true'">$(DefineConstants);AXE_LIVE</DefineConstants>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>$(ReferencePath)\Assembly-CSharp.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Assembly-CSharp-firstpass">
-      <HintPath>$(ReferencePath)\Assembly-CSharp-firstpass.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine">
-      <HintPath>$(ReferencePath)\UnityEngine.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(ReferencePath)\UnityEngine.CoreModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine.PhysicsModule">
-      <HintPath>$(ReferencePath)\UnityEngine.PhysicsModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine.ScreenCaptureModule">
-      <HintPath>$(ReferencePath)\UnityEngine.ScreenCaptureModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine.IMGUIModule">
-      <HintPath>$(ReferencePath)\UnityEngine.IMGUIModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine.InputLegacyModule">
-      <HintPath>$(ReferencePath)\UnityEngine.InputLegacyModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine.TextRenderingModule">
-      <HintPath>$(ReferencePath)\UnityEngine.TextRenderingModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="ContractConfigurator">
-      <HintPath>$(KSPRoot)\GameData\ContractConfigurator\ContractConfigurator.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="RealFuels">
-      <HintPath>$(KSPRoot)\GameData\RealFuels\Plugins\RealFuels.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="SolverEngines">
-      <HintPath>$(KSPRoot)\GameData\SolverEngines\Plugins\SolverEngines.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="ModularFlightIntegrator">
-      <HintPath>$(KSPRoot)\GameData\ModularFlightIntegrator\ModularFlightIntegrator.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <!--
-      Kerbalism shipped its assembly as Kerbalism112.kbin (a renamed DLL that KerbalismBootstrap loads,
-      which is why AssemblyLoader can never see it) through 3.1x; 3.41 ships a plain Kerbalism.dll and no
-      .kbin at all. Reference whichever the instance actually has, or a Kerbalism update silently breaks
-      the build with six CS0246s that read like a missing using.
-    -->
-    <Reference Include="Kerbalism">
-      <HintPath Condition="Exists('$(KSPRoot)\GameData\Kerbalism\Kerbalism.dll')">$(KSPRoot)\GameData\Kerbalism\Kerbalism.dll</HintPath>
-      <HintPath Condition="!Exists('$(KSPRoot)\GameData\Kerbalism\Kerbalism.dll')">$(KSPRoot)\GameData\Kerbalism\Kerbalism112.kbin</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine.UI">
-      <HintPath>$(ReferencePath)\UnityEngine.UI.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine.AnimationModule">
-      <HintPath>$(ReferencePath)\UnityEngine.AnimationModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine.UIModule">
-      <HintPath>$(ReferencePath)\UnityEngine.UIModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="0Harmony">
-      <HintPath>$(KSPRoot)\GameData\000_Harmony\0Harmony.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-  </ItemGroup>
+  <Import Project="..\KSP.References.props" />
 
   <!-- Drop the built DLL straight into the shipping GameData folder. -->
   <Target Name="CopyToGameData" AfterTargets="Build">

@@ -51,7 +51,7 @@ EXCLUDE = {
 }
 LFS_MAGIC = b"version https://git-lfs"
 # Must never appear in a shipped AXE.dll (see the check in main).
-BRIDGE_MARKERS = (b"RPAxe.Bridge", b"AxeBridgeServer", b"TcpListener", b"HttpListener")
+BRIDGE_MARKERS = (b"RPAxe.Bridge", b"AxeBridgeServer", b"TcpListener", b"HttpListener", b"AxeLiveHost")
 
 
 def version():
