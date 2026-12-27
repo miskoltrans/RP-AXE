@@ -1,8 +1,7 @@
 # Plan: late lines that lead somewhere
 
-**You are here (2026-12-27): steps 1 and 2 are built and go out together in one release, as the user wants. Step 1 is on the
-branch `late-lines`, step 2 on `stations`, which contains step 1. Everything for the release is ready except the KSP test: on
-2026-12-27 KSP was stopped twice before a test ran, the second time because the PC was low on memory.**
+**You are here (2026-12-27): steps 1 and 2 are built and tested in KSP, and go out together as 0.9.13, as the user wants. Next is
+step 3, the test of electric engines, once the user says go.**
 
 One step at a time: agree, build on a branch, test offline, look in KSP, release, next step. No step starts without a go.
 
@@ -51,7 +50,7 @@ ModuleManager on both installs (RSS and Sol). The laser link and the panels also
 RealAntennas and B9PartSwitch. The numbers in the comms texts come from RealAntennas' own code and the data size of every
 experiment in the merged config, and RSS and Sol give the same.
 
-**Seen in KSP** (2026-12-26, RSS install, new career; `-axe-autotest-late` checks the first two by itself, 55 of 55, and
+**Seen in KSP** (2026-12-26 and 2026-12-27, RSS install, new career; `-axe-autotest-late` checks the first two by itself, 55 of 55, and
 `-axe-rndfocus=tel_deepSpaceLaserNetwork,nuc_magneticFusionPulsePropulsion,elec_deployableBlanketArray` takes the pictures of the third):
 
 - The four arrays are rated at the power their config says, in the editor and in flight. The rigid array folds back in, the
@@ -59,14 +58,11 @@ experiment in the merged config, and RSS and Sol give the same.
 - An antenna at tech level 11 offers the laser band. From ten times Earth's distance from the Sun a 3 m dish with 10 W sends
   1,562.5 kbit/s by laser and 156.3 kbit/s on Ka.
 - The new node and the two lines into Mini-Mag Orion look right in R&D.
+- The concentrator makes 0.627 of its 0.656 kW in full sun. Next to the rigid array it stands in the shade and makes nothing until
+  that array is folded.
+- The two solar nodes hold what they should, and the comms nodes and the station cards show their texts.
 
-Not seen in KSP:
-
-- The concentrator in full sun. On the test craft it stood in the shade of the rigid array and made nothing. The craft rebuilt
-  from the part models says the same: shaded for every likely direction of the Sun, free once that array is folded. The test now
-  asks it again with that array folded, and fails if an array never gets half its power. That version has not run yet.
-- The two solar nodes, the comms texts and the station cards. The test checks them, but this version has not run yet.
-- The texts in the side panel of R&D, and the whole step on the Sol install.
+Not seen in KSP: the texts in the side panel of R&D, and the whole step on the Sol install.
 
 ## Step 2, as built
 
@@ -93,11 +89,23 @@ What an update does to stations in orbit: their labs keep the racks they were la
 exceptions, both on purpose: an outside platform loses an experiment that belongs inside a lab, and CALET and AMS-02 wait for a
 particle detector.
 
-**Seen in KSP** (2026-12-27, RSS install): only the loading. The plugin of 0.9.13 loads and all 22 of its patches apply. The merge that
-KSP wrote passes `check_saved_modules.py`, `check_tech_refs.py`, `contracts.py check` and `check_solar_wear.py`.
+**Seen in KSP** (2026-12-27, RSS install). A new career (`-axe-autotest-stations`, together with `-axe-autotest-late`) and a copy of the
+user's (`-axe-autotest-career=<folder>`), one start each:
 
-Not seen in KSP yet: everything `-axe-autotest-stations` asks (the lab menus, the stores, a station of 14 experiments in orbit and
-two days in time warp), a copy of the user's career, and the station nodes in R&D.
+- Every lab has the racks of the table above, and each stores at least ten samples. The outside platforms offer only what works outside.
+- All 17 Mir and TKS parts with seats keep a crew alive. Mir's core recycles water and has a treadmill, and the TKS launches full.
+- A station of eleven parts, 102 t: Mir's core steers it, and six scientists run all 14 experiments at once. After two days at 1,000x
+  they still breathe clean air at full pressure, the greenhouse has made their oxygen, the crystals have grown as planned, and the
+  quail have eaten as much as one person. The test flies at 45,000 km: AMS-02 and MAXI want high space, BTN-Neutron the magnetic field.
+- The laboratory leaves the crystals alone: the patch is in place in KSP, and `offline_test.py home` shows what it does. The station
+  test can't show it, because nobody sits in the laboratory itself.
+- In the user's career this release takes nothing: money, science, contracts, programs, bought parts, 63 craft and debris stay. (Two bought
+  parts count as not bought. They moved to other nodes in 0.9.5.) Mirmir Ferry keeps its 117 parts, all menus of its six labs and the
+  state of every experiment. Four nodes come for free.
+
+The merge that KSP wrote passes `check_saved_modules.py`, `check_tech_refs.py`, `contracts.py check` and `check_solar_wear.py`.
+
+Not seen in KSP: the Sol install (its merge passes the same checks offline), and a flight from the ground with the new parts.
 
 ## Draft for the changelog
 
