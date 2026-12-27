@@ -54,6 +54,7 @@ AXE_EXTRA = {"SXTLander"}   # PPD-8 Lander Can
 #  tools/build_manifest.py's cuts block.)
 # When the audit flags a NEW part that belongs here, add it. Regenerate wholesale if the mod set changes.
 REVIEWED_EXEMPT = {
+    "AXE-farm-4m", "AXE-farm-9m", "AXE-farm-dome",      # farms for a base or a station (design/Parts/AxeMoonBase.cfg)
     "acamar_crew_s2_1", "acamar_science_processor_s2_1", "AM_MLP_GeneralCrewArm",
     "AM_MLP_GeneralCrewArmSmallMount", "AM_MLP_GeneralCrewElevator", "AM_MLP_GeneralCrewElevator2",
     "AM_MLP_GeneralCrewElevatorMini", "AM_MLP_GeneralCrewElevatorSmall",
