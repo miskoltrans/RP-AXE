@@ -4233,7 +4233,7 @@ nodes:
     discipline: Thermodynamics
     tier: 9
     parents: [th_activeLouvers]
-    flavor: "Stop relying on the hull's own skin to shed heat and circulate coolant out to dedicated panels instead — a heat-rejection system sized independently of the spacecraft it serves, because a crewed orbiter or a station generates more waste heat than any body-mounted radiator could ever carry alone."
+    flavor: "Pump a ship's heat out into panels that radiate it away. Crew cabins, stations and power reactors bring their own cooling, so they don't need these. The Mini-Mag Orion at tier 16 does: three of the big folding panels keep it running. Take this node when you build one."
     parts: [radPanelLg, radPanelSm, radPanelEdge, foldingRadLarge, foldingRadMed, foldingRadSmall]
     # King EATCS radiator panels (the Shuttle orbiter's own payload-bay radiators). Continues
     # th_activeLouvers' ACTIVE heat-rejection side (th_hermeticBus's passive side continues separately in
