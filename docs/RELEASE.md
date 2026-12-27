@@ -4,9 +4,25 @@ Artifacts: `RP-AXE.netkan` (CKAN metadata), `GameData/RP-AXE/RP-AXE.version` (KS
 place the version number lives**), `GameData/RP-AXE/RP-AXE-Changelog.cfg` + `CHANGELOG.md`,
 `LICENSE.md` (CC-BY-NC-SA-4.0). Target: **KSP 1.12.0–1.12.5**. Only `GameData/RP-AXE/` ships.
 
-## Resume here (state as of 2026-12-24)
+## Resume here (state as of 2026-12-27)
 
-**0.9.12 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.12 (pre-release, tag `v0.9.12` =
+**0.9.13 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.13 (pre-release, tag `v0.9.13` =
+`fc88274`, eight assets; zip sha256 `114337a3…3ff4`, 55.5 MB, a copy in `dist/` for SpaceDock). Steps 1 and 2 of
+docs/PLAN-LATE-GAME.md in one release: three late lines with an end, and stations (44 nodes became 31, five science
+modules with a field each, two station experiments of our own, life support for Mir and the TKS, bigger labs). 16
+nodes folded into others, 13 of them for stations; `AxeMovedParts` gives their owners the node a part moved to. Tested
+in KSP on RSS before the tag: a new career 201 of 201 (R&D, VAB, the solar arrays and the laser in flight, a station
+of eleven parts with six scientists and 14 experiments for two days) and a copy of the user's career 24 of 24, with 44
+of 44 aboard Mirmir Ferry. The Sol install was not started: its merge is clean offline, nothing more. The launch kit's
+"Update to 0.9.13" section covers 0.9.9 to 0.9.13 for the forum (last forum post: 0.9.8).
+
+**How the KSP test runs now:** a merge and the main menu don't fit into the memory of this PC in one start (the merge
+leaves KSP at 18 to 20 GB). So the first start only merges and is closed when ModuleManager has saved, and the tests
+start from that merge. The merge of the release then goes into the dev install, so that its next normal start doesn't
+have to merge either: all four `ModuleManager.*` files belong together, and they are only accepted while every .cfg
+file is the same to the byte.
+
+Before that: **0.9.12** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.12 (pre-release, tag `v0.9.12` =
 `6759afb`, eight assets; zip sha256 `3ad968dd…5c3f`, 55.5 MB, a copy in `dist/` for SpaceDock). Tree release: real choices
 instead of dead ends (docs/PLAN-CHOICES.md). 16 nodes folded into others (10,836 science, not refunded), 13 parts moved.
 `AxeMovedParts` gives a career the new node of a part it already bought. **Proven in KSP** on the dev instance before

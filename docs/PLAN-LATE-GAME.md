@@ -1,7 +1,7 @@
 # Plan: late lines that lead somewhere
 
-**You are here (2026-12-27): steps 1 and 2 are built and tested in KSP, and go out together as 0.9.13, as the user wants. Next is
-step 3, the test of electric engines, once the user says go.**
+**You are here (2026-12-27): steps 1 and 2 are released together in 0.9.13, tested in KSP. Next is step 3, the test of electric
+engines, once the user says go. Open on the plan page: whether to build the mission "six people for a year".**
 
 One step at a time: agree, build on a branch, test offline, look in KSP, release, next step. No step starts without a go.
 
@@ -17,8 +17,8 @@ One step at a time: agree, build on a branch, test offline, look in KSP, release
 
 | Step | What | State |
 |---|---|---|
-| 1 | Three late lines: Mini-Mag Orion, late solar arrays, laser network. Plus what each comms level is good for | built, goes out with step 2 |
-| 2 | Space stations: three ways to build one, a science field for each module, bigger labs | built, goes out with step 1 |
+| 1 | Three late lines: Mini-Mag Orion, late solar arrays, laser network. Plus what each comms level is good for | released in 0.9.13 |
+| 2 | Space stations: three ways to build one, a science field for each module, bigger labs | released in 0.9.13 |
 | 3 | Test electric engines that burn in time warp | needs a test plugin and KSP |
 | 4 | Release them, with 100 times the thrust as a difficulty switch, off by default | after step 3 |
 | 5 | Moon base: fuel from ice, greenhouses that feed people | open: which tiers |
