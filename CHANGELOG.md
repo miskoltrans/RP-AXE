@@ -19,7 +19,8 @@ The in-game copy (shown once per new version by KerbalChangelog) is
   Bring insulated tanks for them. Only the Moon has ice.
 - **High-Temperature Radiators, new at tier 16.** The fission-fragment and salt water rockets make hundreds of megawatts of heat and
   went out after seconds. Eleven of the new radiators keep one of them running, or seven for the salt water rocket. The three engines
-  weigh 10 to 35 t more, because the cooling of their magnets is built in now.
+  weigh 10 to 35 t more, because the cooling of their magnets is built in now. A radiator takes 1.5 kW as long as it is unfolded, so
+  fold it in when the engine is off.
 - **Ion, Hall and plasma engines can burn in time warp.** RP-AXE recommends the mod Background Thrust for that now. Point the
   ship, start the engine, speed up time: a month of thrust takes half a minute at 100,000 times speed. A planned burn stops by
   itself. Only the ship you are flying burns. Ordinary engines can do it too. The README has a short guide.

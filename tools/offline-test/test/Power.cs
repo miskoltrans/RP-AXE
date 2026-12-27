@@ -50,6 +50,8 @@ static partial class Suites
         internal Func<double, double, double> Sun = (t, dt) => 0;   // kW of the panels
         internal double Load, Crew, Time, Used, Paid, Made, Hungry, Lowest = 1;
         internal bool Synced = true;
+        internal double Straight;                                  // kW of a generator as KSP has it: into the battery, and Kerbalism finds out later
+        internal RPAxe.ModuleAxeEngineGenerator Generator;
         readonly Part _part = Raw<Part>();
         readonly List<PartModule> _modules = new List<PartModule>();
         readonly PartResource _reactor;
@@ -120,6 +122,11 @@ static partial class Suites
                 var r = new ResourceRecipe(_process.broker);
                 r.AddInput("Uranium", _process.inputs["Uranium"] * dt); r.AddOutput(EC, _process.outputs[EC] * dt, false); Books.AddRecipe(r);
             }
+            if (Generator != null)                                     // what Kerbalism does with everything that has a ResourceUpdate
+            {
+                var change = new List<KeyValuePair<string, double>>(); Broker who = Broker.GetOrCreate(Generator.ResourceUpdate(null, change));
+                foreach (KeyValuePair<string, double> c in change) Books.Produce(V, c.Key, c.Value * dt, who);
+            }
             Profile.processes = _process == null ? new List<KERBALISM.Process>() : new List<KERBALISM.Process> { _process };
             if (Synced)
             {
@@ -130,6 +137,7 @@ static partial class Suites
                 if (ec.Capacity > 0) Lowest = Math.Min(Lowest, ec.Level);
             }
             // the parts
+            Battery.amount = Math.Min(Battery.maxAmount, Battery.amount + Straight * dt);
             double sun = Sun(Time, dt);
             if (sun > 0) ec.Produce(sun * dt, Broker.SolarPanel);
             double thrust = 0, full = 0;
@@ -312,6 +320,31 @@ static partial class Suites
             b.Engine = pump; typeof(BackgroundThrust.BackgroundEngine).GetMethod("UpdateBuffers", Members).Invoke(b, null);
             Is(b.Tanks.Count == 2, "  except for engines with electric pumps");
         }
+
+        // --- the generator of an engine that burns for months: KSP's own one, and ours
+        {
+            Set(null, "EnforceCoherency", true, typeof(Settings));
+            H.Patch(typeof(TimeWarp).GetProperty("CurrentRate").GetGetMethod(), Mine("WarpRate", typeof(Suites)));
+            H.Patch(typeof(Lib).GetMethod("StopWarp", Members), Mine("EndsWarp", typeof(Suites)));
+            foreach (var post in typeof(Message).GetMethods(Members).Where(m => m.Name == "Post")) H.Patch(post, Mine("Says", typeof(Suites)));
+            var old = new PowerShip(500) { Straight = 300, Load = 0.5 }; _ended = 0; old.Fly(1000, 200); int slow = _ended; old.Fly(10000, 200);
+            Is(slow == 0 && _ended > 100, "a generator as KSP has it: Kerbalism leaves it alone at 1,000x, at 10,000x it ends time warp");
+            var burn = Raw<ModuleEnginesRF>(); burn.maxThrust = burn.finalThrust = 0.043f;
+            var ours = Raw<RPAxe.ModuleAxeEngineGenerator>(); ours.power = 300; Set(ours, "_engine", burn);
+            foreach (double w in Warps)
+            {
+                var s = new PowerShip(500) { Generator = ours, Load = 17.5, Crew = 0.5 }; _ended = 0; s.Fly(w, 300);
+                Is(_ended == 0 && s.Lowest > 0.99 && s.Hungry == 0 && ours.now == 300, "ours at " + w.ToString("N0") + "x: time warp goes on, 18 kW out of a battery of 500 kJ, which is never below " + Pc(s.Lowest));
+            }
+            burn.finalThrust = 0.0215f; var half = new PowerShip(500) { Generator = ours, Load = 1 }; half.Tick(0.02); float now = ours.now;
+            burn.finalThrust = 0; half.Fly(1, 100);
+            Is(Near(now, 150) && ours.now == 0 && half.Battery.amount < 500, "at half the thrust it makes " + now + " kW, and nothing when the engine is off");
+        }
         Is(Errors.Count == before, "nothing was logged as an error");
     }
+
+    static int _ended;
+    static bool WarpRate(ref float __result) { __result = (float)(_step / 0.02); return false; }
+    static bool EndsWarp() { _ended++; return false; }
+    static bool Says() => false;
 }

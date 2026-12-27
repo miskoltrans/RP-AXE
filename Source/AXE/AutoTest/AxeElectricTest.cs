@@ -843,9 +843,9 @@ namespace RPAxe.AutoTest
         // ------------------------------------------------------------------ the late nuclear engines and their heat
 
         /// <summary>
-        /// The late nuclear engines with the hot radiators their descriptions ask for (design/Parts/AxeHotRadiator.cfg). Each engine hangs in space by itself.
-        /// With all panels it has to run, in normal time and at every warp rate. With one panel fewer it goes out once time warp gets fast, and with none
-        /// it goes out anyway. Propellant and electricity are for free in here, this is about the heat.
+        /// The late nuclear engines with the hot radiators their descriptions ask for (design/Parts/AxeHotRadiator.cfg), under the Dawn bus with its battery.
+        /// With all panels each has to run, in normal time and at every warp rate, and where it has a generator the ship has to live on that. With one panel
+        /// fewer it goes out once time warp gets fast, and with none it goes out anyway. Propellant is for free, this is about the heat.
         /// </summary>
         private static IEnumerator LateEngines()
         {
@@ -853,6 +853,219 @@ namespace RPAxe.AutoTest
             yield return AutoTestUtil.Guard(Cooled("fft-nswr-2", 7), Failed);
             yield return AutoTestUtil.Guard(Cooled("fft-ffre-plasma-1", 11), Failed);
             CheatOptions.InfinitePropellant = CheatOptions.InfiniteElectricity = false;
+            yield return AutoTestUtil.Guard(OldRtg("rn_cassini"), Debug.LogException);
+            yield return AutoTestUtil.Guard(NuclearShip(), Failed);
+            CheatOptions.InfinitePropellant = CheatOptions.InfiniteElectricity = false;
+        }
+
+        private const string Spawned = "AXE late engine";
+
+        private static ConfigNode Piece(string part) => ProtoVessel.CreatePartNode(part, ShipConstruction.GetUniqueFlightID(HighLogic.CurrentGame.flightState));
+
+        /// <summary>Hangs a piece on the outside of the first one.</summary>
+        private static void Outside(List<ConfigNode> pieces, ConfigNode n, Vector3 at, Quaternion turned)
+        {
+            n.SetValue("position", KSPUtil.WriteVector(at));
+            n.SetValue("rotation", KSPUtil.WriteQuaternion(turned));
+            n.SetValue("srfN", "srfAttach, 0");
+            n.SetValue("attm", "1", true);
+            pieces.Add(n);
+        }
+
+        /// <summary>An engine with this many hot radiators around it.</summary>
+        private static List<ConfigNode> Hot(AvailablePart engine, int count)
+        {
+            var pieces = new List<ConfigNode> { Piece(engine.name) };
+            for (int i = 0; i < count; i++)
+            {
+                Vector3 outward = Quaternion.Euler(0f, 60f * (i % 6) + 30f * (i / 6), 0f) * Vector3.forward;       // a radiator's mounting face looks along -Z
+                Outside(pieces, Piece(Info("AXE-hot-radiator").name), outward * 2.6f + Vector3.up * (4f * (i / 6) - 1f), Quaternion.LookRotation(outward, Vector3.up));
+            }
+            return pieces;
+        }
+
+        /// <summary>Puts a part on top of the engine. Returns how high its middle is.</summary>
+        private static float Top(List<ConfigNode> pieces, AvailablePart engine, AvailablePart part)
+        {
+            ConfigNode n = Piece(part.name);
+            Vector3 at = engine.partPrefab.FindAttachNode("top").position - part.partPrefab.FindAttachNode("bottom").position;
+            n.SetValue("position", KSPUtil.WriteVector(at));
+            n.AddValue("attN", "bottom, 0");
+            pieces[0].AddValue("attN", "top, " + pieces.Count);
+            pieces.Add(n);
+            return at.y;
+        }
+
+        private static IEnumerator Unfold(List<ModuleDeployableRadiator> folded)
+        {
+            foreach (ModuleDeployableRadiator r in folded) r.Extend();
+            float deadline = Time.realtimeSinceStartup + 60f;
+            while (folded.Any(r => r.deployState != ModuleDeployablePart.DeployState.EXTENDED) && Time.realtimeSinceStartup < deadline) yield return null;
+        }
+
+        /// <summary>Puts a ship made of these parts next to the one on screen and goes over to it.</summary>
+        private static IEnumerator Spawn(List<ConfigNode> pieces, Action<Vessel> tell)
+        {
+            Vessel from = FlightGlobals.ActiveVessel;
+            double t = Planetarium.GetUniversalTime();
+            Vector3d at = from.orbit.getRelativePositionAtUT(t), way = from.orbit.getOrbitalVelocityAtUT(t);
+            var orbit = new Orbit();
+            orbit.UpdateFromStateVectors(at + way.normalized * 1500.0, way, from.mainBody, t);
+            Vessel v = HighLogic.CurrentGame.AddVessel(ProtoVessel.CreateVesselNode(Spawned, VesselType.Probe, orbit, 0, pieces.ToArray())).vesselRef;
+            float deadline = Time.realtimeSinceStartup + 60f;
+            while (!v.loaded && Time.realtimeSinceStartup < deadline) yield return null;
+            FlightGlobals.ForceSetActiveVessel(v);
+            while ((v.packed || FlightGlobals.ActiveVessel != v) && Time.realtimeSinceStartup < deadline) yield return null;
+            if (from.vesselName == Spawned) from.Die();
+            yield return Ticks(1f);
+            foreach (Part p in v.Parts)
+                foreach (PartModule m in p.Modules.Cast<PartModule>().Where(m => m.moduleName == "Reliability").ToList()) p.RemoveModule(m);
+            Quiet(v);
+            tell(v);
+        }
+
+        /// <summary>10,000x is asked for: what does the game give after some seconds?</summary>
+        private static IEnumerator Asked(Vessel v, string what)
+        {
+            TimeWarp.SetRate(System.Array.FindIndex(TimeWarp.fetch.warpRates, r => r > 9999f), true);
+            float until = Time.realtimeSinceStartup + 5f, most = 0f;
+            while (Time.realtimeSinceStartup < until) { yield return new WaitForFixedUpdate(); most = Mathf.Max(most, TimeWarp.CurrentRate); }
+            Debug.Log(Tag + what + ": 10,000x is asked for, it gets to " + most.ToString("N0") + "x and is at " + TimeWarp.CurrentRate.ToString("N0") + "x after 5 seconds; " + Books(v));
+            yield return Settle(v);
+        }
+
+        /// <summary>
+        /// The ship the user gets to try: the first fission-fragment engine with its radiators, a tank of fission fragments, Saturn's instrument ring for avionics
+        /// and battery, and the probe's dish. Nothing is for free here: it has to burn in time warp on its own fuel and its own power.
+        /// </summary>
+        private static IEnumerator NuclearShip()
+        {
+            const string fuel = "FissionParticles";
+            const double litres = 538.0;                                   // what the tank says in the VAB when it is set to fission fragments
+            AvailablePart engine = Info("RO-fftdustyplasmaffre"), ring = Info("restock-drone-core-375-1"), tank = Info("fft-fueltank-fission-radial-3");
+            Vessel probe = FlightGlobals.Vessels.FirstOrDefault(x => x.vesselName == ElectricName);
+            if (engine == null || ring == null || tank == null || probe == null || Info("AXE-hot-radiator") == null) { Debug.Log(Tag + "no nuclear ship to try, a part of it is not in this install"); yield break; }
+            CheatOptions.InfinitePropellant = CheatOptions.InfiniteElectricity = false;
+            List<ConfigNode> pieces = Hot(engine, 11);
+            float up = Top(pieces, engine, ring) + ring.partPrefab.FindAttachNode("top").position.y;
+
+            // the tank as it stands in a save, set to fission fragments and full
+            ConfigNode store = Piece(tank.name), held = store.AddNode("MODULE"), contents = store.AddNode("MODULE"), load = store.AddNode("RESOURCE");
+            held.AddValue("name", "ModuleFuelTanks"); held.AddValue("isEnabled", true); held.AddValue("type", fuel); held.AddValue("volume", litres);
+            contents.AddValue("name", "ModuleB9PartSwitch"); contents.AddValue("isEnabled", true); contents.AddValue("moduleID", "meshSwitchType"); contents.AddValue("currentSubtype", "FissionDust");
+            load.AddValue("name", fuel); load.AddValue("amount", litres); load.AddValue("maxAmount", litres); load.AddValue("flowState", true); load.AddValue("isTweakable", true);
+            load.AddValue("hideFlow", false); load.AddValue("isVisible", true); load.AddValue("flowMode", "Both");
+            Outside(pieces, store, new Vector3(0f, up + 2.5f, 0f), Quaternion.identity);
+
+            // the dish as the probe has it, with the technology it got in the VAB
+            if (probe.loaded) probe.BackupVessel();
+            var dish = new ConfigNode("PART");
+            probe.protoVessel.protoPartSnapshots.First(p => p.partName == Live(Dish)).Save(dish);
+            ConfigNode fresh = Piece(Live(Dish));
+            foreach (string id in new[] { "uid", "mid", "persistentId", "parent" }) dish.SetValue(id, fresh.GetValue(id), true);
+            dish.RemoveValues("attN");
+            dish.RemoveValues("sym");
+            Outside(pieces, dish, new Vector3(0f, up + 5.1f, 0f), Quaternion.identity);
+
+            Vessel v = null;
+            yield return Spawn(pieces, x => v = x);
+            v.vesselName = "Nuclear ship";
+            yield return SunOrbit(v, 1.0);
+            yield return Unfold(v.FindPartModulesImplementing<ModuleDeployableRadiator>());
+            AlongPath(v);
+            yield return SasHold(v, VesselAutopilot.AutopilotMode.Prograde);
+            Part stored = v.Parts.First(p => p.partInfo == tank);
+            Check(v.Parts.Count == 15 && stored.Resources.Contains(fuel) && stored.Resources.Count == 1 && Math.Abs(stored.Resources[fuel].maxAmount - litres) < 1.0,
+                  "a nuclear ship to try by hand: " + v.Parts.Count + " parts, " + v.GetTotalMass().ToString("N0") + " t, in the tank " + string.Join(", ", stored.Resources.Cast<PartResource>().Select(r => r.amount.ToString("N0") + " of " + r.maxAmount.ToString("N0") + " l " + r.resourceName).ToArray())
+                  + ", link home: " + (v.Connection != null && v.Connection.IsConnectedHome) + ", control: " + v.IsControllable);
+
+            // the keys the player gets: 1 folds the radiators in and out, 2 is the engine
+            ModuleEngines e = v.Parts.First(p => p.partInfo == engine).FindModuleImplementing<ModuleEngines>();
+            List<ModuleDeployableRadiator> panels = v.FindPartModulesImplementing<ModuleDeployableRadiator>();
+            foreach (ModuleDeployableRadiator r in panels) r.Actions["ExtendPanelsAction"].actionGroup = KSPActionGroup.Custom01;
+            e.Actions["OnAction"].actionGroup = KSPActionGroup.Custom02;
+            v.ActionGroups.SetGroup(KSPActionGroup.Custom01, true);                                 // they are out already
+            v.ActionGroups.ToggleGroup(KSPActionGroup.Custom02);
+            Throttle(v, 1f);
+            yield return Ticks(20f);
+            double push = e.finalThrust, flow = push / (e.realIsp * G0), full = Capacity(v);
+            bool good = push > 0.04;
+            var said = new List<string>();
+            foreach (float rate in new[] { 1000f, 10000f, 100000f, 1000000f })
+            {
+                TimeWarp.SetRate(System.Array.FindIndex(TimeWarp.fetch.warpRates, r => r > 0.99f * rate), true);
+                float wait = Time.realtimeSinceStartup + 15f, slowest = rate;
+                while (TimeWarp.CurrentRate < 0.99f * rate && Time.realtimeSinceStartup < wait) yield return null;
+                for (int i = 0; i < 10; i++) yield return new WaitForFixedUpdate();
+                double low = 1.0, before = Amount(v, fuel);
+                State a = Now(v);
+                for (int i = 0; i < 100; i++)
+                {
+                    yield return new WaitForFixedUpdate();
+                    slowest = Mathf.Min(slowest, TimeWarp.CurrentRate);
+                    low = Math.Min(low, Amount(v, "ElectricCharge") / full);
+                }
+                State b = Now(v);
+                double used = (before - Amount(v, fuel)) * Density(fuel) / (flow * (b.ut - a.ut)), share = (b.energy - a.energy) / (Reckon(v.mainBody.gravParameter, a, b.ut - a.ut, push, flow) - a.energy);
+                said.Add(rate.ToString("N0") + "x +" + Flown(a, b).ToString("0.0") + " m/s in " + ((b.ut - a.ut) / 86400.0).ToString("0.0") + " days = " + Pct(share) + ", fuel " + Pct(used) + ", battery " + Pct(low) + (slowest < 0.99f * rate ? ", ONLY " + slowest.ToString("N0") + "x" : ""));
+                good &= slowest > 0.99f * rate && Math.Abs(share - 1.0) < 0.05 && Math.Abs(used - 1.0) < 0.03 && low > 0.5 && e.EngineIgnited;
+            }
+            Check(good, "it burns in time warp on its own fuel and its own power, " + (push * 1000.0).ToString("0") + " N: " + string.Join("; ", said.ToArray()) + "; nose " + Vector3d.Angle(v.ReferenceTransform.up, v.obt_velocity).ToString("0.0") + " degrees off");
+            Shot("nuclear-ship", 60f);
+            yield return AutoTestUtil.Dwell(0.6f);
+            yield return Settle(v);
+            v.ActionGroups.ToggleGroup(KSPActionGroup.Custom02);
+            yield return Ticks(2f);
+            double had = Amount(v, "ElectricCharge");
+            yield return Ticks(10f);
+            double unfolded = (had - Amount(v, "ElectricCharge")) / 10.0;
+            IEnumerator Fold(ModuleDeployablePart.DeployState to)
+            {
+                v.ActionGroups.ToggleGroup(KSPActionGroup.Custom01);
+                float latest = Time.realtimeSinceStartup + 60f;
+                while (panels.Any(r => r.deployState != to) && Time.realtimeSinceStartup < latest) yield return null;
+                yield return Ticks(2f);
+            }
+            yield return Fold(ModuleDeployablePart.DeployState.RETRACTED);
+            bool isIn = panels.All(r => r.deployState == ModuleDeployablePart.DeployState.RETRACTED);
+            had = Amount(v, "ElectricCharge");
+            yield return Ticks(10f);
+            double folded = (had - Amount(v, "ElectricCharge")) / 10.0;
+            yield return Fold(ModuleDeployablePart.DeployState.EXTENDED);
+            bool isOut = panels.All(r => r.deployState == ModuleDeployablePart.DeployState.EXTENDED);
+            Check(!e.EngineIgnited && isIn && isOut && unfolded > 15.0 && folded < 2.0, "key 2 switches the engine off, key 1 folds the radiators in" + (isIn ? "" : " (NOT)") + " and out" + (isOut ? "" : " (NOT)")
+                  + ". With the engine off the ship takes " + unfolded.ToString("0.0") + " kW unfolded and " + folded.ToString("0.0") + " kW folded in, its battery holds " + full.ToString("N0") + " kJ");
+            foreach (Part p in v.Parts) foreach (PartResource r in p.Resources) r.amount = r.maxAmount;
+            AlongPath(v);
+            yield return Ticks(2f);
+            SaveToTry(v, "try-hot");
+        }
+
+        /// <summary>For the record, not judged: the same engine with the generator KSP gave it.</summary>
+        private static IEnumerator KspsOwn(ModuleEngines e, ModuleAxeEngineGenerator ours)
+        {
+            float power = ours.power;
+            var node = new ConfigNode("MODULE");
+            node.AddValue("name", "ModuleAlternator");
+            ConfigNode makes = node.AddNode("RESOURCE");
+            makes.AddValue("name", "ElectricCharge");
+            makes.AddValue("rate", power);
+            PartModule old = e.part.AddModule(node, true);
+            old.OnStart(PartModule.StartState.Orbital);
+            ours.power = 0f;
+            yield return AutoTestUtil.Guard(Asked(e.vessel, "  seen, not judged: with KSP's own generator"), Debug.LogException);
+            ours.power = power;
+            e.part.RemoveModule(old);
+        }
+
+        /// <summary>For the record, not judged: six historical probes have an RTG built in that is one of KSP's own generators too.</summary>
+        private static IEnumerator OldRtg(string part)
+        {
+            AvailablePart info = Info(part);
+            if (info == null) yield break;
+            Vessel v = null;
+            yield return Spawn(new List<ConfigNode> { ProtoVessel.CreatePartNode(info.name, ShipConstruction.GetUniqueFlightID(HighLogic.CurrentGame.flightState)) }, x => v = x);
+            yield return Asked(v, "seen, not judged: " + info.title + ", " + string.Join(" + ", v.Parts[0].Modules.Cast<PartModule>().Select(m => m.moduleName).Where(m => m.Contains("Generator") || m == "ProcessController").ToArray()));
         }
 
         /// <summary>What the slider for the heat loop in a part's menu does.</summary>
@@ -870,36 +1083,14 @@ namespace RPAxe.AutoTest
             AvailablePart info = Info(part), panel = Info("AXE-hot-radiator");
             if (info == null || panel == null) { Check(!AssemblyLoader.loadedAssemblies.Any(a => a.name == "SystemHeat") || info == null, "the hot radiator exists"); Debug.Log(Tag + "late engine: " + part + " or the radiator is not in this install"); yield break; }
             Check(info.description.Contains(count + " High-Temperature"), info.title + " says that it needs " + count + " hot radiators, " + info.partPrefab.mass.ToString("0.#") + " t, on " + info.TechRequired + "; the radiator is on " + panel.TechRequired);
-            Vessel from = FlightGlobals.ActiveVessel;
-            double t = Planetarium.GetUniversalTime();
-            Vector3d at = from.orbit.getRelativePositionAtUT(t), way = from.orbit.getOrbitalVelocityAtUT(t);
-            var orbit = new Orbit();
-            orbit.UpdateFromStateVectors(at + way.normalized * 1500.0, way, from.mainBody, t);
-            var pieces = new List<ConfigNode> { ProtoVessel.CreatePartNode(info.name, ShipConstruction.GetUniqueFlightID(HighLogic.CurrentGame.flightState)) };
-            for (int i = 0; i < count; i++)
-            {
-                Vector3 outward = Quaternion.Euler(0f, 60f * (i % 6) + 30f * (i / 6), 0f) * Vector3.forward;       // a radiator's mounting face looks along -Z
-                ConfigNode n = ProtoVessel.CreatePartNode(panel.name, ShipConstruction.GetUniqueFlightID(HighLogic.CurrentGame.flightState));
-                n.SetValue("position", KSPUtil.WriteVector(outward * 2.6f + Vector3.up * (4f * (i / 6) - 1f)));
-                n.SetValue("rotation", KSPUtil.WriteQuaternion(Quaternion.LookRotation(outward, Vector3.up)));
-                n.SetValue("srfN", "srfAttach, 0");
-                n.AddValue("attm", "1");
-                pieces.Add(n);
-            }
-            Vessel v = HighLogic.CurrentGame.AddVessel(ProtoVessel.CreateVesselNode("AXE late engine", VesselType.Probe, orbit, 0, pieces.ToArray())).vesselRef;
-            float deadline = Time.realtimeSinceStartup + 60f;
-            while (!v.loaded && Time.realtimeSinceStartup < deadline) yield return null;
-            FlightGlobals.ForceSetActiveVessel(v);
-            while ((v.packed || FlightGlobals.ActiveVessel != v) && Time.realtimeSinceStartup < deadline) yield return null;
-            if (from.vesselName == "AXE late engine") from.Die();
-            yield return Ticks(1f);
-            foreach (Part p in v.Parts)
-                foreach (PartModule m in p.Modules.Cast<PartModule>().Where(m => m.moduleName == "Reliability").ToList()) p.RemoveModule(m);
+            List<ConfigNode> pieces = Hot(info, count);
+            Top(pieces, info, Info(Bus));
+            Vessel v = null;
+            yield return Spawn(pieces, x => v = x);
 
             List<ModuleDeployableRadiator> folded = v.FindPartModulesImplementing<ModuleDeployableRadiator>();
-            foreach (ModuleDeployableRadiator r in folded) r.Extend();
-            deadline = Time.realtimeSinceStartup + 60f;
-            while (folded.Any(r => r.deployState != ModuleDeployablePart.DeployState.EXTENDED) && Time.realtimeSinceStartup < deadline) yield return null;
+            yield return Unfold(folded);
+            float deadline;
             ModuleActiveRadiator[] cooling = v.FindPartModulesImplementing<ModuleActiveRadiator>().ToArray();
             foreach (ModuleActiveRadiator r in cooling) if (!r.IsCooling) r.Activate();
             PartModule[] systems = v.Parts.SelectMany(p => p.Modules.Cast<PartModule>()).Where(m => m.moduleName == "ModuleSystemHeat").ToArray();
@@ -910,11 +1101,17 @@ namespace RPAxe.AutoTest
             ModuleEngines e = v.FindPartModulesImplementing<ModuleEngines>().First();
             Check(panels.Length == count && folded.All(r => r.deployState == ModuleDeployablePart.DeployState.EXTENDED) && cooling.Length == count && cooling.All(r => r.IsCooling) && systems.Length == count + 1,
                   count + " hot radiators are unfolded and switched on, one heat loop for all; " + v.GetTotalMass().ToString("N0") + " t, the engine makes " + (makes / 1000.0).ToString("0") + " MW at " + works.ToString("N0") + " K and goes out at " + limit.ToString("N0") + " K");
-            CheatOptions.InfinitePropellant = CheatOptions.InfiniteElectricity = true;
+            CheatOptions.InfinitePropellant = true;
+            var generator = core.part.FindModuleImplementing<ModuleAxeEngineGenerator>();
+            double full = Capacity(v), low = 1.0;
+            float kw = 0f;
+            string held = null;
             object radiator = panels[count - 1].part.Modules.Cast<PartModule>().First(m => m.moduleName == "ModuleSystemHeatRadiator");
             float[] rates = { 10f, 100f, 1000f, 10000f, 100000f, 1000000f };
             foreach (int working in new[] { count, count - 1, 0 })
             {
+                CheatOptions.InfiniteElectricity = generator == null || working < count;
+                foreach (Part p in v.Parts) foreach (PartResource r in p.Resources) if (r.resourceName == "ElectricCharge") r.amount = r.maxAmount;
                 for (int i = 0; i < count; i++) Loop(panels[i], i < working ? 0 : 2);
                 foreach (PartModule m in systems)
                 {
@@ -938,10 +1135,12 @@ namespace RPAxe.AutoTest
                     {
                         yield return new WaitForFixedUpdate();
                         push = Mathf.Max(push, e.finalThrust);
+                        if (working == count) { low = Math.Min(low, Amount(v, "ElectricCharge") / full); if (generator != null) kw = Mathf.Max(kw, generator.now); }
                         takes = Math.Max(takes, -Convert.ToDouble(Get(radiator, "radiativeFlux")));
                         warmth = Math.Max(warmth, Convert.ToDouble(Get(core, "currentLoopTemperature")));
                         if (!e.EngineIgnited) went = (warp > 1f ? "at " + warp.ToString("N0") + "x" : "in normal time") + ", " + (Planetarium.GetUniversalTime() - start).ToString("N0") + " s after the start";
                     }
+                    if (working == count && went == null && step >= 0 && TimeWarp.CurrentRate < 0.99f * warp) held += ", " + TimeWarp.CurrentRate.ToString("N0") + "x instead of " + warp.ToString("N0") + "x";
                     how += (step < 0 ? "1x " : ", " + warp.ToString("N0") + "x ") + Convert.ToDouble(Get(core, "currentLoopTemperature")).ToString("N0") + " K";
                 }
                 string all = info.title + " with " + working + " hot radiators: ", rest = "; " + push.ToString("0.000") + " kN, up to " + warmth.ToString("N0") + " K" + (working == 0 ? "" : ", one radiator takes " + (takes / 1000.0).ToString("0.0") + " MW") + " (" + how + ")";
@@ -953,8 +1152,10 @@ namespace RPAxe.AutoTest
                     while (v.packed && Time.realtimeSinceStartup < deadline) yield return null;
                     yield return Ticks(3f);
                     Check(e.EngineIgnited && e.finalThrust > 0.97f * push, "  back in normal time it still runs: " + e.finalThrust.ToString("0.000") + " kN");
+                    if (generator != null) Check(held == null && low > 0.5 && kw > 0.97f * generator.power, "  it makes " + kw.ToString("0") + " kW, and the probe and its radiators live on that: battery never below " + Pct(low) + (held ?? ", nothing holds time warp back"));
                     Shot("hot-" + part, 55f);
                     yield return AutoTestUtil.Dwell(0.6f);
+                    if (generator != null) yield return AutoTestUtil.Guard(KspsOwn(e, generator), Debug.LogException);
                 }
                 else Check(went != null, all + (went == null ? "still runs, that is one too many in the description" : "off " + went) + rest);
                 TimeWarp.SetRate(0, true);

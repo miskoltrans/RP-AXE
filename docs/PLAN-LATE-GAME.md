@@ -175,7 +175,7 @@ from the battery:
   battery and empty.
 - If Kerbalism's books ever look different, the engines go back to RealFuels' way and the log says so once.
 
-Offline: suite `power` in `tools/offline_test.py`, 71 checks with the real code of RealFuels and Kerbalism: panels for a third of the power,
+Offline: suite `power` in `tools/offline_test.py`, 80 checks with the real code of RealFuels and Kerbalism: panels for a third of the power,
 reactors, nights, a flight away from the Sun, warp changes, every warp speed up to 6,000,000. In flight: `FarOut`, `StepUp`, `ReactorFeeds`
 and `Shadow` in `-axe-autotest-electric`.
 
@@ -223,6 +223,11 @@ engine).
 - **The numbers are exact.** With one panel fewer the first two engines run in normal time and go out in fast time warp, because
   SystemHeat splits a tick into 25 steps at most. Suite `heat` in `tools/offline_test.py` runs SystemHeat's own simulation at every warp
   speed. If an engine or the panel changes, that suite says which number in a description is wrong.
+
+- **A panel takes 1.5 kW as long as it is unfolded,** also while the engine is off. That is 17 kW for eleven, so its text says to fold it in.
+- **The generators of the two fission-fragment engines** (300 and 150 kW at full thrust) go through Kerbalism's books now
+  (`Source/AXE/PartModules/ModuleAxeEngineGenerator.cs`). KSP's own `ModuleAlternator` fills the battery past them. Kerbalism calls that
+  incoherent above 1,000x and ends time warp, and these engines have to burn for months. Suite `power` has both on Kerbalism's own code.
 
 ## Step 5, as built
 
