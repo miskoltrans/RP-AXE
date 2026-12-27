@@ -327,6 +327,12 @@ All of these lived in RP0.dll / KCT and are **REMOVED** with it (`docs/RESTART.m
   (`AxeUpstreamPartFixes.cfg`), and RSS gas giants over-radiating orbiters (`AxeGasGiantEmissiveFix`).
   AXE does **not** patch other mods' cosmetic bugs (the DynamicBatteryStorage toolbar NRE is left
   alone and documented).
+- **NEW — electric engines worth flying**: Background Thrust is a recommended mod (burns in time warp, tested
+  in flight 2026-12-27). The ion engines built into Dawn and Deep Space 1 need electricity
+  (`AxeElectricEngines.cfg`). A switch in the difficulty settings makes electric engines push 100 times
+  harder, for Principia players, off by default (`AxeElectricThrust.cs`).
+- **CHANGED — reactors carry one power system, not two** (`AxeReactors.cfg`): Kerbalism's stays, SystemHeat's
+  goes, and RealismOverhaul's radiator masses are back in the reactors.
 - **KEPT — Kerbalism**: radiation, comfort, storms, habitat, the RO life-support profile and
   reliability-off are the RP-1 config unchanged. The only AXE touch is stock hibernation re-enabled
   for radiation-hardened avionics cores.

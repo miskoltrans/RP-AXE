@@ -3,6 +3,23 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
+## 0.9.14 — electric engines worth flying
+
+- **Ion, Hall and plasma engines can burn in time warp.** RP-AXE recommends the mod Background Thrust for that now. Point the
+  ship, start the engine, speed up time: a month of thrust takes half a minute at 100,000 times speed. A planned burn stops by
+  itself. Only the ship you are flying burns. The README has a short guide.
+- **Mind the power.** Far from the Sun, or at night with a small battery, an electric engine drains the battery and goes out.
+  Throttle down to the power you have, or bring a reactor.
+- **Reactors made twice the power they should.** Each one had two power systems, and with both switched on a 10 kW reactor made
+  20 kW. Now it has one. **A base or ship that runs on both has half the power after this update, so check it before you
+  update.**
+- **Reactors have their radiators built in.** They weigh 24 kg to 2.5 t more and need no panels. A running reactor no longer
+  holds time warp down at 100 times speed.
+- **Dawn and Deep Space 1 need power for their engine.** The ion engine built into them ran on xenon alone. Now it takes 2.3 kW,
+  like the same engine as a part. That holds for probes that are already flying.
+- **A switch for Principia players.** In the difficulty settings, page RP-AXE, you can make electric engines push 100 times
+  harder for the same power and the same propellant, so a burn takes days instead of years. It is off by default.
+
 ## 0.9.13 — stations worth building, and a better late game
 
 - **Three ways to build a station.** Mir, or the 4.5 m station with inflatables and greenhouses: either one opens all five
