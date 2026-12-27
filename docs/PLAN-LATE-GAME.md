@@ -243,7 +243,14 @@ engine).
 - **An engineer digs faster.** With one aboard the plant makes its full amount at poorer places too.
 - Today's greenhouses grow 2.7% of the food for the crew the new farm of the same size feeds. They stay as they are.
 
-Offline: suite `moonbase`, 55 checks in Kerbalism's own books at 1,000 to 6,000,000 times speed. In KSP: `-axe-autotest-moon`.
+- **The fuel needs insulated tanks.** By RealFuels' formulas a tank of 31,000 l loses 1.0 to 1.3 kg of hydrogen a day with 50 layers of MLI,
+  4 to 5% of what the plant makes, half of that with 100 layers, and some 790 kg a day with none. RealFuels takes the loss for the whole
+  absence when the base loads again. The node and the plant say so.
+- **The drill goes 4 m down and isn't solid** (`Source/AXE/PartModules/ModuleAxeSoftDrill.cs`). Its box would lift a base on which the plant
+  hangs low, and KSP moves a landed base up until its lowest solid part is above the ground, each time it loads.
+
+Offline: suite `moonbase`, 56 checks in Kerbalism's own books at 1,000 to 6,000,000 times speed. In KSP: `-axe-autotest-moon`, a base for two
+of seven parts: core, farm, plant, two RAPID-L reactors and two tanks with 50 layers.
 
 ## Step 6, as built
 

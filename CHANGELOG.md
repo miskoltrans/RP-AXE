@@ -41,6 +41,8 @@ The in-game copy (shown once per new version by KerbalChangelog) is
   that this game doesn't have: cheaper krypton, and a plasma rocket that trades thrust for fuel economy in flight.
 - **A switch for Principia players.** In the difficulty settings, page RP-AXE, you can make electric engines push 100 times
   harder for the same power and the same propellant, so a burn takes days instead of years. It is off by default.
+- **The first start after an update is shorter.** For RP-AXE's rules about engine versions, ModuleManager went through every engine
+  233 times. Now it does that once.
 
 ## 0.9.13 — stations worth building, and a better late game
 
