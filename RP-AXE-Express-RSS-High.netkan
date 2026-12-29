@@ -23,6 +23,12 @@
     },
     "depends": [
         {
+            "name": "Scatterer-config-default"
+        },
+        {
+            "name": "Scatterer-sunflare-default"
+        },
+        {
             "name": "RP-AXE"
         },
         {
@@ -105,12 +111,6 @@
         },
         {
             "name": "Scatterer"
-        },
-        {
-            "name": "Scatterer-config-default"
-        },
-        {
-            "name": "Scatterer-sunflare-default"
         },
         {
             "name": "DistantObject"

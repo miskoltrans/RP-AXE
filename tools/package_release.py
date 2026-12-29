@@ -83,7 +83,8 @@ def write_ckan(ver, zip_path, data, sha256):
     ck["version"] = "v" + ver   # what the registry shows: netkan prefers the GitHub tag's "v0.9.0"
     ck["ksp_version_min"] = "%d.%d.%d" % (mn["MAJOR"], mn["MINOR"], mn["PATCH"])
     ck["ksp_version_max"] = "%d.%d.%d" % (mx["MAJOR"], mx["MINOR"], mx["PATCH"])
-    ck["release_status"] = "testing" if ver.startswith("0.") else "stable"
+    # no release_status: CKAN hides "testing" from everyone on the default setting, and so it does a GitHub
+    # PRE-release (the bot marks it testing). Releases are normal GitHub releases since 0.9.13.
     ck["download"] = "https://github.com/miskoltrans/RP-AXE/releases/download/v%s/%s" % (ver, os.path.basename(zip_path))
     ck["download_size"] = len(data)
     ck["download_hash"] = {"sha1": hashlib.sha1(data).hexdigest().upper(), "sha256": sha256.upper()}

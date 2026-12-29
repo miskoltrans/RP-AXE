@@ -33,6 +33,8 @@ REGISTRY = os.path.normpath(os.path.join(REPO, "..", "Instance", "CKAN", "regist
 RSS_TEXTURES = {"any_of": [{"name": "RSSTextures4096"}, {"name": "RSSTextures8192"}, {"name": "RSSTextures16K"},
                            {"name": "RSSTextures2048"}, {"name": "Sol-Core"}]}
 DEPENDS = [
+    # FIRST in the list on purpose, see NAME_FIRST. The full KSPBurst under the name only it provides.
+    "KSPBurst-Full",
     # the stack AXE's configs and plugin bind to directly
     "ModuleManager", "Harmony2", "ROUtils", "ModularFlightIntegrator", "KerbalChangelog",
     "RealismOverhaul", "RealSolarSystem", "Kerbalism", "Kerbalism-Config-RO", "ContractConfigurator",
@@ -42,8 +44,8 @@ DEPENDS = [
     # Lite). A headless resolver dropped the virtual (clean-room run 2026-10-11): no Unity.Burst, FAR dead,
     # RealAntennas' types unloadable, Skopos down with it. Name a provider. The full one: it is what the
     # dev instance and RP-1 Express run, and Burst-compiled FAR / RealAntennas / KSPTextureLoader are a
-    # real performance win on an RO part count.
-    "KSPBurst",
+    # real performance win on an RO part count. It is listed at the top as `KSPBurst-Full`: the bare
+    # "KSPBurst" is also provided by KSPBurst-Lite, so CKAN asked about it anyway (or dropped it headless).
     # RSS needs a texture pack and declares it as the virtual `RSSTextures`. A headless CKAN resolver DROPS a
     # virtual dependency that has several providers (exit 0, no planet textures -- clean-room run 2026-10-11),
     # so the choice is named here: an any_of, light pack first (the headless default; the GUI prompts).
@@ -114,10 +116,10 @@ GRAPHICS_SOL = ["Sol-Core", "Sol-Configs", "Sol-Visuals"] + [
     "ParallaxContinued", "ParallaxContinued-Terrain-Textures", "ParallaxContinued-Scatter-Textures",
     "ParallaxContinued-Planet-Textures", "DistantObject", "PlanetShine",
     # Sol-Core, BurstPQS and KSPTextureLoader depend on the virtual KSPBurst (KSPBurst + KSPBurst-Lite).
-    # Named so the GUI installs it without asking. Headless does NOT honour it: the published-0.9.1 Sol
-    # clean-room ended with neither KSPBurst nor ParallaxContinued-Planet-Textures, named here and in
-    # RP-AXE, exit 0 -- docs/SOL.md has the follow-up `ckan install` and check_cleanroom.py catches it.
-    "KSPBurst"]
+    # As plain "KSPBurst" a headless install still dropped it (published-0.9.1 Sol clean-room, exit 0), and
+    # ParallaxContinued-Planet-Textures with it -- docs/SOL.md has the follow-up `ckan install` and
+    # check_cleanroom.py catches it. `KSPBurst-Full` has one provider (2026-12-27).
+    "KSPBurst-Full"]
 # identifiers that live only in the Sol repository (https://github.com/RSS-Reborn/CKAN-meta)
 SOL_REPO_ONLY = set(SOL_PACKS)
 # (the texture pack is already offered through the any_of in DEPENDS)
@@ -133,7 +135,17 @@ CONFLICTS = [
 ]
 # `provides` aliases the registry records under the provider's own name
 ALIAS = {"Scatterer-config-default": "Scatterer-config", "Scatterer-sunflare-default": "Scatterer-sunflare",
-         }
+         "KSPBurst-Full": "KSPBurst"}
+# CKAN walks `depends` in order and asks "which one?" the first time a dependency OF a dependency needs a name
+# with several providers (FAR -> KSPBurst, Scatterer -> 33 sunflare packs), even when our own answer stands
+# further down the same list. So the names that answer those questions go first. Checked with dry runs on
+# CKAN 1.36.4 (2026-12-27): same mods either way, no questions this way.
+NAME_FIRST = ("KSPBurst-Full", "Scatterer-config-default", "Scatterer-sunflare-default")
+
+
+def name_first(names):
+    return [n for n in NAME_FIRST if n in names] + [n for n in names if n not in NAME_FIRST]
+
 
 # `description` is the long text CKAN shows in the mod's info panel BEFORE install -- the one place a
 # registry-path player reads anything of ours. It has to explain the recommendations dialog, because
@@ -143,9 +155,10 @@ DESCRIPTION = (
     "RP-AXE is a career for the Realism Overhaul stack that replaces RP-1's career plugin: a tech tree of about "
     "500 nodes built from scratch and organised by engineering discipline, science as the only gate, no build "
     "times, facility upkeep, tooling or crew training. It conflicts with RP-1; install one or the other.\n\n"
-    "INSTALLING. The easy path is an RP-AXE Express preset (RSS-High, RSS-Low, or Sol; on the GitHub release page "
-    "until the presets reach the CKAN registry): it carries the recommended tools and a graphics set as hard "
-    "dependencies. Install the preset first, then RP-AXE. Every mod the tree places parts from is a hard "
+    "INSTALLING. The easy path is to tick RP-AXE Express (RSS, High graphics) or RP-AXE Express (RSS, Low graphics) "
+    "instead of this entry: it installs RP-AXE, the recommended tools and a graphics set together. To play on the Sol "
+    "planet pack, use the RP-AXE-Express-Sol.ckan file from the GitHub release page. Every mod the tree places parts "
+    "from is a hard "
     "dependency of RP-AXE, so nothing in the recommendations CKAN offers afterwards is needed: those come from "
     "the dependencies themselves (ModularLaunchPads recommends Bluedog Design Bureau, RSS recommends Parallax, "
     "the capsule mods recommend IVAs) and the tree places nothing from them. Untick them and continue unless "
@@ -157,8 +170,9 @@ RSS_TEXTURE_CHOICE = (
     "(0.4 GB), 8K (1.0 GB) or 16K (1.9 GB); one size covers every planet. "
 )
 EXPRESS_DESCRIPTION = (
-    "Install this preset FIRST, then RP-AXE-<version>.ckan, both from the RP-AXE release page until RP-AXE is on "
-    "the CKAN registry (CKAN -> File -> Install from .ckan file, one file per install). Everything RP-AXE needs is "
+    "This preset is also in CKAN's own mod list, where one tick installs it together with RP-AXE: prefer that. To "
+    "install from files instead, install this preset FIRST, then RP-AXE-<version>.ckan, both from the RP-AXE release "
+    "page (CKAN -> File -> Install from .ckan file, one file per install). Everything RP-AXE needs is "
     "a hard dependency of the preset or of the mod. " + RSS_TEXTURE_CHOICE + "The other recommendations CKAN "
     "offers come from the dependencies themselves (Bluedog Design Bureau via ModularLaunchPads, Parallax via RSS, "
     "IVA mods via the capsules) and the tree places nothing from them: untick them and press Continue. Do not "
@@ -168,8 +182,8 @@ EXPRESS_DESCRIPTION = (
 EXPRESS_SOL_DESCRIPTION = (
     "RP-AXE on Sol instead of Real Solar System. FIRST add Sol's metadata repository to CKAN (Settings -> "
     "Metadata Repositories -> New -> Sol, or the URL https://github.com/RSS-Reborn/CKAN-meta/archive/main.tar.gz) "
-    "and refresh. Then install this preset, then RP-AXE-<version>.ckan (CKAN -> File -> Install from .ckan file, "
-    "one file per install). TEXTURE SIZES: the recommendations CKAN shows first include twelve Sol texture "
+    "and refresh. Then install this file (CKAN -> File -> Install from .ckan file): it brings RP-AXE itself, which "
+    "then updates through CKAN like any mod. TEXTURE SIZES: the recommendations CKAN shows first include twelve Sol texture "
     "packs (Sol-EarthSystem-16k, Sol-Mercury-8k, ...), ticked at Sol's recommended sizes (16K Earth and Mars, "
     "8K Mercury, Venus, Jupiter and Saturn, 4K the rest; about 6 GB). Keep them ticked, or untick any system "
     "to choose its size: CKAN then asks for it (4K, 8K or 16K; all-4K is about 1.8 GB). Untick the other "
@@ -273,7 +287,7 @@ def meta(ident, name, abstract, deps, conflicts, description=EXPRESS_DESCRIPTION
         ("spec_version", "v1.26"), ("identifier", ident), ("name", name), ("abstract", abstract),
         ("description", description), ("author", ["miskoltrans"]), ("version", mod_version()), ("kind", "metapackage"), ("license", "CC-BY-NC-SA-4.0"),
         ("ksp_version_min", "1.12.0"), ("ksp_version_max", "1.12.5"),
-        ("depends", [{"name": n} for n in deps]),
+        ("depends", [{"name": n} for n in name_first(deps)]),
     ])
     if recommends:
         out["recommends"] = [{"name": n} for n in recommends]
@@ -314,9 +328,10 @@ def main():
     # One-click presets in the RP-1 Express mould: RP-AXE + its recommends + a graphics set, all as hard
     # deps. Installed WITH --no-recommends (CLI) or by declining the dependencies' own recommendations
     # (GUI), they give exactly the curated environment and nothing the tree never placed.
-    # They do NOT depend on "RP-AXE": a local .ckan passed with -c is an install target, not a
-    # registry entry, so a metapackage naming it fails "Unsatisfied dependency RP-AXE" until the
-    # mod is on the CKAN registry (clean-room run 4, 2026-10-11). Install both files together.
+    # The two RSS files do NOT depend on "RP-AXE": they are the fallback for a version CKAN does not list
+    # yet, and a local RP-AXE .ckan passed with -c is an install target, not a registry entry (clean-room
+    # run 4, 2026-10-11). The Sol file does, since CKAN lists the mod (2026-12-27): one file is the whole
+    # install. It therefore installs the version CKAN lists, not the one on the release page.
     express = RECOMMENDS
     dump(os.path.join(REPO, EXPRESS_HIGH + ".ckan"), meta(
         EXPRESS_HIGH, "RP-AXE Express (RSS, High graphics)",
@@ -324,7 +339,7 @@ def main():
         "Parallax, RSSVE-HR with Scatterer, DistantObject, PlanetShine, CanaveralPads, Pood's Milky Way skybox) "
         "as one hard set, and the RSS texture pack of your choice: 16K is offered ticked, untick it to choose "
         "another size. About 8 GB more than RSS-Low. CKAN -> File -> Install from .ckan file, together with "
-        "RP-AXE-<ver>.ckan until RP-AXE is on the registry; decline the other recommendations CKAN offers.",
+        "RP-AXE-<ver>.ckan; decline the other recommendations CKAN offers.",
         express + GRAPHICS_HIGH,
         [EXPRESS_LOW, EXPRESS_SOL, "Sol-Core"], recommends=[RSS_TEXTURES_HIGH]))
     dump(os.path.join(REPO, EXPRESS_LOW + ".ckan"), meta(
@@ -340,11 +355,13 @@ def main():
     # Sol-Visuals' own.
     dump(os.path.join(REPO, EXPRESS_SOL + ".ckan"), meta(
         EXPRESS_SOL, "RP-AXE Express (Sol)",
-        "The recommended tools for RP-AXE plus the Sol planet pack instead of Real Solar System. Texture size "
+        "One-file RP-AXE on Sol: the mod, its stack and tools, and the Sol planet pack instead of Real Solar System. Texture size "
         "is your choice per system: CKAN offers Sol's recommended sizes ticked (16K Earth and Mars, 8K Mercury, "
         "Venus, Jupiter and Saturn, 4K the rest; about 6 GB), and asks for any you untick. Needs Sol's CKAN "
-        "repository added first. CKAN -> File -> Install from .ckan file, then RP-AXE-<ver>.ckan.",
-        express + GRAPHICS_SOL,
+        "repository added first. CKAN -> File -> Install from .ckan file.",
+        # Sol before RP-AXE: RealismOverhaul needs "RealSolarSystem", which RSS and Sol-Core both provide, so
+        # with RP-AXE first CKAN asked which one, and answering RSS broke the install (dry run, 2026-12-27).
+        GRAPHICS_SOL + ["RP-AXE"] + express,
         [EXPRESS_HIGH, EXPRESS_LOW, "RSSTextures4096", "RSSTextures8192", "RSSTextures16K",
          "RSSTextures2048", "RSSVE-HR", "RSSVE-LR"],
         description=EXPRESS_SOL_DESCRIPTION, recommends=SOL_SIZED))
@@ -377,7 +394,7 @@ def main():
         r["$vref"] = "#/ckan/ksp-avc"
         r["x_netkan_force_v"] = True
         r["resources"] = nk["resources"]
-        r["depends"] = [{"name": "RP-AXE"}] + m["depends"]
+        r["depends"] = [{"name": n} for n in name_first(["RP-AXE"] + [d["name"] for d in m["depends"]])]
         r["recommends"] = m["recommends"]
         r["conflicts"] = m["conflicts"]
         r["install"] = [{"find": ident, "install_to": "GameData"}]

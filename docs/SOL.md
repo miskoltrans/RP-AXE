@@ -41,12 +41,15 @@ ckan repo add --gamedir <KSP folder> Sol https://github.com/RSS-Reborn/CKAN-meta
 ckan update --gamedir <KSP folder>
 ```
 
-### 2. Install two files, in this order
+### 2. Install one file
 
 From the [release page](https://github.com/miskoltrans/RP-AXE/releases), download
-`RP-AXE-Express-Sol.ckan` and `RP-AXE-<version>.ckan`. Install them one after the other with
-**CKAN → File → Install from .ckan file**. Do not press Cancel at any point, which aborts the whole
-install.
+`RP-AXE-Express-Sol.ckan` and open it with **CKAN → File → Install from .ckan file**. It brings RP-AXE
+itself, in the version CKAN lists, and RP-AXE then updates through CKAN like any mod. Do not press
+Cancel at any point, which aborts the whole install.
+
+A preset file from 0.9.13 downloaded before 2026-12-27, or an older one, does not bring RP-AXE: tick **RP-AXE** in
+CKAN's mod list after it, or download the file again.
 
 **Texture sizes are your choice, per system.** The preset is the RSS-Low tool set plus Sol, and the
 first screen CKAN shows for it is a list of recommendations. Twelve of them are Sol's texture packs
@@ -58,7 +61,7 @@ Sun, which Sol's table leaves out, is 4K), and the smallest launch-site pack. Ab
 - **Untick it** to choose another: after the list, CKAN asks for that system, in Sol's words ("Choose an
   Earth system texture resolution"). Its list is sorted by popularity, not by size, so pick by name.
 - **Untick the other recommendations.** They come from the dependencies and the tree places nothing
-  from them. On the second file, `RP-AXE-<version>.ckan`, untick all of them.
+  from them.
 
 Download per pack (recommended in bold); all 4K is about 1.8 GB, the largest of each about 11 GB:
 
@@ -90,11 +93,10 @@ texture packs that Sol's terrain reads were silently skipped by CKAN in testing,
 > `Failed to load map Parallax_StockScatterTextures/...`. Install `ParallaxContinued-Terrain-Textures`,
 > `ParallaxContinued-Scatter-Textures` and `ParallaxContinued-Planet-Textures`.
 
-Command line, same order, **plus two more commands**:
+Command line, **with two more commands**:
 
 ```
 ckan install -c RP-AXE-Express-Sol.ckan --no-recommends --gamedir <KSP folder> --headless
-ckan install -c RP-AXE-<version>.ckan   --no-recommends --gamedir <KSP folder> --headless
 ckan install KSPBurst ParallaxContinued-Planet-Textures --no-recommends --gamedir <KSP folder> --headless
 ckan install Sol-Launchsites-256x Sol-Sun-4k Sol-Mercury-8k Sol-Venus-8k Sol-EarthSystem-16k Sol-MarsSystem-16k Sol-JupiterSystem-8k Sol-SaturnSystem-8k Sol-UranusSystem-4k Sol-NeptuneSystem-4k Sol-AsteroidBelt-4k Sol-KuiperBelt-4k --no-recommends --gamedir <KSP folder> --headless
 python tools/check_cleanroom.py --instance <KSP folder>     # optional, from a clone of this repo
@@ -107,8 +109,9 @@ size you want, so without that line Sol has no planet textures, and CKAN still e
 With Sol's repository added, headless CKAN (1.36.4) also skipped `KSPBurst` and
 `ParallaxContinued-Planet-Textures` in testing. Both are named by the preset and by RP-AXE, and
 CKAN still exited 0. Naming them on the command line installs them. Without KSPBurst, FAR and
-RealAntennas cannot load. In the CKAN window, if it asks which mod should provide `KSPBurst`, pick
-**KSPBurst Compiler**. Afterwards, check that `GameData/000_KSPBurst/` and
+RealAntennas cannot load. In the CKAN window, if it asks which mod should provide
+`ParallaxContinued-Planet-Textures`, pick **Parallax Continued Planet Textures**, the first one, and for
+`KSPBurst` pick **KSPBurst Compiler**. Afterwards, check that `GameData/000_KSPBurst/` and
 `GameData/Parallax_StockPlanetTextures/` exist.
 
 Don't use `RP-AXE-Express-RSS-Low` or `-RSS-High` with Sol. They carry RSS textures and RSSVE, and they
