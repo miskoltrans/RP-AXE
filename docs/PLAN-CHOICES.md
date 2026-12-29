@@ -1,8 +1,7 @@
 # Plan: meaningful choices in the tree
 
-**You are here (2026-12-24): C1, C3, C4 and D1-D11 are built, committed locally, not released. C2 (AJ10 to T3) was not
-picked. All offline checks pass, KSP has not been started with it. Next: a look in the game, then the 31 dead ends the tool
-cannot judge (solids, jets, electric, nuclear, thrusters).**
+**You are here (2026-12-29): C1, C3, C4 and D1-D11 are released in 0.9.12 and were tested in KSP before that. C2 (AJ10 to T3)
+was not picked. Still open: the dead ends the tool cannot judge (solids, jets, electric, nuclear, thrusters).**
 
 ## Story check (2026-12-24)
 

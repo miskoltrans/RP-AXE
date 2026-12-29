@@ -1,8 +1,8 @@
 # Plan: late lines that lead somewhere
 
-**You are here (2026-12-27): steps 1 and 2 are released in 0.9.13. Steps 3 to 6 are built on the branch `electric` and come together as
-0.9.14. They have run in KSP. Now the user tries them, and then they are released. Not tried: this version on the Sol install,
-Principia itself, and other electric engines than Dawn's in flight. Open: whether to build the mission "six people for a year".**
+**You are here (2026-12-29): all six steps are released, 1 and 2 in 0.9.13, 3 to 6 in 0.9.14. Not tried: 0.9.14 on the Sol install,
+Principia itself, and other electric engines than Dawn's in flight. Open, both for the user to decide: the mission "six people for a
+year", and whether the fission-fragment engine should need the node with its fuel tanks.**
 
 One step at a time: agree, build on a branch, test offline, look in KSP, release, next step. No step starts without a go.
 
@@ -20,10 +20,10 @@ One step at a time: agree, build on a branch, test offline, look in KSP, release
 |---|---|---|
 | 1 | Three late lines: Mini-Mag Orion, late solar arrays, laser network. Plus what each comms level is good for | released in 0.9.13 |
 | 2 | Space stations: three ways to build one, a science field for each module, bigger labs | released in 0.9.13 |
-| 3 | Test electric engines that burn in time warp | flown on 2026-12-27, Background Thrust works |
-| 4 | Release them, with 100 times the thrust as a difficulty switch, off by default, and engines that live with the power they get. A hot radiator at tier 16 for the late nuclear engines | built, flown in KSP on 2026-12-27 |
-| 5 | Moon base: greenhouses that feed people at tier 15, fuel from Moon ice at tier 16 | built, ran in KSP on 2026-12-27 |
-| 6 | Burn helper: exact burns at tier 14, small burns without you at tier 16 | built, flown in KSP on 2026-12-27 |
+| 3 | Test electric engines that burn in time warp | done on 2026-12-27, Background Thrust works |
+| 4 | Release them, with 100 times the thrust as a difficulty switch, off by default, and engines that live with the power they get. A hot radiator at tier 16 for the late nuclear engines | released in 0.9.14 |
+| 5 | Moon base: greenhouses that feed people at tier 15, fuel from Moon ice at tier 16 | released in 0.9.14 |
+| 6 | Burn helper: exact burns at tier 14, small burns without you at tier 16 | released in 0.9.14 |
 
 ## Step 1, as built
 

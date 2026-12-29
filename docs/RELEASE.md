@@ -4,7 +4,7 @@ Artifacts: `RP-AXE.netkan` (CKAN metadata), `GameData/RP-AXE/RP-AXE.version` (KS
 place the version number lives**), `GameData/RP-AXE/RP-AXE-Changelog.cfg` + `CHANGELOG.md`,
 `LICENSE.md` (CC-BY-NC-SA-4.0). Target: **KSP 1.12.0–1.12.5**. Only `GameData/RP-AXE/` ships.
 
-## Resume here (state as of 2026-12-27)
+## Resume here (state as of 2026-12-29)
 
 **CKAN lists RP-AXE and both RSS presets since 2026-12-27** (https://github.com/KSP-CKAN/NetKAN/pull/12042 merged).
 What that means for every release:
@@ -23,7 +23,25 @@ What that means for every release:
   installs the version CKAN lists. Next step if wanted: ask Sol's team to list it (https://github.com/RSS-Reborn/CKAN-meta).
 - SpaceDock (https://spacedock.info/mod/4731/RP-AXE) needs no more uploads: CKAN does not read it. "Request addition to CKAN" stays unticked.
 
-**0.9.13 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.13 (pre-release, tag `v0.9.13` =
+**0.9.14 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.14 (normal release, tag `v0.9.14` =
+`3e2bb23`, eight assets; zip sha256 `86644965…c2ce`, 55.6 MB, a copy in `dist/`). Steps 3 to 6 of docs/PLAN-LATE-GAME.md:
+electric engines that burn in time warp and live with the power they get, reactors with one power system, hot radiators,
+farms, fuel from Moon ice, the burn helper, and RealFuels' boil-off after an absence. Three new nodes, none removed. New
+dependency: `BackgroundThrust`, recommended by the mod and required by all three presets. Tested in KSP on RSS before the tag:
+the live tests of all four steps, a copy of the user's career, and then the user by hand (two small burns that a career ship
+flew by itself, an ion probe in time warp). After the last KSP run only the changelog text, the version number, the CKAN lists and
+the copied Sol stations changed. The offline merge of the tagged files has 0 errors on RSS and on Sol. **Sol was not started in
+KSP**, nobody has tried Principia, and of the electric engines only Dawn's has flown. The launch kit's section "Update to
+0.9.14" has a forum reply that also works for readers who last saw 0.9.10.
+
+Two things this release taught:
+
+- A preset from the registry can be tried before anything is public: put the new `.ckan` files into a `tar.gz`, add it to
+  the throwaway instance with `ckan repo add standin file:///…`, `ckan update`, then the dry runs. CKAN then resolves the version
+  that isn't out yet.
+- `gen_sol_compat.py` has to run again after every change to an antenna or a ground station, or the copied Sol stations are old.
+
+Before that: **0.9.13** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.13 (tag `v0.9.13` =
 `fc88274`, eight assets; zip sha256 `114337a3…3ff4`, 55.5 MB, a copy in `dist/` for SpaceDock). Steps 1 and 2 of
 docs/PLAN-LATE-GAME.md in one release: three late lines with an end, and stations (44 nodes became 31, five science
 modules with a field each, two station experiments of our own, life support for Mir and the TKS, bigger labs). 16
