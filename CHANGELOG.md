@@ -17,9 +17,9 @@ The in-game copy (shown once per new version by KerbalChangelog) is
   to feed a crew.
 - **Fuel from Lunar Ice, new at tier 16.** One plant at a pole of the Moon makes up to 5 tonnes of liquid hydrogen and oxygen a month.
   Bring insulated tanks for them. Only the Moon has ice.
-- **Liquid hydrogen lasts while you're away.** RealFuels counts the boil-off of a long absence far too high: a full hydrogen tank in 50
-  layers of insulation was almost empty after three months in which nobody looked. RP-AXE corrects that now. The tank loses about 3%
-  in that time, the same as with you on board. The same goes for liquid oxygen and methane.
+- **Liquid hydrogen lasts while you're away.** RealFuels counts the boil-off of a long absence far too high: in three months in which
+  nobody looked, a test probe lost 20% of its hydrogen, and an insulated tank on a warmer ship was almost empty. RP-AXE corrects that
+  now. The probe loses less than 2% in that time, as little as with you on board. The same goes for liquid oxygen and methane.
 - **High-Temperature Radiators, new at tier 16.** The fission-fragment and salt water rockets make hundreds of megawatts of heat and
   went out after seconds. Eleven of the new radiators keep one of them running, or seven for the salt water rocket. The three engines
   weigh 10 to 35 t more, because the cooling of their magnets is built in now. A radiator takes 1.5 kW as long as it is unfolded, so
