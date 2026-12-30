@@ -3,6 +3,12 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
+## 0.9.15 — reputation for bringing a crew home
+
+- **Bringing a crew home pays reputation again:** 30 for every crew member you recover, on Normal. A new version of CustomBarnKit
+  had set that to 0. It is on CKAN since 9 November, so everyone who installed or updated their mods after that got nothing.
+  RP-AXE sets the value itself now.
+
 ## 0.9.14 — electric engines, a Moon base and ships that fly their small burns
 
 - **Ships fly their small burns by themselves.** From tier 16 on (Deep-Space Bus, Commercial) every part that can command a ship has
