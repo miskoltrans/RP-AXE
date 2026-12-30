@@ -20,6 +20,8 @@ What that means for every release:
   player gets. Merge it (offline, or start it once), then `python tools/check_settings_parity.py --cache <its merged cache>
   --fresh`. That fails on every setting another mod has changed since somebody last looked. Decide each one: if AXE leans on it,
   the value goes into `design/Settings/`. Then the same command with `--accept`. Run the other cache checks on that merge too.
+  **That only sees settings, not code.** RealAntennas 2.13 switched the laser of 0.9.13 off without touching a single one; only the
+  KSP suites on current mods showed it (0.9.14 was tested on the dev install, which has 2.12). Run them on the fresh install too.
 - After a change to a list, press through it with dry runs on a throwaway instance (`ckan instance fake`, pipe `n` to the
   last question), **with and without `--no-recommends`**. Order matters: `NAME_FIRST` and the Sol list in
   `tools/gen_netkan.py`.
@@ -34,6 +36,8 @@ the reputation for a crew brought home itself (`reputationKerbalRecovery = 25`),
 both dev installs merge clean with it, and all offline suites pass on the released plugin. **KSP was not started for it.**
 Open since the same look at the fresh install: Real Solar System 20.2 leaves the warp speeds to BetterTimeWarp when that is
 installed, and its default set ends at 100,000x, where RSS used to give 6,000,000x. The user decides whether AXE sets them.
+Found after the release: with RealAntennas 2.13 and newer (since 2026-11-30) the Deep-Space Laser Network does nothing. Fixed in
+`000c8bf` (`AxeLaserLevel`), checked offline on 2.12 and 2.13.1; it still needs the late-lines suite in a KSP with 2.13 or newer.
 
 Before that: **0.9.14** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.14 (normal release, tag `v0.9.14` =
 `3e2bb23`, eight assets; zip sha256 `86644965…c2ce`, 55.6 MB, a copy in `dist/`). Steps 3 to 6 of docs/PLAN-LATE-GAME.md:
