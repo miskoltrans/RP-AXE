@@ -1,0 +1,562 @@
+# Settings that AXE leaves to other mods, as they were in a fresh CKAN install when somebody last looked.
+# Written by tools/check_settings_parity.py --fresh --accept.
+CUSTOMBARNKIT/ADMINISTRATION/upgradesVisual	1, 2, 3
+CUSTOMBARNKIT/ASTRONAUTS/activeCrewLimit	5, 12, -1
+CUSTOMBARNKIT/ASTRONAUTS/crewLevelLimit	1, 3, -1
+CUSTOMBARNKIT/ASTRONAUTS/homebodyEVA	true
+CUSTOMBARNKIT/ASTRONAUTS/levels	3
+CUSTOMBARNKIT/ASTRONAUTS/recruitHireBaseCost	2000
+CUSTOMBARNKIT/ASTRONAUTS/recruitHireFixedRate	false
+CUSTOMBARNKIT/ASTRONAUTS/unlockedEVA	2
+CUSTOMBARNKIT/ASTRONAUTS/unlockedEVAClamber	3
+CUSTOMBARNKIT/ASTRONAUTS/unlockedEVAFlags	2
+CUSTOMBARNKIT/ASTRONAUTS/upgrades	19000, 75000, 282000
+CUSTOMBARNKIT/ASTRONAUTS/upgradesVisual	1, 2, 3
+CUSTOMBARNKIT/LAUNCHPAD/useBuilding	false
+CUSTOMBARNKIT/MISSION/contractDestinationWeight	1
+CUSTOMBARNKIT/MISSION/contractFundsAdvanceFactor	1
+CUSTOMBARNKIT/MISSION/contractFundsCompletionFactor	1
+CUSTOMBARNKIT/MISSION/contractFundsFailureFactor	1
+CUSTOMBARNKIT/MISSION/contractPrestigeExceptional	1.50
+CUSTOMBARNKIT/MISSION/contractPrestigeSignificant	1.25
+CUSTOMBARNKIT/MISSION/contractPrestigeTrivial	1
+CUSTOMBARNKIT/MISSION/contractReputationCompletionFactor	1
+CUSTOMBARNKIT/MISSION/contractReputationFailureFactor	1
+CUSTOMBARNKIT/MISSION/contractScienceCompletionFactor	1
+CUSTOMBARNKIT/MISSION/partRecoveryValueFactor	0.9
+CUSTOMBARNKIT/MISSION/reputationKerbalDeath	-10
+CUSTOMBARNKIT/MISSION/resourceRecoveryValueFactor	0.95
+CUSTOMBARNKIT/MISSION/scoreSituationHome	0.1, 0.1, 0.3, 0.5, 0.8, 1, 1.1, 0.1
+CUSTOMBARNKIT/MISSION/scoreSituationOther	0.1, 1.5, 1.5, 1.2, 1, 0.8, 0.6, 0.1
+CUSTOMBARNKIT/MISSION/unlockedFlightPlanning	2
+CUSTOMBARNKIT/RESEARCH/experimentLevel	0, 0.5, 1
+CUSTOMBARNKIT/RUNWAY/craftMassLimit	18, 140, -1
+CUSTOMBARNKIT/RUNWAY/craftSizeLimit/size	15, 20, 15 | 28, 36, 28 | -1, -1, -1
+CUSTOMBARNKIT/RUNWAY/useBuilding	false
+CUSTOMBARNKIT/SPH/levels	3
+CUSTOMBARNKIT/SPH/upgradesVisual	1, 2, 3
+CUSTOMBARNKIT/TRACKING/DSNPowerCurve/key	0 1 0 0 | 1 0.1 0 0
+CUSTOMBARNKIT/TRACKING/DSNScienceCurve/key	0 0 0 0 | 0.5 0.1 0 0 | 1 0.75 0 0
+CUSTOMBARNKIT/TRACKING/unlockedManeuverTool	3
+CUSTOMBARNKIT/VAB/levels	3
+CUSTOMBARNKIT/VAB/upgradesVisual	1, 2, 3
+EXPERIENCE_TRAIT/desc	Pilots provide assistance in flying the vessel. | Engineers are capable of repairing broken parts, if at all possible. | Scientists can boost the value of data from Science experiments. | Tourists pay funds to see new and exciting places. | Engineers are capable of repairing broken parts, if at all possible. | Scientists can boost the value of data from Science experiments.
+EXPERIENCE_TRAIT/name	Pilot | Engineer | Scientist | Tourist | Engineer | Scientist
+EXPERIENCE_TRAIT/title	Pilot | Engineer | Scientist | Tourist | Engineer | Scientist
+KSP_COMMUNITY_FIXES/ActiveRadiatorPerf	true
+KSP_COMMUNITY_FIXES/AltimeterHorizontalPosition	true
+KSP_COMMUNITY_FIXES/AsteroidAndCometDrillCache	true
+KSP_COMMUNITY_FIXES/AsteroidInfiniteMining	true
+KSP_COMMUNITY_FIXES/AsteroidSpawnerUniqueFlightId	true
+KSP_COMMUNITY_FIXES/AutoSavedCraftNameAtLaunch	true
+KSP_COMMUNITY_FIXES/AutoStrutDrift	true
+KSP_COMMUNITY_FIXES/AutostrutActions	true
+KSP_COMMUNITY_FIXES/BaseFieldListUseFieldHost	true
+KSP_COMMUNITY_FIXES/BetterEditorUndoRedo	true
+KSP_COMMUNITY_FIXES/BlockMapViewPartClick	true
+KSP_COMMUNITY_FIXES/COMMNET_THROTTLING_SETTINGS/maxGameTimeInterval	2.5
+KSP_COMMUNITY_FIXES/COMMNET_THROTTLING_SETTINGS/minRealTimeInterval	20
+KSP_COMMUNITY_FIXES/CargoBayPerf	true
+KSP_COMMUNITY_FIXES/ChutePhantomSymmetry	true
+KSP_COMMUNITY_FIXES/CollisionEnhancerFastUpdate	true
+KSP_COMMUNITY_FIXES/CollisionManagerFastUpdate	true
+KSP_COMMUNITY_FIXES/CometMiningNotRemovingMass	true
+KSP_COMMUNITY_FIXES/CometSpawnerUniqueFlightId	true
+KSP_COMMUNITY_FIXES/CommNetThrottling	true
+KSP_COMMUNITY_FIXES/ConfigNodeTempCopy	true
+KSP_COMMUNITY_FIXES/ContractProgressEnumCache	true
+KSP_COMMUNITY_FIXES/CorrectDragForFlags	true
+KSP_COMMUNITY_FIXES/CraftBrowserOptimisations	true
+KSP_COMMUNITY_FIXES/DebugConsoleDontStealInput	true
+KSP_COMMUNITY_FIXES/DeltaVHideWhenDisabled	true
+KSP_COMMUNITY_FIXES/DepartmentHeadImage	true
+KSP_COMMUNITY_FIXES/DisableHiddenPortraits	true
+KSP_COMMUNITY_FIXES/DisableManeuverTool	true
+KSP_COMMUNITY_FIXES/DisableMapUpdateInFlight	true
+KSP_COMMUNITY_FIXES/DockingPortConserveMomentum	true
+KSP_COMMUNITY_FIXES/DockingPortLockedEvents	true
+KSP_COMMUNITY_FIXES/DockingPortRotationDriftAndFixes	true
+KSP_COMMUNITY_FIXES/DoubleCurvePreserveTangents	true
+KSP_COMMUNITY_FIXES/DragCubeGeneration	true
+KSP_COMMUNITY_FIXES/DragCubeLoadException	true
+KSP_COMMUNITY_FIXES/EVAConstructionMass	true
+KSP_COMMUNITY_FIXES/EVAConstructionUninitializedInventory	true
+KSP_COMMUNITY_FIXES/EVAKerbalRecovery	true
+KSP_COMMUNITY_FIXES/EditorAnimatedPartsShipModified	true
+KSP_COMMUNITY_FIXES/EnginePlateAirstreamShieldedTopPart	true
+KSP_COMMUNITY_FIXES/EventProfilerMarkers	false
+KSP_COMMUNITY_FIXES/ExpansionBundlePreload	true
+KSP_COMMUNITY_FIXES/ExtendedDeployableParts	true
+KSP_COMMUNITY_FIXES/FIUpdateRadiation	true
+KSP_COMMUNITY_FIXES/FairingMouseOverPersistence	true
+KSP_COMMUNITY_FIXES/FastAndFixedEnumExtensions	true
+KSP_COMMUNITY_FIXES/FasterEditorPartList	true
+KSP_COMMUNITY_FIXES/FasterPartFindTransform	true
+KSP_COMMUNITY_FIXES/FixGetUnivseralTime	true
+KSP_COMMUNITY_FIXES/FlightIntegratorPerf	true
+KSP_COMMUNITY_FIXES/FlightSceneLoadKraken	false
+KSP_COMMUNITY_FIXES/FloatingOriginPerf	true
+KSP_COMMUNITY_FIXES/ForceSyncSceneSwitch	false
+KSP_COMMUNITY_FIXES/HarvesterECConsumption	true
+KSP_COMMUNITY_FIXES/IMGUIOptimization	true
+KSP_COMMUNITY_FIXES/InventoryPartMass	true
+KSP_COMMUNITY_FIXES/KSPFieldEnumDesc	true
+KSP_COMMUNITY_FIXES/KerbalInventoryPersistence	true
+KSP_COMMUNITY_FIXES/KerbalTooltipMaxSustainedG	true
+KSP_COMMUNITY_FIXES/LadderToggleableLight	true
+KSP_COMMUNITY_FIXES/LocalizerPerf	true
+KSP_COMMUNITY_FIXES/LostSoundAfterSceneSwitch	true
+KSP_COMMUNITY_FIXES/LowerMinPhysicsDTPerFrame	true
+KSP_COMMUNITY_FIXES/MANEUVER_TOOL_DEFAULTS/ManeuverToolAlwaysDisabled	false
+KSP_COMMUNITY_FIXES/MANEUVER_TOOL_DEFAULTS/ManeuverToolEnabledByDefault	false
+KSP_COMMUNITY_FIXES/MEMORY_LEAKS_DEBUGGING/AdvancedGameEventsLeakDetection	false
+KSP_COMMUNITY_FIXES/MEMORY_LEAKS_DEBUGGING/ForceGCCollect	false
+KSP_COMMUNITY_FIXES/MEMORY_LEAKS_DEBUGGING/LogDestroyedUnityObjectGameEventsLeaks	true
+KSP_COMMUNITY_FIXES/MEMORY_LEAKS_DEBUGGING/LogGameEventsSubscribers	false
+KSP_COMMUNITY_FIXES/MapSOCorrectWrapping	false
+KSP_COMMUNITY_FIXES/MapSOCorrectWrappingIgnoreMoho	true
+KSP_COMMUNITY_FIXES/MapTargetBodyWithEncounter	true
+KSP_COMMUNITY_FIXES/MemoryLeaks	true
+KSP_COMMUNITY_FIXES/MinorPerfTweaks	true
+KSP_COMMUNITY_FIXES/ModUpgradePipeline	true
+KSP_COMMUNITY_FIXES/ModuleActiveRadiatorNoParentException	true
+KSP_COMMUNITY_FIXES/ModuleAnimateGenericCrewModSpawnIVA	true
+KSP_COMMUNITY_FIXES/ModuleColorChangerOptimization	true
+KSP_COMMUNITY_FIXES/ModuleDockingNodeFindOtherNodesFaster	true
+KSP_COMMUNITY_FIXES/ModuleIndexingMismatch	true
+KSP_COMMUNITY_FIXES/ModulePartVariantsNodePersistence	true
+KSP_COMMUNITY_FIXES/OnDemandPartBuoyancy	true
+KSP_COMMUNITY_FIXES/OptimisedVectorLines	true
+KSP_COMMUNITY_FIXES/OptimizedModuleRaycasts	true
+KSP_COMMUNITY_FIXES/OptionalMakingHistoryDLCFeatures	true
+KSP_COMMUNITY_FIXES/OptionalMakingHistoryDLCFeaturesAlwaysDisable	false
+KSP_COMMUNITY_FIXES/PAWCollapsedInventories	true
+KSP_COMMUNITY_FIXES/PAWGroupMemory	true
+KSP_COMMUNITY_FIXES/PAWItemsOrder	true
+KSP_COMMUNITY_FIXES/PAWStockGroups	true
+KSP_COMMUNITY_FIXES/PQSCoroutineLeak	true
+KSP_COMMUNITY_FIXES/PQSOnlyStartOnce	false
+KSP_COMMUNITY_FIXES/PQSUpdateNoMemoryAlloc	true
+KSP_COMMUNITY_FIXES/PackedPartsRotation	true
+KSP_COMMUNITY_FIXES/PartBoundsIgnoreDisabledTransforms	true
+KSP_COMMUNITY_FIXES/PartListTooltipIconSpin	true
+KSP_COMMUNITY_FIXES/PartParsingPerf	true
+KSP_COMMUNITY_FIXES/PartStartStability	true
+KSP_COMMUNITY_FIXES/PartSystemsFastUpdate	true
+KSP_COMMUNITY_FIXES/PatchedConicEncounterFlickering	true
+KSP_COMMUNITY_FIXES/PersistentIConfigNode	true
+KSP_COMMUNITY_FIXES/ProgressTrackingSpeedBoost	true
+KSP_COMMUNITY_FIXES/PropellantFlowDescription	true
+KSP_COMMUNITY_FIXES/ROCValidationOOR	false
+KSP_COMMUNITY_FIXES/ReRootPreserveSurfaceAttach	true
+KSP_COMMUNITY_FIXES/ReactionWheelsPotentialTorque	true
+KSP_COMMUNITY_FIXES/RefundingOnRecovery	true
+KSP_COMMUNITY_FIXES/RescaledRoboticParts	true
+KSP_COMMUNITY_FIXES/ResourceConverterPerf	true
+KSP_COMMUNITY_FIXES/ResourceLockActions	true
+KSP_COMMUNITY_FIXES/RespawnDeadKerbals	true
+KSP_COMMUNITY_FIXES/RestoreMaxPhysicsDT	true
+KSP_COMMUNITY_FIXES/RoboticsDrift	true
+KSP_COMMUNITY_FIXES/ScatterDistribution	false
+KSP_COMMUNITY_FIXES/SceneLoadSpeedBoost	true
+KSP_COMMUNITY_FIXES/ShowContractFinishDates	true
+KSP_COMMUNITY_FIXES/SkipIndentsOnSavesAndCraftFiles	false
+KSP_COMMUNITY_FIXES/StickySplashedFixer	true
+KSP_COMMUNITY_FIXES/StockAlarmCustomFormatterDate	true
+KSP_COMMUNITY_FIXES/StockAlarmDescPreserveLineBreak	true
+KSP_COMMUNITY_FIXES/StrategyDuration	false
+KSP_COMMUNITY_FIXES/SymmetryReferenceOnDelete	true
+KSP_COMMUNITY_FIXES/TargetParentBody	true
+KSP_COMMUNITY_FIXES/ThumbnailSpotlight	true
+KSP_COMMUNITY_FIXES/TimeWarpBodyCollision	true
+KSP_COMMUNITY_FIXES/TimeWarpOrbitShift	true
+KSP_COMMUNITY_FIXES/ToolbarShowHide	true
+KSP_COMMUNITY_FIXES/TweakableWheelsAutostrut	true
+KSP_COMMUNITY_FIXES/UIFloatEditNumericInput	true
+KSP_COMMUNITY_FIXES/UpgradeBugs	true
+KSP_COMMUNITY_FIXES/WheelInertiaLimit	true
+KSP_COMMUNITY_FIXES/ZeroCostTechNodes	true
+Kerbalism/Automation	true
+Kerbalism/ComfortCallHome	0.1
+Kerbalism/ComfortExercise	0.4
+Kerbalism/ComfortFirmGround	0.6
+Kerbalism/ComfortLivingSpace	20
+Kerbalism/ComfortNotAlone	0.1
+Kerbalism/ComfortPanorama	0.2
+Kerbalism/DataRateDampingExponent	2
+Kerbalism/DataRateDampingExponentRT	2
+Kerbalism/Deploy	true
+Kerbalism/EnforceCoherency	true
+Kerbalism/ExternRadiation	0.019
+Kerbalism/HarvesterCrewLevelBonus	0.1
+Kerbalism/HeadLampsCost	0.01
+Kerbalism/LaboratoryCrewLevelBonus	0.2
+Kerbalism/LowQualityRendering	false
+Kerbalism/MaxHarvesterBonus	1.5
+Kerbalism/MaxLaborartoryBonus	2.0
+Kerbalism/PoisoningFactor	0.0
+Kerbalism/PoisoningThreshold	0.02
+Kerbalism/PressureFactor	5.0
+Kerbalism/PressureThreshold	0.345
+Kerbalism/Profile	RealismOverhaul
+Kerbalism/QualityScale	4.0
+Kerbalism/RadiationInSievert	true
+Kerbalism/Reliability	false
+Kerbalism/Science	true
+Kerbalism/ScienceDialog	true
+Kerbalism/ShieldingEfficiency	0.933
+Kerbalism/SpaceWeather	false
+Kerbalism/StormDuration	3600
+Kerbalism/StormEjectionSpeed	489000
+Kerbalism/StormFrequency	0
+Kerbalism/StormRadiation	100.0
+Kerbalism/TrackingPivot	true
+Kerbalism/TransmitterActiveEcFactor	1.5
+Kerbalism/TransmitterPassiveEcFactor	0.2
+Kerbalism/UIPanelWidthScale	1.0
+Kerbalism/UIScale	1.0
+Kerbalism/UseSIUnits	true
+Kerbalism/UseSamplingSunFactor	true
+MFSSETTINGS/BatteryMultiplier	1
+MFSSETTINGS/IgnoreFuelsForFill/Ablator	True
+MFSSETTINGS/IgnoreFuelsForFill/DepU235Rods	True
+MFSSETTINGS/IgnoreFuelsForFill/ElectricCharge	True
+MFSSETTINGS/IgnoreFuelsForFill/EnrichedUranium	True
+MFSSETTINGS/IgnoreFuelsForFill/IntakeAir	True
+MFSSETTINGS/IgnoreFuelsForFill/KIntakeAir	True
+MFSSETTINGS/IgnoreFuelsForFill/U235Rods	True
+MFSSETTINGS/IgnoreFuelsForFill/UraniumNitride	True
+MFSSETTINGS/basemassUseTotalVolume	True
+MFSSETTINGS/name	MFSSettings
+MFSSETTINGS/radiatorMinTempMult	0.99
+MFSSETTINGS/tankMassMultiplier	4.807692308
+MFSSETTINGS/unitLabel	L
+MFSSETTINGS/useRealisticMass	true
+PHYSICSGLOBALS/DRAG_CD/key	0.05 0.0025 0.15 0.15 | 0.4 0.15 0.3963967 0.3963967 | 0.7 0.35 0.9066986 0.9066986 | 0.75 0.45 3.213604 3.213604 | 0.8 0.66 3.49833 3.49833 | 0.85 0.8 2.212924 2.212924 | 0.9 0.89 1.1 1.1 | 1 1 1 1
+PHYSICSGLOBALS/DRAG_CD_POWER/key	0 1 0 0.00715953 | 0.85 1.25 0.7780356 0.7780356 | 1.1 2.5 0.2492796 0.2492796 | 5 3 0 0
+PHYSICSGLOBALS/DRAG_MULTIPLIER/key	0 0.5 0 0 | 0.85 0.5 0 0 | 1.1 1.3 0 -0.008100224 | 2 0.7 -0.1104858 -0.1104858 | 5 0.6 0 0 | 10 0.85 0.02198264 0.02198264 | 14 0.9 0.007694946 0.007694946 | 25 0.95 0 0
+PHYSICSGLOBALS/DRAG_PSEUDOREYNOLDS/key	0 4 0 -2975.412 | 0.0001 3 -251.1479 -251.1479 | 0.01 2 -19.63584 -19.63584 | 0.1 1.2 -0.7846036 -0.7846036 | 1 1 0 0 | 100 1 0 0 | 200 0.82 0 0 | 500 0.86 0.0001932119 0.0001932119 | 1000 0.9 1.54299E-05 1.54299E-05 | 10000 0.95 0 0
+PHYSICSGLOBALS/DRAG_SURFACE/key	0 0.02 0 0 | 0.85 0.02 0 0 | 0.9 0.0152439 -0.07942077 -0.07942077 | 1.1 0.0025 -0.005279571 -0.001936768 | 2 0.002083333 -2.314833E-05 -2.314833E-05 | 5 0.003333333 -0.000180556 -0.000180556 | 25 0.001428571 -7.14286E-05 0
+PHYSICSGLOBALS/DRAG_TAIL/key	0 1 0 0 | 0.85 1 0 0 | 1.1 0.25 -0.02215106 -0.02487721 | 1.4 0.22 -0.03391732 -0.03391732 | 5 0.15 -0.001198566 -0.001198566 | 25 0.14 0 0
+PHYSICSGLOBALS/DRAG_TIP/key	0 1 0 0 | 0.85 1.19 0.6960422 0.6960422 | 1.1 2.83 0.730473 0.730473 | 5 4 0 0
+PHYSICSGLOBALS/LIFTING_SURFACE_CURVES/LIFTING_SURFACE/drag/key	0 0.01 0 0 | 0.3420201 0.06 0.1750731 0.1750731 | 0.5 0.24 2.60928 2.60928 | 0.7071068 1.7 3.349777 3.349777 | 1 2.4 1.387938 0 | 0 0 0 0 | 0 0 0 0 | 0 0.01 0 0 | 0.3420201 0.06 0.1750731 0.1750731 | 0.5 0.24 2.60928 2.60928 | 0.7071068 1.7 3.349777 3.349777 | 1 2.4 1.387938 0
+PHYSICSGLOBALS/LIFTING_SURFACE_CURVES/LIFTING_SURFACE/dragMach/key	0 0.35 0 -0.8463008 | 0.15 0.125 0 0 | 0.9 0.275 0.541598 0.541598 | 1.1 0.75 0 0 | 1.4 0.4 -0.3626955 -0.3626955 | 1.6 0.35 -0.1545923 -0.1545923 | 2 0.3 -0.09013031 -0.09013031 | 5 0.22 0 0 | 25 0.3 0.0006807274 0 | 0 0 0 0 | 0 0 0 0 | 0 0.35 0 -0.8463008 | 0.15 0.125 0 0 | 0.9 0.275 0.541598 0.541598 | 1.1 0.75 0 0 | 1.4 0.4 -0.3626955 -0.3626955 | 1.6 0.35 -0.1545923 -0.1545923 | 2 0.3 -0.09013031 -0.09013031 | 5 0.22 0 0 | 25 0.3 0.0006807274 0
+PHYSICSGLOBALS/LIFTING_SURFACE_CURVES/LIFTING_SURFACE/lift/key	0 0 0 1.965926 | 0.258819 0.5114774 1.990092 1.905806 | 0.5 0.9026583 0.7074468 -0.7074468 | 0.7071068 0.5926583 -2.087948 -1.990095 | 1 0 -2.014386 -2.014386 | 0 0 0 1.975376 | 0.309017 0.5877852 1.565065 1.565065 | 0.5877852 0.9510565 0.735902 0.735902 | 0.7071068 1 0 0 | 0.8910065 0.809017 -2.70827 -2.70827 | 1 0 -11.06124 0 | 0 0 0 1.975376 | 0.309017 0.5877852 1.565065 1.565065 | 0.5877852 0.9510565 0.735902 0.735902 | 0.7071068 1 0 0 | 0.8910065 0.809017 -2.70827 -2.70827 | 1 0 -11.06124 0 | 0 0 0 0
+PHYSICSGLOBALS/LIFTING_SURFACE_CURVES/LIFTING_SURFACE/liftMach/key	0 1 0 0 | 0.3 0.5 -1.671345 -0.8273422 | 1 0.125 -0.0005291355 -0.02625772 | 5 0.0625 0 0 | 25 0.05 0 0 | 0.3 0.167 0 0 | 0.8 0.167 0 -0.3904104 | 1 0.125 -0.0005291355 -0.02625772 | 5 0.0625 0 0 | 25 0.05 0 0 | 0.3 0.0625 0 0 | 0 0 0 0
+PHYSICSGLOBALS/LIFTING_SURFACE_CURVES/LIFTING_SURFACE/name	Default | BodyLift | CapsuleBottom | SpeedBrake
+PHYSICSGLOBALS/VesselRanges/escaping/load	2250
+PHYSICSGLOBALS/VesselRanges/escaping/pack	350
+PHYSICSGLOBALS/VesselRanges/escaping/unload	2500
+PHYSICSGLOBALS/VesselRanges/escaping/unpack	200
+PHYSICSGLOBALS/VesselRanges/flying/load	2250
+PHYSICSGLOBALS/VesselRanges/flying/pack	25000
+PHYSICSGLOBALS/VesselRanges/flying/unload	22500
+PHYSICSGLOBALS/VesselRanges/flying/unpack	2000
+PHYSICSGLOBALS/VesselRanges/landed/load	2250
+PHYSICSGLOBALS/VesselRanges/landed/pack	350
+PHYSICSGLOBALS/VesselRanges/landed/unload	2500
+PHYSICSGLOBALS/VesselRanges/landed/unpack	200
+PHYSICSGLOBALS/VesselRanges/orbit/load	2250
+PHYSICSGLOBALS/VesselRanges/orbit/pack	350
+PHYSICSGLOBALS/VesselRanges/orbit/unload	2500
+PHYSICSGLOBALS/VesselRanges/orbit/unpack	200
+PHYSICSGLOBALS/VesselRanges/prelaunch/load	2250
+PHYSICSGLOBALS/VesselRanges/prelaunch/pack	350
+PHYSICSGLOBALS/VesselRanges/prelaunch/unload	2500
+PHYSICSGLOBALS/VesselRanges/prelaunch/unpack	200
+PHYSICSGLOBALS/VesselRanges/splashed/load	2250
+PHYSICSGLOBALS/VesselRanges/splashed/pack	350
+PHYSICSGLOBALS/VesselRanges/splashed/unload	2500
+PHYSICSGLOBALS/VesselRanges/splashed/unpack	200
+PHYSICSGLOBALS/VesselRanges/subOrbital/load	2250
+PHYSICSGLOBALS/VesselRanges/subOrbital/pack	10000
+PHYSICSGLOBALS/VesselRanges/subOrbital/unload	15000
+PHYSICSGLOBALS/VesselRanges/subOrbital/unpack	200
+PHYSICSGLOBALS/aeroFXDensityExponent1	0.7
+PHYSICSGLOBALS/aeroFXDensityExponent2	2
+PHYSICSGLOBALS/aeroFXDensityFadeStart	0.0015
+PHYSICSGLOBALS/aeroFXDensityScalar1	0.00004
+PHYSICSGLOBALS/aeroFXDensityScalar2	0.0036
+PHYSICSGLOBALS/aeroFXFullThermalFX	8
+PHYSICSGLOBALS/aeroFXMachFXFadeEnd	0.0875
+PHYSICSGLOBALS/aeroFXMachFXFadeStart	0.25
+PHYSICSGLOBALS/aeroFXStartThermalFX	4
+PHYSICSGLOBALS/aeroFXVelocityExponent	4.0
+PHYSICSGLOBALS/analyticConvectionSensitivityBase	20
+PHYSICSGLOBALS/analyticConvectionSensitivityFinal	40
+PHYSICSGLOBALS/analyticLerpRateInternal	0.0005
+PHYSICSGLOBALS/analyticLerpRateSkin	0.002
+PHYSICSGLOBALS/angularDragMultiplier	2
+PHYSICSGLOBALS/blackBodyRadiationAlphaMult	0.75
+PHYSICSGLOBALS/blackBodyRadiationMax	7000
+PHYSICSGLOBALS/blackBodyRadiationMin	798
+PHYSICSGLOBALS/bodyLiftMultiplier	18
+PHYSICSGLOBALS/buildingEasingInvulnerableTime	2
+PHYSICSGLOBALS/buildingImpactDamageMaxVelocityMult	4
+PHYSICSGLOBALS/buildingImpactDamageUseMomentum	False
+PHYSICSGLOBALS/buoyancyAngularDragMinControlSqrMag	0.03125
+PHYSICSGLOBALS/buoyancyApplyForceOnDie	False
+PHYSICSGLOBALS/buoyancyCrashToleranceMult	1.2
+PHYSICSGLOBALS/buoyancyDefaultVolume	1
+PHYSICSGLOBALS/buoyancyForceOffsetLerp	0.5
+PHYSICSGLOBALS/buoyancyKerbals	0.25
+PHYSICSGLOBALS/buoyancyKerbalsRagdoll	3
+PHYSICSGLOBALS/buoyancyMinCrashMult	0.05
+PHYSICSGLOBALS/buoyancyRange	1000
+PHYSICSGLOBALS/buoyancyScalar	1.0
+PHYSICSGLOBALS/buoyancyScaleAboveDepth	0.2
+PHYSICSGLOBALS/buoyancyUseCoBOffset	True
+PHYSICSGLOBALS/buoyancyWaterAngularDragScalar	0.002
+PHYSICSGLOBALS/buoyancyWaterAngularDragSlow	4
+PHYSICSGLOBALS/buoyancyWaterDragExtraRBDragAboveDot	0.5
+PHYSICSGLOBALS/buoyancyWaterDragMinVel	0.4
+PHYSICSGLOBALS/buoyancyWaterDragMinVelMult	4
+PHYSICSGLOBALS/buoyancyWaterDragMinVelMultCOBOff	0
+PHYSICSGLOBALS/buoyancyWaterDragMultMinForMinDot	0.05
+PHYSICSGLOBALS/buoyancyWaterDragPartVelGreaterVesselMult	1.5
+PHYSICSGLOBALS/buoyancyWaterDragScalar	4.5
+PHYSICSGLOBALS/buoyancyWaterDragScalarEnd	0.15
+PHYSICSGLOBALS/buoyancyWaterDragScalarLerp	0.25
+PHYSICSGLOBALS/buoyancyWaterDragScalarLerpDotMult	1.25
+PHYSICSGLOBALS/buoyancyWaterDragScalarLerpDotMultBase	2
+PHYSICSGLOBALS/buoyancyWaterDragSlow	2
+PHYSICSGLOBALS/buoyancyWaterDragTimer	3
+PHYSICSGLOBALS/buoyancyWaterLiftScalarEnd	0.025
+PHYSICSGLOBALS/cameraDepthToUnlock	0
+PHYSICSGLOBALS/commNetBlackoutThreshold	0.5
+PHYSICSGLOBALS/commNetDensityForBlackout	5.0000000000000002E-05
+PHYSICSGLOBALS/commNetDotForBlackoutMax	-0.5
+PHYSICSGLOBALS/commNetDotForBlackoutMin	-0.86599999999999999
+PHYSICSGLOBALS/commNetQTimesVelForBlackoutMax	2500
+PHYSICSGLOBALS/commNetQTimesVelForBlackoutMin	500
+PHYSICSGLOBALS/commNetTempForBlackout	1100
+PHYSICSGLOBALS/conductionFactor	5
+PHYSICSGLOBALS/constructionWeightLimit	588.399
+PHYSICSGLOBALS/convectionFactorSplashed	5000
+PHYSICSGLOBALS/dragCubeMultiplier	0.1
+PHYSICSGLOBALS/dragMultiplier	8
+PHYSICSGLOBALS/fullConvectionAreaMin	0.25
+PHYSICSGLOBALS/fullToCrossSectionLerpEnd	1.5
+PHYSICSGLOBALS/fullToCrossSectionLerpStart	0.8
+PHYSICSGLOBALS/internalHeatProductionFactor	0.025
+PHYSICSGLOBALS/jointBreakForceFactor	50
+PHYSICSGLOBALS/jointBreakTorqueFactor	50
+PHYSICSGLOBALS/kerbalCrewMass	0.1
+PHYSICSGLOBALS/kerbalEVABounceCombine	Average
+PHYSICSGLOBALS/kerbalEVABounciness	0.05
+PHYSICSGLOBALS/kerbalEVADragCubeString	Default, 0.75,0.92,0.4, 0.75,0.92,0.4, 0.6,0.7,0.4, 0.6,0.97,0.7, 0.85,0.95,0.4, 0.85,0.95,0.4, 0,0,0 0.8,1.1,0.8
+PHYSICSGLOBALS/kerbalEVADynamicFriction	1.1
+PHYSICSGLOBALS/kerbalEVAFrictionCombine	Average
+PHYSICSGLOBALS/kerbalEVAStaticFriction	1.1
+PHYSICSGLOBALS/kerbalGClamp	20
+PHYSICSGLOBALS/kerbalGClampGExperienced	True
+PHYSICSGLOBALS/kerbalGDecayPower	2
+PHYSICSGLOBALS/kerbalGLOCBaseTime	3
+PHYSICSGLOBALS/kerbalGLOCMaxTimeIncrement	1.5
+PHYSICSGLOBALS/kerbalGLOCTimeMult	0.0001
+PHYSICSGLOBALS/kerbalGPower	4
+PHYSICSGLOBALS/liftDragMultiplier	0.015
+PHYSICSGLOBALS/liftMultiplier	0.036
+PHYSICSGLOBALS/machConvectionDensityExponent	0.5
+PHYSICSGLOBALS/machConvectionFactor	1.05
+PHYSICSGLOBALS/machConvectionVelocityExponent	3.0
+PHYSICSGLOBALS/machTemperatureScalar	7.5
+PHYSICSGLOBALS/machTemperatureVelocityExponent	0.75
+PHYSICSGLOBALS/maxAngularVelocity	50
+PHYSICSGLOBALS/newtonianConvectionFactorBase	4.0
+PHYSICSGLOBALS/newtonianConvectionFactorTotal	1.5873
+PHYSICSGLOBALS/newtonianDensityExponent	0.5
+PHYSICSGLOBALS/newtonianMachTempLerpEndMach	4.0
+PHYSICSGLOBALS/newtonianMachTempLerpExponent	3
+PHYSICSGLOBALS/newtonianMachTempLerpStartMach	2.0
+PHYSICSGLOBALS/newtonianTemperatureFactor	1
+PHYSICSGLOBALS/newtonianVelocityExponent	1.0
+PHYSICSGLOBALS/occlusionMinStep	0.039
+PHYSICSGLOBALS/orbitDriftAltThreshold	400000000
+PHYSICSGLOBALS/orbitDriftFramesToWait	5
+PHYSICSGLOBALS/orbitDriftSqrThreshold	1E-10
+PHYSICSGLOBALS/partRBMassMin	0.0001
+PHYSICSGLOBALS/perCommandSeatReduction	0.205
+PHYSICSGLOBALS/perSeatReduction	0.1
+PHYSICSGLOBALS/radiationFactor	1
+PHYSICSGLOBALS/rigidJointBreakForceFactor	1
+PHYSICSGLOBALS/rigidJointBreakTorqueFactor	1
+PHYSICSGLOBALS/shieldedConductionFactor	0.01
+PHYSICSGLOBALS/showRigidJointTweakable	Editor
+PHYSICSGLOBALS/skinInternalConductionFactor	0.2
+PHYSICSGLOBALS/skinSkinConductionFactor	0.06
+PHYSICSGLOBALS/solarInsolationAtHome	0.15
+PHYSICSGLOBALS/solarLuminosityAtHome	1360
+PHYSICSGLOBALS/spaceTemperature	4
+PHYSICSGLOBALS/stagingCooldownTimer	0.5625
+PHYSICSGLOBALS/standardSpecificHeatCapacity	800
+PHYSICSGLOBALS/temperatureGaugeHighlightThreshold	0.8
+PHYSICSGLOBALS/temperatureGaugeThreshold	0.8
+PHYSICSGLOBALS/thermalConvergenceFactor	0.63
+PHYSICSGLOBALS/thermalIntegrationAlwaysRK2	False
+PHYSICSGLOBALS/thermalIntegrationHighMaxPasses	10
+PHYSICSGLOBALS/thermalIntegrationHighMinPasses	1
+PHYSICSGLOBALS/thermalIntegrationMaxTimeOnePass	0.07
+PHYSICSGLOBALS/thermalIntegrationMinStep	0.014
+PHYSICSGLOBALS/thermalMaxIntegrationWarp	100
+PHYSICSGLOBALS/turbulentConvectionEnd	400
+PHYSICSGLOBALS/turbulentConvectionMult	25
+PHYSICSGLOBALS/turbulentConvectionStart	100
+ProceduralFairingsSettings/FairingSideShapePreset/baseConeSegments	7 | 7 | 3 | 3 | 3 | 3 | 5 | 4 | 2
+ProceduralFairingsSettings/FairingSideShapePreset/baseConeShape	0.3, 0.3, 0.7, 0.7 | 0.3, 0.2, 1, 0.5 | 0.3, 0.3, 0.7, 0.7 | 0.1, 1, 0, 0.7 | 0, 0, 0, 0 | 0.3, 0.3, 0.7, 0.7 | 0.7, 0.7, 0.3, 0.3 | 0,0,0,0 | 0.3, 0.3, 0.9, 1
+ProceduralFairingsSettings/FairingSideShapePreset/name	Conic | Egg | Cone-Egg | Atlas | Delta | Jupiter.Titan | LongMarch | Proton | Soyuz
+ProceduralFairingsSettings/FairingSideShapePreset/noseConeSegments	11 | 11 | 11 | 11 | 11 | 3 | 12 | 3 | 10
+ProceduralFairingsSettings/FairingSideShapePreset/noseConeShape	0.1, 0, 0.7, 0.7 | 0.5, 0.0, 1, 0.7 | 0.5, 0, 1, 0.7 | 0.3, 0, 1, 0.8 | 0, 0, 0.7, 0.2 | 0.2, 0, 0.7, 0.2 | 1.25, 0.2, 0.1, 0.8 | 0.54, 0, 0.52, 0.035
+ProceduralFairingsSettings/FairingSideShapePreset/noseConeShape1	0.1, 0, 0.7, 0.7
+ProceduralFairingsSettings/FairingSideShapePreset/noseHeightRatio	2 | 2 | 2 | 3.5 | 2 | 2 | 2.8 | 3 | 2.2
+ProceduralPartsSettings/Shape/displayName	Straight | Round #1 | Round #2 | Round #3 | Peaked #1 | Peaked #2 | Sharp #1 | Sharp #2 | Waisted
+ProceduralPartsSettings/Shape/name	Straight | Round1 | Round2 | Round3 | Peaked1 | Peaked2 | Sharp1 | Sharp2 | Waisted
+ProceduralPartsSettings/Shape/points	0.3, 0.3, 0.7, 0.7 | 0.4, 0.001, 1, 0.6 | 0.5, 0.001, 0.8, 0.7 | 1, 0, 1, 0.5 | 0.4, 0.2, 0.8, 0.6 | 0.3, 0.2, 1, 0.5 | 0.1, 0.001, 0.7, 0.6667 | 0.3333, 0.3, 1, 0.9 | 0, 0.5, 1, 0.5
+REALSOLARSYSTEM/ClipPlanes/DX11/cam00FarClip	1875000
+REALSOLARSYSTEM/ClipPlanes/Other/cam01FarClip	1875000
+REALSOLARSYSTEM/RSSRUNWAYFIX/debug	false
+REALSOLARSYSTEM/RSSRUNWAYFIX/holdThreshold	2700
+REALSOLARSYSTEM/overrideCommNetParams	True
+RFSETTINGS/DebugBoilOffPAW	True
+RFSETTINGS/Pressurants/val	LqdHelium | LqdNitrogen | Helium | Nitrogen
+RFSETTINGS/QvCoefficient	0.0028466
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLCOST0	1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLCOST1	1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLCOST2	1.4 | 1.4 | 1.4 | 1.4 | 1.4 | 1.4 | 1.4 | 1.4
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLCOST3	1.6 | 1.6 | 1.6 | 1.6 | 1.6 | 1.6 | 1.6 | 1.6 | 1.6
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLCOST4	1.75 | 1.75 | 1.75 | 1.75 | 1.75 | 1.75 | 1.75 | 1.75 | 1.75
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLCOST5	1.85 | 1.85 | 1.85 | 1.85 | 1.85 | 1.85 | 1.85 | 1.85 | 1.85
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLCOST6	1.95 | 1.95 | 1.95 | 1.95 | 1.95 | 1.95 | 1.95 | 1.95 | 1.95
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLCOST7	2.0 | 2.0 | 2.0 | 2.0 | 2.0 | 2.0 | 2.0 | 2.0 | 2.0
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLCOST8	2.05
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLGIMBAL0	0 | 0
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLGIMBAL1	0 | 0
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLGIMBAL2	3 | 0
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLGIMBAL3	5 | 2
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLGIMBAL4	5 | 3
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLGIMBAL5	5 | 4
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLGIMBAL6	5 | 4
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLGIMBAL7	5 | 4
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLISP0/key	0 286 | 1 100 | 0 280 | 1 168 | 0 291 | 1 102 | 0 260 | 1 234 | 0 268 | 1 220 | 0 280 | 1 252 | 0 220 | 1 200 | 0 231 | 1 160
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLISP1/key	0 314 | 1 110 | 0 308 | 1 185 | 0 320 | 1 112 | 0 275 | 1 248 | 0 283 | 1 233 | 0 308 | 1 277 | 0 235 | 1 215 | 0 247 | 1 172
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLISP2/key	0 332 | 1 116 | 0 325 | 1 195 | 0 338 | 1 118 | 0 295 | 1 266 | 0 304 | 1 250 | 0 325 | 1 293 | 0 250 | 1 230 | 0 263 | 1 184
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLISP3/key	0 342 | 1 120 | 0 335 | 1 201 | 0 348 | 1 122 | 0 310 | 1 279 | 0 319 | 1 262 | 0 335 | 1 302 | 0 260 | 1 240 | 0 273 | 1 192 | 0 850 | 1 380
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLISP4/key	0 347 | 1 121 | 0 340 | 1 204 | 0 354 | 1 124 | 0 320 | 1 288 | 0 330 | 1 271 | 0 340 | 1 306 | 0 268 | 1 245 | 0 281 | 1 196 | 0 875 | 1 391
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLISP5/key	0 352 | 1 123 | 0 345 | 1 207 | 0 359 | 1 126 | 0 327 | 1 295 | 0 337 | 1 277 | 0 345 | 1 311 | 0 276 | 1 255 | 0 290 | 1 204 | 0 910 | 1 407
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLISP6/key	0 357 | 1 125 | 0 350 | 1 210 | 0 364 | 1 127 | 0 332 | 1 299 | 0 342 | 1 281 | 0 350 | 1 315 | 0 284 | 1 260 | 0 298 | 1 208 | 0 930 | 1 416
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLISP7/key	0 362 | 1 127 | 0 355 | 1 213 | 0 369 | 1 129 | 0 337 | 1 304 | 0 347 | 1 285 | 0 355 | 1 320 | 0 290 | 1 265 | 0 305 | 1 212 | 0 960 | 1 429
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLISP8/key	0 1010 | 1 452
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTHROTTLE0	1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTHROTTLE1	1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTHROTTLE2	0.75 | 1 | 0.75 | 1 | 0.8 | 0.8 | 1 | 1
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTHROTTLE3	0.4 | 1 | 0.4 | 1 | 0.75 | 0.7 | 1 | 1 | 1
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTHROTTLE4	0.2 | 0.8 | 0.3 | 0.8 | 0.7 | 0.6 | 1 | 1 | 1
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTHROTTLE5	0.15 | 0.75 | 0.2 | 0.7 | 0.65 | 0.5 | 1 | 1 | 1
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTHROTTLE6	0.1 | 0.7 | 0.15 | 0.6 | 0.6 | 0.4 | 1 | 1 | 1
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTHROTTLE7	0.1 | 0.6 | 0.1 | 0.6 | 0.5 | 0.3 | 1 | 1 | 1
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTHROTTLE8	1
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTWR0	18.9 | 35.2 | 25.4 | 44.7 | 38.3 | 20.7 | 4.34782608695652 | 4.76190476190476
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTWR1	25.8 | 48.8 | 38.5 | 54.2 | 46.4 | 31.4 | 5.26315789473684 | 5.88235294117647
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTWR2	30.3 | 56.8 | 46.2 | 66.8 | 57.3 | 37.6 | 6.25 | 7.14285714285714
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTWR3	32.8 | 61.6 | 50.9 | 76.3 | 65.4 | 41.4 | 7.14285714285714 | 8.33333333333333 | 1.46
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTWR4	34 | 64 | 53.2 | 82.7 | 70.9 | 43.3 | 8.33333333333333 | 10 | 2
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTWR5	35.3 | 66.4 | 55.5 | 87.1 | 74.6 | 45.2 | 10 | 12.5 | 2.4241
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTWR6	36.5 | 68.8 | 57.8 | 90.3 | 77.4 | 47.1 | 11.1111111111111 | 14.2857142857143 | 4
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTWR7	37.8 | 71.2 | 60.1 | 93.4 | 80.1 | 48.9 | 12.5 | 16.6666666666667 | 6
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/TLTWR8	8
+RFSETTINGS/RF_TECHLEVELS/ENGINETYPE/name	O | U | U+ | L | L+ | A | S | S+ | N
+RFSETTINGS/Ullage/explodeEngineWhenTooUnstable	false
+RFSETTINGS/Ullage/limitedIgnitions	true
+RFSETTINGS/Ullage/naturalDiffusionAccThresh	0.005
+RFSETTINGS/Ullage/naturalDiffusionRateX	0.05
+RFSETTINGS/Ullage/naturalDiffusionRateY	0.06
+RFSETTINGS/Ullage/rotateRollCoefficientX	0.018
+RFSETTINGS/Ullage/rotateRollCoefficientY	0.024
+RFSETTINGS/Ullage/rotateYawPitchCoefficientX	0.018
+RFSETTINGS/Ullage/rotateYawPitchCoefficientY	0.012
+RFSETTINGS/Ullage/shutdownEngineWhenUnstable	true
+RFSETTINGS/Ullage/simulateUllage	true
+RFSETTINGS/Ullage/stabilityPower	0.5
+RFSETTINGS/Ullage/translateAxialCoefficientX	0.30
+RFSETTINGS/Ullage/translateAxialCoefficientY	1.5
+RFSETTINGS/Ullage/translateSidewayCoefficientX	0.05
+RFSETTINGS/Ullage/translateSidewayCoefficientY	0.03
+RFSETTINGS/Ullage/ventingAccThreshold	0.0000001
+RFSETTINGS/Ullage/ventingVelocity	100
+RFSETTINGS/analyticInsulationMultiplier	1
+RFSETTINGS/debugBoilOff	False
+RFSETTINGS/engineMassMultiplier	4.0
+RFSETTINGS/ferociousBoilOff	False
+RFSETTINGS/globalConductionCompensation	False
+RFSETTINGS/heatMultiplier	1.0
+RFSETTINGS/instantThrottleProps/val	SolidFuel | PSPC | HTPB | PBAN | HNIW | NGNC | PBAA | CTPB | PUPE
+RFSETTINGS/throttlingClamp	1.1
+RFSETTINGS/throttlingRate	3
+RFSETTINGS/usePartNameInConfigUnlock	False
+RFSETTINGS/useRealisticMass	true
+RFSETTINGS/varianceAndResiduals	1.0
+RFSETTINGS/varyThrust	0.008
+RealAntennasCommNetParams/EncoderInfo/CodingRate	0.001 | 1 | 0.5 | 0.8745 | 0.5 | 0.43725 | 0.5 | 1 | 1 | 1
+RealAntennasCommNetParams/EncoderInfo/RequiredEbN0	10 | 10 | 6.5 | 6.1 | 4.5 | 3.3 | 1 | 6 | 10 | 11.4
+RealAntennasCommNetParams/EncoderInfo/TechLevel	0 | 2 | 3 | 5 | 6 | 7 | 8 | -1 | -1 | -1
+RealAntennasCommNetParams/EncoderInfo/name	Analog FSK | None | Reed-Muller 1,3 | Reed-Solomon 255/223 | Convolutional 7, 1/2 | Concatenated Reed-Solomon,Convolutional | Turbo 1/2 | None - Syncom Voice | None - Early Comsat | None - 70s Comsat
+RealAntennasCommNetParams/EncoderInfo/reference	http:
+RealAntennasCommNetParams/HomeNodeTypes/DSN	DSS 14 - Goldstone;DSS 43 - Canberra;DSS 63 - Madrid
+RealAntennasCommNetParams/HomeNodeTypes/MSFN	MSFN - Kauai;MSFN - Guaymas;MSFN - Grand Canary;MSFN - Kano;MSFN - BDA Bermuda;MSFN - IOS Indian Ocean;MSFN - POS Pacific Ocean
+RealAntennasCommNetParams/HomeNodeTypes/NEN	ASF - Alaska Satellite Facility;KSAT - Singapore;SSC - Santiago;SSC - Dongara;SSC - South Point;MGS - McMurdo;KSAT - Troll Station;KSAT - Svalbard;STDN - Johannesburg
+RealAntennasCommNetParams/HomeNodeTypes/NIP	NIP 4 - Yeniseisk;NIP 6 - Vulkanny;NIP 14 - Shchelkovo;NIP 15 - Ussuriysk;NIP 16 - Evpatoria
+RealAntennasCommNetParams/HomeNodeTypes/STDN	STDN - Quito;STDN - Ascension;STDN - Johannesburg;STDN - Tananarive;STDN - Carnarvon
+RealAntennasCommNetParams/TargetingMode/displayName	Body Center | Body Fixed Point | Azimuth/Elevation | Orbit Relative
+RealAntennasCommNetParams/TargetingMode/hint	Align to the specified vessel | Align to the center of the specified celestial body | Align to a fixed position on the specified celestial body | Point at a fixed orientation relative to the current position on the parent celestial body | Point at a fixed orientation relative to the current orbit
+RealAntennasCommNetParams/TargetingMode/name	Vessel | BodyCenter | BodyLatLonAlt | AzEl | OrbitRelative
+RealAntennasCommNetParams/TargetingMode/techLevel	2 | 0 | 3 | 0 | 2
+RealAntennasCommNetParams/TargetingMode/text	Select a vessel to target: | Select a body to target: | Select a body to target: | Select an azimuth and elevation: | Select a deflection and elevation:
+RealAntennasCommNetParams/TargetingMode/texture	RealAntennas/Textures/OrbitRelative
+RealAntennasCommNetParams/TechLevelInfo/BaseCost	2 | 4 | 30 | 50 | 80 | 120 | 175 | 125 | 75 | 50 | 25
+RealAntennasCommNetParams/TechLevelInfo/BaseMass	1 | 0.26 | 6.9 | 20.2 | 17.2 | 21 | 30.7 | 21.3 | 21.3 | 7.5 | 3.3
+RealAntennasCommNetParams/TechLevelInfo/BasePower	2 | 0.3 | 8 | 19.5 | 25.7 | 23 | 21.4 | 18.3 | 18.3 | 11.7 | 9.5
+RealAntennasCommNetParams/TechLevelInfo/CostPerWatt	5 | 4 | 3.5 | 3 | 2.5 | 2 | 1.7 | 1.2 | 0.5 | 0.4 | 0.4
+RealAntennasCommNetParams/TechLevelInfo/Description	WW2-era | Lunar Range Comms, 1957-1958: 26m antenna 1958 | Digital Comms, 1959-1960 | Interplanetary Comms, 1961-1963: Maser 1962, S/C noise reduction 1961 (300-3000K=10dB noise temp) | Improved Comms, 1964-1966: 64m Antenna 1967 | Advanced Comms, 1967-1971: Noise reduction 1968, block coding 1969 | Deep Space Comms, 1972-1975: Antenna improvements 1971-1972, Convolutional coding ~1973 | High Data Rate Comms, 1976-1980: X-Band ~1975, concatenated coding, MW noise reduction ~1980 | Massive Scale Comms, 1986-1997: 70m antennas 1988 | Efficient Comms, 1998-2008: Super-cooled maser & feed 1995, Ka-band 2004 | Modern Comms, 2009-2018: 32-meter BWG noise reduction 2009, 3x34-meter antenna arraying 2018
+RealAntennasCommNetParams/TechLevelInfo/Level	0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
+RealAntennasCommNetParams/TechLevelInfo/MassPerWatt	1.6 | 1.34 | 1.16 | 1 | 0.86 | 0.75 | 0.6444 | 0.6 | 0.54 | 0.1418 | 0.09951
+RealAntennasCommNetParams/TechLevelInfo/MaxDataRate	4 | 4 | 64 | 64 | 4096 | 16384 | 131072 | 262144 | 262144 | 134217728 | 134217728
+RealAntennasCommNetParams/TechLevelInfo/MaxPower	20 | 30 | 37 | 37 | 40 | 43 | 43 | 46 | 46 | 50 | 50
+RealAntennasCommNetParams/TechLevelInfo/MinDataRate	4 | 4 | 1 | 8 | 8 | 16 | 16 | 16 | 16 | 16 | 16
+RealAntennasCommNetParams/TechLevelInfo/PowerEfficiency	0.0555 | 0.0769 | 0.1 | 0.1304 | 0.1667 | 0.2222 | 0.25 | 0.3 | 0.3724 | 0.4397 | 0.4900
+RealAntennasCommNetParams/TechLevelInfo/ReceiverNoiseTemperature	27000 | 11500 | 7000 | 5800 | 4500 | 3000 | 1540 | 1100 | 500 | 200 | 200
+RealAntennasCommNetParams/TechLevelInfo/ReflectorEfficiency	0.5 | 0.52 | 0.54 | 0.56 | 0.58 | 0.6 | 0.62 | 0.64 | 0.66 | 0.68 | 0.70
+RealAntennasCommNetParams/TechLevelInfo/name	commsTL0 | commsTL1 | commsTL2 | commsTL3 | commsTL4 | commsTL5 | commsTL6 | commsTL7 | commsTL8 | commsTL9 | commsTL10
+RealAntennasCommNetParams/minRelayTL	2
+STRATEGY_DEPARTMENT/avatar	Strategy_Mortimer | Strategy_ScienceGuy | Strategy_PRGuy | Strategy_MechanicGuy
+STRATEGY_DEPARTMENT/color	254 250 135 | 135 253 254 | 149 254 135 | 254 178 0
+STRATEGY_DEPARTMENT/desc	He's an accountant, called Mortimer. He doesn't have many friends, but he likes things to be under control and arranged in right angles. This job is pretty stressful for him. | Linus is Wernher Von Kerman's Intern. Because Wernher himself is too important to be bothered with these boring strategy meetings. He sends his intern in his stead. | Walt Kerman is the spokesperson for the Space Program. He wears a hazmat suit. Which isn't strictly required for his job, but it seems appropriate for someone working in such a toxic environment. | Gus Kerman is head of Space Program Operations and all-around repairs guy whenever something around here breaks down, and he's the reason why all our pods have windows.
+STRATEGY_DEPARTMENT/headImage	MORTIMER_KERMAN | SCIGUY_KERMAN | PRGUY_KERMAN | PRGUY_KERMAN
+STRATEGY_DEPARTMENT/headName	Mortimer Kerman | Linus Kerman | Walt Kerman | Gus Kerman
+STRATEGY_DEPARTMENT/name	Finances | Science | Public Relations | Operations
+STRATEGY_DEPARTMENT/title	Finances | Science | Public Relations | Operations
+SYSTEMHEAT/AbsFluxThreshold	0.5
+SYSTEMHEAT/ConverterPatchesInstalled	false
+SYSTEMHEAT/DebugModules	false
+SYSTEMHEAT/DebugOverlay	false
+SYSTEMHEAT/DebugPartUI	false
+SYSTEMHEAT/DebugSimulation	false
+SYSTEMHEAT/DebugUI	false
+SYSTEMHEAT/ForceStockRadiatorLogic	true
+SYSTEMHEAT/HarvesterPatchesInstalled	false
+SYSTEMHEAT/MaxDeltaTPerStep	25
+SYSTEMHEAT/MaxLoopCount	20
+SYSTEMHEAT/MaxSteps	25
+SYSTEMHEAT/MinSteps	1
+SYSTEMHEAT/OverlayActiveLineTextureScaleFactor	10
+SYSTEMHEAT/OverlayActiveLineTextureScrollRate	2.5
+SYSTEMHEAT/OverlayActiveLineWidth	8
+SYSTEMHEAT/OverlayBaseLineQueue	3000
+SYSTEMHEAT/OverlayBaseLineWidth	4
+SYSTEMHEAT/OverlayBoundsPadding	1
+SYSTEMHEAT/OverlayLineBevel	0.1
+SYSTEMHEAT/OverlayLineBevelScale	0.3
+SYSTEMHEAT/OverlayLineShader	GUI/Text Shader
+SYSTEMHEAT/OverlayPadding	0.2
+SYSTEMHEAT/SimulationRateEditor	1
+SYSTEMHEAT/SpaceTemperature	2.7f
+SYSTEMHEAT/UISrollSensitivity	25

@@ -20,6 +20,12 @@ anything new -- an RP-1 update, a section nobody noticed -- shows up as UNDISPOS
   python tools/check_settings_parity.py
   python tools/check_settings_parity.py --rp1 <path to RP-1/GameData/RP-1>
   python tools/check_settings_parity.py --show-cut     # also list what we deliberately dropped
+
+And the same question about time: did ANOTHER MOD change a setting that AXE leaves to it? The dev install
+cannot tell, its mods are older than what CKAN gives a new player. So before a release (docs/RELEASE.md):
+
+  python tools/check_settings_parity.py --cache <merged cache of a FRESH CKAN install> --fresh
+  python tools/check_settings_parity.py --cache <the same> --fresh --accept     # after deciding each one
 """
 import argparse, os, re, sys
 from collections import defaultdict
@@ -46,6 +52,13 @@ SETTINGS_NODES = {
     # different key scheme for the whole tool.
     "EXPERIENCE_TRAIT",
 }
+
+# --fresh also watches these: global settings of other mods that RP-1 never touched, but AXE lives with.
+WATCHED = SETTINGS_NODES | {
+    "REALSOLARSYSTEM", "Kerbalism", "RealAntennasCommNetParams", "CONTRACT_CONFIGURATOR", "SYSTEMHEAT",
+    "REALISMOVERHAULSETTINGS", "ProceduralPartsSettings", "ProceduralFairingsSettings",
+}
+REVIEWED = os.path.join(REPO, "manifest", "settings-of-other-mods.tsv")
 
 # Disposition of every RP-1 settings area AXE does not match. Keyed by node name or by an exact
 # `NODE/sub/key` path (a path wins over its node). CUT = deliberate, with the reason; anything
@@ -101,6 +114,9 @@ DISPOSITIONS = {
     "CUSTOMBARNKIT/ASTRONAUTS/upgradesVisual":    "CUT: crew progression.",
     "CUSTOMBARNKIT/ASTRONAUTS/recruitHireBaseCost":   "CUT: crew progression (no hiring model).",
     "CUSTOMBARNKIT/ASTRONAUTS/recruitHireFixedRate":  "CUT: crew progression.",
+    # CustomBarnKit 1.1.23 dropped these two, so on a fresh install RP-1's value has nothing to agree with.
+    "CUSTOMBARNKIT/ASTRONAUTS/recruitHireFlatRate":     "CUT: crew progression.",
+    "CUSTOMBARNKIT/ASTRONAUTS/recruitHireRateModifier": "CUT: crew progression.",
     "CUSTOMBARNKIT/ASTRONAUTS/activeCrewLimit":
         "STOCK, deliberate: 5/12/-1 IS enforced (KerbalRoster + AstronautComplex, on hiring), but "
         "RP-1's own first rung is 4, so stock is the MORE generous of the two. Nothing to fix. "
@@ -142,20 +158,16 @@ DISPOSITIONS = {
         "STOCK value, deliberate: L2, where RP-1 uses its top level. AXE is the more permissive of "
         "the two and flag-planting is cosmetic.",
 
-    # Stock pays reputation per recovered kerbal; RP-1 all but disables it.
-    "CUSTOMBARNKIT/MISSION/reputationKerbalRecovery":
-        "STOCK value, deliberate (user call 2026-07-29): live 25/kerbal x RepGainMultiplier = +30 "
-        "on Normal for every recovered crew member, vs RP-1's 1. Kept as a real reputational win "
-        "for bringing people home. It does NOT convert to funds (FundraisingCampaign fires only on "
-        "ContractReward/ScienceTransmission/Progression) but reputation is what the strategy "
-        "commitment slider is measured against, so it still moves Channel 2. KNOWN GAP: "
-        "tools/rep_budget.py does not model it, so Channel 2's ceiling is understated by roughly "
-        "30 x (crew recovered) -- see docs/ECONOMY.md §3.",
+    # reputationKerbalRecovery is AXE's own since 0.9.15 (AxeFacilities.cfg @MISSION, 25 vs RP-1's 1), so it no
+    # longer reaches this table. The user chose it on 2026-07-29, and this table called the mod's default
+    # "deliberate" instead of writing it down: CustomBarnKit 1.1.23 then changed the default to 0. A value
+    # somebody decided on belongs in AXE's config, even when it equals the default. --fresh watches the rest.
     "CUSTOMBARNKIT/MISSION/reputationKerbalDeath":
-        "STOCK value, deliberate (user call 2026-07-29): live 10 x RepLossMultiplier = -7.5 on "
-        "Normal, vs RP-1's 200 (= -150). Deaths are cheap, and cheaper than the +30 the same crew "
-        "would have paid on recovery. Accepted: AXE has no crew system for a loss to propagate "
-        "through, so a heavy rep penalty would be the only consequence and a purely punitive one.",
+        "MOD DEFAULT, deliberate (user call 2026-07-29: about -7.5 on Normal, vs RP-1's -150). "
+        "CustomBarnKit 1.1.23 has -10 x RepLossMultiplier = -7.5. 1.1.22 has +10, and KSP adds the number, "
+        "so a death PAYS 7.5 there. Never write -10 ourselves: 1.1.22 reads a negative number as "
+        "unlimited. AXE has no crew system for a loss to propagate through, so a heavy rep penalty would be "
+        "the only consequence and a purely punitive one.",
 
     # RP-1 turns these KSPCF patches on; AXE inherited the mod's defaults (all false). Four are now
     # taken in design/Settings/AxeCommunityFixes.cfg and no longer reach this table. One is not:
@@ -175,7 +187,7 @@ def clean(name):
     return MM_SUFFIX.sub("", name)
 
 
-def scan_file(path, wanted, out, label, values=None):
+def scan_file(path, wanted, out, label, values=None, every=None):
     """Walk one cfg, recording `NODE/sub/key` for every leaf assignment under a settings node.
 
     The path is rooted at the first ancestor that IS a settings node, not at the file's top
@@ -217,6 +229,8 @@ def scan_file(path, wanted, out, label, values=None):
         out[p].add(f"{label}:{i}")
         if values is not None and p not in values:
             values[p] = s.split("=", 1)[1].strip()
+        if every is not None:
+            every[p].append(s.split("=", 1)[1].strip())
 
 
 def harvest(root, wanted):
@@ -249,10 +263,46 @@ def disposition(path):
     return DISPOSITIONS.get(node)
 
 
+def review(cache, accept):
+    """Every setting in `cache` that AXE does not write itself, against the values somebody last looked at.
+    CustomBarnKit 1.1.23 took the reputation for a crew brought home from 25 to 0, and for seven weeks
+    nobody noticed, because the dev install still had 1.1.22."""
+    every = defaultdict(list)
+    scan_file(cache, WATCHED, defaultdict(set), "", None, every)
+    own = harvest(AXE, WATCHED)[0]
+    now = {p: " | ".join(v) for p, v in every.items() if p not in own}
+    then = {}
+    if os.path.exists(REVIEWED):
+        then = dict(l.rstrip("\n").split("\t", 1) for l in open(REVIEWED, encoding="utf-8") if not l.startswith("#"))
+    # A merge made outside KSP leaves KSP's own Physics.cfg out. A node that is missing as a whole says nothing about its keys.
+    away = {p.split("/")[0] for p in then if p not in own} - {p.split("/")[0] for p in every}
+    now.update({p: v for p, v in then.items() if p.split("/")[0] in away and p not in own})
+    if away:
+        print(f"\n(not in this cache, so not compared: {', '.join(sorted(away))})")
+    then = {p: v for p, v in then.items() if p not in own}          # AXE writes it now: no longer another mod's business
+    if accept:
+        with open(REVIEWED, "w", encoding="utf-8", newline="\n") as f:
+            f.write("# Settings that AXE leaves to other mods, as they were in a fresh CKAN install when somebody last looked.\n"
+                    "# Written by tools/check_settings_parity.py --fresh --accept.\n")
+            f.writelines(f"{p}\t{v}\n" for p, v in sorted(now.items()))
+        print(f"\n{len(now)} settings of other mods remembered in {os.path.relpath(REVIEWED, REPO)}")
+        return 0
+    diff = [p for p in sorted(set(now) | set(then)) if not same(now.get(p, "(gone)"), then.get(p, "(new)"))]
+    print(f"\n=== settings of other mods: {len(now)} in this install, {len(diff)} changed since the last look ===")
+    for p in diff:
+        print(f"  {p}\n      {then.get(p, '(new)')[:150]}  ->  {now.get(p, '(gone)')[:150]}")
+    if diff:
+        print("  Does AXE lean on one of them? Then write the value into design/Settings/. Afterwards: --fresh --accept")
+    return len(diff)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rp1", default=DEFAULT_RP1)
     ap.add_argument("--show-cut", action="store_true")
+    ap.add_argument("--fresh", action="store_true",
+                    help="the cache comes from a fresh CKAN install: also fail on every setting another mod has changed")
+    ap.add_argument("--accept", action="store_true", help="with --fresh: remember the values as looked at")
     ap.add_argument("--cache", default=os.path.join(os.path.dirname(REPO), "Instance", "GameData",
                                                     "ModuleManager.ConfigCache"),
                     help="merged cache, to report the value actually in effect for each gap")
@@ -329,8 +379,12 @@ def main():
             print(f"  {k}\n      {d}")
         print()
 
+    changed = review(args.cache, args.accept) if args.fresh else 0
     if undispositioned:
         print("FAIL -- undispositioned settings divergence.")
+        return 1
+    if changed:
+        print("FAIL -- another mod changed settings that AXE leaves to it.")
         return 1
     print("OK -- every RP-1 settings key AXE does not set is a recorded decision.")
     return 0

@@ -306,8 +306,9 @@ generous of the two and there was nothing to fix.
 
 **Two reputation faucets nobody modelled — kept, deliberately.**
 `MISSION/reputationKerbalRecovery` is live at 25/kerbal × `RepGainMultiplier` = **+30 on Normal** for
-every recovered crew member, against RP-1's 1; `reputationKerbalDeath` is 10 × `RepLossMultiplier` =
-**−7.5**, against RP-1's 200 (= −150). So recovering a crew pays 4× what killing one costs. Kept
+every recovered crew member, against RP-1's 1; `reputationKerbalDeath` is −10 × `RepLossMultiplier` =
+**−7.5**, against RP-1's −150. (Corrected 2026-12-31: CustomBarnKit 1.1.22 has +10, and KSP adds the number,
+so a death pays +7.5 there. 1.1.23 put the sign right.) So recovering a crew pays 4× what killing one costs. Kept
 anyway: AXE has no crew system for a loss to propagate through, so a heavy penalty would be purely
 punitive. **Known gap it leaves:** `tools/rep_budget.py` models neither, so Channel 2's ceiling is
 understated by roughly 30 × (crew recovered).

@@ -16,6 +16,10 @@ What that means for every release:
   keeps its hash. A broken release gets a new number.
 - **`RP-AXE*.netkan` on `main` is live**, for the version that is out now. A new dependency goes to `main` together with
   the release that needs it.
+- **Before every release, look at a fresh CKAN install, not only at the dev install**, whose mods are older than what a new
+  player gets. Merge it (offline, or start it once), then `python tools/check_settings_parity.py --cache <its merged cache>
+  --fresh`. That fails on every setting another mod has changed since somebody last looked. Decide each one: if AXE leans on it,
+  the value goes into `design/Settings/`. Then the same command with `--accept`. Run the other cache checks on that merge too.
 - After a change to a list, press through it with dry runs on a throwaway instance (`ckan instance fake`, pipe `n` to the
   last question), **with and without `--no-recommends`**. Order matters: `NAME_FIRST` and the Sol list in
   `tools/gen_netkan.py`.
