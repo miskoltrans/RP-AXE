@@ -8,12 +8,12 @@ using UnityEngine.UI;
 namespace RPAxe.Simulation
 {
     /// <summary>
-    /// Flight half of the simulation. When a simulated flight spawns it: suppresses autosave, hijacks the
+    /// Flight half of the simulation. When a simulated flight spawns it: keeps saving and loading off, hijacks the
     /// recovery button to open the sim controls instead of recovering, teleports the craft to the chosen
     /// orbit (after an optional pad delay), and offers free Restart / Revert-to-Editor — which work even in
     /// a reverts-off career because <see cref="AxeSimulation.StartSim"/> force-enabled reverts for the sim.
     ///
-    /// Leaving to the editor / space centre triggers <see cref="AxeSimulationRestore"/>, which swaps the
+    /// Leaving to any other scene triggers <see cref="AxeSimulationRestore"/>, which swaps the
     /// real save back. Mirrors ROUtils/KCT <c>FlightAddon</c> + <c>ProcessSimulation</c>.
     /// </summary>
     [KSPAddon(KSPAddon.Startup.Flight, false)]
@@ -30,8 +30,7 @@ namespace RPAxe.Simulation
         {
             if (!AxeSimulation.IsSimulatedFlight) return;
             _showWindow = true;
-            if (HighLogic.CurrentGame?.Parameters?.Flight != null)
-                HighLogic.CurrentGame.Parameters.Flight.CanAutoSave = false;
+            Protect();
             // Instance handler, never a static one: GameEvents' EvtDelegate ctor dereferences the target.
             GameEvents.OnRevertToLaunchFlightState.Add(OnRevertToLaunch);
             StartCoroutine(HookRecoveryButton());
@@ -41,6 +40,22 @@ namespace RPAxe.Simulation
         private void OnDestroy()
         {
             GameEvents.OnRevertToLaunchFlightState.Remove(OnRevertToLaunch);
+        }
+
+        /// <summary>
+        /// No autosave, quicksave or quickload while the simulation lasts. F5 would put the simulated ship into the player's own
+        /// quicksave. A quickload would leave the simulation for the real career without ending it, and everything flown from there
+        /// on is thrown away with the simulation. The locks stop the keys, the game's own flags also the pause menu, which does not
+        /// ask for locks.
+        ///
+        /// Every frame, because others open it again: ClickThroughBlocker clears all locks at a change of scene, F7 does at any time,
+        /// and the flags come with whatever save the scene loads. They are gone with the simulation: the next scene reads the real save.
+        /// </summary>
+        private static void Protect()
+        {
+            var f = HighLogic.CurrentGame?.Parameters?.Flight;
+            if (f != null) f.CanAutoSave = f.CanQuickSave = f.CanQuickLoad = false;
+            AxeSimulationSave.EnableSimLocks();
         }
 
         /// <summary>
@@ -58,6 +73,8 @@ namespace RPAxe.Simulation
 
         private void Update()
         {
+            if (AxeSimulation.IsSimulatedFlight) Protect();
+
             // Run reverts out of OnGUI so the scene transition never fires mid-GUILayout.
             if (_pending == Pending.None) return;
             Pending action = _pending;
@@ -65,7 +82,6 @@ namespace RPAxe.Simulation
 
             if (action == Pending.Restart)
             {
-                AxeSimulationSave.EnableSimLocks();
                 // The Moved latch is cleared by OnRevertToLaunch, so it only drops if the revert really
                 // happens — clearing it here would strand it cleared when CanRevertToPostInit is false.
                 if (FlightDriver.CanRevertToPostInit) FlightDriver.RevertToLaunch();

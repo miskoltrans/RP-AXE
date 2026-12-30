@@ -6,9 +6,9 @@ namespace RPAxe.Simulation
 {
     /// <summary>
     /// The "nothing persists" backbone. Before a simulation launches we snapshot the whole save
-    /// (<see cref="MakeBackup"/>); when the player returns to a non-flight scene we swap that snapshot
-    /// back over <c>persistent.sfs</c> (<see cref="Restore"/>), so no science / contract / comm-net / UT
-    /// change made during the sim leaks into the real career.
+    /// (<see cref="MakeBackup"/>); when the player leaves for a non-flight scene we swap that snapshot
+    /// back over <c>persistent.sfs</c> (<see cref="Restore"/>) before the scene reads it, so no science / contract /
+    /// comm-net / UT change made during the sim leaks into the real career.
     ///
     /// The <b>existence of the backup file</b> is the source of truth for "a sim is in progress" — which
     /// makes the whole thing fail-safe: an alt-F4 or crash mid-sim still self-heals on the next load into
@@ -35,31 +35,31 @@ namespace RPAxe.Simulation
             GamePersistence.SaveGame(BackupName, HighLogic.SaveFolder, SaveMode.OVERWRITE);
         }
 
-        /// <summary>Swap <c>persistent.sfs</c> back to the pre-sim snapshot and re-sync the live game state
-        /// from it, then archive the backup. Safe to call only when <see cref="BackupExists"/> is true.</summary>
-        public static void Restore()
+        /// <summary>Swap <c>persistent.sfs</c> back to the pre-sim snapshot, then archive the backup. The scene that is loaded next
+        /// reads the file; <paramref name="announce"/> also tells other mods that a game state is coming (not on the way to the main
+        /// menu, where no game follows). Safe to call only when <see cref="BackupExists"/> is true.</summary>
+        public static void Restore(bool announce = true)
         {
             DisableSimLocks();
-
-            if (FlightGlobals.fetch != null)
-            {
-                FlightGlobals.PersistentVesselIds.Clear();
-                FlightGlobals.PersistentLoadedPartIds.Clear();
-                FlightGlobals.PersistentUnloadedPartIds.Clear();
-            }
 
             try
             {
                 Debug.Log("[AXE][Sim] Restoring pre-simulation save (swapping persistent.sfs).");
-                File.Copy(BackupPath, PersistentPath, true);
-                Game loaded = GamePersistence.LoadGame(BackupName, HighLogic.SaveFolder, true, false);
+                File.Copy(BackupPath, PersistentPath, true);    // first: nothing below may keep the career from coming back
+                if (FlightGlobals.fetch != null)
+                {
+                    FlightGlobals.PersistentVesselIds.Clear();
+                    FlightGlobals.PersistentLoadedPartIds.Clear();
+                    FlightGlobals.PersistentUnloadedPartIds.Clear();
+                }
+                Game loaded = announce ? GamePersistence.LoadGame(BackupName, HighLogic.SaveFolder, true, false) : null;
                 if (loaded != null)
                     GameEvents.onGameStatePostLoad.Fire(loaded.config);
             }
             catch (Exception e)
             {
-                Debug.LogError("[AXE][Sim] Restore failed: " + e + "\nYour pre-sim save is at " + BackupPath +
-                               " — copy it over persistent.sfs manually if needed.");
+                Debug.LogError("[AXE][Sim] Restore failed: " + e + "\nThe save from before the simulation is " + SaveDir + "/Backup/" +
+                               BackupName + ".sfs: copy it over persistent.sfs if the career is not what it was.");
             }
 
             DeleteBackup();
@@ -82,10 +82,11 @@ namespace RPAxe.Simulation
         }
 
         // --- Quicksave / quickload locks: keep the player from entangling the real save mid-sim. ---
+        // Called every frame of a simulation (AxeSimulationFlight.Protect), so only a lock that is missing is set.
         public static void EnableSimLocks()
         {
-            InputLockManager.SetControlLock(ControlTypes.QUICKSAVE, QsLock);
-            InputLockManager.SetControlLock(ControlTypes.QUICKLOAD, QlLock);
+            if (!InputLockManager.lockStack.ContainsKey(QsLock)) InputLockManager.SetControlLock(ControlTypes.QUICKSAVE, QsLock);
+            if (!InputLockManager.lockStack.ContainsKey(QlLock)) InputLockManager.SetControlLock(ControlTypes.QUICKLOAD, QlLock);
         }
 
         public static void DisableSimLocks()

@@ -21,7 +21,7 @@ namespace RPAxe.Simulation
         // Original revert difficulty flags, captured before we force them on for the sim. The save-swap
         // already restores them on disk; these also put the *live* session back (matters for reverts-off).
         private static bool _revertsSnapshot;
-        private static bool _origCanLeaveToEditor, _origCanRestart, _origCanQuickLoad;
+        private static bool _origCanLeaveToEditor, _origCanRestart;
 
         // --- Feature flag (AXE_SIMULATION { enabled }); defaults on if no config present. ---
         private static bool? _enabled;
@@ -125,12 +125,12 @@ namespace RPAxe.Simulation
             }
         }
 
-        /// <summary>Called by <see cref="AxeSimulationRestore"/> on returning to a non-flight scene: swap
+        /// <summary>Called by <see cref="AxeSimulationRestore"/> on the way to a non-flight scene: swap
         /// the real save back and clear sim state.</summary>
-        public static void EndSimAndRestore()
+        public static void EndSimAndRestore(bool announce = true)
         {
             if (AxeSimulationSave.BackupExists())
-                AxeSimulationSave.Restore();          // swaps the save back + archives the backup
+                AxeSimulationSave.Restore(announce);  // swaps the save back + archives the backup
             else
                 AxeSimulationSave.DisableSimLocks();   // no backup to restore (stock revert already handled state)
             RestoreReverts();
@@ -139,18 +139,16 @@ namespace RPAxe.Simulation
         }
 
         // The sim is a sanctioned test channel even for reverts-off (immersion) careers, so the player is
-        // never stranded in a simulation with no way back to the editor.
+        // never stranded in a simulation with no way back to the editor. Quickload stays off in there (AxeSimulationFlight.Protect).
         private static void ForceEnableReverts()
         {
             var f = HighLogic.CurrentGame?.Parameters?.Flight;
             if (f == null) return;
             _origCanLeaveToEditor = f.CanLeaveToEditor;
             _origCanRestart = f.CanRestart;
-            _origCanQuickLoad = f.CanQuickLoad;
             _revertsSnapshot = true;
             f.CanLeaveToEditor = true;
             f.CanRestart = true;
-            f.CanQuickLoad = true;
         }
 
         private static void RestoreReverts()
@@ -161,7 +159,6 @@ namespace RPAxe.Simulation
             if (f == null) return;
             f.CanLeaveToEditor = _origCanLeaveToEditor;
             f.CanRestart = _origCanRestart;
-            f.CanQuickLoad = _origCanQuickLoad;
         }
 
         internal static string SelfTestReport()

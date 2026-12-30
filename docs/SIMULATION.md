@@ -109,7 +109,7 @@ owns it:
 | `Simulation/AxeSimulationSave.cs` | `MakeBackup` / `Restore` / `DeleteBackup` / `BackupExists` + `Enable/DisableSimLocks` | `Utilities.cs:1898-1981` |
 | `Simulation/AxeSimulationEditor.cs` | `[KSPAddon(EditorAny)]` — app-launcher button + config window + gated body chooser | `GUI_Simulation` config windows |
 | `Simulation/AxeSimulationFlight.cs` | `[KSPAddon(Flight)]` — recovery intercept, sim window, `ProcessSimulation` move, autosave-off | `FlightAddon` + `ProcessSimulation` + `DrawSimulationWindow` |
-| `Simulation/AxeSimulationRestore.cs` | `GameEvents.onLevelWasLoaded` hook: restore backup on entering EDITOR/SPACECENTER/TRACKSTATION | `KCTEvents.cs:377-382` |
+| `Simulation/AxeSimulationRestore.cs` | `GameEvents.onGameSceneLoadRequested` hook: put the save back before EDITOR/SPACECENTER/TRACKSTATION read it, and on the way to the main menu | RP-1 `SCMEvents.OnGameSceneLoadRequested` |
 | `Simulation/AxeSimulationGate.cs` | 2-rung body gate + node-title lookup for tooltips | (new — see §5) |
 | `Simulation/AxeSimulationPrefs.cs` | Remembers the last-used setup so the window reopens on it | (new) |
 
@@ -122,8 +122,8 @@ keeps its own defaults; a remembered body that isn't unlocked (or doesn't exist)
 **Session state, not save state.** `IsSimulatedFlight` and `Params` are static fields (survive the
 editor→flight scene load). The **source of truth for "a sim is in progress" is the backup file's
 existence**, so a crash/alt-F4 mid-sim still self-heals on next load (§4, exit). No new
-ScenarioModule needed. Quicksave/quickload are locked during a sim so the player can't entangle
-the real save.
+ScenarioModule needed. Autosave, quicksave and quickload stay off during a sim, for the keys and in the
+pause menu, so the player can't entangle the real save (§4 step 8).
 
 ## 4. Lifecycle / state machine
 
@@ -134,11 +134,15 @@ the real save.
 4. Save temp craft → `saves/<save>/Ships/AXE_sim_temp.craft`.
 5. `IsSimulatedFlight = true`; `EnableSimLocks()`.
 6. **Force-enable reverts for the sim** (see §7 reverts-off) — snapshot & set
-   `HighLogic.CurrentGame.Parameters.Flight.CanLeaveToEditor / CanRestart / CanQuickLoad`.
+   `HighLogic.CurrentGame.Parameters.Flight.CanLeaveToEditor / CanRestart`. Not `CanQuickLoad` (0.9.15 and older did): a
+   quickload leaves the sim for the real career without ending it, and everything flown after that is thrown away.
 7. `FlightDriver.StartWithNewLaunch(tempFile, EditorLogic.FlagURL, launchSiteName, manifest)`.
 
 **Flight, `AxeSimulationFlight`:**
-8. On `Start`: if `IsSimulatedFlight`, set `Flight.CanAutoSave = false`; intercept
+8. On `Start` and in every frame, if `IsSimulatedFlight`: `Protect()` = `Flight.CanAutoSave`, `CanQuickSave` and `CanQuickLoad`
+   off, and the two input locks on. The locks stop F5/F9; the pause menu only asks the flags. Every frame, because
+   ClickThroughBlocker clears all locks at each change of scene (that is how F5 could overwrite the player's own quicksave with
+   the simulated ship up to 0.9.15), F7 clears them any time, and the flags come with the save the scene loads. Then intercept
    `AltimeterSliderButtons.vesselRecoveryButton.onClick` → open the sim window.
 9. `ProcessSimulation` (per-frame until moved): once the active vessel is `loaded && !packed &&
    !Params.Moved`:
@@ -157,8 +161,11 @@ the real save.
     orbit gone. On the event it also only drops when the revert actually happens.
 
 **Exit / restore (fail-safe), `AxeSimulationRestore`:**
-11. `GameEvents.onLevelWasLoaded(scene)`: if `scene ∈ {EDITOR, SPACECENTER, TRACKSTATION}` and
-    `BackupExists()`:
+11. `GameEvents.onGameSceneLoadRequested(scene)`: if `scene ∈ {EDITOR, SPACECENTER, TRACKSTATION}` and
+    `BackupExists()`, or `scene == MAINMENU` and a sim is running. **This event and no later one:** all three scenes read
+    `persistent.sfs` in their first frame, and `onLevelWasLoaded` comes one frame after that. Up to 0.9.15 it was that event:
+    the file was right again, but the running game was the sim's: the rocket paid for, a ship on the launch pad gone. It also
+    came with `CanAutoSave` off, so KSP refused every save, and what the player did until the next load was lost.
     - swap `persistent.sfs` from `AXE_sim_backup.sfs`; clear
       `FlightGlobals.PersistentVesselIds / PersistentLoadedPartIds / PersistentUnloadedPartIds`;
       reload game state (mirror LRTR `LoadSimulationSave`, editor-cache path for EDITOR).

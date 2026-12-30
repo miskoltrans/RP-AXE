@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Test contracts, launch pads, what moved in the tree, samples, the avionics bus, RCS levels, reactors, electric engines and their power, the
-burn helper, the Moon base, hot engines and the laser's comms level without starting KSP. Under a minute, little memory.
+burn helper, the Moon base, hot engines, the laser's comms level and the
+way out of a simulation without starting KSP. Under a minute, little memory.
 
     python tools/offline_test.py [--ksp C:/git/ksp/Instance] [-v] [suite ...]
 
@@ -36,7 +37,7 @@ def main():
         subprocess.run([str(HERE / "stubs/bin/Debug/net48/stubs.exe"), str(ksp / "KSP_x64_Data/Managed"), str(HERE / "unity")], check=True)
     build("test", env)
     cache = ksp / "GameData" / "ModuleManager.ConfigCache"
-    jobs = [["attitude"], ["ignition"], ["spin"], ["landing"], ["text"], ["power"], ["burns"], ["boiloff"], ["laser", str(ksp / "GameData/RealAntennas/Plugins/RealAntennas.dll")], ["pads", str(cache)], ["bus", str(cache)], ["rcs", str(cache)],
+    jobs = [["attitude"], ["ignition"], ["spin"], ["landing"], ["text"], ["power"], ["burns"], ["boiloff"], ["simulation"], ["laser", str(ksp / "GameData/RealAntennas/Plugins/RealAntennas.dll")], ["pads", str(cache)], ["bus", str(cache)], ["rcs", str(cache)],
             ["moved", str(HERE.parents[1] / "GameData/RP-AXE/design/Tree")],
             ["home", str(HERE.parents[1] / "GameData/RP-AXE/design/Science/KerbalismLab/StationExperiments.cfg")],
             ["electric", str(cache), str(HERE.parents[1] / "GameData/RP-AXE/design/Parts")],
