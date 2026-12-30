@@ -4,7 +4,7 @@ Artifacts: `RP-AXE.netkan` (CKAN metadata), `GameData/RP-AXE/RP-AXE.version` (KS
 place the version number lives**), `GameData/RP-AXE/RP-AXE-Changelog.cfg` + `CHANGELOG.md`,
 `LICENSE.md` (CC-BY-NC-SA-4.0). Target: **KSP 1.12.0–1.12.5**. Only `GameData/RP-AXE/` ships.
 
-## Resume here (state as of 2026-12-29)
+## Resume here (state as of 2026-12-31)
 
 **CKAN lists RP-AXE and both RSS presets since 2026-12-27** (https://github.com/KSP-CKAN/NetKAN/pull/12042 merged).
 What that means for every release:
@@ -27,7 +27,15 @@ What that means for every release:
   installs the version CKAN lists. Next step if wanted: ask Sol's team to list it (https://github.com/RSS-Reborn/CKAN-meta).
 - SpaceDock (https://spacedock.info/mod/4731/RP-AXE) needs no more uploads: CKAN does not read it. "Request addition to CKAN" stays unticked.
 
-**0.9.14 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.14 (normal release, tag `v0.9.14` =
+**0.9.15 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.15 (normal release, tag `v0.9.15` =
+`7ba0398`, eight assets; zip sha256 `49983b12…9176`, 55.6 MB, a copy in `dist/`). One setting on top of 0.9.14: RP-AXE writes
+the reputation for a crew brought home itself (`reputationKerbalRecovery = 25`), because CustomBarnKit 1.1.23 made its default
+0. No code, no node. Checked offline: on a fresh CKAN install with the mods of 2026-12-30 exactly that value differs from 0.9.14,
+both dev installs merge clean with it, and all offline suites pass on the released plugin. **KSP was not started for it.**
+Open since the same look at the fresh install: Real Solar System 20.2 leaves the warp speeds to BetterTimeWarp when that is
+installed, and its default set ends at 100,000x, where RSS used to give 6,000,000x. The user decides whether AXE sets them.
+
+Before that: **0.9.14** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.14 (normal release, tag `v0.9.14` =
 `3e2bb23`, eight assets; zip sha256 `86644965…c2ce`, 55.6 MB, a copy in `dist/`). Steps 3 to 6 of docs/PLAN-LATE-GAME.md:
 electric engines that burn in time warp and live with the power they get, reactors with one power system, hot radiators,
 farms, fuel from Moon ice, the burn helper, and RealFuels' boil-off after an absence. Three new nodes, none removed. New
