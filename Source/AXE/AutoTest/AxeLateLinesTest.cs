@@ -52,12 +52,20 @@ namespace RPAxe.AutoTest
             Research(Panels.Concat(new[] { Dish }).Select(p => PartLoader.getPartInfoByName(p)?.TechRequired).Where(t => t != null)
                 .Concat(new[] { "tel_kaBandDownlink", "tel_opticalDownlink", "tel_deepSpaceLaserNetwork" }).Distinct().ToArray());
             UpgradeableFacility station = UnityEngine.Object.FindObjectsOfType<UpgradeableFacility>().FirstOrDefault(f => f.id == "SpaceCenter/TrackingStation");
+            WarpSpeeds("at the Space Center");
             Check(station != null, "the tracking station is there");
             if (station == null) yield break;
             station.SetLevel(station.MaxLevel);
             deadline = Time.realtimeSinceStartup + 20f;
             while (GroundLevel() != 10 && Time.realtimeSinceStartup < deadline) yield return null;
             Check(GroundLevel() == 10, "with its last upgrade (" + station.FacilityLevel + "/" + station.MaxLevel + ") the ground is at comms level " + GroundLevel());
+        }
+
+        /// AxeWarpSpeeds. Another set picked in BetterTimeWarp's window counts too, as long as it is fast enough for the outer planets.
+        private static void WarpSpeeds(string where)
+        {
+            float[] speeds = TimeWarp.fetch == null ? new float[1] : TimeWarp.fetch.warpRates;
+            Check(speeds[speeds.Length - 1] >= 1000000f, "time warp " + where + ": " + string.Join(", ", speeds.Select(r => r.ToString("N0")).ToArray()) + "x");
         }
 
         private static int GroundLevel() =>
@@ -206,6 +214,7 @@ namespace RPAxe.AutoTest
             }
             Vessel v = FlightGlobals.ActiveVessel;
             Check(v.Parts.Count == Panels.Length + 3, "the craft is on the pad with " + v.Parts.Count + " parts");
+            WarpSpeeds("in flight");
 
             // --- the panels, as far from the Sun as Earth is
             yield return SunOrbit(v, 1.0);

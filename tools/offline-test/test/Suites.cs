@@ -41,6 +41,7 @@ static partial class Suites
             case "boiloff": Boiloff(); break;
             case "laser": Laser(a[1]); break;
             case "simulation": Simulation(); break;
+            case "warp": Warp(a[1]); break;
             default: throw new ArgumentException(a[0]);
         }
         foreach (string e in Errors.Distinct().Take(5)) Console.WriteLine("LOGGED " + e.Substring(0, Math.Min(400, e.Length)));
