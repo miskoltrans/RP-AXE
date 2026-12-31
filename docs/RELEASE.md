@@ -31,15 +31,19 @@ What that means for every release:
   installs the version CKAN lists. Next step if wanted: ask Sol's team to list it (https://github.com/RSS-Reborn/CKAN-meta).
 - SpaceDock (https://spacedock.info/mod/4731/RP-AXE) needs no more uploads: CKAN does not read it. "Request addition to CKAN" stays unticked.
 
-**0.9.15 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.15 (normal release, tag `v0.9.15` =
+**0.9.16 is live** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.16 (normal release, tag `v0.9.16` =
+`61d3913`, eight assets; zip sha256 `62ba400a…098e`, 55.6 MB, a copy in `dist/`). Three things a fresh CKAN install showed:
+the simulation gave the career back one frame too late and let the player save and load inside it (`docs/SIMULATION.md`), the
+laser of 0.9.13 did nothing with RealAntennas 2.13 and newer (`AxeLaserLevel`), and time warp ended at 100,000x with Real Solar
+System 20.2 (`AxeWarpSpeeds`). No node, no setting. Tested in KSP before the tag, on KSP Retooled 1.13.0 with the mods CKAN had on
+2026-12-30, with exactly this code: a copy of the user's career through four ways out of a simulation and a crash (62 checks), and the
+late-lines suite (194 checks, laser, time warp and stations included). The electric suite ran as well (75 checks, burns up to 6,000,000x and the late nuclear engines); only its last part, a nuclear ship flown by hand, was cut off. On KSP 1.12.5 only the offline suites ran.
+
+Before that: **0.9.15** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.15 (normal release, tag `v0.9.15` =
 `7ba0398`, eight assets; zip sha256 `49983b12…9176`, 55.6 MB, a copy in `dist/`). One setting on top of 0.9.14: RP-AXE writes
 the reputation for a crew brought home itself (`reputationKerbalRecovery = 25`), because CustomBarnKit 1.1.23 made its default
 0. No code, no node. Checked offline: on a fresh CKAN install with the mods of 2026-12-30 exactly that value differs from 0.9.14,
 both dev installs merge clean with it, and all offline suites pass on the released plugin. **KSP was not started for it.**
-Open since the same look at the fresh install: Real Solar System 20.2 leaves the warp speeds to BetterTimeWarp when that is
-installed, and its default set ends at 100,000x, where RSS used to give 6,000,000x. The user decides whether AXE sets them.
-Found after the release: with RealAntennas 2.13 and newer (since 2026-11-30) the Deep-Space Laser Network does nothing. Fixed in
-`000c8bf` (`AxeLaserLevel`), checked offline on 2.12 and 2.13.1; it still needs the late-lines suite in a KSP with 2.13 or newer.
 
 Before that: **0.9.14** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.14 (normal release, tag `v0.9.14` =
 `3e2bb23`, eight assets; zip sha256 `86644965…c2ce`, 55.6 MB, a copy in `dist/`). Steps 3 to 6 of docs/PLAN-LATE-GAME.md:
