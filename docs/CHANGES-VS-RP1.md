@@ -295,7 +295,8 @@ All of these lived in RP0.dll / KCT and are **REMOVED** with it (`docs/RESTART.m
 ## 8. Editor and flight features
 
 - **REPLACED — simulator** (`docs/SIMULATION.md`). A **Simulate** button in the VAB/SPH spawns the
-  craft into any orbit around a chosen body, nothing persists, **free**. The home world is always
+  craft into any orbit around a chosen body, nothing persists, **free**. Saving and loading are off
+  inside one. The home world is always
   available; every other body and time-of-launch unlock with the Digital Guidance Computer node.
   RP-1's KCT simulation (costed, orbit-only, feeding reliability data) is gone with KCT.
 - **PORTED, standalone — airlaunch.** Build a rocketplane, pick **Airlaunch** at the SPH launch
@@ -331,6 +332,8 @@ All of these lived in RP0.dll / KCT and are **REMOVED** with it (`docs/RESTART.m
   step and boils off far too much: a full, insulated hydrogen tank was almost empty after 90 days alone, with the player on board it loses
   about 3%. AXE hands RealFuels the absence in small steps. The one patch AXE carries for another mod's bug, on purpose. It switches itself
   off once RealFuels has a boil-off that runs while nobody is on board (their pull request 359).
+- **NEW — time warp up to 6,000,000x with BetterTimeWarp's standard speeds** (`AxeWarpSpeeds.cs`), on RSS and on Sol. Real Solar
+  System 20.2 leaves the speeds to BetterTimeWarp, which ends at 100,000x.
 - **NEW — electric engines worth flying**: Background Thrust is a recommended mod (burns in time warp, tested
   in flight 2026-12-27). The ion engines built into Dawn and Deep Space 1 need electricity
   (`AxeElectricEngines.cfg`). A switch in the difficulty settings makes electric engines push 100 times
