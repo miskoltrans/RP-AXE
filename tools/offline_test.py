@@ -9,6 +9,9 @@ It runs the real AXE.dll, Contract Configurator, ModuleManager and KSP code in a
 (tools/offline-test). What it cannot see: rendering, physics, other mods' effects, how hard a mission is.
 Build AXE.dll first. The mission, pad, bus, rcs and electric suites read the install's ModuleManager.ConfigCache, so after a config
 change they are as old as the last KSP start; the others read the repo's files.
+
+--mods <GameData of another install> checks what AXE.dll needs from other mods (api, laser, warp) against that install, whose mods may be
+newer: a fresh CKAN install shows what a new player gets.
 """
 import argparse, os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -28,6 +31,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("suites", nargs="*")
     ap.add_argument("--ksp", default=os.environ.get("KSPRoot") or str(HERE.parents[2] / "Instance"))
+    ap.add_argument("--mods", help="GameData of another install, for the api, laser and warp suites")
     ap.add_argument("-v", action="store_true", help="show every check, not only failures")
     a = ap.parse_args()
     ksp = Path(a.ksp).resolve()
@@ -37,15 +41,18 @@ def main():
         subprocess.run([str(HERE / "stubs/bin/Debug/net48/stubs.exe"), str(ksp / "KSP_x64_Data/Managed"), str(HERE / "unity")], check=True)
     build("test", env)
     cache = ksp / "GameData" / "ModuleManager.ConfigCache"
-    jobs = [["attitude"], ["ignition"], ["spin"], ["landing"], ["text"], ["power"], ["burns"], ["boiloff"], ["simulation"], ["laser", str(ksp / "GameData/RealAntennas/Plugins/RealAntennas.dll")],
-            ["warp", str(ksp / "GameData/BetterTimeWarp/Plugins/BetterTimeWarpCont.dll")],
-            ["pads", str(cache)], ["bus", str(cache)], ["rcs", str(cache)],
+    mods = Path(a.mods).resolve() if a.mods else ksp / "GameData"
+    jobs = [["attitude"], ["ignition"], ["spin"], ["landing"], ["text"], ["power"], ["burns"], ["boiloff"], ["simulation"], ["laser", str(mods / "RealAntennas/Plugins/RealAntennas.dll")],
+            ["warp", str(mods / "BetterTimeWarp/Plugins/BetterTimeWarpCont.dll")],
+            ["api", str(HERE.parents[1] / "GameData/RP-AXE/Plugins/AXE.dll"), str(mods)] + ([str(ksp / "GameData")] if a.mods else []), ["pads", str(cache)], ["bus", str(cache)], ["rcs", str(cache)],
             ["moved", str(HERE.parents[1] / "GameData/RP-AXE/design/Tree")],
             ["home", str(HERE.parents[1] / "GameData/RP-AXE/design/Science/KerbalismLab/StationExperiments.cfg")],
             ["electric", str(cache), str(HERE.parents[1] / "GameData/RP-AXE/design/Parts")],
             ["moonbase", str(cache), str(HERE.parents[1] / "GameData/RP-AXE/design/Parts/AxeMoonBase.cfg")],
             ["heat", str(cache), str(HERE.parents[1] / "GameData/RP-AXE/design/Parts/AxeHotRadiator.cfg")]]
     jobs += [["missions", str(cache), str(i), str(SHARDS)] for i in range(SHARDS)]
+    if a.mods and not a.suites:
+        a.suites = ["api", "laser", "warp"]
     if a.suites:
         jobs = [j for j in jobs if j[0] in a.suites]
     print(f"config cache from {time.strftime('%Y-%m-%d %H:%M', time.localtime(cache.stat().st_mtime))}")

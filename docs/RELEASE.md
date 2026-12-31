@@ -22,6 +22,8 @@ What that means for every release:
   the value goes into `design/Settings/`. Then the same command with `--accept`. Run the other cache checks on that merge too.
   **That only sees settings, not code.** RealAntennas 2.13 switched the laser of 0.9.13 off without touching a single one; only the
   KSP suites on current mods showed it (0.9.14 was tested on the dev install, which has 2.12). Run them on the fresh install too.
+  A quick look first: `python tools/offline_test.py --mods <its GameData>` finds everything AXE.dll asks other mods for that is gone in
+  their newest versions (20 seconds). A method that is still there but does something else, like RealAntennas', it cannot see.
 - After a change to a list, press through it with dry runs on a throwaway instance (`ckan instance fake`, pipe `n` to the
   last question), **with and without `--no-recommends`**. Order matters: `NAME_FIRST` and the Sol list in
   `tools/gen_netkan.py`.

@@ -42,6 +42,7 @@ static partial class Suites
             case "laser": Laser(a[1]); break;
             case "simulation": Simulation(); break;
             case "warp": Warp(a[1]); break;
+            case "api": Api(a[1], a[2]); if (a.Length > 3) Names(a[1], a[2], a[3]); break;
             default: throw new ArgumentException(a[0]);
         }
         foreach (string e in Errors.Distinct().Take(5)) Console.WriteLine("LOGGED " + e.Substring(0, Math.Min(400, e.Length)));
