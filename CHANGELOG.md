@@ -3,6 +3,19 @@
 The in-game copy (shown once per new version by KerbalChangelog) is
 `GameData/RP-AXE/RP-AXE-Changelog.cfg`; keep the two in step.
 
+## 0.9.16 — clean simulations, the laser network and faster time warp
+
+- **Your career is back the moment you leave a simulation.** When you left one for the Space Center or the Tracking Station, or
+  after a crash in one, the game went on with the simulated career: the rocket was paid for, and a ship on your launch pad was
+  gone. It also stopped saving, so everything you did after that was lost at the next load. Your save file itself was fine, and
+  "Revert to Editor" always worked.
+- **You can't save or load in a simulation any more.** F5 used to overwrite your quicksave with the simulated ship. Loading a save from
+  the pause menu brought your career back, but everything you flew after that was thrown away later.
+- **The Deep-Space Laser Network works with new versions of RealAntennas.** Since version 2.13 (30 November) the laser could not
+  be picked, and laser dishes in flight fell back to radio. Those dishes stay on radio, new ones work.
+- **Time warp goes up to 6,000,000x again.** With Real Solar System 20.2 and BetterTimeWarp it ended at 100,000x, and on Sol it
+  always did. Speeds you picked yourself in BetterTimeWarp stay as they are.
+
 ## 0.9.15 — reputation for bringing a crew home
 
 - **Bringing a crew home pays reputation again:** 30 for every crew member you recover, on Normal. A new version of CustomBarnKit
