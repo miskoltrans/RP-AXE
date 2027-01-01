@@ -2,7 +2,7 @@
 
 Artifacts: `RP-AXE.netkan` (CKAN metadata), `GameData/RP-AXE/RP-AXE.version` (KSP-AVC, the **single
 place the version number lives**), `GameData/RP-AXE/RP-AXE-Changelog.cfg` + `CHANGELOG.md`,
-`LICENSE.md` (CC-BY-NC-SA-4.0). Target: **KSP 1.12.0–1.12.5**. Only `GameData/RP-AXE/` ships.
+`LICENSE.md` (CC-BY-NC-SA-4.0). Target: **KSP 1.12.0 to 1.12.5, and KSP Retooled 1.13.0**. Only `GameData/RP-AXE/` ships.
 
 ## Resume here (state as of 2026-12-31)
 
@@ -16,6 +16,11 @@ What that means for every release:
   keeps its hash. A broken release gets a new number.
 - **`RP-AXE*.netkan` on `main` is live**, for the version that is out now. A new dependency goes to `main` together with
   the release that needs it.
+- **The KSP limit is a label, and it is live from `main` too.** It stands in one place, `KSP_VERSION_MAX` in `RP-AXE.version`;
+  `gen_netkan.py` copies it into the lists. CKAN reads the mod's own limit from that file on `main` and the presets' from their
+  netkans, for the version that is out now, so raising it needs no release. It only says what we tested: CKAN lets KSP Retooled,
+  which calls itself 1.13.0, install everything made for KSP 1.8 and later. It is 1.13.0 and not 1.13.99 because RealismOverhaul
+  breaks on Retooled's 1.13.1 alphas. When a newer Retooled is stable, test first, then raise it.
 - **Before every release, look at a fresh CKAN install, not only at the dev install**, whose mods are older than what a new
   player gets. Merge it (offline, or start it once), then `python tools/check_settings_parity.py --cache <its merged cache>
   --fresh`. That fails on every setting another mod has changed since somebody last looked. Decide each one: if AXE leans on it,

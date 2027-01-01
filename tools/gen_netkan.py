@@ -276,17 +276,22 @@ def check_coverage(reg, env):
     return not missing
 
 
-def mod_version():
-    """The one place the version lives: GameData/RP-AXE/RP-AXE.version (KSP-AVC)."""
-    v = load(os.path.join(REPO, "GameData", "RP-AXE", "RP-AXE.version"))["VERSION"]
+def mod_version(field="VERSION"):
+    """The one place the version lives, and the KSP versions with it: GameData/RP-AXE/RP-AXE.version (KSP-AVC)."""
+    v = load(os.path.join(REPO, "GameData", "RP-AXE", "RP-AXE.version"))[field]
     return "%d.%d.%d" % (v["MAJOR"], v["MINOR"], v["PATCH"])
+
+
+def ksp_range():
+    """Lowest and highest KSP version. 1.13.0 is KSP Retooled, tested in the game. Not 1.13.99: RealismOverhaul breaks on its 1.13.1 alphas."""
+    return [("ksp_version_min", mod_version("KSP_VERSION_MIN")), ("ksp_version_max", mod_version("KSP_VERSION_MAX"))]
 
 
 def meta(ident, name, abstract, deps, conflicts, description=EXPRESS_DESCRIPTION, recommends=()):
     out = collections.OrderedDict([
         ("spec_version", "v1.26"), ("identifier", ident), ("name", name), ("abstract", abstract),
         ("description", description), ("author", ["miskoltrans"]), ("version", mod_version()), ("kind", "metapackage"), ("license", "CC-BY-NC-SA-4.0"),
-        ("ksp_version_min", "1.12.0"), ("ksp_version_max", "1.12.5"),
+    ] + ksp_range() + [
         ("depends", [{"name": n} for n in name_first(deps)]),
     ])
     if recommends:
@@ -389,6 +394,9 @@ def main():
         r["description"] = EXPRESS_DESCRIPTION_REGISTRY
         r["author"] = m["author"]
         r["license"] = m["license"]
+        # The preset's zip carries the limit too, but only the one from its release. NetKAN takes the wider of the two,
+        # so a raised limit reaches CKAN from here without a new release (the mod itself: from RP-AXE.version on main).
+        r.update(ksp_range())
         r["tags"] = ["config", "career", "graphics"]   # the indexer warns on a tagless module
         r["$kref"] = "#/ckan/github/miskoltrans/RP-AXE/asset_match/%s.zip" % ident[len("RP-AXE-"):]
         r["$vref"] = "#/ckan/ksp-avc"
@@ -407,6 +415,7 @@ def main():
         "reproduces the test install verbatim. Players normally install RP-AXE itself and choose graphics at the "
         "prompts.")
     deps_ckan["version"] = mod_version()
+    deps_ckan.update(ksp_range())
     dump(os.path.join(REPO, "RP-AXE-deps.ckan"), deps_ckan)
     print("RP-AXE-deps.ckan: abstract + version updated")
     if not ok:

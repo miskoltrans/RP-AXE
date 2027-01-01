@@ -11,7 +11,7 @@
     "kind": "metapackage",
     "license": "CC-BY-NC-SA-4.0",
     "ksp_version_min": "1.12.0",
-    "ksp_version_max": "1.12.5",
+    "ksp_version_max": "1.13.0",
     "depends": [
         {
             "name": "MechJeb2"
