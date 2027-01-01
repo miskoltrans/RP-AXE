@@ -18,6 +18,9 @@ RP-AXE is a Kerbal Space Program 1.12 mod built on the same realism stack as
 …) but it **replaces RP-1's career plugin** with a thin, purpose-built layer of its own and a tech
 tree built from scratch. It **conflicts with RP-1** — install one or the other, never both.
 
+It runs on KSP 1.12.5 and on [KSP Retooled](https://github.com/KSP1Retooled/retooled) 1.13.0, with
+Real Solar System or Sol.
+
 ## Why this exists
 
 I wanted more challenge out of KSP, and specifically I wanted to learn what makes real spaceflight
@@ -104,7 +107,9 @@ rating. Frankly, I could have done better, but it is usable. What you will notic
 
 ## Requirements
 
-- KSP **1.12.x** (tested on 1.12.5). **Breaking Ground** is strongly recommended: the Robotics
+- KSP **1.12.x** (tested on 1.12.5) or **[KSP Retooled](https://github.com/KSP1Retooled/retooled)
+  1.13.0** (tested with RP-AXE 0.9.16, on RSS and on Sol). Stay off Retooled's 1.13.1 alphas for now:
+  Realism Overhaul breaks on them. **Breaking Ground** is strongly recommended: the Robotics
   discipline places its 28 robotics parts. Making History is optional.
 - The RO/RSS realism stack plus the part mods the tree is built on — CKAN installs all of it as
   hard dependencies (below): the RP-1 Express part set minus RP-1, plus a curated expansion
@@ -124,7 +129,8 @@ rating. Frankly, I could have done better, but it is usable. What you will notic
 
 Pick RSS or Sol and use a **fresh KSP 1.12.5 folder**. The two cannot be installed side by side, and
 a career started on one cannot be moved to the other (the bodies are numbered differently, so every
-orbit in the save would point at the wrong body).
+orbit in the save would point at the wrong body). Want to play on KSP Retooled? Patch the fresh folder
+with Retooled first, then install the mods as below. The steps are the same.
 
 **CKAN (recommended).** RP-AXE is in CKAN's own mod list. Search for `RP-AXE`, tick **one** of the two
 Express entries, and apply:
@@ -187,10 +193,11 @@ so that `GameData/RP-AXE/` sits in your KSP folder. Make sure **`GameData/RP-1/`
 
 ### Sol
 
-Needs **RP-AXE 0.9.1 or later** (the first release with the Sol layer); tested on Sol 0.9.5. A career
-starts and plays on the RSS numbers, but no one has flown a Sol career end to end yet, so reports are
-especially welcome. RP-1's own wiki says Sol "may cause issues" and the KSP-RO Discord does not support
-it: report Sol problems [here](https://github.com/miskoltrans/RP-AXE/issues), not to KSP-RO.
+Needs **RP-AXE 0.9.1 or later** (the first release with the Sol layer); tested on Sol 0.9.5, on KSP
+1.12.5 and on KSP Retooled 1.13.0. A career starts and plays on the RSS numbers, but no one has
+flown a Sol career end to end yet, so reports are especially welcome. RP-1's own wiki says Sol "may
+cause issues" and the KSP-RO Discord does not support it: report Sol problems
+[here](https://github.com/miskoltrans/RP-AXE/issues), not to KSP-RO.
 
 1. **Add Sol's CKAN repository.** Sol is not on CKAN's default repository: *Settings → CKAN
    settings → Metadata repositories → New*, choose **Sol**, then *Refresh*.

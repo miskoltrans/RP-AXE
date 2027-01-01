@@ -45,7 +45,8 @@ System 20.2 (`AxeWarpSpeeds`). No node, no setting. Tested in KSP before the tag
 late-lines suite (203 checks, laser, time warp and stations included). The electric suite ran as well (75 checks, burns up to
 6,000,000x and the late nuclear engines); only its last part, a nuclear ship flown by hand, was cut off. After the release, on the
 same install: the Moon base (48 checks) and a copy of the user's career with a burn at 1,000,000x (94 checks). No failure anywhere.
-On KSP 1.12.5 only the offline suites ran.
+On KSP 1.12.5 only the offline suites ran. On 2027-01-01 the published Sol preset on KSP Retooled 1.13.0: new career, gameplay (83
+checks) and Moon base (48 checks), no failure; details in `docs/SOL.md`, "Verification".
 
 Before that: **0.9.15** at https://github.com/miskoltrans/RP-AXE/releases/tag/v0.9.15 (normal release, tag `v0.9.15` =
 `7ba0398`, eight assets; zip sha256 `49983b12…9176`, 55.6 MB, a copy in `dist/`). One setting on top of 0.9.14: RP-AXE writes

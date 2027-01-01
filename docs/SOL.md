@@ -5,12 +5,13 @@ RP-AXE is built and balanced on Real Solar System. [Sol](https://github.com/RSS-
 with new terrain, textures and visuals, plus 18 extra small bodies. RP-AXE runs on it, with a
 compatibility layer that puts a Sol career back on the RSS numbers.
 
-**Status (2026-10-24):** tested on Sol **0.9.5** (public CKAN release) with KSP 1.12.5. A new career
-starts, R&D and Mission Control open, the editor loads, launch-site switching and the ground-station
-network work, and the merged configuration matches the RSS install on everything listed under
-"What RP-AXE adjusts" below. Not yet flown end to end. Needs **RP-AXE 0.9.1 or later**, the
-first release with `GameData/RP-AXE/design/Sol/`. On 0.9.0, Sol installs and boots but plays with
-Sol's own science values (see below).
+**Status (2027-01-01):** tested on Sol **0.9.5** (public CKAN release) with KSP 1.12.5 and with
+[KSP Retooled](https://github.com/KSP1Retooled/retooled) 1.13.0. A new career starts, R&D and Mission
+Control open, the editor loads, launch-site switching and the ground-station network work, and the
+merged configuration matches the RSS install on everything listed under "What RP-AXE adjusts" below.
+On Retooled, RP-AXE's own gameplay and Moon base tests passed on Sol too. Not yet flown end to end.
+Needs **RP-AXE 0.9.1 or later**, the first release with `GameData/RP-AXE/design/Sol/`. On 0.9.0, Sol
+installs and boots but plays with Sol's own science values (see below).
 
 > RP-1's own wiki says Sol "may cause issues with some aspects of RP-1" and the KSP-RO Discord does
 > not support it. RP-AXE carries some of RP-1's configuration, so report Sol problems on the
@@ -18,7 +19,8 @@ Sol's own science values (see below).
 
 ## Install
 
-Use a fresh KSP 1.12.5 folder. Sol and RSS cannot be installed side by side, and a career started
+Use a fresh KSP 1.12.5 folder. To play on KSP Retooled, patch that folder with Retooled 1.13.0 first,
+then follow the same steps. Sol and RSS cannot be installed side by side, and a career started
 on one cannot be moved to the other (the bodies are numbered differently, so every orbit in the
 save points at the wrong body).
 
@@ -80,6 +82,9 @@ Download per pack (recommended in bold); all 4K is about 1.8 GB, the largest of 
 | Kuiper belt | **173 MB** | 366 MB | 1.0 GB |
 
 Launch sites: **256x 22 MB**, 512x 76 MB, 1024x 271 MB.
+
+With the recommended sizes the game filled up to 7.9 GB of an 8 GB graphics card at 2560x1600, on KSP
+1.12.5 and on KSP Retooled. With less graphics memory, pick smaller packs.
 
 To change a size later, tick the other size of that system in CKAN's mod list and untick the installed
 one, then apply both together. Sol-Core needs one size of every system, so removing a pack on its own
@@ -292,3 +297,21 @@ repository, RealFuels 15.16.1, CKAN 1.36.4, headless.
    exceptions are ones `ksp_sol` also logs with the fork (`Parallax.BiomeLoader.Start`,
    `ROCManager.ValidCBBiome`) and DBS's toolbar error on the editor load. Not checked: the ground in
    daylight, and any body other than Earth up close.
+7. **KSP Retooled 1.13.0** (2027-01-01, `ksp_retooled_sol`). The folder was patched with Retooled first,
+   then CKAN installed the published 0.9.16 preset with the three commands above: 145 modules, Parallax
+   Continued 1.1.2. No patch errors, `Harmony patches applied: 27 class(es), 0 failed`,
+   ContractConfigurator `Loaded 405 out of 405`. Passed: `-axe-autotest` with the biome maps and the
+   launch-site test, the gameplay suite (83 of 83 checks) and the Moon base suite (48 of 48: a base at
+   the equator and at the south pole, ice plant, farm, time warp, 20 days away). A test ship stood on
+   the Moon, Mars, Mercury, Titan and Pallas, on ground as high as the game calculates, and the
+   Tracking Station showed 15 of 15 planets and moons. `--verify` matches in every group but one: the
+   tracking-station ladder has a key that CustomBarnKit 1.1.23 added (`unlockedManeuverTool`), on RSS
+   too. New in the log against KSP 1.12.5 with the same mods: three of RO's loading pictures do not load
+   (Retooled's Unity refuses their size), and Unity's and Retooled's hints about other mods. Nothing
+   from RP-AXE.
+   The ground looks the same on both games: from 45 m away, Sol's Moon has flat stripes, and Mars,
+   Mercury and Titan have plain ground under the rocks.
+   Seen once, on Retooled: after the Moon, Mars and Mercury in one flight the frame rate fell to 1 on
+   Titan and stayed at 10 to 19 for the rest of it, on the 8 GB card above. Titan first in a fresh game
+   ran at 59. Retooled has a report that looks like it (KSP1Retooled/retooled#153). Starting the game
+   again helped.
